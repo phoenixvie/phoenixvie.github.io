@@ -1,67 +1,84 @@
 {
-  "checked_at": "2026-11-26T13:42:42+01:00",
-  "week_start": "2026-11-23",
-  "week_end": "2026-11-27",
-  "health": "healthy",
+  "checked_at": "2026-11-29T15:00:50+01:00",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-04",
+  "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "cached",
-      "last_success": "2026-11-24T14:40:16+01:00",
-      "checked_at": "2026-11-24T14:40:16+01:00",
+      "last_success": "2026-11-29T09:00:51+01:00",
+      "checked_at": "2026-11-29T09:00:51+01:00",
       "consecutive_failures": 0,
-      "content_sha256": "95fb151431a74d8ceda8ba0e1717bfc5a06bbb6f4a985197ba2c5041a2f5709e",
+      "content_sha256": "0154106f0d748d401dba479e403c8bea3f7e798a9e1c41e6491f8aae2caf5511",
       "source_image": null,
       "review_version": null,
-      "review_week_start": "2026-11-23",
-      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes_Lunch_Menu_Karma_Food_K48.pdf?v=1795193798",
+      "review_week_start": "2026-11-30",
+      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganes-Mittagsmenu-Wien-KW48.pdf?v=1795902095",
       "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "finn": {
       "state": "cached",
-      "last_success": "2026-11-21T18:00:39+01:00",
-      "checked_at": "2026-11-24T14:40:16+01:00",
+      "last_success": "2026-11-29T13:00:52+01:00",
+      "checked_at": "2026-11-29T13:00:52+01:00",
       "consecutive_failures": 0,
-      "content_sha256": "58313a2c3ae047259f25991493a9f9606a72a9410f112afec747d986bcf97103",
-      "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw48.jpg?v=1795276124",
+      "content_sha256": "2c2ddcb2315cff961741e18646b248562540fbba8917ecb9b56011e67fb7372e",
+      "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw49.jpg?v=1795943609",
       "review_version": "image-v2-year-warning",
-      "review_week_start": "2026-11-23",
+      "review_week_start": "2026-11-30",
       "source_pdf": null,
       "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-11-26T13:42:42+01:00",
+      "last_success": "2026-11-29T15:00:50+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
     "mensa": {
       "state": "cached",
-      "last_success": "2026-11-23T10:00:12+01:00",
+      "last_success": "2026-11-28T08:04:12+01:00",
       "consecutive_failures": 0,
       "parser_version": "ai-pdf-9-notice-wording",
-      "content_sha256": "ecae5533ed62c3cd72995e4ee9833cba5f3033cb8ff512e0036e3bd9ee494190",
+      "content_sha256": "d42584f1f4a2d2018ab06f656d2bca76bff979b17d64bb05b7327e47d4a62085",
+      "model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 16871,
+        "input_tokens_details": {
+          "cache_write_tokens": 10423,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 10423
+          },
+          "cached_tokens": 6445
+        },
+        "output_tokens": 9245,
+        "output_tokens_details": {
+          "reasoning_tokens": 294
+        },
+        "total_tokens": 26116
+      },
       "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "glashaus": {
       "state": "cached",
-      "last_success": "2026-11-23T10:13:04+01:00",
+      "last_success": "2026-11-28T00:10:53+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
       "content_sha256": "51be528edebf1666e9416f518eed686dd3d6705265c7e629e4a0250c30c801e1",
       "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "campus": {
-      "state": "cached",
+      "state": "error",
+      "error": "ValueError: Campus: Plan nicht für KW 2026-11-30: (datetime.date(2026, 11, 23), datetime.date(2026, 11, 26))",
       "last_success": "2026-11-21T00:10:35+01:00",
-      "consecutive_failures": 1,
-      "parser_version": null,
+      "consecutive_failures": 10,
       "content_sha256": "1b0895f89e70b5e1ff093dcc596dbeb4c8fbf7798bc1ccaf0194843e0553bf59"
     },
     "baschly": {
-      "state": "cached",
+      "state": "not_published",
       "last_success": "2026-11-23T05:30:35+01:00",
       "consecutive_failures": 0,
-      "parser_version": null,
+      "note": "Baschly: Karte seit der Vorwoche unverändert; kein gültiger Wochenplan",
       "content_sha256": "53082e265e79648e99267f96be9072253f80554584ddfe2ae397298e4b9334b3",
       "shown_week": "2026-11-23"
     },
@@ -74,52 +91,52 @@
     },
     "topfdeckel": {
       "state": "cached",
-      "last_success": "2026-11-24T14:40:45+01:00",
+      "last_success": "2026-11-29T09:01:37+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
-        "2026-11-23": "92957d7d26f81d9ecfb0dd34d08d0dca4d01c8ef7d10658a8a761f53e9377583",
-        "2026-11-24": "1022659d7d1a16605b88bf7dcd8b62aa36137854223a753ce735bf6bb14be13d",
-        "2026-11-25": "7c4776dfc129b03d8c004ba4633974a1a3094add9839315637f970b9ca6e7270",
-        "2026-11-26": "7ff4b7a81fb12bac990f78aca955f5e2985d9d6180c8da330ac9302e314d409c",
-        "2026-11-27": "c0fb360989cfef3b64ba915b543fdd3b1274c8c4b90ce7d9a3d8300c2b5ed6e2"
+        "2026-11-30": "f9ae4e99b911b1328b965b11776ca50aab4cc9615e4edf0ba614de5e3963108c",
+        "2026-12-01": "91b51a5dc6b8f1330d058b7c84c8f872b8fef65d58daba7b4a003bfab384ecb5",
+        "2026-12-02": "0a05ef296bf4dde85379c13e79b86099f745e437fb408c47d1633f06177ca9b3",
+        "2026-12-03": "da8e56bec105999ad55f72074a7f987136dc0c28bfe7602bfe2efe2f8b73ac97",
+        "2026-12-04": "a0f9019b5a88716e43395f0e2723c42aac397c2c9ea42933722d0129350d303a"
       },
       "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "gruenehuette": {
-      "state": "cached",
+      "state": "not_published",
       "last_success": "2026-11-23T10:00:12+01:00",
       "consecutive_failures": 0,
-      "parser_version": null,
-      "content_sha256": "6bcaa9b74842d8d3b612ac21eab8c7e5445dcb7e3228e50c7f1f126d1f17f316",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "note": "Grüne Hütte: Plan ist nicht von aktueller Woche: 2026-11-23"
     },
     "lia": {
       "state": "cached",
-      "last_success": "2026-11-23T10:13:04+01:00",
+      "last_success": "2026-11-29T13:00:47+01:00",
       "consecutive_failures": 0,
       "parser_version": 4,
-      "content_sha256": "c02f93ff1d6f0dac569ca1ac4388bff16af066af388dcc319773d4c2cf4038b9",
+      "content_sha256": null,
       "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     }
   },
-  "problems": [],
+  "problems": [
+    "campus: ValueError: Campus: Plan nicht für KW 2026-11-30: (datetime.date(2026, 11, 23), datetime.date(2026, 11, 26))"
+  ],
   "schedule_url": "update-policy.json",
   "format_version": 1,
   "ai_repair": {
     "lia": {
-      "last_checked": "2026-11-23T10:14:52+01:00",
+      "last_checked": "2026-11-29T09:02:20+01:00",
       "review_version": "complete-v4-row-evidence",
-      "review_week_start": "2026-11-23",
-      "source_fingerprint": "c02f93ff1d6f0dac569ca1ac4388bff16af066af388dcc319773d4c2cf4038b9",
+      "review_week_start": "2026-11-30",
+      "source_fingerprint": null,
       "model": "gpt-6-luna",
       "action": "review_only",
       "repairs": 0,
       "error": null
     },
     "campus": {
-      "last_checked": "2026-11-21T00:13:03+01:00",
+      "last_checked": "2026-11-28T00:15:09+01:00",
       "review_version": "complete-v4-row-evidence",
-      "review_week_start": "2026-11-23",
+      "review_week_start": "2026-11-30",
       "source_fingerprint": "1b0895f89e70b5e1ff093dcc596dbeb4c8fbf7798bc1ccaf0194843e0553bf59",
       "model": "gpt-6-luna",
       "action": "review_only",
@@ -137,19 +154,19 @@
       "error": null
     },
     "gruenehuette": {
-      "last_checked": "2026-11-22T21:36:05+01:00",
+      "last_checked": "2026-11-29T09:02:20+01:00",
       "review_version": "complete-v4-row-evidence",
-      "review_week_start": "2026-11-23",
-      "source_fingerprint": "6bcaa9b74842d8d3b612ac21eab8c7e5445dcb7e3228e50c7f1f126d1f17f316",
+      "review_week_start": "2026-11-30",
+      "source_fingerprint": null,
       "model": "gpt-6-luna",
       "action": "review_only",
       "repairs": 0,
       "error": null
     },
     "baschly": {
-      "last_checked": "2026-11-23T05:30:38+01:00",
+      "last_checked": "2026-11-28T00:15:09+01:00",
       "review_version": "complete-v4-row-evidence",
-      "review_week_start": "2026-11-23",
+      "review_week_start": "2026-11-30",
       "source_fingerprint": "53082e265e79648e99267f96be9072253f80554584ddfe2ae397298e4b9334b3",
       "model": "gpt-6-luna",
       "action": "review_only",
@@ -157,9 +174,9 @@
       "error": null
     },
     "losteria": {
-      "last_checked": "2026-11-26T07:00:49+01:00",
+      "last_checked": "2026-11-29T09:02:20+01:00",
       "review_version": "complete-v4-row-evidence",
-      "review_week_start": "2026-11-23",
+      "review_week_start": "2026-11-30",
       "source_fingerprint": null,
       "model": "gpt-6-luna",
       "action": "review_only",
@@ -167,9 +184,9 @@
       "error": null
     },
     "karmafood": {
-      "last_checked": "2026-11-24T14:42:01+01:00",
+      "last_checked": "2026-11-28T00:15:09+01:00",
       "review_version": "complete-v4-row-evidence",
-      "review_week_start": "2026-11-23",
+      "review_week_start": "2026-11-30",
       "source_fingerprint": "95fb151431a74d8ceda8ba0e1717bfc5a06bbb6f4a985197ba2c5041a2f5709e",
       "model": "gpt-6-luna",
       "action": "review_only",
@@ -180,50 +197,53 @@
   "topf_luna_audit": {
     "state": "review_needed",
     "model": "gpt-6-luna",
-    "fingerprint": "e3bcdfa242d1e110091777db4b4cb1e85ec68f867744e6f05e689a4ed859f3e1",
-    "checked_at": "2026-11-24T14:42:01+01:00",
+    "fingerprint": "8eebb9e464c1320e29a071b184cf4580d425d4b4676190ae12e2689194b9363a",
+    "checked_at": "2026-11-29T09:02:19+01:00",
     "validation_issues": [
       "Über 55 Gerichte: Ausgabe gekürzt/verdächtig"
     ],
-    "ai_only_examples": {},
+    "ai_only_examples": {
+      "2026-12-04": [
+        "tan tan faschiertes mit asian slaw, basmatireis, limetten-sesam-mayo & nori crunch"
+      ]
+    },
     "warnings": [
-      "Die Quelle nennt keine ausdrückliche Menü-Kombination mit Gesamtpreis; Suppe oder Salat werden daher nicht als kostenloses Extra zu Hauptgerichten behandelt.",
-      "Die Newsletter-Werbung „Gratis-Dessert zum Start“ ist kein Tagesmenü-Angebot und wurde nicht als Gratis-Dessert erfasst.",
-      "Für Haussalat und Dessert sind keine Allergene angegeben. Leere Allergenlisten bedeuten daher nur, dass im sichtbaren Tab keine Codes ausgewiesen sind."
+      "Die Preise sind als Abschnittstarife für Vorspeisen und Hauptspeisen angegeben, nicht jeweils direkt am Gericht.",
+      "Es wird keine kostenlose Suppe oder ausdrücklich inkludierte Menü-Kombination angezeigt."
     ],
     "usage": {
-      "input_tokens": 49604,
+      "input_tokens": 50727,
       "input_tokens_details": {
-        "cache_write_tokens": 49601,
+        "cache_write_tokens": 50724,
         "cache_write_tokens_details": {
           "ttl_12h_tokens": 0,
-          "ttl_30m_tokens": 49601
+          "ttl_30m_tokens": 50724
         },
         "cached_tokens": 0
       },
-      "output_tokens": 9088,
+      "output_tokens": 8575,
       "output_tokens_details": {
-        "reasoning_tokens": 1209
+        "reasoning_tokens": 867
       },
-      "total_tokens": 58692
+      "total_tokens": 59302
     }
   },
   "mensa_luna_audit": {
-    "checked_at": "2026-11-24T14:40:14+01:00",
-    "source_sha256": "ecae5533ed62c3cd72995e4ee9833cba5f3033cb8ff512e0036e3bd9ee494190",
+    "checked_at": "2026-11-28T08:01:01+01:00",
+    "source_sha256": "d42584f1f4a2d2018ab06f656d2bca76bff979b17d64bb05b7327e47d4a62085",
     "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-    "week_start": "2026-11-23",
+    "week_start": "2026-11-30",
     "version": "ai-pdf-9-notice-wording",
-    "last_attempt_at": "2026-11-21T00:10:43+01:00",
-    "state": "cached",
+    "last_attempt_at": "2026-11-28T08:01:01+01:00",
+    "state": "ok",
     "error": null,
-    "last_success": "2026-11-21T00:10:43+01:00",
-    "published_days_sha256": "9cb45bb8b26c73898ae167744417527018040ffd1e6a3df2e3b377994df22a73",
+    "last_success": "2026-11-28T08:01:01+01:00",
+    "published_days_sha256": "240158900b6c91f9156071b16abcbccff4c66aedcef3153bb29585b7a877e66a",
     "attempts": {
-      "identity": "2026-11-23|ai-pdf-9-notice-wording|ecae5533ed62c3cd72995e4ee9833cba5f3033cb8ff512e0036e3bd9ee494190",
-      "day": "2026-11-21",
-      "count": 1,
-      "last_at": "2026-11-21T00:10:44+01:00"
+      "identity": "2026-11-30|ai-pdf-9-notice-wording|d42584f1f4a2d2018ab06f656d2bca76bff979b17d64bb05b7327e47d4a62085",
+      "day": "2026-11-28",
+      "count": 2,
+      "last_at": "2026-11-28T08:01:02+01:00"
     }
   },
   "quality_warnings": [],
