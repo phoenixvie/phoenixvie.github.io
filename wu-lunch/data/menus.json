@@ -2,7 +2,7 @@
   "weekStart": "2026-11-30",
   "weekEnd": "2026-12-04",
   "timezone": "Europe/Vienna",
-  "checkedAt": "2026-11-29T09:00:47+01:00",
+  "checkedAt": "2026-11-29T13:00:47+01:00",
   "origin": "Originalquellen; Mensa KW45 direkt aus frisch heruntergeladener PDF geprüft (nicht durch bisherigen PDF-Parser)",
   "sources": [
     {
@@ -27,19 +27,19 @@
       "id": "finn",
       "name": "Finn",
       "url": "https://finn.wien/blogs/news/mittagsmenu",
-      "status": "empty",
+      "status": "ai_crosschecked",
       "note": "Original-Wochenkarte als Bild; automatischer Bildimport nur nach aktueller Wochenprüfung",
-      "validFrom": null,
-      "validUntil": null
+      "validFrom": "2026-11-30",
+      "validUntil": "2026-12-04"
     },
     {
       "id": "lia",
       "name": "Lia Coffee WU",
       "url": "https://lia.coffee/",
-      "status": "not_published",
+      "status": "verified",
       "note": "",
-      "validFrom": null,
-      "validUntil": null
+      "validFrom": "2026-11-30",
+      "validUntil": "2026-12-04"
     },
     {
       "id": "campus",
@@ -1246,33 +1246,393 @@
       "monogram": "FI",
       "url": "https://finn.wien/blogs/news/mittagsmenu",
       "note": "Wochenbild, Wochenkennzeichnung und zwei KI-Modellprüfungen",
-      "status": "not_published",
+      "status": "ai_crosschecked",
       "days": {
-        "2026-11-30": [],
-        "2026-12-01": [],
-        "2026-12-02": [],
-        "2026-12-03": [],
-        "2026-12-04": []
+        "2026-11-30": [
+          {
+            "name": "Tagessuppe oder Salat",
+            "price": 3.5,
+            "category": "Suppe/Salat",
+            "diet": "unknown",
+            "description": "Separat erhältlich; nicht im Hauptgerichtpreis enthalten.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw49.jpg?v=1795943609",
+            "ai_confidence": "two-model-price-agreement"
+          },
+          {
+            "name": "Kürbis-Gemüse-Kartoffelauflauf mit Tomatensauce",
+            "price": 10,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw49.jpg?v=1795943609",
+            "evidence_excerpt": "VEGGIE Kürbis-Gemüse-Kartoffelauflauf mit Tomatensauce LO",
+            "ai_confidence": "two-model-agreement",
+            "menu_options": [
+              {
+                "label": "Hauptgericht mit Suppe",
+                "total_price": 11.0
+              }
+            ]
+          },
+          {
+            "name": "Rindsragout mit Semmelknödel",
+            "price": 10,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw49.jpg?v=1795943609",
+            "evidence_excerpt": "FLEISCH Rindsragout mit Semmelknödel ACGLO",
+            "ai_confidence": "two-model-agreement",
+            "menu_options": [
+              {
+                "label": "Hauptgericht mit Suppe",
+                "total_price": 11.0
+              }
+            ]
+          }
+        ],
+        "2026-12-01": [
+          {
+            "name": "Tagessuppe oder Salat",
+            "price": 3.5,
+            "category": "Suppe/Salat",
+            "diet": "unknown",
+            "description": "Separat erhältlich; nicht im Hauptgerichtpreis enthalten.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw49.jpg?v=1795943609",
+            "ai_confidence": "two-model-price-agreement"
+          },
+          {
+            "name": "Spinatstrudel mit grünem Salat und Sauce Tartare",
+            "price": 10,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw49.jpg?v=1795943609",
+            "evidence_excerpt": "VEGGIE Spinatstrudel mit grünem Salat und Sauce Tartare ACGLO",
+            "ai_confidence": "two-model-agreement",
+            "menu_options": [
+              {
+                "label": "Hauptgericht mit Suppe",
+                "total_price": 11.0
+              }
+            ]
+          },
+          {
+            "name": "Gegrillte Hühnerbrust mit Pilzrahmsauce und Reis",
+            "price": 10,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw49.jpg?v=1795943609",
+            "evidence_excerpt": "FLEISCH Gegrillte Hühnerbrust mit Pilzrahmsauce und Reis LO",
+            "ai_confidence": "two-model-agreement",
+            "menu_options": [
+              {
+                "label": "Hauptgericht mit Suppe",
+                "total_price": 11.0
+              }
+            ]
+          }
+        ],
+        "2026-12-02": [
+          {
+            "name": "Tagessuppe oder Salat",
+            "price": 3.5,
+            "category": "Suppe/Salat",
+            "diet": "unknown",
+            "description": "Separat erhältlich; nicht im Hauptgerichtpreis enthalten.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw49.jpg?v=1795943609",
+            "ai_confidence": "two-model-price-agreement"
+          },
+          {
+            "name": "Asia-Gemüse mit Tofu und Reis",
+            "price": 10,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw49.jpg?v=1795943609",
+            "evidence_excerpt": "VEGGIE Asia-Gemüse mit Tofu und Reis FLO",
+            "ai_confidence": "two-model-agreement",
+            "menu_options": [
+              {
+                "label": "Hauptgericht mit Suppe",
+                "total_price": 11.0
+              }
+            ]
+          },
+          {
+            "name": "Dan Dan mit Reis und Chilisauce",
+            "price": 10,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw49.jpg?v=1795943609",
+            "evidence_excerpt": "FLEISCH Dan Dan mit Reis und Chilisauce AFLO",
+            "ai_confidence": "two-model-agreement",
+            "menu_options": [
+              {
+                "label": "Hauptgericht mit Suppe",
+                "total_price": 11.0
+              }
+            ]
+          }
+        ],
+        "2026-12-03": [
+          {
+            "name": "Tagessuppe oder Salat",
+            "price": 3.5,
+            "category": "Suppe/Salat",
+            "diet": "unknown",
+            "description": "Separat erhältlich; nicht im Hauptgerichtpreis enthalten.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw49.jpg?v=1795943609",
+            "ai_confidence": "two-model-price-agreement"
+          },
+          {
+            "name": "Fettuccine mit Grillgemüse-Rahmsauce und Parmesan",
+            "price": 10,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw49.jpg?v=1795943609",
+            "evidence_excerpt": "VEGGIE Fettuccine mit Grillgemüse-Rahmsauce und Parmesan AGLO",
+            "ai_confidence": "two-model-agreement",
+            "menu_options": [
+              {
+                "label": "Hauptgericht mit Suppe",
+                "total_price": 11.0
+              }
+            ]
+          },
+          {
+            "name": "Fettuccine mit Hackfleisch-Rahmsauce, Basilikum und Parmesan",
+            "price": 10,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw49.jpg?v=1795943609",
+            "evidence_excerpt": "FLEISCH Fettuccine mit Hackfleisch-Rahmsauce, Basilikum und Parmesan AGLO",
+            "ai_confidence": "two-model-agreement",
+            "menu_options": [
+              {
+                "label": "Hauptgericht mit Suppe",
+                "total_price": 11.0
+              }
+            ]
+          }
+        ],
+        "2026-12-04": [
+          {
+            "name": "Tagessuppe oder Salat",
+            "price": 3.5,
+            "category": "Suppe/Salat",
+            "diet": "unknown",
+            "description": "Separat erhältlich; nicht im Hauptgerichtpreis enthalten.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw49.jpg?v=1795943609",
+            "ai_confidence": "two-model-price-agreement"
+          },
+          {
+            "name": "Pflanzlicher Fisch mit Petersilkartoffeln",
+            "price": 10,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw49.jpg?v=1795943609",
+            "evidence_excerpt": "VEGGIE Pflanzlicher Fisch mit Petersilkartoffeln ACFLO",
+            "ai_confidence": "two-model-agreement",
+            "menu_options": [
+              {
+                "label": "Hauptgericht mit Suppe",
+                "total_price": 11.0
+              }
+            ]
+          },
+          {
+            "name": "Hühnerspieß mit Pommes und Cocktailsauce",
+            "price": 10,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw49.jpg?v=1795943609",
+            "evidence_excerpt": "FLEISCH Hühnerspieß mit Pommes und Cocktailsauce LO",
+            "ai_confidence": "two-model-agreement",
+            "menu_options": [
+              {
+                "label": "Hauptgericht mit Suppe",
+                "total_price": 11.0
+              }
+            ]
+          }
+        ]
       },
       "seasonal": [],
-      "validFrom": null,
-      "validUntil": null
+      "validFrom": "2026-11-30",
+      "validUntil": "2026-12-04"
     },
     {
       "id": "lia",
       "name": "Lia Coffee WU",
       "monogram": "L",
       "url": "https://lia.coffee/",
-      "status": "not_published",
+      "status": "verified",
       "note": "",
-      "validFrom": null,
-      "validUntil": null,
+      "validFrom": "2026-11-30",
+      "validUntil": "2026-12-04",
       "days": {
-        "2026-11-30": [],
-        "2026-12-01": [],
-        "2026-12-02": [],
-        "2026-12-03": [],
-        "2026-12-04": []
+        "2026-11-30": [
+          {
+            "name": "Rindsragout mit Semmelknödel",
+            "price": 10.0,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Suppe oder Salat auf Wunsch; Preis bestätigt; AG-Sticker -1,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Kürbis-Gemüse-Kartoffelauflauf mit Tomatensauce",
+            "price": 10.0,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Suppe oder Salat auf Wunsch; Preis bestätigt; AG-Sticker -1,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
+        "2026-12-01": [
+          {
+            "name": "Gegrillte Hühnerbrust mit Pilzrahmsauce und Reis",
+            "price": 10.0,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Suppe oder Salat auf Wunsch; Preis bestätigt; AG-Sticker -1,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Spinatstrudel mit grünem Salat und Sauce Tartare",
+            "price": 10.0,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Suppe oder Salat auf Wunsch; Preis bestätigt; AG-Sticker -1,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
+        "2026-12-02": [
+          {
+            "name": "Dan Dan mit Reis und Chilisauce",
+            "price": 10.0,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Suppe oder Salat auf Wunsch; Preis bestätigt; AG-Sticker -1,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Asia-Gemüse mit Tofu und Reis",
+            "price": 10.0,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Suppe oder Salat auf Wunsch; Preis bestätigt; AG-Sticker -1,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
+        "2026-12-03": [
+          {
+            "name": "Fettuccine mit Hackfleisch-Rahmsauce, Basilikum und Parmesan",
+            "price": 10.0,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Suppe oder Salat auf Wunsch; Preis bestätigt; AG-Sticker -1,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Fettuccine mit Grillgemüse-Rahmsauce und Parmesan",
+            "price": 10.0,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Suppe oder Salat auf Wunsch; Preis bestätigt; AG-Sticker -1,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
+        "2026-12-04": [
+          {
+            "name": "Hühnerspieß mit Pommes und Cocktailsauce",
+            "price": 10.0,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Suppe oder Salat auf Wunsch; Preis bestätigt; AG-Sticker -1,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Pflanzlicher Fisch mit Petersilkartoffeln",
+            "price": 10.0,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Suppe oder Salat auf Wunsch; Preis bestätigt; AG-Sticker -1,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ]
       }
     },
     {
