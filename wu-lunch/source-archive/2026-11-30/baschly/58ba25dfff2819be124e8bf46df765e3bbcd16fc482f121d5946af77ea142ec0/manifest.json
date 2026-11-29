@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "restaurant_id": "baschly",
+  "week_start": "2026-11-30",
+  "menu_sha256": "58ba25dfff2819be124e8bf46df765e3bbcd16fc482f121d5946af77ea142ec0",
+  "captured_at": "2026-11-29T20:01:13+00:00",
+  "run_id": "46303975045",
+  "code_commit": "5f9ce6b7a2fa26d2d643163e1ef641509adacbb0",
+  "menu_status": "undated",
+  "publication_time_confirmed": false,
+  "training_review_required": true,
+  "source_state": {
+    "state": "ok",
+    "last_success": "2026-11-29T21:00:41+01:00",
+    "consecutive_failures": 0,
+    "parser_version": null,
+    "content_sha256": "0986d2a078de6cca6794570b585b77acad29c9d291a8d505e92c0098fbbb4c2d",
+    "shown_week": "2026-11-30"
+  },
+  "ai_audit": {
+    "last_checked": "2026-11-29T21:00:45+01:00",
+    "review_version": "complete-v4-row-evidence",
+    "review_week_start": "2026-11-30",
+    "source_fingerprint": "0986d2a078de6cca6794570b585b77acad29c9d291a8d505e92c0098fbbb4c2d",
+    "model": "gpt-6-luna",
+    "action": "review_only",
+    "repairs": 0,
+    "error": null
+  },
+  "sources": [
+    {
+      "restaurant_id": "baschly",
+      "url": "https://shop.baschly.com/collections/lunch-special/products/lunch-special-veggie",
+      "at": "2026-11-29T20:00:43+00:00",
+      "sha256": "efd6441a6d35b1f1f27039381940dbd48383b01792bbe4a4ab892ae57db44171",
+      "bytes": 245417,
+      "format": "html",
+      "blob": "efd6441a6d35b1f1f27039381940dbd48383b01792bbe4a4ab892ae57db44171.html",
+      "stage": "parser",
+      "context": null,
+      "used_for_extraction": true
+    },
+    {
+      "restaurant_id": "baschly",
+      "url": "https://shop.baschly.com/collections/lunch-special/products/lunch-special-mit-fleisch",
+      "at": "2026-11-29T20:00:44+00:00",
+      "sha256": "b8be1dde7ebf291d95376ac96597fa191de6ed972ed409fe9ee1d56c5a77e5c8",
+      "bytes": 244251,
+      "format": "html",
+      "blob": "b8be1dde7ebf291d95376ac96597fa191de6ed972ed409fe9ee1d56c5a77e5c8.html",
+      "stage": "parser",
+      "context": null,
+      "used_for_extraction": true
+    },
+    {
+      "restaurant_id": "baschly",
+      "url": "https://shop.baschly.com/collections/lunch-special/products/lunch-special-veggie",
+      "at": "2026-11-29T20:00:46+00:00",
+      "sha256": "6567401a6f3569abbf4cc3bc561a82dfb6c8b492fec1d23f75fba204a963c00c",
+      "bytes": 245417,
+      "format": "html",
+      "blob": "6567401a6f3569abbf4cc3bc561a82dfb6c8b492fec1d23f75fba204a963c00c.html",
+      "stage": "html_ai",
+      "context": null,
+      "used_for_extraction": true
+    },
+    {
+      "restaurant_id": "baschly",
+      "url": "https://shop.baschly.com/collections/lunch-special/products/lunch-special-mit-fleisch",
+      "at": "2026-11-29T20:00:46+00:00",
+      "sha256": "b01369f1566755848dd222d5348cfaffba44af85fec5bc57af53fdb4767beeac",
+      "bytes": 244251,
+      "format": "html",
+      "blob": "b01369f1566755848dd222d5348cfaffba44af85fec5bc57af53fdb4767beeac.html",
+      "stage": "html_ai",
+      "context": null,
+      "used_for_extraction": true
+    }
+  ],
+  "menu": {
+    "days": {
+      "2026-11-30": [
+        {
+          "name": "Knackiger Gemüse-Wok mit Jasminreis, Frühlingsrollen und Sweet-Chili-Sauce",
+          "price": 9.5,
+          "category": "Veggie",
+          "diet": "veggie",
+          "description": "Mit Tagessuppe oder kleinem Salat",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [
+            "Tagessuppe",
+            "kleiner Salat"
+          ]
+        },
+        {
+          "name": "Butter Chicken Masala mit Basmatireis Allergene: Glutenfrei, Laktosefrei",
+          "price": 9.5,
+          "category": "Fleisch",
+          "diet": "meat",
+          "description": "Mit Tagessuppe oder kleinem Salat",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [
+            "Tagessuppe",
+            "kleiner Salat"
+          ]
+        }
+      ],
+      "2026-12-01": [
+        {
+          "name": "Kichererbsen Curry mit Basmatireis",
+          "price": 9.5,
+          "category": "Veggie",
+          "diet": "veggie",
+          "description": "Mit Tagessuppe oder kleinem Salat",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [
+            "Tagessuppe",
+            "kleiner Salat"
+          ]
+        },
+        {
+          "name": "Hühnerschnitzel mit Kartoffelsalat",
+          "price": 9.5,
+          "category": "Fleisch",
+          "diet": "meat",
+          "description": "Mit Tagessuppe oder kleinem Salat",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [
+            "Tagessuppe",
+            "kleiner Salat"
+          ]
+        }
+      ],
+      "2026-12-02": [
+        {
+          "name": "Linsen Gemüse Curry mit Basmatireis",
+          "price": 9.5,
+          "category": "Veggie",
+          "diet": "veggie",
+          "description": "Mit Tagessuppe oder kleinem Salat",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [
+            "Tagessuppe",
+            "kleiner Salat"
+          ]
+        },
+        {
+          "name": "Crispy Chicken mit gebratenem Eierreis",
+          "price": 9.5,
+          "category": "Fleisch",
+          "diet": "meat",
+          "description": "Mit Tagessuppe oder kleinem Salat",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [
+            "Tagessuppe",
+            "kleiner Salat"
+          ]
+        }
+      ],
+      "2026-12-03": [
+        {
+          "name": "Gefüllte Melanzani mit Mozzarella überbacken mit Basmatireis",
+          "price": 9.5,
+          "category": "Veggie",
+          "diet": "veggie",
+          "description": "Mit Tagessuppe oder kleinem Salat",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [
+            "Tagessuppe",
+            "kleiner Salat"
+          ]
+        },
+        {
+          "name": "Gelbes Thai Kokos Chicken Curry mit Basmatireis",
+          "price": 9.5,
+          "category": "Fleisch",
+          "diet": "meat",
+          "description": "Mit Tagessuppe oder kleinem Salat",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [
+            "Tagessuppe",
+            "kleiner Salat"
+          ]
+        }
+      ],
+      "2026-12-04": [
+        {
+          "name": "Falafel-Bowl mit Reis, Hummus, frischem Salat & Gemüse",
+          "price": 9.5,
+          "category": "Veggie",
+          "diet": "veggie",
+          "description": "Mit Tagessuppe oder kleinem Salat",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [
+            "Tagessuppe",
+            "kleiner Salat"
+          ]
+        },
+        {
+          "name": "Gebackener Fisch mit Petersilien-Kartoffeln",
+          "price": 9.5,
+          "category": "Fleisch",
+          "diet": "meat",
+          "description": "Mit Tagessuppe oder kleinem Salat",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [
+            "Tagessuppe",
+            "kleiner Salat"
+          ]
+        }
+      ]
+    },
+    "seasonal": [],
+    "validFrom": null,
+    "validUntil": null
+  }
+}
