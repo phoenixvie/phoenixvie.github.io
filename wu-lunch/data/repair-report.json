@@ -1,14 +1,115 @@
 {
-  "checked_at": "2026-11-28T21:11:23+01:00",
+  "checked_at": "2026-11-29T09:02:20+01:00",
   "week_start": "2026-11-30",
   "model": "gpt-6-luna",
-  "api_calls": 0,
+  "api_calls": 3,
   "results": [
     {
-      "restaurant": "topfdeckel",
+      "restaurant": "lia",
+      "issues": [
+        "source_not_published"
+      ],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Die aufgeführten Menüs gehören zu einer älteren Woche und wurden nicht der gesuchten Woche zugeordnet.",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://lia.coffee/": "07c7a90eb590a2161964139eacb4ff1781680909c8de7ad4965466aa366de9a8"
+      },
+      "usage": {
+        "input_tokens": 7597,
+        "input_tokens_details": {
+          "cache_write_tokens": 7594,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 7594
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 199,
+        "output_tokens_details": {
+          "reasoning_tokens": 76
+        },
+        "total_tokens": 7796
+      }
+    },
+    {
+      "restaurant": "gruenehuette",
+      "issues": [
+        "source_not_published"
+      ],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Für den Zeitraum 2026-11-30 bis 2026-12-04 ist in der übergebenen Quelle kein Menü belegt.",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://www.zurgruenenhuette.com/mittags-menu": "97ed6065d1d6b356051a2bf4fb9aee2bd1d83c9e2ce042237680aae01d2599b4"
+      },
+      "usage": {
+        "input_tokens": 2309,
+        "input_tokens_details": {
+          "cache_write_tokens": 2306,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 2306
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 221,
+        "output_tokens_details": {
+          "reasoning_tokens": 69
+        },
+        "total_tokens": 2530
+      }
+    },
+    {
+      "restaurant": "losteria",
       "issues": [],
-      "action": "browser_import",
-      "repairs": []
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Für die Woche 2026-11-30 bis 2026-12-04 sind keine einzelnen Tage belegt."
+      ],
+      "ai_only_items": 4,
+      "parser_only_items": 0,
+      "ai_only_examples": [
+        "None: crema di patate con tartufo",
+        "None: pizza bianca tacchino e cipolletartufo di cielo",
+        "None: tagliatelle tartufo e funghi",
+        "None: tortina di mandorle"
+      ],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://losteria.net/at/menue/menu-della-casa/": "d954d7e104f2f054f896df9a45d5afefdc4df15f4b68ea55f246358bbcc920d9"
+      },
+      "usage": {
+        "input_tokens": 1921,
+        "input_tokens_details": {
+          "cache_write_tokens": 1918,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 1918
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 870,
+        "output_tokens_details": {
+          "reasoning_tokens": 146
+        },
+        "total_tokens": 2791
+      }
     },
     {
       "restaurant": "finn",
