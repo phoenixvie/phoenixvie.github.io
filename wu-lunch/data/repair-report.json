@@ -1,50 +1,9 @@
 {
-  "checked_at": "2026-11-29T21:00:45+01:00",
+  "checked_at": "2026-11-29T21:36:33+01:00",
   "week_start": "2026-11-30",
   "model": "gpt-6-luna",
-  "api_calls": 1,
+  "api_calls": 0,
   "results": [
-    {
-      "restaurant": "baschly",
-      "issues": [],
-      "action": "review_only",
-      "repairs": [],
-      "validation_issues": [
-        "Keine Tageszuordnung oder gültige Wochenkarte für 2026-11-30 bis 2026-12-04 im lesbaren Quelleninhalt.",
-        "Daher keine Speisen oder Preise übernommen.",
-        "Keine eindeutig veröffentlichte aktuelle Karte"
-      ],
-      "ai_only_items": 0,
-      "parser_only_items": 10,
-      "ai_only_examples": [],
-      "parser_only_examples": [
-        "2026-11-30: butter chicken masala mit basmatireis allergene glutenfrei laktosefrei",
-        "2026-11-30: knackiger gemüse wok mit jasminreis frühlingsrollen und sweet chili sauce",
-        "2026-12-01: hühnerschnitzel mit kartoffelsalat",
-        "2026-12-01: kichererbsen curry mit basmatireis",
-        "2026-12-02: crispy chicken mit gebratenem eierreis"
-      ],
-      "source_hashes": {
-        "https://shop.baschly.com/collections/lunch-special/products/lunch-special-veggie": "6567401a6f3569abbf4cc3bc561a82dfb6c8b492fec1d23f75fba204a963c00c",
-        "https://shop.baschly.com/collections/lunch-special/products/lunch-special-mit-fleisch": "b01369f1566755848dd222d5348cfaffba44af85fec5bc57af53fdb4767beeac"
-      },
-      "usage": {
-        "input_tokens": 2745,
-        "input_tokens_details": {
-          "cache_write_tokens": 2742,
-          "cache_write_tokens_details": {
-            "ttl_12h_tokens": 0,
-            "ttl_30m_tokens": 2742
-          },
-          "cached_tokens": 0
-        },
-        "output_tokens": 277,
-        "output_tokens_details": {
-          "reasoning_tokens": 126
-        },
-        "total_tokens": 3022
-      }
-    },
     {
       "restaurant": "omakueche",
       "issues": [],
