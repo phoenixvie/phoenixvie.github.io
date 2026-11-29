@@ -5,6 +5,7 @@ Planbeginn nach einem Feiertag dürfen keine vollständige Karte sperren – ein
 """
 import sys
 import unittest
+from pathlib import Path
 from datetime import date, timedelta
 
 sys.dont_write_bytecode = True
@@ -67,6 +68,18 @@ class WeekToleranceTests(unittest.TestCase):
         new.validate_karma_pdf_matches(entries, " ".join(words[:7]))            # 7 von 9 genügen
         with self.assertRaisesRegex(ValueError, "weichen voneinander"):
             new.validate_karma_pdf_matches(entries, " ".join(words[:6]))
+
+    def test_campus_page_still_showing_last_week_is_not_published_not_an_error(self):
+        # 29.11.2026 (Sonntag): Das Campus zeigt noch die Karte 23.–26.11. Das ist keine Störung; es wurde aber als
+        # Lesefehler gemeldet (Issue „Import-Störung: Das Campus"). Die eigene Woche wird weiter gelesen.
+        raw = (Path(__file__).parent / "fixtures/campus-2026-11-29-vorwoche.html").read_bytes()
+        with self.assertRaises(ValueError) as raised:
+            menus.parse_campus(raw, date(2026, 11, 30))
+        self.assertIn("nicht von aktueller woche", str(raised.exception).lower())
+        days, period = menus.parse_campus(raw, date(2026, 11, 23))
+        self.assertEqual([len(days[d]) for d in sorted(days)], [2, 2, 2, 2, 0])
+        source = Path(menus.__file__).read_text(encoding="utf-8")
+        self.assertIn('"lia","baschly","campus","glashaus") and isinstance(exc,ValueError)', source)
 
     def test_problem_report_shows_the_error_text_of_the_main_importer(self):
         status = {"sources": {"campus": {"state": "error", "consecutive_failures": 4,
