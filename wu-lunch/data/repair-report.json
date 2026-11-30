@@ -1,124 +1,9 @@
 {
-  "checked_at": "2026-11-30T09:56:59+01:00",
+  "checked_at": "2026-11-30T10:01:12+01:00",
   "week_start": "2026-11-30",
   "model": "gpt-6-luna",
-  "api_calls": 3,
+  "api_calls": 0,
   "results": [
-    {
-      "restaurant": "lia",
-      "issues": [],
-      "action": "review_only",
-      "repairs": [],
-      "validation_issues": [
-        "Für die Suppen- und/oder Salat-Kombinationen mit den Hauptgerichten ist kein Gesamtpreis veröffentlicht.",
-        "Die Tagessuppe ist als Angebot für Montag bis Freitag beschrieben, aber weder nach Sorte noch nach Einzelpreis ausgewiesen."
-      ],
-      "ai_only_items": 5,
-      "parser_only_items": 0,
-      "ai_only_examples": [
-        "2026-11-30: tagessuppe sorte nicht angegeben",
-        "2026-12-01: tagessuppe sorte nicht angegeben",
-        "2026-12-02: tagessuppe sorte nicht angegeben",
-        "2026-12-03: tagessuppe sorte nicht angegeben",
-        "2026-12-04: tagessuppe sorte nicht angegeben"
-      ],
-      "parser_only_examples": [],
-      "source_hashes": {
-        "https://lia.coffee/": "0f6438316ef651ca898e8aef78d56794c310792899ea1bc18da4e15aeb444400"
-      },
-      "usage": {
-        "input_tokens": 7886,
-        "input_tokens_details": {
-          "cache_write_tokens": 0,
-          "cache_write_tokens_details": {
-            "ttl_12h_tokens": 0,
-            "ttl_30m_tokens": 0
-          },
-          "cached_tokens": 7883
-        },
-        "output_tokens": 3837,
-        "output_tokens_details": {
-          "reasoning_tokens": 1335
-        },
-        "total_tokens": 11723
-      }
-    },
-    {
-      "restaurant": "glashaus",
-      "issues": [],
-      "action": "review_only",
-      "repairs": [],
-      "validation_issues": [
-        "2026-11-30: 0: dieselbe Leistung inklusive und mit Aufpreis",
-        "2026-11-30: 1: dieselbe Leistung inklusive und mit Aufpreis",
-        "2026-12-01: 0: dieselbe Leistung inklusive und mit Aufpreis",
-        "2026-12-01: 1: dieselbe Leistung inklusive und mit Aufpreis",
-        "2026-12-02: 0: dieselbe Leistung inklusive und mit Aufpreis",
-        "2026-12-02: 1: dieselbe Leistung inklusive und mit Aufpreis",
-        "2026-12-03: 0: dieselbe Leistung inklusive und mit Aufpreis",
-        "2026-12-03: 1: dieselbe Leistung inklusive und mit Aufpreis",
-        "2026-12-04: 0: dieselbe Leistung inklusive und mit Aufpreis",
-        "2026-12-04: 1: dieselbe Leistung inklusive und mit Aufpreis",
-        "Bei jedem Wochentag steht zusätzlich „FEIERTAG“, obwohl für alle fünf Tage Gerichte aufgeführt sind. Die gelisteten Gerichte wurden entsprechend der Tageszuordnung erfasst."
-      ],
-      "ai_only_items": 0,
-      "parser_only_items": 0,
-      "ai_only_examples": [],
-      "parser_only_examples": [],
-      "source_hashes": {
-        "https://www.dasglashaus.at/menues": "143efd6c0674376fce83106a1c70e129e193b90ee3f40d9e8eae37dee19604ca"
-      },
-      "usage": {
-        "input_tokens": 2784,
-        "input_tokens_details": {
-          "cache_write_tokens": 0,
-          "cache_write_tokens_details": {
-            "ttl_12h_tokens": 0,
-            "ttl_30m_tokens": 0
-          },
-          "cached_tokens": 2781
-        },
-        "output_tokens": 2888,
-        "output_tokens_details": {
-          "reasoning_tokens": 883
-        },
-        "total_tokens": 5672
-      }
-    },
-    {
-      "restaurant": "karmafood",
-      "issues": [],
-      "action": "review_only",
-      "repairs": [],
-      "validation_issues": [
-        "Für die übrigen Hauptgerichte nennt die Quelle keinen eindeutig zuordenbaren Einzelpreis.",
-        "Die Quelle nennt keine separat datierten Tagessuppen, Salate oder Nachspeisen.",
-        "Der Preis von €13,50 steht beim allgemeinen Angebot „Lunch Combo“; Inhalt und Gültigkeit für einzelne Gerichte sind nicht näher ausgewiesen. „Lassi & Lunch“ hat keinen sichtbaren Preis."
-      ],
-      "ai_only_items": 0,
-      "parser_only_items": 0,
-      "ai_only_examples": [],
-      "parser_only_examples": [],
-      "source_hashes": {
-        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "8a021df393ca4fd8f5f0c0b19a08ad086d6cf0a733927104896a7a210b9af0b0"
-      },
-      "usage": {
-        "input_tokens": 2654,
-        "input_tokens_details": {
-          "cache_write_tokens": 2651,
-          "cache_write_tokens_details": {
-            "ttl_12h_tokens": 0,
-            "ttl_30m_tokens": 2651
-          },
-          "cached_tokens": 0
-        },
-        "output_tokens": 2705,
-        "output_tokens_details": {
-          "reasoning_tokens": 1029
-        },
-        "total_tokens": 5359
-      }
-    },
     {
       "restaurant": "mensa",
       "issues": [
@@ -131,12 +16,6 @@
       "restaurant": "topfdeckel",
       "issues": [],
       "action": "browser_import",
-      "repairs": []
-    },
-    {
-      "restaurant": "finn",
-      "issues": [],
-      "action": "dedicated_image_ai",
       "repairs": []
     },
     {
