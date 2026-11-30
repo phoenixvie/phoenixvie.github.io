@@ -1,9 +1,42 @@
 {
-  "checked_at": "2026-11-30T15:30:44+01:00",
+  "checked_at": "2026-11-30T17:30:53+01:00",
   "week_start": "2026-11-30",
   "model": "gpt-6-luna",
-  "api_calls": 0,
+  "api_calls": 1,
   "results": [
+    {
+      "restaurant": "campus",
+      "issues": [],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Für Freitag, 04.12.2026, enthält die Quelle kein Menü.",
+        "Für keines der Gerichte ist ein Preis angegeben."
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://www.dascampus.at/dc-mittagsmenues": "07a80a5f80ee8184de7f81f0c0edca38b38a6c9757404315e86a1b8bea157fa9"
+      },
+      "usage": {
+        "input_tokens": 2311,
+        "input_tokens_details": {
+          "cache_write_tokens": 2308,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 2308
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 1558,
+        "output_tokens_details": {
+          "reasoning_tokens": 192
+        },
+        "total_tokens": 3869
+      }
+    },
     {
       "restaurant": "mensa",
       "issues": [

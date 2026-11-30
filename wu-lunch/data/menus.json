@@ -2,7 +2,7 @@
   "weekStart": "2026-11-30",
   "weekEnd": "2026-12-04",
   "timezone": "Europe/Vienna",
-  "checkedAt": "2026-11-30T15:30:40+01:00",
+  "checkedAt": "2026-11-30T17:30:49+01:00",
   "origin": "Originalquellen; Mensa KW45 direkt aus frisch heruntergeladener PDF geprüft (nicht durch bisherigen PDF-Parser)",
   "sources": [
     {
@@ -45,10 +45,10 @@
       "id": "campus",
       "name": "Das Campus",
       "url": "https://www.dascampus.at/dc-mittagsmenues",
-      "status": "empty",
+      "status": "verified",
       "note": "",
-      "validFrom": null,
-      "validUntil": null
+      "validFrom": "2026-11-30",
+      "validUntil": "2026-12-03"
     },
     {
       "id": "karmafood",
@@ -1775,15 +1775,107 @@
       "name": "Das Campus",
       "monogram": "DC",
       "url": "https://www.dascampus.at/dc-mittagsmenues",
-      "status": "empty",
+      "status": "verified",
       "note": "",
-      "validFrom": null,
-      "validUntil": null,
+      "validFrom": "2026-11-30",
+      "validUntil": "2026-12-03",
       "days": {
-        "2026-11-30": [],
-        "2026-12-01": [],
-        "2026-12-02": [],
-        "2026-12-03": [],
+        "2026-11-30": [
+          {
+            "name": "Gegrilltes Hühnerschnitzel in Pilzsauce mit Risi-Bisi",
+            "price": 13.9,
+            "category": "Menü mit Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_source": "admin_tariff"
+          },
+          {
+            "name": "Gemüserisotto mit gegrilltem Tofu, Rucola und Grana",
+            "price": 12.9,
+            "category": "Vegetarisches Menü",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_source": "admin_tariff"
+          }
+        ],
+        "2026-12-01": [
+          {
+            "name": "Ofenfrischer Kümmelbraten mit Apfelrotkraut und Semmelknödel",
+            "price": 13.9,
+            "category": "Menü mit Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_source": "admin_tariff"
+          },
+          {
+            "name": "Kürbis-Gnocchi in Krenobersauce mit Grana",
+            "price": 12.9,
+            "category": "Vegetarisches Menü",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_source": "admin_tariff"
+          }
+        ],
+        "2026-12-02": [
+          {
+            "name": "Schweins Cordon Bleu mit Gurken-Rahmsalat",
+            "price": 13.9,
+            "category": "Menü mit Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_source": "admin_tariff"
+          },
+          {
+            "name": "Winterliche Quiche mit Feta und Orangen-Kräutersauce",
+            "price": 12.9,
+            "category": "Vegetarisches Menü",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_source": "admin_tariff"
+          }
+        ],
+        "2026-12-03": [
+          {
+            "name": "Fish and Chips mit Mushy Peas und Sauce Tartare",
+            "price": 13.9,
+            "category": "Menü mit Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_source": "admin_tariff"
+          },
+          {
+            "name": "Spinat-Käse-Strudel mit Weißweinsauce",
+            "price": 12.9,
+            "category": "Vegetarisches Menü",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_source": "admin_tariff"
+          }
+        ],
         "2026-12-04": []
       }
     },
