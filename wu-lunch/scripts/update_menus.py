@@ -1270,6 +1270,9 @@ def run(today):
     # Zeitpunkt des letzten gescheiterten Topf-Browserabrufs für den Wiederholtakt.
     if isinstance(state.get("topf_browser_attempt"),dict):
         status["topf_browser_attempt"]=state["topf_browser_attempt"]
+    # Hauptgerichte der zuletzt veröffentlichten Topf-Woche (Schutz vor der Vorwochen-Karte mit neuem Datum).
+    if isinstance(state.get("topf_week_mains"),dict):
+        status["topf_week_mains"]=state["topf_week_mains"]
     validate_meal_components(data)
     warnings=quality_warnings(data,today)
     status["quality_warnings"]=warnings
