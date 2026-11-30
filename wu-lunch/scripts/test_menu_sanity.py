@@ -21,6 +21,15 @@ def menu(rows=None):
 
 
 class MenuSanityTests(unittest.TestCase):
+    def test_word_for_word_repeated_side_is_dropped_once(self):
+        name = 'Ofenfrischer Faschierter Braten mit Bratensaft, Kartoffelpüree & Bratensaft'
+        self.assertEqual(sanity.without_repeated_side(name), 'Ofenfrischer Faschierter Braten mit Bratensaft, Kartoffelpüree')
+        for keep in ('Schnitzel mit Erdäpfelsalat und Preiselbeeren', 'Bratensaft-Braten mit Bratensaftreis',
+                     'Rindsgulasch', 'Knödel mit Ei & Salat, dazu Salat mit Kernöl'):
+            self.assertEqual(sanity.without_repeated_side(keep), keep)
+        self.assertEqual(sanity.clean_item(meal(name=name, included_choices=[], description=''))['name'],
+                         'Ofenfrischer Faschierter Braten mit Bratensaft, Kartoffelpüree')
+
     def test_mensa_real_regression_removes_only_repeated_metadata(self):
         source = meal()
         clean = sanity.clean_item(source)
