@@ -2,7 +2,7 @@
   "weekStart": "2026-11-30",
   "weekEnd": "2026-12-04",
   "timezone": "Europe/Vienna",
-  "checkedAt": "2026-11-30T13:30:44+01:00",
+  "checkedAt": "2026-11-30T14:49:18+01:00",
   "origin": "Originalquellen; Mensa KW45 direkt aus frisch heruntergeladener PDF geprüft (nicht durch bisherigen PDF-Parser)",
   "sources": [
     {
@@ -81,10 +81,10 @@
       "id": "gruenehuette",
       "name": "Zur Grünen Hütte",
       "url": "https://www.zurgruenenhuette.com/mittags-menu",
-      "status": "not_published",
+      "status": "verified",
       "note": "",
-      "validFrom": null,
-      "validUntil": null
+      "validFrom": "2026-11-30",
+      "validUntil": "2026-12-04"
     },
     {
       "id": "glashaus",
@@ -2708,16 +2708,161 @@
       "name": "Zur Grünen Hütte",
       "monogram": "H",
       "url": "https://www.zurgruenenhuette.com/mittags-menu",
-      "status": "not_published",
+      "status": "verified",
       "note": "",
-      "validFrom": null,
-      "validUntil": null,
+      "validFrom": "2026-11-30",
+      "validUntil": "2026-12-04",
       "days": {
-        "2026-11-30": [],
-        "2026-12-01": [],
-        "2026-12-02": [],
-        "2026-12-03": [],
-        "2026-12-04": []
+        "2026-11-30": [
+          {
+            "name": "Putenrollbraten im Thymiansaftl, Röstgemüse und Erdäpfelpüree",
+            "price": 13.5,
+            "category": "Tagesteller",
+            "diet": "unknown",
+            "description": "Suppe optional +2,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Gebackener Gouda mit Petersilerdäpfel und Wildpreiselbeeren",
+            "price": 13.5,
+            "category": "Vegetarisch",
+            "diet": "veggie",
+            "description": "Suppe optional +2,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Suppen zur Auswahl: Frittatensuppe, Griessnockerlsuppe, Leberknödelsuppe oder, Selleriecremesuppe mit Weissbrotcroutons",
+            "price": 2.0,
+            "category": "Suppe (Aufpreis)",
+            "diet": "unknown",
+            "description": "Optional zum Tagesteller; +2,00 €, kein eigener Hauptgerichtpreis",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
+        "2026-12-01": [
+          {
+            "name": "Steirisches Wurzelfleisch, gelbe und rote Rüben, frischem Kren, Petersilie und Salzerdäpfel",
+            "price": 13.5,
+            "category": "Tagesteller",
+            "diet": "unknown",
+            "description": "Suppe optional +2,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Pikante Topfenknödel mit Kürbiskernpanier, Semmelstopfpilzen, geschmorte Paradeise, brauner Butter, Basilikumpesto und Blattsalat",
+            "price": 13.5,
+            "category": "Vegetarisch",
+            "diet": "veggie",
+            "description": "Suppe optional +2,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Suppen zur Auswahl: Frittatensuppe, Griessnockerlsuppe, Leberknödelsuppe oder, Selleriecremesuppe mit Weissbrotcroutons",
+            "price": 2.0,
+            "category": "Suppe (Aufpreis)",
+            "diet": "unknown",
+            "description": "Optional zum Tagesteller; +2,00 €, kein eigener Hauptgerichtpreis",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
+        "2026-12-02": [
+          {
+            "name": "Selchfleischknödel auf Szegediner Kraut und Bratensaftl",
+            "price": 13.5,
+            "category": "Tagesteller",
+            "diet": "unknown",
+            "description": "Suppe optional +2,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Semmelknödel mit Bio-Ei geröstet dazu bunter Blattsalat",
+            "price": 13.5,
+            "category": "Vegetarisch",
+            "diet": "veggie",
+            "description": "Suppe optional +2,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Suppen zur Auswahl: Frittatensuppe, Griessnockerlsuppe, Leberknödelsuppe oder, Selleriecremesuppe mit Weissbrotcroutons",
+            "price": 2.0,
+            "category": "Suppe (Aufpreis)",
+            "diet": "unknown",
+            "description": "Optional zum Tagesteller; +2,00 €, kein eigener Hauptgerichtpreis",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
+        "2026-12-03": [
+          {
+            "name": "Erdäpfelgulasch mit pikanter Burenwurst und Bauernbrot",
+            "price": 13.5,
+            "category": "Tagesteller",
+            "diet": "unknown",
+            "description": "Suppe optional +2,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Spinatknödel auf Käsesauce, getrocknete Paradeiser, geröstete Cashewnüsse und Salat",
+            "price": 13.5,
+            "category": "Vegetarisch",
+            "diet": "veggie",
+            "description": "Suppe optional +2,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Suppen zur Auswahl: Frittatensuppe, Griessnockerlsuppe, Leberknödelsuppe oder, Selleriecremesuppe mit Weissbrotcroutons",
+            "price": 2.0,
+            "category": "Suppe (Aufpreis)",
+            "diet": "unknown",
+            "description": "Optional zum Tagesteller; +2,00 €, kein eigener Hauptgerichtpreis",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
+        "2026-12-04": [
+          {
+            "name": "Frischer Kabeljau im Bierteig mit Sc.Tartare und Petersilerdäpfel",
+            "price": 14.5,
+            "category": "Tagesteller",
+            "diet": "unknown",
+            "description": "Suppe optional +2,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Suppen zur Auswahl: Frittatensuppe, Griessnockerlsuppe, Leberknödelsuppe oder, Selleriecremesuppe mit Weissbrotcroutons",
+            "price": 2.0,
+            "category": "Suppe (Aufpreis)",
+            "diet": "unknown",
+            "description": "Optional zum Tagesteller; +2,00 €, kein eigener Hauptgerichtpreis",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ]
       }
     },
     {
