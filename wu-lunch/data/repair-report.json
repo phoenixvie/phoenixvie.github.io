@@ -1,83 +1,9 @@
 {
-  "checked_at": "2026-11-30T05:30:43+01:00",
+  "checked_at": "2026-11-30T05:47:16+01:00",
   "week_start": "2026-11-30",
   "model": "gpt-6-luna",
-  "api_calls": 2,
+  "api_calls": 0,
   "results": [
-    {
-      "restaurant": "gruenehuette",
-      "issues": [
-        "missing_day",
-        "source_not_published"
-      ],
-      "action": "review_only",
-      "repairs": [],
-      "validation_issues": [
-        "Die Quelle ist eine tatsächliche Original-HTML-Quelle, aber ihr ausgewiesenes Menüdatum liegt vor der angefragten Woche.",
-        "Keine eindeutig veröffentlichte aktuelle Karte"
-      ],
-      "ai_only_items": 0,
-      "parser_only_items": 0,
-      "ai_only_examples": [],
-      "parser_only_examples": [],
-      "source_hashes": {
-        "https://www.zurgruenenhuette.com/mittags-menu": "4731dc112f2fb823e1c6e1d785b10b708186a79aa9afc35323874cc1a912cd73"
-      },
-      "usage": {
-        "input_tokens": 2306,
-        "input_tokens_details": {
-          "cache_write_tokens": 2303,
-          "cache_write_tokens_details": {
-            "ttl_12h_tokens": 0,
-            "ttl_30m_tokens": 2303
-          },
-          "cached_tokens": 0
-        },
-        "output_tokens": 258,
-        "output_tokens_details": {
-          "reasoning_tokens": 139
-        },
-        "total_tokens": 2564
-      }
-    },
-    {
-      "restaurant": "losteria",
-      "issues": [],
-      "action": "review_only",
-      "repairs": [],
-      "validation_issues": [
-        "Die Quelle belegt keine separat angebotenen Tagessuppen, Salate oder Menü-Kombinationen für die gesuchte Woche.",
-        "Allergene sind in der übergebenen Quelle nicht ausgewiesen."
-      ],
-      "ai_only_items": 4,
-      "parser_only_items": 0,
-      "ai_only_examples": [
-        "None: crema di patate con tartufo",
-        "None: pizza bianca tacchino e cipolletartufo di cielo",
-        "None: tagliatelle tartufo e funghi",
-        "None: tortina di mandorle"
-      ],
-      "parser_only_examples": [],
-      "source_hashes": {
-        "https://losteria.net/at/menue/menu-della-casa/": "d954d7e104f2f054f896df9a45d5afefdc4df15f4b68ea55f246358bbcc920d9"
-      },
-      "usage": {
-        "input_tokens": 1921,
-        "input_tokens_details": {
-          "cache_write_tokens": 1918,
-          "cache_write_tokens_details": {
-            "ttl_12h_tokens": 0,
-            "ttl_30m_tokens": 1918
-          },
-          "cached_tokens": 0
-        },
-        "output_tokens": 741,
-        "output_tokens_details": {
-          "reasoning_tokens": 120
-        },
-        "total_tokens": 2662
-      }
-    },
     {
       "restaurant": "mensa",
       "issues": [
