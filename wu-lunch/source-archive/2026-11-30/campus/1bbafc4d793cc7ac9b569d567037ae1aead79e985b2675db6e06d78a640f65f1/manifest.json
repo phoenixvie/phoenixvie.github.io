@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "restaurant_id": "campus",
+  "week_start": "2026-11-30",
+  "menu_sha256": "1bbafc4d793cc7ac9b569d567037ae1aead79e985b2675db6e06d78a640f65f1",
+  "captured_at": "2026-11-30T16:31:34+00:00",
+  "run_id": "46462586718",
+  "code_commit": "3e2cec19e518a13076ceec1d6d5b89fa28cc8629",
+  "menu_status": "verified",
+  "publication_time_confirmed": false,
+  "training_review_required": true,
+  "source_state": {
+    "state": "ok",
+    "last_success": "2026-11-30T17:30:49+01:00",
+    "consecutive_failures": 0,
+    "parser_version": null,
+    "content_sha256": "520fa7d2d9c495e109c457a1a6e75f59841b5859405f140ff37b0abec82ad856"
+  },
+  "ai_audit": {
+    "last_checked": "2026-11-30T17:30:53+01:00",
+    "review_version": "complete-v4-row-evidence",
+    "review_week_start": "2026-11-30",
+    "source_fingerprint": "520fa7d2d9c495e109c457a1a6e75f59841b5859405f140ff37b0abec82ad856",
+    "model": "gpt-6-luna",
+    "action": "review_only",
+    "repairs": 0,
+    "error": null
+  },
+  "sources": [
+    {
+      "restaurant_id": "campus",
+      "url": "https://www.dascampus.at/dc-mittagsmenues",
+      "at": "2026-11-30T16:30:50+00:00",
+      "sha256": "07a80a5f80ee8184de7f81f0c0edca38b38a6c9757404315e86a1b8bea157fa9",
+      "bytes": 656479,
+      "format": "html",
+      "blob": "07a80a5f80ee8184de7f81f0c0edca38b38a6c9757404315e86a1b8bea157fa9.html",
+      "stage": "parser",
+      "context": null,
+      "used_for_extraction": true
+    },
+    {
+      "restaurant_id": "campus",
+      "url": "https://www.dascampus.at/dc-mittagsmenues",
+      "at": "2026-11-30T16:30:53+00:00",
+      "sha256": "07a80a5f80ee8184de7f81f0c0edca38b38a6c9757404315e86a1b8bea157fa9",
+      "bytes": 656479,
+      "format": "html",
+      "blob": "07a80a5f80ee8184de7f81f0c0edca38b38a6c9757404315e86a1b8bea157fa9.html",
+      "stage": "html_ai",
+      "context": null,
+      "used_for_extraction": true
+    }
+  ],
+  "menu": {
+    "days": {
+      "2026-11-30": [
+        {
+          "name": "Gegrilltes Hühnerschnitzel in Pilzsauce mit Risi-Bisi",
+          "price": 13.9,
+          "category": "Menü mit Fleisch",
+          "diet": "meat",
+          "description": "",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Gemüserisotto mit gegrilltem Tofu, Rucola und Grana",
+          "price": 12.9,
+          "category": "Vegetarisches Menü",
+          "diet": "veggie",
+          "description": "",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        }
+      ],
+      "2026-12-01": [
+        {
+          "name": "Ofenfrischer Kümmelbraten mit Apfelrotkraut und Semmelknödel",
+          "price": 13.9,
+          "category": "Menü mit Fleisch",
+          "diet": "meat",
+          "description": "",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Kürbis-Gnocchi in Krenobersauce mit Grana",
+          "price": 12.9,
+          "category": "Vegetarisches Menü",
+          "diet": "veggie",
+          "description": "",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        }
+      ],
+      "2026-12-02": [
+        {
+          "name": "Schweins Cordon Bleu mit Gurken-Rahmsalat",
+          "price": 13.9,
+          "category": "Menü mit Fleisch",
+          "diet": "meat",
+          "description": "",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Winterliche Quiche mit Feta und Orangen-Kräutersauce",
+          "price": 12.9,
+          "category": "Vegetarisches Menü",
+          "diet": "veggie",
+          "description": "",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        }
+      ],
+      "2026-12-03": [
+        {
+          "name": "Fish and Chips mit Mushy Peas und Sauce Tartare",
+          "price": 13.9,
+          "category": "Menü mit Fleisch",
+          "diet": "meat",
+          "description": "",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Spinat-Käse-Strudel mit Weißweinsauce",
+          "price": 12.9,
+          "category": "Vegetarisches Menü",
+          "diet": "veggie",
+          "description": "",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        }
+      ],
+      "2026-12-04": []
+    },
+    "seasonal": [],
+    "validFrom": "2026-11-30",
+    "validUntil": "2026-12-03"
+  }
+}
