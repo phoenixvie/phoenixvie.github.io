@@ -443,6 +443,24 @@ class SecondListTests(unittest.TestCase):
         with self.assertRaises(wels.NotThisWeek):
             wels.find_sorrymama(page, date(2026, 11, 23))
 
+    def test_sorrymama_stray_quote_before_a_dish_does_not_split_the_readings(self):
+        # 01.12.2026: Die kleine Lesung sah "‚Gefüllte Ravioli", die große nicht; die Karte blieb leer.
+        texts = {1: read('sorrymama-2026-11-30-ocr-1.txt'), 2: read('sorrymama-2026-11-30-ocr-2.txt')}
+        monday = date(2026, 11, 30)
+        days = wels.check(wels.read_sorrymama(b'bild', monday, read=lambda image, scale: texts[scale]), monday)
+        self.assertEqual(len(days), 5)
+        self.assertEqual([(row['name'], row['price']) for row in days['2026-12-02']], [
+            ('Suppe oder Menü Salat – Brokkolicremesuppe', 5.2),
+            ('Gebratene ausgelöste Hühnerkeule – Teryakigemüse | Reis | Sesam', 15.9),
+            ('Gebackenes Schollenfilet – Kartoffel-Vogerlsalat | Sauce Tartare', 15.9),
+            ('Gefüllte Ravioli – Feige | Pecorino | Parmesansauce | Rucola', 13.9)])
+
+    def test_huber_notice_above_the_first_dish_is_not_part_of_its_name(self):
+        days = wels.check(wels.parse_huber(read('huber-2026-12-01.txt'), date(2026, 11, 30)), date(2026, 11, 30))
+        self.assertEqual([(row['name'], row['price']) for row in days['2026-12-01']], [
+            ('Surschnitzel gebacken mit Kartoffeln und gem.Salat', 14.9),
+            ('Spaghetti Bolognese mit Parmesan und Blattsalat', 12.7)])
+
     def test_hayashi_standing_card_is_bound_to_the_exact_image(self):
         import hashlib
         from unittest.mock import patch
