@@ -45,7 +45,7 @@ PRICE = r"(\d{1,2})[.,](\d{2})"
 
 # Stammdaten laut den Webseiten der Restaurants (abgerufen am 17.11.2026);
 # Koordinaten aus OpenStreetMap zur jeweiligen Adresse.
-# Öffnungszeiten ("hours"): Wortlaut der eigenen Webseite des Lokals, zuletzt geprüft am 23.11.2026.
+# Öffnungszeiten ("hours"): Wortlaut der eigenen Webseite des Lokals, zuletzt geprüft am 2.12.2026.
 # Die monatliche Kontrolle (geplante Aufgabe „Öffnungszeiten prüfen") gleicht sie neu ab.
 RESTAURANTS = [
     {"id": "naschmarkt", "name": "Naschmarkt Wels", "restaurantType": "Österreichisch",
@@ -119,7 +119,7 @@ RESTAURANTS = [
      "url": "https://lalina.at/lunchevents/",
      "address": "Europastraße 45, 4600 Wels", "latitude": 48.14983, "longitude": 13.9939371,
      "phone": "+43 690 106 33 193", "email": "office@lalina.at",
-     "hours": ["Dienstag bis Samstag 11:00–22:00 Uhr", "Lunch Dienstag bis Freitag 11:30–14:00 Uhr",
+     "hours": ["Dienstag bis Samstag 11:00–14:30 und 17:00–22:00 Uhr", "Lunch Dienstag bis Freitag 11:30–14:00 Uhr",
                "Sonntag und Montag Ruhetag"], "brandColor": "#b0607a"},
     {"id": "ox", "name": "OX", "restaurantType": "Steaks & Grill",
      "url": "https://www.ox-wels.at/",
