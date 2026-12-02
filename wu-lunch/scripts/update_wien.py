@@ -42,6 +42,7 @@ RESTAURANTS = [
     # interne SharePoint-Seite des Mittagstischs (nur mit ÖHV-Anmeldung).
     {"id": "kantine", "name": "ÖHV Kantine", "restaurantType": "Interne Kantine · nur für Mitarbeitende",
      "url": "https://hagelversicherung.sharepoint.com/SitePages/Mittagstisch.aspx", "linkLabel": "Mittagstisch",
+     "extraLinks": [{"label": "Business Gourmet", "url": "https://alaclickneu.gourmet.at/de/startseite/"}],
      "address": "Lerchengasse 3–5, 1080 Wien", "latitude": 48.2076237, "longitude": 16.3455568,
      "hours": ["Mittagstisch 11:30–13:00 Uhr an den angegebenen Tagen"], "brandColor": "#1b5e3b"},
     {"id": "westpol", "name": "Westpol", "restaurantType": "Levantinisch",
