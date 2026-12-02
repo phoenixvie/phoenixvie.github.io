@@ -1,0 +1,170 @@
+"""Wien-Ausgabe (update_wien.py): Leser an echten Karten vom 2.12.2026, Karte ohne Datum, Kantine, Feiertage."""
+import json
+import unittest
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+import update_wien as wien
+import update_wels as wels
+
+FIXTURES = Path(__file__).resolve().parent / "fixtures" / "wien"
+MONDAY = date(2026, 11, 30)
+read = lambda name: (FIXTURES / name).read_text(encoding="utf-8")
+names = lambda rows: [(row["name"], row.get("price")) for row in rows]
+
+
+class Readers(unittest.TestCase):
+    def test_lana_weekly_card_starts_on_sunday_but_belongs_to_this_week(self):
+        days = wien.parse_lana_week(read("lana-woche-2026-11-30.txt"), MONDAY)
+        self.assertEqual(len(days), 5)
+        self.assertEqual(names(days["2026-12-01"]), [
+            ("Gnocchi in pikanter Tomatensauce mit Rucola und Grana", 13.9),
+            ("Geschnetzeltes Hühnerfilet in Paprikasauce dazu Penne", 16.9),
+            ("Penne al Forno mit Spinat und Schafskäse", 16.9),
+            ("Hühnerfilet mit Zwiebeln, Speck und Ei dazu Kartoffeln", 18.9),   # Preis in eigener Zeile
+            ("Fischauflauf mit frischem Gemüse und Mozzarella", 26.9)])
+        with self.assertRaises(wien.NotThisWeek):
+            wien.parse_lana_week(read("lana-woche-2026-11-30.txt"), MONDAY + timedelta(days=7))
+
+    def test_lana_daily_menu_with_soup(self):
+        days = wien.parse_lana_day(read("lana-tag-2026-12-02.txt"), MONDAY)
+        self.assertEqual(list(days), ["2026-12-02"])
+        row = days["2026-12-02"][0]
+        self.assertEqual((row["name"], row["price"], row["included_soup"]),
+                         ("Hühnerfilet in Kürbiskernöl-Sauce dazu Kartoffeln", 14.9, "Tagessuppe"))
+
+    def test_marks_daily_dishes_weekly_plates_prices_and_closed_days(self):
+        days, notes = wien.parse_marks(read("marks-2026-12-01.txt"), MONDAY)
+        self.assertEqual(sorted(days), ["2026-12-01", "2026-12-02", "2026-12-04"])
+        self.assertEqual(notes, {"2026-11-30": "Ruhetag.", "2026-12-03": "Geschlossen – exklusive Weihnachtsfeier."})
+        self.assertEqual(names(days["2026-12-02"]), [
+            ("Butter-Chicken mit Basmatireis", 10.5),                                 # Allergene "G" entfernt
+            ("Zucchini-Quinoa-Laibchen auf Rote Rüben-Salat mit Feta", 11.9),          # "Wochenteller I" = Preis "Wochenteller"
+            ("Schweinsbraten mit Sauerkraut und Serviettenknödel", 12.9),
+            ("Boeuf stroganoff mit Baby-Braterdäpfeln", 13.9)])                       # eigener Preis in der Zeile
+        self.assertEqual(days["2026-12-04"][0]["price"], 11.5)                         # "Freitags - Fisch. €+1"
+        with self.assertRaises(wien.NotThisWeek):
+            wien.parse_marks(read("marks-2026-12-01.txt"), MONDAY + timedelta(days=7))
+
+    def test_westpol_undated_week_with_soup_two_menus_and_bowls(self):
+        days = wien.parse_westpol(read("westpol-2026-12-02.txt"), MONDAY)
+        self.assertEqual(len(days), 5)
+        wednesday = days["2026-12-02"]
+        self.assertEqual([(r["name"], r["price"], r.get("included_soup")) for r in wednesday[:2]], [
+            ("Falafel mit Rote Rüben Hummus und Süßkartoffelpüree dazu Pitabrot", 14.5, "Sellerie-Krenn-Suppe"),
+            ('"Stefanirolle": Faschierter Braten mit Gemüse dazu Kartoffeln', 16.5, "Sellerie-Krenn-Suppe")])
+        self.assertEqual([r["name"] for r in wednesday[2:]],
+                         ["Hühnergyros Bowl", "Damaskusköfte Bowl", "Halloumi Bowl", "Orientalische Bowl", "Lachs Bowl"])
+        self.assertEqual(days["2026-12-04"][1]["price"], 16.9)
+
+    def test_chili_standing_card_without_soup_and_dessert(self):
+        days = wien.parse_chili(read("chilipfeffer-2026-12-02.txt"), MONDAY)
+        self.assertEqual(sorted(days), ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04"])   # Di–Fr
+        self.assertEqual([r["price"] for r in days["2026-12-01"]], [11.6, 12.8, 12.9, 13.4, 13.2])
+        self.assertTrue(all("inklusive" in r["description"] for r in days["2026-12-01"]))
+
+    def test_pars_daily_specials_per_weekday(self):
+        days = wien.parse_pars(read("pars-2025-09.txt"), MONDAY)
+        self.assertEqual(sorted(days), ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04"])
+        self.assertEqual([r["price"] for r in days["2026-12-02"]], [23.0, 15.9])
+        self.assertTrue(days["2026-12-01"][0]["name"].startswith("Sabzipolo – Korianderreis"))
+        self.assertNotIn("(A,C", days["2026-12-01"][0]["name"])                   # Allergene nicht im Namen
+
+    def test_nguyen_reads_only_the_lunch_column_of_the_pdf(self):
+        days = wien.parse_nguyen(json.loads(read("nguyen-blocks-2025-10.json")), MONDAY)
+        self.assertEqual(sorted(days), ["2026-12-02", "2026-12-03", "2026-12-04"])
+        self.assertEqual([r["name"] for r in days["2026-12-02"]], [
+            "Tofu in Tomatensauce", "Tofu mit Zitronengras", "Tofu mit Gemüse", "Tofucurry", "Zitronengrashuhn",
+            "Hühnercurry", "Vietnamesisches Rindsgulasch", "Vietnamesisches Mangorind", "Knusprige Ente",
+            "Geschmortes Schweinefleisch"])
+        self.assertEqual({r["price"] for r in days["2026-12-02"]}, {11.0})
+
+
+class Kantine(unittest.TestCase):
+    def test_plan_from_the_order_system_text(self):
+        text = wien.KANTINE.read_text(encoding="utf-8")
+        days, notes = wien.kantine_days(MONDAY, text)
+        self.assertEqual(sorted(days), ["2026-11-30", "2026-12-02", "2026-12-03"])
+        self.assertEqual(notes, {"2026-12-01": "Kein Angebot.", "2026-12-04": "Kein Angebot."})
+        self.assertEqual([(r["name"], r["description"]) for r in days["2026-12-02"]], [
+            ("Gemüseeintopf mit Süßkartoffeln, Kürbis und gelben Linsen dazu Bulgur",   # Fortsetzungszeile angehängt
+             "Vegan · Hauptspeise · Dazu Obst oder Bio-Fruchtjoghurt"),
+            ("Faschierter Braten mit Gemüse und Kartoffelpüree dazu Joghuirtdip",
+             "Traditionell · Hauptspeise · Dazu Obst oder Bio-Fruchtjoghurt")])
+        self.assertEqual(wien.KANTINE_INFO, {"2026-11-30": "Suppen-Buffet am Montag, AR am Dienstag"})
+
+    def test_personal_order_lines_are_ignored_and_empty_day_is_marked(self):
+        text = ("Mittagstisch-Bestellungen\nKW 51 · 14.12. – 18.12.2026\nDiese Woche ausgewählte Mahlzeiten (3)\n"
+                "Mittwoch, 16.12.26\n11:30–13:00\nⓘ Hauptspeisen-Buffet am Montag\n🍽 Hauptspeise\n")
+        days, notes = wien.kantine_days(date(2026, 12, 14), text)
+        self.assertEqual((days, notes), ({}, {"2026-12-16": "Gerichte noch nicht angegeben."}))
+        with self.assertRaises(wien.NotThisWeek):
+            wien.kantine_days(date(2027, 3, 1), text)
+
+
+class Rules(unittest.TestCase):
+    def test_austrian_holidays(self):
+        self.assertEqual(wien.holiday(date(2026, 12, 8)), "Mariä Empfängnis")
+        self.assertEqual(wien.holiday(date(2027, 3, 29)), "Ostermontag")
+        self.assertEqual(wien.holiday(date(2027, 5, 27)), "Fronleichnam")
+        self.assertIsNone(wien.holiday(date(2026, 12, 9)))
+
+    def test_undated_card_hint_follows_observed_changes(self):
+        first = {"fingerprint": "a", "first_seen": "2026-12-02", "changed": False}
+        self.assertEqual(wien.westpol_hint(first, date(2026, 12, 2))[1], "unknown")
+        self.assertEqual(wien.westpol_hint(first, date(2026, 12, 7))[1], "stale")      # über den Wochenwechsel gleich
+        changed = {"fingerprint": "b", "first_seen": "2026-12-06", "changed": True}
+        self.assertEqual(wien.westpol_hint(changed, date(2026, 12, 7))[1], "current")  # am Sonntag geändert
+        self.assertIn("6.12.", wien.westpol_hint(changed, date(2026, 12, 7))[0])
+
+
+class Build(unittest.TestCase):
+    PAGES = {
+        "westpol": "westpol-2026-12-02.txt", "lana": "lana-woche-2026-11-30.txt", "lana-tag": "lana-tag-2026-12-02.txt",
+        "marks": "marks-2026-12-01.txt", "chilipfeffer": "chilipfeffer-2026-12-02.txt",
+    }
+
+    def get(self, url):
+        key = next(k for k, v in wien.SOURCES.items() if v == url)
+        if key == "pars":
+            return b"%PDF-pars"
+        if key == "nguyen":
+            return b"%PDF-nguyen"
+        return ("<html><body><pre>" + read(self.PAGES[key]) + "</pre></body></html>").encode("utf-8")
+
+    def run_build(self, previous, now, monday=MONDAY):
+        original = (wels.pdf_text, wien.nguyen_blocks, wels.html_text)
+        wels.pdf_text = lambda raw: read("pars-2025-09.txt")
+        wien.nguyen_blocks = lambda raw: json.loads(read("nguyen-blocks-2025-10.json"))
+        wels.html_text = lambda raw: raw.decode("utf-8").replace("<html><body><pre>", "").replace("</pre></body></html>", "")
+        try:
+            return wien.build(previous, monday, now, get=self.get)
+        finally:
+            wels.pdf_text, wien.nguyen_blocks, wels.html_text = original
+
+    def test_full_week_with_closed_days_and_undated_hint(self):
+        result = self.run_build(None, datetime(2026, 12, 2, 10, 0, tzinfo=wels.TZ))
+        by_id = {r["id"]: r for r in result["restaurants"]}
+        self.assertEqual(result["restaurants"][0]["id"], "kantine")                     # Kantine ganz oben
+        self.assertEqual(by_id["pars"]["emptyNotes"]["2026-11-30"], "Montag Ruhetag.")
+        self.assertEqual(by_id["chilipfeffer"]["days"]["2026-11-30"], [])
+        self.assertEqual(by_id["westpol"]["menuHintState"], "unknown")
+        self.assertEqual(by_id["westpol"]["import"]["first_seen"], "2026-12-02")
+        # Nächste Woche, Karte unverändert: dieselben Gerichte, aber Hinweis "vermutlich veraltet".
+        later = self.run_build(result, datetime(2026, 12, 9, 10, 0, tzinfo=wels.TZ), MONDAY + timedelta(days=7))
+        westpol = next(r for r in later["restaurants"] if r["id"] == "westpol")
+        self.assertEqual(westpol["menuHintState"], "stale")
+        # Feiertag 8.12.: feste Karten und die Karte ohne Datum gelten nicht.
+        self.assertEqual(westpol["days"]["2026-12-08"], [])
+        self.assertIn("Mariä Empfängnis", westpol["emptyNotes"]["2026-12-08"])
+        self.assertEqual(next(r for r in later["restaurants"] if r["id"] == "chilipfeffer")["days"]["2026-12-08"], [])
+
+    def test_unchanged_content_keeps_the_timestamp(self):
+        now = datetime(2026, 12, 2, 10, 0, tzinfo=wels.TZ)
+        first = self.run_build(None, now)
+        again = self.run_build(first, now + timedelta(hours=1))
+        self.assertEqual(again["updatedAt"], first["updatedAt"])
+
+
+if __name__ == "__main__":
+    unittest.main()

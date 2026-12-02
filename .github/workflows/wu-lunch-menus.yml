@@ -315,6 +315,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           gh workflow run wels-mittag.yml --ref master || echo "::warning::Wels-Import konnte nicht gestartet werden"
+          gh workflow run wien-mittag.yml --ref master || echo "::warning::Wien-Import konnte nicht gestartet werden"
           gh workflow run wu-lunch-english.yml --ref master || echo "::warning::Englische Menüs konnten nicht gestartet werden"
       - name: Störungen melden (ein Issue je Lokal, schließt sich nach der Behebung)
         # Scheitert nie den Import. Nur auf master, nicht bei Pull Requests.

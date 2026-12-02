@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f8ef">
+<title>ÖHV Mittagsmenüs</title>
+<meta name="description" content="Mittagsmenüs der ÖHV Kantine und der Lokale rund um die Lerchenfelder Straße in Wien.">
+<style>
+
+    :root{
+      --blue:#3e87ea;
+      --blue-dark:#2f79df;
+      --line:#d9d9d9;
+      --text:#444;
+      --muted:#777;
+      --bg:#efefef;
+      --panel:#f8f8f8;
+      --white:#fff;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    .page{max-width:1660px;margin:0 auto 32px;padding:0 18px}
+    .hero{position:relative;width:100%;height:220px;overflow:hidden;border-radius:0 0 2px 2px;background:#dfe6ef}
+    .hero img{width:100%;height:100%;object-fit:cover;display:block}
+
+    .toolbar{display:flex;flex-direction:column;align-items:center;margin-top:12px;gap:14px}
+    .day-tabs,.view-tabs{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+    .day-tabs{width:min(820px,100%)}
+    .day-tab{
+      min-width:92px;
+      padding:9px 10px;
+      border:1px solid #bfc6cf;
+      border-right:0;
+      background:#f5f5f5;
+      color:#555;
+      font-size:16px;
+      line-height:1;
+      cursor:pointer;
+      text-align:center;
+      position:relative;
+    }
+    .day-tab:first-child{border-radius:4px 0 0 4px}
+    .day-tab:last-child{border-right:1px solid #bfc6cf;border-radius:0 4px 4px 0}
+    .day-tab.active{background:var(--blue);color:#fff;border-color:#6c95d5;z-index:1}
+    .day-tab .small-date{display:block;font-size:12px;margin-top:5px;opacity:.95;letter-spacing:.02em}
+    .day-tab:not(.active) .small-date{color:#888}
+
+    .view-tabs{gap:0}
+    .view-tab{
+      padding:8px 24px;
+      font-size:15px;
+      border:1px solid #a9b9d2;
+      background:#fff;
+      color:#5c6a75;
+      cursor:pointer;
+      min-width:98px;
+      text-align:center;
+    }
+    .view-tab:first-child{border-radius:4px 0 0 4px;border-right:0}
+    .view-tab:last-child{border-radius:0 4px 4px 0}
+    .view-tab.active{background:var(--blue);border-color:#6c95d5;color:#fff}
+
+    .date-label{margin-top:2px;font-size:13px;color:#707070;text-align:center}
+
+    .content-wrap{width:min(1240px,100%);margin:16px auto 0;background:transparent}
+    .legend{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 2px 12px;color:#666;font-size:13px}
+    .legend strong{color:#3a3a3a}
+    .legend .hint{font-size:12px;color:#888}
+
+    .list-view,.map-view{display:block}
+    .map-view{margin-top:24px}
+
+    .list{
+      background:transparent;
+      border-radius:6px;
+      overflow:hidden;
+    }
+    .row{
+      display:grid;
+      grid-template-columns:110px 1fr 92px;
+      gap:16px;
+      align-items:start;
+      padding:16px 6px 16px 0;
+      border-bottom:1px solid #ddd;
+    }
+    .row:last-child{border-bottom:0}
+    .logo-cell{display:flex;justify-content:center;padding-top:2px}
+    .logo-box{
+      width:84px;height:84px;border-radius:2px;display:flex;align-items:center;justify-content:center;
+      text-align:center;font-weight:bold;color:#fff;padding:8px;line-height:1.05;font-size:24px;letter-spacing:-.02em;
+      box-shadow:0 0 0 1px rgba(0,0,0,.06) inset;
+    }
+    .logo-box small{display:block;font-size:12px;font-weight:normal;letter-spacing:0}
+    .logo-mensa{background:#e30613;font-size:22px;text-transform:lowercase}
+     .logo-campus{background:#116dff;font-size:16px}
+    .logo-baschly{background:#222;font-size:18px}
+     .logo-glashaus{background:#9c2426;color:#fff;font-size:16px}
+     .logo-losteria{background:#1a1a1a;color:#fff;font-size:14px}
+
+    .menu-cell{min-width:0}
+    .restaurant-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+    .restaurant-title h3{margin:0;font-size:18px;color:#333;font-weight:bold}
+    .status-pill{font-size:11px;padding:2px 7px;border-radius:999px;background:#ececec;color:#666}
+    .status-pill.verified{background:#e7f3e5;color:#477a3d}
+    .status-pill.undated{background:#fff4dd;color:#9a7423}
+    .status-pill.seasonal{background:#e8efff;color:#566aa0}
+
+    .menu-lines{display:flex;flex-direction:column;gap:4px}
+    .menu-line{font-size:14px;line-height:1.35;color:#4b4b4b}
+    .menu-line .category{font-weight:normal;color:#595959}
+    .menu-line .separator{color:#999;padding:0 6px}
+    .menu-line .extra{color:#888;font-size:12px}
+    .source-note{margin-top:7px;font-size:12px;color:#8a8a8a}
+    .restaurant-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:5px}
+    .restaurant-links .source-link{display:inline-block;margin:0;font-size:12px;color:#737373;text-decoration:none}
+    .restaurant-links .source-link:hover,.restaurant-links .source-link:focus-visible{color:#454545;text-decoration:underline}
+
+    .price-cell{display:flex;flex-direction:column;align-items:flex-end;gap:7px;padding-top:31px}
+    .price{font-size:18px;color:#4a4a4a;white-space:nowrap}
+    .price.empty{color:#bbb}
+
+    .empty-row{padding:10px 0;color:#9a9a9a;font-size:13px}
+
+    .map-view{background:#fff;border:1px solid #ddd;border-radius:6px;padding:18px}
+    .map-stage{position:relative;height:430px;border-radius:4px;overflow:hidden;background:#e9eef3;margin-bottom:0}
+    
+    
+    .marker{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
+    .pin{width:20px;height:20px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+    .marker-label{background:rgba(255,255,255,.95);border:1px solid #d7dde7;border-radius:20px;padding:5px 10px;font-size:12px;color:#3f4d5d;white-space:nowrap}
+    .map-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .map-card{border:1px solid #ddd;border-radius:6px;padding:12px;background:#fafafa}
+    .map-card h4{margin:0 0 7px;font-size:15px;color:#333}
+    .map-card p{margin:0;font-size:13px;color:#666;line-height:1.45}
+
+    .footer-note{width:min(1240px,100%);margin:18px auto 0;font-size:12px;color:#7a7a7a;line-height:1.5;text-align:left}
+
+    @media (max-width: 980px){
+      .row{grid-template-columns:96px 1fr;gap:12px}
+      .price-cell{grid-column:2;align-items:flex-start;padding-top:8px;gap:3px}
+      .price{font-size:15px}
+      .price-cell::before{content:"Preise";font-size:11px;color:#888;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+      .map-list{grid-template-columns:1fr}
+    }
+    @media (max-width: 720px){
+      .hero{height:145px}
+      .page{padding:0 10px 24px}
+      .day-tab{min-width:calc(25% - 1px);font-size:14px;padding:8px 6px}
+      .view-tab{font-size:14px;padding:8px 18px}
+      .row{grid-template-columns:1fr;padding:14px 0}
+      .logo-cell{justify-content:flex-start}
+      .logo-box{width:74px;height:74px}
+      .legend{flex-direction:column;align-items:flex-start}
+    }
+  
+.logo-image{width:92px;height:76px;object-fit:contain;max-width:100%}.logo-box:has(.logo-image){background:white;box-shadow:none}.map-stage{height:420px;background:#e7edf2}.map-stage:before,.map-error{padding:24px;color:#555;font-size:14px}
+
+/* Kompakte, weiße Listenansicht – Stand 05.11.2026 */
+:root { --bg:#fff; --panel:#fff; }
+html,body,.page { background:#fff; }
+.page { max-width:none; padding:0 22px 28px; }
+.hero { height: clamp(138px, 22vw, 250px); border-radius:0; margin:0 -22px; width:calc(100% + 44px); }
+.hero img { object-fit:cover; object-position:center bottom; }
+.toolbar { gap:9px; margin-top:12px; }
+.date-label,.legend,.footer-note,.source-note,.status-pill,.price-cell,.menu-line .category,.menu-line .separator,.menu-line .extra { display:none !important; }
+.content-wrap { max-width:1110px; margin:14px auto 0; }
+.list-view {max-width:820px;margin:0 auto;}
+.row { grid-template-columns:94px minmax(0,1fr); gap:12px; padding:12px 4px 13px 0; border-bottom:1px solid #e8e8e8; }
+.logo-cell { justify-content:center; padding-top:0 }
+.logo-box { width:76px; height:76px; font-size:18px }
+.logo-image { width:76px; height:70px; }
+.restaurant-title { margin:0 0 5px }
+.restaurant-title h3 { font-size:15px; letter-spacing:0; font-weight:700 }
+.menu-lines { gap:5px; }
+.menu-line { display:flex; gap:16px; justify-content:space-between; align-items:baseline; font-size:13px; line-height:1.46; }
+.dish-text { flex:1; min-width:0; overflow-wrap:break-word; }
+.dish-price { flex:none; color:#444; font-size:13px; white-space:nowrap; font-weight:600; text-align:right; }
+.source-link { margin-top:7px; font-size:11px; color:#777; }
+.day-tabs { flex-wrap:nowrap; max-width:820px; }
+.day-tab { flex:1; min-width:0; }
+.swipe-dots{display:none}
+.lunch-announcement{display:none;width:fit-content;max-width:calc(100% - 26px);margin:10px auto 0;padding:9px 12px;border:1px solid #dbe6ef;border-radius:7px;background:#f7fbff;color:#38536a;font-size:13px;line-height:1.45;text-align:center}
+.lunch-announcement a{color:#176da8;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:750px) {
+ .page{padding:0 13px 24px}
+ .hero { margin:0 -13px; width:calc(100% + 26px); height:clamp(132px,30vw,205px); }
+ .toolbar { align-items:stretch; gap:10px }
+ .day-tabs { width:100%; max-width:100%; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); justify-content:stretch; overflow:visible; padding:0; }
+ .day-tab { width:100%; min-width:0; flex:none; font-size:clamp(10px,2.7vw,13px); letter-spacing:-.035em; white-space:nowrap; padding:9px 2px; }
+ .day-tab .small-date {font-size:clamp(9px,2.35vw,11px);letter-spacing:0;}
+ .swipe-dots{display:flex;justify-content:center;align-items:center;gap:7px;margin:-2px 0 2px}
+ .swipe-dot{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#d4d8dd;transition:transform .2s,background .2s;cursor:pointer}
+ .swipe-dot.active{background:#1687d5;transform:scale(1.2)}
+ .swipe-dot:focus-visible{outline:2px solid #1687d5;outline-offset:3px}
+ .view-tabs { align-self:center }
+ .content-wrap { margin:10px auto 0; }
+  .lunch-announcement{margin:8px auto 0;padding:8px 10px;font-size:12px}
+  .row {grid-template-columns:43px minmax(0,1fr);grid-template-areas:'logo title' 'menu menu' 'links links';gap:6px 9px;padding:11px 0;}
+  .logo-cell{grid-area:logo;align-items:center;padding-top:0}
+  .logo-box {width:42px;height:42px;padding:4px;font-size:11px}
+  .logo-image {width:40px;height:38px}
+  .menu-cell{display:contents}
+  .restaurant-title{grid-area:title;align-self:center;margin:0}
+  .menu-lines{grid-area:menu;margin-top:2px}
+  .restaurant-links{grid-area:links;margin-top:0}
+ .menu-line { font-size:12.5px; gap:8px }
+ .dish-price {font-size:12.5px}
+ .restaurant-title h3 {font-size:14px}
+ .map-stage {height:330px}
+}
+@media(max-width:370px) {
+  .row {grid-template-columns:39px minmax(0,1fr);gap:5px 8px}
+  .logo-box {width:38px;height:38px;font-size:10px}
+  .logo-image {width:36px;height:35px}
+ .menu-line,.dish-price {font-size:12px}
+}
+
+
+/* Sichere Leaflet-Basisregeln, auch wenn das externe Stylesheet blockiert ist */
+.leaflet-container{position:relative;overflow:hidden;background:#e6edf1;outline-offset:1px;touch-action:none;font-family:Arial,sans-serif}
+.leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-image-layer,.leaflet-layer{position:absolute;left:0;top:0}
+.leaflet-pane{z-index:400}
+.leaflet-tile-pane{z-index:200}
+.leaflet-overlay-pane{z-index:400}
+.leaflet-shadow-pane{z-index:500}
+.leaflet-marker-pane{z-index:600}
+.leaflet-tooltip-pane{z-index:650}
+.leaflet-popup-pane{z-index:700}
+.leaflet-map-pane canvas{z-index:100}
+.leaflet-map-pane svg{z-index:200}
+.leaflet-tile{filter:inherit;visibility:hidden}
+.leaflet-tile-loaded{visibility:inherit}
+.leaflet-zoom-animated{transform-origin:0 0}
+.leaflet-container img{max-width:none!important;max-height:none!important}
+.leaflet-top,.leaflet-bottom{position:absolute;z-index:1000;pointer-events:none}
+.leaflet-top{top:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-right{right:0}
+.leaflet-control{position:relative;z-index:800;pointer-events:auto;clear:both}
+.leaflet-top .leaflet-control{margin-top:10px}
+.leaflet-bottom .leaflet-control{margin-bottom:10px}
+.leaflet-left .leaflet-control{margin-left:10px;float:left}
+.leaflet-right .leaflet-control{margin-right:10px;float:right}
+.leaflet-control-zoom a{display:block;height:30px;width:30px;text-align:center;background:#fff;border:1px solid #bbb;font-weight:700;font-size:20px;line-height:30px;color:#333;text-decoration:none}
+.leaflet-control-zoom a:first-child{border-radius:4px 4px 0 0}
+.leaflet-control-zoom a:last-child{border-radius:0 0 4px 4px}
+.leaflet-control-attribution{background:rgba(255,255,255,.88);font-size:11px;padding:3px 5px}
+.leaflet-marker-icon{border:0}
+.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px;transform:translate(-50%,-100%)}
+.leaflet-popup-content-wrapper{background:#fff;padding:8px 14px;border-radius:8px;box-shadow:0 3px 12px #0002;text-align:left;min-width:180px}
+.leaflet-popup-content{font-size:13px;line-height:1.5}
+.leaflet-popup-tip-container{width:20px;height:12px;position:absolute;left:50%;transform:translateX(-50%);overflow:hidden}
+.leaflet-popup-tip{width:12px;height:12px;background:#fff;transform:rotate(45deg);position:absolute;top:-8px;left:4px}
+.leaflet-popup-close-button{position:absolute;right:6px;top:4px;font-size:18px;color:#444;z-index:5}
+.leaflet-div-icon{background:transparent;border:0}
+.map-letter-pin{display:block;box-sizing:border-box;width:34px;height:38px;clip-path:polygon(0 0,100% 0,100% 75%,50% 100%,0 75%);border-radius:8px 8px 0 0;color:white;font:600 18px Arial;text-align:center;padding-top:5px;cursor:pointer;filter:drop-shadow(0 2px 2px #0005)}
+.logo-box{font-size:34px!important;font-weight:800!important;letter-spacing:0!important;color:#fff!important;border-radius:9px!important;box-shadow:none!important;text-transform:uppercase!important}
+.logo-mensa{background:#e30613!important}
+.logo-campus{background:#387dda!important}
+.logo-glashaus{background:#9c2426!important}
+.logo-baschly{background:#8a55a6!important}
+.logo-losteria{background:#1a1a1a!important}
+.restaurant-title h3,.menu-line,.dish-price{font-size:15px!important;line-height:1.5!important}
+.dish-price{font-weight:600!important}
+.map-stage{height:450px;min-height:360px;isolation:isolate}
+.map-stage .leaflet-container{width:100%;height:100%}
+.map-loader{position:absolute;inset:0;display:grid;place-items:center;background:#f8fafc;color:#1687d5;z-index:1}
+.map-loader-spinner{width:30px;height:30px;border:3px solid #d8e9f6;border-top-color:#1687d5;border-radius:50%;animation:map-spin .75s linear infinite}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@keyframes map-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.map-loader-spinner{animation:none}}
+@media(max-width:750px){
+ .restaurant-title h3,.menu-line,.dish-price{font-size:14px!important;line-height:1.45!important}
+ .logo-box{font-size:27px!important}
+ .map-stage{height:350px;min-height:320px}
+}
+.list-view{touch-action:pan-y}
+.list-view.day-slide-next{animation:day-slide-next .22s ease-out}
+.list-view.day-slide-previous{animation:day-slide-previous .22s ease-out}
+@keyframes day-slide-next{from{opacity:.35;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
+@keyframes day-slide-previous{from{opacity:.35;transform:translateX(-22px)}to{opacity:1;transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.list-view.day-slide-next,.list-view.day-slide-previous{animation:none}}
+.site-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 2px 22px;color:#929292;font-size:11px;line-height:1.45}
+.site-footer a{color:inherit;text-decoration:none}.site-footer a:hover,.site-footer a:focus-visible{text-decoration:underline}
+@media(max-width:750px){.site-footer{margin:9px 1px 18px;font-size:10px}}
+.logo-omakueche{background:#c9a581;color:#fff}.logo-topfdeckel{background:#6cb78e;color:#173d2b}.logo-gruenehuette{background:#448b54;color:#fff}.logo-lia{background:#4a579b;color:#fff}.logo-karmafood{background:#c65b40;color:#fff}.logo-finn{background:#49654e;color:#fff}
+.selected-day-heading{font-size:14px;text-align:center;color:#444;margin:3px 0 0;font-weight:400}
+.dish-text{font-weight:700}.dish-detail{font-weight:400;color:#555;display:block}
+.row:not(.restaurant-losteria) .dish-text{font-weight:400}.mensa-station{font-weight:700}.dish-detail{white-space:pre-line}.dish-detail.inline{display:inline}
+ .restaurant-title h3{font-weight:700!important;color:#6b7280} 
+/* Eigene Ergänzungen für die Wien-Ausgabe (Farben wie das Vorbild; die Seite ist bewusst nur hell). */
+:root { color-scheme: light }
+html, body { background: #fff }
+.page { padding-left: max(22px, env(safe-area-inset-left, 0px)); padding-right: max(22px, env(safe-area-inset-right, 0px)) }
+@media (max-width: 750px) { .page { padding-left: max(13px, env(safe-area-inset-left, 0px)); padding-right: max(13px, env(safe-area-inset-right, 0px)) } }
+.hero { position: relative; background: #f6f8ef }
+.hero svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+.hero-title { position: absolute; left: max(22px, env(safe-area-inset-left, 0px)); top: clamp(14px, 3vw, 30px); margin: 0;
+  font: 700 clamp(20px, 3vw, 32px)/1.15 Arial, Helvetica, sans-serif; color: #3f5f0c; letter-spacing: -.01em }
+.hero-title small { display: block; font-size: clamp(12px, 1.3vw, 14px); font-weight: 400; color: #5f6b4a; margin-top: 5px; letter-spacing: 0 }
+.day-note { margin: 0 0 4px; font-size: 13px; color: #5f6b4a }
+.street { fill: none; stroke-linecap: round; stroke-linejoin: round }
+.street.major { stroke: #fff; stroke-width: 12 } .street.major-edge { stroke: #ddd3c5; stroke-width: 15 }
+.street.minor { stroke: #fff; stroke-width: 7 } .street.minor-edge { stroke: #e5ddd1; stroke-width: 9 }
+.street.rail { stroke: #9aa3ad; stroke-width: 3; stroke-dasharray: 10 6 } .street.rail-edge { display: none }
+.street-label { font: 600 15px Arial, Helvetica, sans-serif; fill: #8a7f72; paint-order: stroke; stroke: #f3f0ea; stroke-width: 3px }
+.pin text { font: 700 13px Arial, Helvetica, sans-serif; fill: #fff; text-anchor: middle; pointer-events: none }
+.map-stage .pin { cursor: pointer }
+.map-stage .pin.active path { stroke: #333; stroke-width: 2 }
+.map-stage .pin.hq .hq-label { font-size: 16px; letter-spacing: .04em }
+.map-stage .hq-halo { fill: #6a9a0e; opacity: .18 }
+.walk-ring { fill: #6a9a0e0d; stroke: #6a9a0e; stroke-width: 2; stroke-dasharray: 8 6; vector-effect: non-scaling-stroke }
+.walk-label { font: 700 15px Arial, Helvetica, sans-serif; fill: #4f7410; text-anchor: middle; paint-order: stroke; stroke: #f3f0ea; stroke-width: 4px }
+.map-stage .pin:focus-visible path { stroke: #3e87ea; stroke-width: 3 }
+.map-stage svg { width: 100%; height: 100%; display: block; background: #f3f0ea; touch-action: none; cursor: grab }
+.map-zoom { position: absolute; z-index: 5; right: 10px; top: 10px; display: grid; gap: 4px }
+.map-zoom button { width: 34px; height: 34px; border: 1px solid #d5d7db; border-radius: 6px; background: #fff; font: 600 18px Arial; color: #444; cursor: pointer }
+.map-card { position: absolute; z-index: 5; left: 10px; bottom: 10px; max-width: calc(100% - 20px); display: flex; gap: 10px; align-items: center; padding: 8px 12px 8px 8px;
+  background: #fff; border: 1px solid #ddd; border-radius: 6px; box-shadow: 0 2px 10px #0002; font-size: 13px; color: #444; text-decoration: none }
+.map-card b { display: block; font-size: 14px; color: #333 }
+.map-card .logo-box { width: 36px !important; height: 36px !important; font-size: 18px !important; border-radius: 7px !important; flex: none }
+.map-credit { position: absolute; right: 6px; bottom: 4px; font-size: 10px; color: #666; background: #fffc; padding: 1px 4px; border-radius: 2px }
+.undated-hint { margin: 0 0 6px; padding: 7px 10px; border-radius: 5px; font-size: 13px; line-height: 1.45; background: #fff6df; color: #5b4300; border: 1px solid #f0d58c }
+.undated-hint.undated-current { background: #e8f5ec; color: #1f5130; border-color: #a9d8b8 }
+.undated-hint.undated-stale { background: #fdecea; color: #7a271e; border-color: #f2b8b0 }
+.restaurant-title .kind { font-size: 12px; color: #8a8f98; font-weight: 400 }
+.row.highlight { background: #f3f8ff; transition: background .4s }
+.dish-detail.small { font-size: 12.5px; color: #777 }
+/* Dezenter Hover auf den Gerichtzeilen (nur mit Maus/Trackpad) */
+@media (hover: hover) {
+  .menu-line { margin: 0 -8px; padding: 3px 8px; border-radius: 5px; transition: background-color .15s ease }
+  .menu-line:hover { background: #f3f6fa }
+  .menu-line:hover .dish-price { color: #2f79df }
+}
+.day-tab:focus-visible, .source-link:focus-visible { outline: 2px solid #3e87ea; outline-offset: 2px }
+@media (prefers-reduced-motion: reduce) { .row.highlight, .menu-line { transition: none } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <svg viewBox="0 0 1600 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="1600" height="340" fill="#f6f8ef"/><path d="M0 0 C18.2 -18.2 18.2 -50.8 0 -72.6 C-18.2 -50.8 -18.2 -18.2 0 0Z" fill="#e6eddb" transform="translate(-390.0 354.0) rotate(-57.4)"/><path d="M0 0 C17.2 -17.2 17.2 -48.3 0 -69.0 C-17.2 -48.3 -17.2 -17.2 0 0Z" fill="#d2e0b9" transform="translate(-386.0 356.0) rotate(38.2)"/><path d="M0 0 C18.2 -18.2 18.2 -50.9 0 -72.7 C-18.2 -50.9 -18.2 -18.2 0 0Z" fill="#d2e0b9" transform="translate(-364.0 329.0) rotate(-57.9)"/><path d="M0 0 C17.3 -17.3 17.3 -48.4 0 -69.1 C-17.3 -48.4 -17.3 -17.3 0 0Z" fill="#e6eddb" transform="translate(-360.0 331.0) rotate(34.9)"/><path d="M0 0 C17.6 -17.6 17.6 -49.3 0 -70.5 C-17.6 -49.3 -17.6 -17.6 0 0Z" fill="#e6eddb" transform="translate(-338.0 304.0) rotate(-57.9)"/><path d="M0 0 C16.7 -16.7 16.7 -46.9 0 -67.0 C-16.7 -46.9 -16.7 -16.7 0 0Z" fill="#d2e0b9" transform="translate(-334.0 306.0) rotate(35.3)"/><path d="M0 0 C21.1 -21.1 21.1 -59.0 0 -84.3 C-21.1 -59.0 -21.1 -21.1 0 0Z" fill="#a9c47b" transform="translate(-305.0 354.0) rotate(-62.1)"/><path d="M0 0 C20.0 -20.0 20.0 -56.1 0 -80.1 C-20.0 -56.1 -20.0 -20.0 0 0Z" fill="#d2e0b9" transform="translate(-301.0 356.0) rotate(32.0)"/><path d="M0 0 C19.7 -19.7 19.7 -55.1 0 -78.7 C-19.7 -55.1 -19.7 -19.7 0 0Z" fill="#d2e0b9" transform="translate(-279.0 304.0) rotate(-54.9)"/><path d="M0 0 C18.7 -18.7 18.7 -52.4 0 -74.8 C-18.7 -52.4 -18.7 -18.7 0 0Z" fill="#a9c47b" transform="translate(-275.0 306.0) rotate(35.9)"/><path d="M0 0 C19.6 -19.6 19.6 -54.8 0 -78.3 C-19.6 -54.8 -19.6 -19.6 0 0Z" fill="#a9c47b" transform="translate(-253.0 254.0) rotate(-53.2)"/><path d="M0 0 C18.6 -18.6 18.6 -52.1 0 -74.4 C-18.6 -52.1 -18.6 -18.6 0 0Z" fill="#d2e0b9" transform="translate(-249.0 256.0) rotate(38.6)"/><path d="M0 0 C21.9 -21.9 21.9 -61.4 0 -87.7 C-21.9 -61.4 -21.9 -21.9 0 0Z" fill="#a9c47b" transform="translate(-225.0 354.0) rotate(-56.8)"/><path d="M0 0 C20.8 -20.8 20.8 -58.3 0 -83.3 C-20.8 -58.3 -20.8 -20.8 0 0Z" fill="#6a9a0e" transform="translate(-221.0 356.0) rotate(30.6)"/><path d="M0 0 C20.7 -20.7 20.7 -57.8 0 -82.6 C-20.7 -57.8 -20.7 -20.7 0 0Z" fill="#6a9a0e" transform="translate(-199.0 291.5) rotate(-57.7)"/><path d="M0 0 C19.6 -19.6 19.6 -54.9 0 -78.5 C-19.6 -54.9 -19.6 -19.6 0 0Z" fill="#a9c47b" transform="translate(-195.0 293.5) rotate(29.6)"/><path d="M0 0 C21.0 -21.0 21.0 -58.8 0 -84.0 C-21.0 -58.8 -21.0 -21.0 0 0Z" fill="#a9c47b" transform="translate(-173.0 229.0) rotate(-60.6)"/><path d="M0 0 C20.0 -20.0 20.0 -55.9 0 -79.8 C-20.0 -55.9 -20.0 -20.0 0 0Z" fill="#6a9a0e" transform="translate(-169.0 231.0) rotate(29.3)"/><path d="M0 0 C19.5 -19.5 19.5 -54.7 0 -78.1 C-19.5 -54.7 -19.5 -19.5 0 0Z" fill="#a9c47b" transform="translate(-135.0 354.0) rotate(-58.6)"/><path d="M0 0 C18.6 -18.6 18.6 -51.9 0 -74.2 C-18.6 -51.9 -18.6 -18.6 0 0Z" fill="#d2e0b9" transform="translate(-131.0 356.0) rotate(37.4)"/><path d="M0 0 C19.6 -19.6 19.6 -55.0 0 -78.6 C-19.6 -55.0 -19.6 -19.6 0 0Z" fill="#d2e0b9" transform="translate(-109.0 314.0) rotate(-56.6)"/><path d="M0 0 C18.7 -18.7 18.7 -52.2 0 -74.6 C-18.7 -52.2 -18.7 -18.7 0 0Z" fill="#a9c47b" transform="translate(-105.0 316.0) rotate(34.0)"/><path d="M0 0 C19.9 -19.9 19.9 -55.8 0 -79.7 C-19.9 -55.8 -19.9 -19.9 0 0Z" fill="#a9c47b" transform="translate(-83.0 274.0) rotate(-58.4)"/><path d="M0 0 C18.9 -18.9 18.9 -53.0 0 -75.7 C-18.9 -53.0 -18.9 -18.9 0 0Z" fill="#d2e0b9" transform="translate(-79.0 276.0) rotate(31.8)"/><path d="M0 0 C18.8 -18.8 18.8 -52.6 0 -75.2 C-18.8 -52.6 -18.8 -18.8 0 0Z" fill="#e6eddb" transform="translate(-60.0 354.0) rotate(-53.0)"/><path d="M0 0 C17.9 -17.9 17.9 -50.0 0 -71.4 C-17.9 -50.0 -17.9 -17.9 0 0Z" fill="#d2e0b9" transform="translate(-56.0 356.0) rotate(37.4)"/><path d="M0 0 C18.2 -18.2 18.2 -51.0 0 -72.9 C-18.2 -51.0 -18.2 -18.2 0 0Z" fill="#d2e0b9" transform="translate(-34.0 334.0) rotate(-59.8)"/><path d="M0 0 C17.3 -17.3 17.3 -48.5 0 -69.2 C-17.3 -48.5 -17.3 -17.3 0 0Z" fill="#e6eddb" transform="translate(-30.0 336.0) rotate(31.3)"/><path d="M0 0 C17.4 -17.4 17.4 -48.7 0 -69.5 C-17.4 -48.7 -17.4 -17.4 0 0Z" fill="#e6eddb" transform="translate(-8.0 314.0) rotate(-62.3)"/><path d="M0 0 C16.5 -16.5 16.5 -46.2 0 -66.0 C-16.5 -46.2 -16.5 -16.5 0 0Z" fill="#d2e0b9" transform="translate(-4.0 316.0) rotate(36.7)"/><path d="M0 0 C22.0 -22.0 22.0 -61.6 0 -88.0 C-22.0 -61.6 -22.0 -22.0 0 0Z" fill="#6a9a0e" transform="translate(-168.0 228.0) rotate(5.2)"/><path d="M0 0 C18.9 -18.9 18.9 -53.0 0 -75.8 C-18.9 -53.0 -18.9 -18.9 0 0Z" fill="#e6eddb" transform="translate(10.0 354.0) rotate(-59.1)"/><path d="M0 0 C18.0 -18.0 18.0 -50.4 0 -72.0 C-18.0 -50.4 -18.0 -18.0 0 0Z" fill="#d2e0b9" transform="translate(14.0 356.0) rotate(38.6)"/><path d="M0 0 C18.9 -18.9 18.9 -53.0 0 -75.8 C-18.9 -53.0 -18.9 -18.9 0 0Z" fill="#d2e0b9" transform="translate(36.0 329.0) rotate(-63.0)"/><path d="M0 0 C18.0 -18.0 18.0 -50.4 0 -72.0 C-18.0 -50.4 -18.0 -18.0 0 0Z" fill="#e6eddb" transform="translate(40.0 331.0) rotate(31.1)"/><path d="M0 0 C19.1 -19.1 19.1 -53.4 0 -76.3 C-19.1 -53.4 -19.1 -19.1 0 0Z" fill="#e6eddb" transform="translate(62.0 304.0) rotate(-58.3)"/><path d="M0 0 C18.1 -18.1 18.1 -50.7 0 -72.5 C-18.1 -50.7 -18.1 -18.1 0 0Z" fill="#d2e0b9" transform="translate(66.0 306.0) rotate(38.8)"/><path d="M0 0 C20.3 -20.3 20.3 -56.8 0 -81.2 C-20.3 -56.8 -20.3 -20.3 0 0Z" fill="#a9c47b" transform="translate(95.0 354.0) rotate(-62.3)"/><path d="M0 0 C19.3 -19.3 19.3 -54.0 0 -77.1 C-19.3 -54.0 -19.3 -19.3 0 0Z" fill="#d2e0b9" transform="translate(99.0 356.0) rotate(35.3)"/><path d="M0 0 C21.1 -21.1 21.1 -59.0 0 -84.2 C-21.1 -59.0 -21.1 -21.1 0 0Z" fill="#d2e0b9" transform="translate(121.0 304.0) rotate(-60.3)"/><path d="M0 0 C20.0 -20.0 20.0 -56.0 0 -80.0 C-20.0 -56.0 -20.0 -20.0 0 0Z" fill="#a9c47b" transform="translate(125.0 306.0) rotate(29.9)"/><path d="M0 0 C20.2 -20.2 20.2 -56.5 0 -80.7 C-20.2 -56.5 -20.2 -20.2 0 0Z" fill="#a9c47b" transform="translate(147.0 254.0) rotate(-53.4)"/><path d="M0 0 C19.2 -19.2 19.2 -53.6 0 -76.6 C-19.2 -53.6 -19.2 -19.2 0 0Z" fill="#d2e0b9" transform="translate(151.0 256.0) rotate(36.6)"/><path d="M0 0 C20.9 -20.9 20.9 -58.4 0 -83.4 C-20.9 -58.4 -20.9 -20.9 0 0Z" fill="#a9c47b" transform="translate(175.0 354.0) rotate(-60.5)"/><path d="M0 0 C19.8 -19.8 19.8 -55.5 0 -79.3 C-19.8 -55.5 -19.8 -19.8 0 0Z" fill="#6a9a0e" transform="translate(179.0 356.0) rotate(30.0)"/><path d="M0 0 C20.7 -20.7 20.7 -58.1 0 -83.0 C-20.7 -58.1 -20.7 -20.7 0 0Z" fill="#6a9a0e" transform="translate(201.0 291.5) rotate(-55.0)"/><path d="M0 0 C19.7 -19.7 19.7 -55.2 0 -78.8 C-19.7 -55.2 -19.7 -19.7 0 0Z" fill="#a9c47b" transform="translate(205.0 293.5) rotate(30.8)"/><path d="M0 0 C21.7 -21.7 21.7 -60.9 0 -87.0 C-21.7 -60.9 -21.7 -21.7 0 0Z" fill="#a9c47b" transform="translate(227.0 229.0) rotate(-58.5)"/><path d="M0 0 C20.7 -20.7 20.7 -57.8 0 -82.6 C-20.7 -57.8 -20.7 -20.7 0 0Z" fill="#6a9a0e" transform="translate(231.0 231.0) rotate(30.9)"/><path d="M0 0 C20.1 -20.1 20.1 -56.2 0 -80.3 C-20.1 -56.2 -20.1 -20.1 0 0Z" fill="#a9c47b" transform="translate(265.0 354.0) rotate(-61.7)"/><path d="M0 0 C19.1 -19.1 19.1 -53.4 0 -76.2 C-19.1 -53.4 -19.1 -19.1 0 0Z" fill="#d2e0b9" transform="translate(269.0 356.0) rotate(35.4)"/><path d="M0 0 C18.8 -18.8 18.8 -52.7 0 -75.3 C-18.8 -52.7 -18.8 -18.8 0 0Z" fill="#d2e0b9" transform="translate(291.0 314.0) rotate(-58.8)"/><path d="M0 0 C17.9 -17.9 17.9 -50.1 0 -71.6 C-17.9 -50.1 -17.9 -17.9 0 0Z" fill="#a9c47b" transform="translate(295.0 316.0) rotate(31.1)"/><path d="M0 0 C19.1 -19.1 19.1 -53.6 0 -76.6 C-19.1 -53.6 -19.1 -19.1 0 0Z" fill="#a9c47b" transform="translate(317.0 274.0) rotate(-53.3)"/><path d="M0 0 C18.2 -18.2 18.2 -50.9 0 -72.7 C-18.2 -50.9 -18.2 -18.2 0 0Z" fill="#d2e0b9" transform="translate(321.0 276.0) rotate(37.0)"/><path d="M0 0 C17.4 -17.4 17.4 -48.7 0 -69.6 C-17.4 -48.7 -17.4 -17.4 0 0Z" fill="#e6eddb" transform="translate(340.0 354.0) rotate(-54.2)"/><path d="M0 0 C16.5 -16.5 16.5 -46.3 0 -66.2 C-16.5 -46.3 -16.5 -16.5 0 0Z" fill="#d2e0b9" transform="translate(344.0 356.0) rotate(31.1)"/><path d="M0 0 C17.6 -17.6 17.6 -49.2 0 -70.4 C-17.6 -49.2 -17.6 -17.6 0 0Z" fill="#d2e0b9" transform="translate(366.0 334.0) rotate(-54.5)"/><path d="M0 0 C16.7 -16.7 16.7 -46.8 0 -66.8 C-16.7 -46.8 -16.7 -16.7 0 0Z" fill="#e6eddb" transform="translate(370.0 336.0) rotate(35.4)"/><path d="M0 0 C17.0 -17.0 17.0 -47.6 0 -68.0 C-17.0 -47.6 -17.0 -17.0 0 0Z" fill="#e6eddb" transform="translate(392.0 314.0) rotate(-53.1)"/><path d="M0 0 C16.2 -16.2 16.2 -45.2 0 -64.6 C-16.2 -45.2 -16.2 -16.2 0 0Z" fill="#d2e0b9" transform="translate(396.0 316.0) rotate(31.1)"/><path d="M0 0 C22.0 -22.0 22.0 -61.6 0 -88.0 C-22.0 -61.6 -22.0 -22.0 0 0Z" fill="#6a9a0e" transform="translate(232.0 228.0) rotate(4.1)"/><path d="M0 0 C18.8 -18.8 18.8 -52.6 0 -75.2 C-18.8 -52.6 -18.8 -18.8 0 0Z" fill="#e6eddb" transform="translate(410.0 354.0) rotate(-59.7)"/><path d="M0 0 C17.9 -17.9 17.9 -50.0 0 -71.4 C-17.9 -50.0 -17.9 -17.9 0 0Z" fill="#d2e0b9" transform="translate(414.0 356.0) rotate(32.0)"/><path d="M0 0 C17.4 -17.4 17.4 -48.7 0 -69.6 C-17.4 -48.7 -17.4 -17.4 0 0Z" fill="#d2e0b9" transform="translate(436.0 329.0) rotate(-62.1)"/><path d="M0 0 C16.5 -16.5 16.5 -46.3 0 -66.1 C-16.5 -46.3 -16.5 -16.5 0 0Z" fill="#e6eddb" transform="translate(440.0 331.0) rotate(34.8)"/><path d="M0 0 C17.7 -17.7 17.7 -49.7 0 -70.9 C-17.7 -49.7 -17.7 -17.7 0 0Z" fill="#e6eddb" transform="translate(462.0 304.0) rotate(-57.0)"/><path d="M0 0 C16.8 -16.8 16.8 -47.2 0 -67.4 C-16.8 -47.2 -16.8 -16.8 0 0Z" fill="#d2e0b9" transform="translate(466.0 306.0) rotate(32.7)"/><path d="M0 0 C20.4 -20.4 20.4 -57.1 0 -81.6 C-20.4 -57.1 -20.4 -20.4 0 0Z" fill="#a9c47b" transform="translate(495.0 354.0) rotate(-53.4)"/><path d="M0 0 C19.4 -19.4 19.4 -54.3 0 -77.5 C-19.4 -54.3 -19.4 -19.4 0 0Z" fill="#d2e0b9" transform="translate(499.0 356.0) rotate(33.8)"/><path d="M0 0 C20.6 -20.6 20.6 -57.8 0 -82.6 C-20.6 -57.8 -20.6 -20.6 0 0Z" fill="#d2e0b9" transform="translate(521.0 304.0) rotate(-54.3)"/><path d="M0 0 C19.6 -19.6 19.6 -54.9 0 -78.5 C-19.6 -54.9 -19.6 -19.6 0 0Z" fill="#a9c47b" transform="translate(525.0 306.0) rotate(30.8)"/><path d="M0 0 C19.8 -19.8 19.8 -55.5 0 -79.2 C-19.8 -55.5 -19.8 -19.8 0 0Z" fill="#a9c47b" transform="translate(547.0 254.0) rotate(-53.9)"/><path d="M0 0 C18.8 -18.8 18.8 -52.7 0 -75.3 C-18.8 -52.7 -18.8 -18.8 0 0Z" fill="#d2e0b9" transform="translate(551.0 256.0) rotate(37.2)"/><path d="M0 0 C21.1 -21.1 21.1 -59.1 0 -84.5 C-21.1 -59.1 -21.1 -21.1 0 0Z" fill="#a9c47b" transform="translate(575.0 354.0) rotate(-61.1)"/><path d="M0 0 C20.1 -20.1 20.1 -56.2 0 -80.3 C-20.1 -56.2 -20.1 -20.1 0 0Z" fill="#6a9a0e" transform="translate(579.0 356.0) rotate(36.4)"/><path d="M0 0 C22.5 -22.5 22.5 -63.0 0 -90.0 C-22.5 -63.0 -22.5 -22.5 0 0Z" fill="#6a9a0e" transform="translate(601.0 291.5) rotate(-61.0)"/><path d="M0 0 C21.4 -21.4 21.4 -59.9 0 -85.5 C-21.4 -59.9 -21.4 -21.4 0 0Z" fill="#a9c47b" transform="translate(605.0 293.5) rotate(38.5)"/><path d="M0 0 C22.4 -22.4 22.4 -62.7 0 -89.6 C-22.4 -62.7 -22.4 -22.4 0 0Z" fill="#a9c47b" transform="translate(627.0 229.0) rotate(-57.0)"/><path d="M0 0 C21.3 -21.3 21.3 -59.6 0 -85.1 C-21.3 -59.6 -21.3 -21.3 0 0Z" fill="#6a9a0e" transform="translate(631.0 231.0) rotate(33.2)"/><path d="M0 0 C18.8 -18.8 18.8 -52.7 0 -75.2 C-18.8 -52.7 -18.8 -18.8 0 0Z" fill="#a9c47b" transform="translate(665.0 354.0) rotate(-62.6)"/><path d="M0 0 C17.9 -17.9 17.9 -50.0 0 -71.5 C-17.9 -50.0 -17.9 -17.9 0 0Z" fill="#d2e0b9" transform="translate(669.0 356.0) rotate(38.6)"/><path d="M0 0 C19.1 -19.1 19.1 -53.4 0 -76.3 C-19.1 -53.4 -19.1 -19.1 0 0Z" fill="#d2e0b9" transform="translate(691.0 314.0) rotate(-56.0)"/><path d="M0 0 C18.1 -18.1 18.1 -50.7 0 -72.5 C-18.1 -50.7 -18.1 -18.1 0 0Z" fill="#a9c47b" transform="translate(695.0 316.0) rotate(31.6)"/><path d="M0 0 C20.2 -20.2 20.2 -56.7 0 -81.0 C-20.2 -56.7 -20.2 -20.2 0 0Z" fill="#a9c47b" transform="translate(717.0 274.0) rotate(-57.0)"/><path d="M0 0 C19.2 -19.2 19.2 -53.9 0 -76.9 C-19.2 -53.9 -19.2 -19.2 0 0Z" fill="#d2e0b9" transform="translate(721.0 276.0) rotate(31.9)"/><path d="M0 0 C17.2 -17.2 17.2 -48.0 0 -68.6 C-17.2 -48.0 -17.2 -17.2 0 0Z" fill="#e6eddb" transform="translate(740.0 354.0) rotate(-55.8)"/><path d="M0 0 C16.3 -16.3 16.3 -45.6 0 -65.2 C-16.3 -45.6 -16.3 -16.3 0 0Z" fill="#d2e0b9" transform="translate(744.0 356.0) rotate(29.7)"/><path d="M0 0 C17.3 -17.3 17.3 -48.3 0 -69.0 C-17.3 -48.3 -17.3 -17.3 0 0Z" fill="#d2e0b9" transform="translate(766.0 334.0) rotate(-57.4)"/><path d="M0 0 C16.4 -16.4 16.4 -45.9 0 -65.6 C-16.4 -45.9 -16.4 -16.4 0 0Z" fill="#e6eddb" transform="translate(770.0 336.0) rotate(37.5)"/><path d="M0 0 C18.0 -18.0 18.0 -50.5 0 -72.1 C-18.0 -50.5 -18.0 -18.0 0 0Z" fill="#e6eddb" transform="translate(792.0 314.0) rotate(-60.2)"/><path d="M0 0 C17.1 -17.1 17.1 -48.0 0 -68.5 C-17.1 -48.0 -17.1 -17.1 0 0Z" fill="#d2e0b9" transform="translate(796.0 316.0) rotate(38.2)"/><path d="M0 0 C22.0 -22.0 22.0 -61.6 0 -88.0 C-22.0 -61.6 -22.0 -22.0 0 0Z" fill="#6a9a0e" transform="translate(632.0 228.0) rotate(3.6)"/><path d="M0 0 C17.3 -17.3 17.3 -48.4 0 -69.1 C-17.3 -48.4 -17.3 -17.3 0 0Z" fill="#e6eddb" transform="translate(810.0 354.0) rotate(-60.3)"/><path d="M0 0 C16.4 -16.4 16.4 -46.0 0 -65.7 C-16.4 -46.0 -16.4 -16.4 0 0Z" fill="#d2e0b9" transform="translate(814.0 356.0) rotate(33.5)"/><path d="M0 0 C17.4 -17.4 17.4 -48.6 0 -69.5 C-17.4 -48.6 -17.4 -17.4 0 0Z" fill="#d2e0b9" transform="translate(836.0 329.0) rotate(-61.2)"/><path d="M0 0 C16.5 -16.5 16.5 -46.2 0 -66.0 C-16.5 -46.2 -16.5 -16.5 0 0Z" fill="#e6eddb" transform="translate(840.0 331.0) rotate(32.7)"/><path d="M0 0 C18.4 -18.4 18.4 -51.5 0 -73.6 C-18.4 -51.5 -18.4 -18.4 0 0Z" fill="#e6eddb" transform="translate(862.0 304.0) rotate(-61.7)"/><path d="M0 0 C17.5 -17.5 17.5 -48.9 0 -69.9 C-17.5 -48.9 -17.5 -17.5 0 0Z" fill="#d2e0b9" transform="translate(866.0 306.0) rotate(32.6)"/><path d="M0 0 C21.3 -21.3 21.3 -59.6 0 -85.1 C-21.3 -59.6 -21.3 -21.3 0 0Z" fill="#a9c47b" transform="translate(895.0 354.0) rotate(-53.2)"/><path d="M0 0 C20.2 -20.2 20.2 -56.6 0 -80.9 C-20.2 -56.6 -20.2 -20.2 0 0Z" fill="#d2e0b9" transform="translate(899.0 356.0) rotate(35.6)"/><path d="M0 0 C20.9 -20.9 20.9 -58.5 0 -83.5 C-20.9 -58.5 -20.9 -20.9 0 0Z" fill="#d2e0b9" transform="translate(921.0 304.0) rotate(-57.2)"/><path d="M0 0 C19.8 -19.8 19.8 -55.5 0 -79.4 C-19.8 -55.5 -19.8 -19.8 0 0Z" fill="#a9c47b" transform="translate(925.0 306.0) rotate(30.4)"/><path d="M0 0 C19.6 -19.6 19.6 -54.8 0 -78.3 C-19.6 -54.8 -19.6 -19.6 0 0Z" fill="#a9c47b" transform="translate(947.0 254.0) rotate(-62.8)"/><path d="M0 0 C18.6 -18.6 18.6 -52.1 0 -74.4 C-18.6 -52.1 -18.6 -18.6 0 0Z" fill="#d2e0b9" transform="translate(951.0 256.0) rotate(38.1)"/><path d="M0 0 C22.0 -22.0 22.0 -61.7 0 -88.1 C-22.0 -61.7 -22.0 -22.0 0 0Z" fill="#a9c47b" transform="translate(975.0 354.0) rotate(-53.4)"/><path d="M0 0 C20.9 -20.9 20.9 -58.6 0 -83.7 C-20.9 -58.6 -20.9 -20.9 0 0Z" fill="#6a9a0e" transform="translate(979.0 356.0) rotate(29.2)"/><path d="M0 0 C21.9 -21.9 21.9 -61.3 0 -87.6 C-21.9 -61.3 -21.9 -21.9 0 0Z" fill="#6a9a0e" transform="translate(1001.0 291.5) rotate(-58.2)"/><path d="M0 0 C20.8 -20.8 20.8 -58.2 0 -83.2 C-20.8 -58.2 -20.8 -20.8 0 0Z" fill="#a9c47b" transform="translate(1005.0 293.5) rotate(36.3)"/><path d="M0 0 C21.3 -21.3 21.3 -59.5 0 -85.1 C-21.3 -59.5 -21.3 -21.3 0 0Z" fill="#a9c47b" transform="translate(1027.0 229.0) rotate(-53.0)"/><path d="M0 0 C20.2 -20.2 20.2 -56.6 0 -80.8 C-20.2 -56.6 -20.2 -20.2 0 0Z" fill="#6a9a0e" transform="translate(1031.0 231.0) rotate(29.8)"/><path d="M0 0 C19.7 -19.7 19.7 -55.1 0 -78.8 C-19.7 -55.1 -19.7 -19.7 0 0Z" fill="#a9c47b" transform="translate(1065.0 354.0) rotate(-55.6)"/><path d="M0 0 C18.7 -18.7 18.7 -52.4 0 -74.8 C-18.7 -52.4 -18.7 -18.7 0 0Z" fill="#d2e0b9" transform="translate(1069.0 356.0) rotate(38.0)"/><path d="M0 0 C20.1 -20.1 20.1 -56.2 0 -80.3 C-20.1 -56.2 -20.1 -20.1 0 0Z" fill="#d2e0b9" transform="translate(1091.0 314.0) rotate(-56.0)"/><path d="M0 0 C19.1 -19.1 19.1 -53.4 0 -76.3 C-19.1 -53.4 -19.1 -19.1 0 0Z" fill="#a9c47b" transform="translate(1095.0 316.0) rotate(36.9)"/><path d="M0 0 C20.4 -20.4 20.4 -57.2 0 -81.7 C-20.4 -57.2 -20.4 -20.4 0 0Z" fill="#a9c47b" transform="translate(1117.0 274.0) rotate(-59.5)"/><path d="M0 0 C19.4 -19.4 19.4 -54.3 0 -77.6 C-19.4 -54.3 -19.4 -19.4 0 0Z" fill="#d2e0b9" transform="translate(1121.0 276.0) rotate(35.9)"/><path d="M0 0 C18.6 -18.6 18.6 -52.1 0 -74.4 C-18.6 -52.1 -18.6 -18.6 0 0Z" fill="#e6eddb" transform="translate(1140.0 354.0) rotate(-54.3)"/><path d="M0 0 C17.7 -17.7 17.7 -49.5 0 -70.7 C-17.7 -49.5 -17.7 -17.7 0 0Z" fill="#d2e0b9" transform="translate(1144.0 356.0) rotate(33.2)"/><path d="M0 0 C18.4 -18.4 18.4 -51.5 0 -73.5 C-18.4 -51.5 -18.4 -18.4 0 0Z" fill="#d2e0b9" transform="translate(1166.0 334.0) rotate(-54.4)"/><path d="M0 0 C17.5 -17.5 17.5 -48.9 0 -69.8 C-17.5 -48.9 -17.5 -17.5 0 0Z" fill="#e6eddb" transform="translate(1170.0 336.0) rotate(34.7)"/><path d="M0 0 C18.0 -18.0 18.0 -50.5 0 -72.2 C-18.0 -50.5 -18.0 -18.0 0 0Z" fill="#e6eddb" transform="translate(1192.0 314.0) rotate(-59.2)"/><path d="M0 0 C17.1 -17.1 17.1 -48.0 0 -68.6 C-17.1 -48.0 -17.1 -17.1 0 0Z" fill="#d2e0b9" transform="translate(1196.0 316.0) rotate(34.8)"/><path d="M0 0 C22.0 -22.0 22.0 -61.6 0 -88.0 C-22.0 -61.6 -22.0 -22.0 0 0Z" fill="#6a9a0e" transform="translate(1032.0 228.0) rotate(6.9)"/><path d="M0 0 C17.4 -17.4 17.4 -48.7 0 -69.6 C-17.4 -48.7 -17.4 -17.4 0 0Z" fill="#e6eddb" transform="translate(1210.0 354.0) rotate(-56.6)"/><path d="M0 0 C16.5 -16.5 16.5 -46.3 0 -66.2 C-16.5 -46.3 -16.5 -16.5 0 0Z" fill="#d2e0b9" transform="translate(1214.0 356.0) rotate(38.9)"/><path d="M0 0 C19.0 -19.0 19.0 -53.2 0 -76.0 C-19.0 -53.2 -19.0 -19.0 0 0Z" fill="#d2e0b9" transform="translate(1236.0 329.0) rotate(-55.7)"/><path d="M0 0 C18.1 -18.1 18.1 -50.6 0 -72.2 C-18.1 -50.6 -18.1 -18.1 0 0Z" fill="#e6eddb" transform="translate(1240.0 331.0) rotate(32.9)"/><path d="M0 0 C18.7 -18.7 18.7 -52.4 0 -74.9 C-18.7 -52.4 -18.7 -18.7 0 0Z" fill="#e6eddb" transform="translate(1262.0 304.0) rotate(-57.2)"/><path d="M0 0 C17.8 -17.8 17.8 -49.8 0 -71.1 C-17.8 -49.8 -17.8 -17.8 0 0Z" fill="#d2e0b9" transform="translate(1266.0 306.0) rotate(33.4)"/><path d="M0 0 C21.2 -21.2 21.2 -59.3 0 -84.7 C-21.2 -59.3 -21.2 -21.2 0 0Z" fill="#a9c47b" transform="translate(1295.0 354.0) rotate(-62.2)"/><path d="M0 0 C20.1 -20.1 20.1 -56.3 0 -80.5 C-20.1 -56.3 -20.1 -20.1 0 0Z" fill="#d2e0b9" transform="translate(1299.0 356.0) rotate(36.5)"/><path d="M0 0 C19.6 -19.6 19.6 -54.8 0 -78.2 C-19.6 -54.8 -19.6 -19.6 0 0Z" fill="#d2e0b9" transform="translate(1321.0 304.0) rotate(-57.0)"/><path d="M0 0 C18.6 -18.6 18.6 -52.0 0 -74.3 C-18.6 -52.0 -18.6 -18.6 0 0Z" fill="#a9c47b" transform="translate(1325.0 306.0) rotate(33.8)"/><path d="M0 0 C20.0 -20.0 20.0 -55.9 0 -79.8 C-20.0 -55.9 -20.0 -20.0 0 0Z" fill="#a9c47b" transform="translate(1347.0 254.0) rotate(-56.0)"/><path d="M0 0 C19.0 -19.0 19.0 -53.1 0 -75.8 C-19.0 -53.1 -19.0 -19.0 0 0Z" fill="#d2e0b9" transform="translate(1351.0 256.0) rotate(34.0)"/><path d="M0 0 C21.9 -21.9 21.9 -61.2 0 -87.4 C-21.9 -61.2 -21.9 -21.9 0 0Z" fill="#a9c47b" transform="translate(1375.0 354.0) rotate(-53.8)"/><path d="M0 0 C20.8 -20.8 20.8 -58.1 0 -83.0 C-20.8 -58.1 -20.8 -20.8 0 0Z" fill="#6a9a0e" transform="translate(1379.0 356.0) rotate(31.6)"/><path d="M0 0 C20.6 -20.6 20.6 -57.8 0 -82.6 C-20.6 -57.8 -20.6 -20.6 0 0Z" fill="#6a9a0e" transform="translate(1401.0 291.5) rotate(-60.0)"/><path d="M0 0 C19.6 -19.6 19.6 -54.9 0 -78.5 C-19.6 -54.9 -19.6 -19.6 0 0Z" fill="#a9c47b" transform="translate(1405.0 293.5) rotate(35.8)"/><path d="M0 0 C21.0 -21.0 21.0 -58.9 0 -84.1 C-21.0 -58.9 -21.0 -21.0 0 0Z" fill="#a9c47b" transform="translate(1427.0 229.0) rotate(-61.3)"/><path d="M0 0 C20.0 -20.0 20.0 -55.9 0 -79.9 C-20.0 -55.9 -20.0 -20.0 0 0Z" fill="#6a9a0e" transform="translate(1431.0 231.0) rotate(38.1)"/><path d="M0 0 C19.9 -19.9 19.9 -55.8 0 -79.7 C-19.9 -55.8 -19.9 -19.9 0 0Z" fill="#a9c47b" transform="translate(1465.0 354.0) rotate(-58.6)"/><path d="M0 0 C18.9 -18.9 18.9 -53.0 0 -75.7 C-18.9 -53.0 -18.9 -18.9 0 0Z" fill="#d2e0b9" transform="translate(1469.0 356.0) rotate(37.9)"/><path d="M0 0 C19.3 -19.3 19.3 -53.9 0 -77.0 C-19.3 -53.9 -19.3 -19.3 0 0Z" fill="#d2e0b9" transform="translate(1491.0 314.0) rotate(-56.3)"/><path d="M0 0 C18.3 -18.3 18.3 -51.2 0 -73.2 C-18.3 -51.2 -18.3 -18.3 0 0Z" fill="#a9c47b" transform="translate(1495.0 316.0) rotate(31.0)"/><path d="M0 0 C19.5 -19.5 19.5 -54.5 0 -77.8 C-19.5 -54.5 -19.5 -19.5 0 0Z" fill="#a9c47b" transform="translate(1517.0 274.0) rotate(-54.9)"/><path d="M0 0 C18.5 -18.5 18.5 -51.8 0 -74.0 C-18.5 -51.8 -18.5 -18.5 0 0Z" fill="#d2e0b9" transform="translate(1521.0 276.0) rotate(38.1)"/><path d="M0 0 C18.6 -18.6 18.6 -52.0 0 -74.2 C-18.6 -52.0 -18.6 -18.6 0 0Z" fill="#e6eddb" transform="translate(1540.0 354.0) rotate(-59.2)"/><path d="M0 0 C17.6 -17.6 17.6 -49.4 0 -70.5 C-17.6 -49.4 -17.6 -17.6 0 0Z" fill="#d2e0b9" transform="translate(1544.0 356.0) rotate(34.8)"/><path d="M0 0 C17.4 -17.4 17.4 -48.8 0 -69.7 C-17.4 -48.8 -17.4 -17.4 0 0Z" fill="#d2e0b9" transform="translate(1566.0 334.0) rotate(-61.6)"/><path d="M0 0 C16.6 -16.6 16.6 -46.4 0 -66.2 C-16.6 -46.4 -16.6 -16.6 0 0Z" fill="#e6eddb" transform="translate(1570.0 336.0) rotate(34.0)"/><path d="M0 0 C18.5 -18.5 18.5 -51.7 0 -73.9 C-18.5 -51.7 -18.5 -18.5 0 0Z" fill="#e6eddb" transform="translate(1592.0 314.0) rotate(-54.5)"/><path d="M0 0 C17.6 -17.6 17.6 -49.1 0 -70.2 C-17.6 -49.1 -17.6 -17.6 0 0Z" fill="#d2e0b9" transform="translate(1596.0 316.0) rotate(36.1)"/><path d="M0 0 C22.0 -22.0 22.0 -61.6 0 -88.0 C-22.0 -61.6 -22.0 -22.0 0 0Z" fill="#6a9a0e" transform="translate(1432.0 228.0) rotate(9.6)"/><path d="M0 0 C17.8 -17.8 17.8 -49.9 0 -71.2 C-17.8 -49.9 -17.8 -17.8 0 0Z" fill="#e6eddb" transform="translate(1610.0 354.0) rotate(-61.3)"/><path d="M0 0 C16.9 -16.9 16.9 -47.4 0 -67.7 C-16.9 -47.4 -16.9 -16.9 0 0Z" fill="#d2e0b9" transform="translate(1614.0 356.0) rotate(33.5)"/><path d="M0 0 C17.8 -17.8 17.8 -49.8 0 -71.2 C-17.8 -49.8 -17.8 -17.8 0 0Z" fill="#d2e0b9" transform="translate(1636.0 329.0) rotate(-60.9)"/><path d="M0 0 C16.9 -16.9 16.9 -47.3 0 -67.6 C-16.9 -47.3 -16.9 -16.9 0 0Z" fill="#e6eddb" transform="translate(1640.0 331.0) rotate(33.1)"/><path d="M0 0 C18.5 -18.5 18.5 -51.8 0 -74.0 C-18.5 -51.8 -18.5 -18.5 0 0Z" fill="#e6eddb" transform="translate(1662.0 304.0) rotate(-58.1)"/><path d="M0 0 C17.6 -17.6 17.6 -49.2 0 -70.3 C-17.6 -49.2 -17.6 -17.6 0 0Z" fill="#d2e0b9" transform="translate(1666.0 306.0) rotate(32.2)"/><path d="M0 0 C21.2 -21.2 21.2 -59.3 0 -84.7 C-21.2 -59.3 -21.2 -21.2 0 0Z" fill="#a9c47b" transform="translate(1695.0 354.0) rotate(-53.2)"/><path d="M0 0 C20.1 -20.1 20.1 -56.3 0 -80.5 C-20.1 -56.3 -20.1 -20.1 0 0Z" fill="#d2e0b9" transform="translate(1699.0 356.0) rotate(33.5)"/><path d="M0 0 C19.6 -19.6 19.6 -55.0 0 -78.6 C-19.6 -55.0 -19.6 -19.6 0 0Z" fill="#d2e0b9" transform="translate(1721.0 304.0) rotate(-62.7)"/><path d="M0 0 C18.7 -18.7 18.7 -52.3 0 -74.7 C-18.7 -52.3 -18.7 -18.7 0 0Z" fill="#a9c47b" transform="translate(1725.0 306.0) rotate(37.7)"/><path d="M0 0 C19.6 -19.6 19.6 -54.8 0 -78.3 C-19.6 -54.8 -19.6 -19.6 0 0Z" fill="#a9c47b" transform="translate(1747.0 254.0) rotate(-55.9)"/><path d="M0 0 C18.6 -18.6 18.6 -52.1 0 -74.4 C-18.6 -52.1 -18.6 -18.6 0 0Z" fill="#d2e0b9" transform="translate(1751.0 256.0) rotate(34.7)"/><path d="M0 0 C21.2 -21.2 21.2 -59.5 0 -85.0 C-21.2 -59.5 -21.2 -21.2 0 0Z" fill="#a9c47b" transform="translate(1775.0 354.0) rotate(-55.1)"/><path d="M0 0 C20.2 -20.2 20.2 -56.5 0 -80.7 C-20.2 -56.5 -20.2 -20.2 0 0Z" fill="#6a9a0e" transform="translate(1779.0 356.0) rotate(29.2)"/><path d="M0 0 C20.9 -20.9 20.9 -58.5 0 -83.6 C-20.9 -58.5 -20.9 -20.9 0 0Z" fill="#6a9a0e" transform="translate(1801.0 291.5) rotate(-58.5)"/><path d="M0 0 C19.9 -19.9 19.9 -55.6 0 -79.4 C-19.9 -55.6 -19.9 -19.9 0 0Z" fill="#a9c47b" transform="translate(1805.0 293.5) rotate(29.2)"/><path d="M0 0 C22.3 -22.3 22.3 -62.4 0 -89.1 C-22.3 -62.4 -22.3 -22.3 0 0Z" fill="#a9c47b" transform="translate(1827.0 229.0) rotate(-60.6)"/><path d="M0 0 C21.2 -21.2 21.2 -59.3 0 -84.7 C-21.2 -59.3 -21.2 -21.2 0 0Z" fill="#6a9a0e" transform="translate(1831.0 231.0) rotate(30.4)"/><path d="M0 0 C18.7 -18.7 18.7 -52.3 0 -74.8 C-18.7 -52.3 -18.7 -18.7 0 0Z" fill="#a9c47b" transform="translate(1865.0 354.0) rotate(-56.7)"/><path d="M0 0 C17.8 -17.8 17.8 -49.7 0 -71.0 C-17.8 -49.7 -17.8 -17.8 0 0Z" fill="#d2e0b9" transform="translate(1869.0 356.0) rotate(33.5)"/><path d="M0 0 C19.9 -19.9 19.9 -55.6 0 -79.4 C-19.9 -55.6 -19.9 -19.9 0 0Z" fill="#d2e0b9" transform="translate(1891.0 314.0) rotate(-56.4)"/><path d="M0 0 C18.9 -18.9 18.9 -52.8 0 -75.5 C-18.9 -52.8 -18.9 -18.9 0 0Z" fill="#a9c47b" transform="translate(1895.0 316.0) rotate(37.1)"/><path d="M0 0 C20.5 -20.5 20.5 -57.4 0 -82.1 C-20.5 -57.4 -20.5 -20.5 0 0Z" fill="#a9c47b" transform="translate(1917.0 274.0) rotate(-56.2)"/><path d="M0 0 C19.5 -19.5 19.5 -54.6 0 -78.0 C-19.5 -54.6 -19.5 -19.5 0 0Z" fill="#d2e0b9" transform="translate(1921.0 276.0) rotate(31.0)"/><path d="M0 0 C17.8 -17.8 17.8 -49.7 0 -71.0 C-17.8 -49.7 -17.8 -17.8 0 0Z" fill="#e6eddb" transform="translate(1940.0 354.0) rotate(-61.2)"/><path d="M0 0 C16.9 -16.9 16.9 -47.2 0 -67.5 C-16.9 -47.2 -16.9 -16.9 0 0Z" fill="#d2e0b9" transform="translate(1944.0 356.0) rotate(29.1)"/><path d="M0 0 C17.7 -17.7 17.7 -49.7 0 -71.0 C-17.7 -49.7 -17.7 -17.7 0 0Z" fill="#d2e0b9" transform="translate(1966.0 334.0) rotate(-55.9)"/><path d="M0 0 C16.9 -16.9 16.9 -47.2 0 -67.4 C-16.9 -47.2 -16.9 -16.9 0 0Z" fill="#e6eddb" transform="translate(1970.0 336.0) rotate(30.8)"/><path d="M0 0 C17.3 -17.3 17.3 -48.6 0 -69.4 C-17.3 -48.6 -17.3 -17.3 0 0Z" fill="#e6eddb" transform="translate(1992.0 314.0) rotate(-59.5)"/><path d="M0 0 C16.5 -16.5 16.5 -46.1 0 -65.9 C-16.5 -46.1 -16.5 -16.5 0 0Z" fill="#d2e0b9" transform="translate(1996.0 316.0) rotate(36.0)"/><path d="M0 0 C22.0 -22.0 22.0 -61.6 0 -88.0 C-22.0 -61.6 -22.0 -22.0 0 0Z" fill="#6a9a0e" transform="translate(1832.0 228.0) rotate(6.2)"/></svg>
+    <h1 class="hero-title">ÖHV Mittagsmenüs<small>Kantine und 6 Lokale mit Mittagsmenü · Weihnachtsgeschenk der STI</small></h1>
+  </header>
+  <section class="toolbar" aria-label="Navigation">
+    <div class="day-tabs" id="dayTabs"></div>
+    <div class="swipe-dots" id="swipeDots"></div>
+  </section>
+  <main class="content-wrap">
+    <section class="list-view" id="listView"></section>
+    <section class="map-view" aria-label="Karte der Lokale">
+      <div class="map-stage" id="mapStage"></div>
+    </section>
+    <footer class="site-footer">
+      <span id="stamp">Menüs von den Webseiten der Lokale</span>
+      <span>Angaben ohne Gewähr – bitte Menü auf der Restaurant-Website prüfen.</span>
+      <span>Inoffizielle Übersicht · Karte: © OpenStreetMap-Mitwirkende · Diese Website verwendet keine Cookies. · <a href="/wu-lunch/impressum.html">Impressum</a></span>
+    </footer>
+  </main>
+</div>
+
+<script>
+let DATA, STREETS;
+async function start() {
+  const list = document.getElementById('listView');
+  list.innerHTML = '<p class="empty-row">Menüs werden geladen …</p>';
+  try {
+    const [menus, streets] = await Promise.all([
+      fetch('menus.json?t=' + Date.now(), {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+      fetch('streets.json', {cache: 'force-cache'}).then(r => r.json())]);
+    DATA = menus; STREETS = streets;
+  } catch (error) {
+    list.innerHTML = '<p class="empty-row">Die Menüs konnten gerade nicht geladen werden. Bitte später noch einmal versuchen.</p>';
+    return;
+  }
+  const others = DATA.restaurants.filter(r => r.id !== 'kantine').length;
+  const sub = document.querySelector('.hero-title small');
+  if (sub) sub.textContent = (DATA.restaurants.some(r => r.id === 'kantine') ? `Kantine und ${others} Lokale mit Mittagsmenü` : `${others} Lokale mit Mittagsmenü`) + ' · Weihnachtsgeschenk der STI';
+  const stamp = DATA.updatedAt ? new Date(DATA.updatedAt).toLocaleString('de-AT', {timeZone: 'Europe/Vienna', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'}) : '';
+  if (stamp) document.getElementById('stamp').textContent = 'Stand: ' + stamp + ' · Menüs von den Webseiten der Lokale';
+const WEEKDAYS = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag'];
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+const price = value => value == null ? '' : value.toLocaleString('de-AT', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' €';
+const monday = new Date(DATA.weekStart + 'T12:00:00Z');
+const week = WEEKDAYS.map((name, i) => { const d = new Date(monday.getTime() + i * 864e5); return {name, iso: d.toISOString().slice(0, 10), short: String(d.getUTCDate()).padStart(2, '0') + '.' + String(d.getUTCMonth() + 1).padStart(2, '0') + '.'}; });
+const todayIso = new Date().toLocaleDateString('sv-SE', {timeZone: 'Europe/Vienna'});
+let selected = (week.find(d => d.iso === todayIso) || week[0]).iso;
+const letters = (() => { const first = r => r.name[0].toUpperCase(); const count = {}; DATA.restaurants.forEach(r => count[first(r)] = (count[first(r)] || 0) + 1);
+  return r => count[first(r)] < 2 ? first(r) : first(r) + (r.name.split(/\s+/)[1] || '')[0].toUpperCase(); })();
+const mapsUrl = r => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(r.name + ' ' + (r.address || 'Wien'));
+
+function renderTabs() {
+  document.getElementById('dayTabs').innerHTML = week.map(d => `<button type="button" class="day-tab${d.iso === selected ? ' active' : ''}" data-day="${d.iso}" aria-current="${d.iso === selected ? 'date' : 'false'}">${d.name}<span class="small-date">${d.short}</span></button>`).join('');
+  document.getElementById('swipeDots').innerHTML = week.map(d => `<button type="button" class="swipe-dot${d.iso === selected ? ' active' : ''}" data-day="${d.iso}" aria-label="Zeige ${d.name} ${d.short}"></button>`).join('');
+}
+// Nur Angaben, die beim Aussuchen helfen: was inklusive ist und ob es vegan ist. Beschriftungen wie
+// "Wochenkarte", "Mittagsmenü", "Menü 1" oder Zutatenlisten der Bowls bleiben weg (stehen in den Daten).
+const detail = text => String(text || '').split(' · ').filter(part => /inklusive|^vegan$|^vegetarisch$/i.test(part.trim())).join(' · ');
+function dishLine(d, shared = '') {
+  const extra = shared ? '' : detail(d.description);
+  const lines = [d.included_soup ? `<span class="dish-detail">${esc(d.included_soup)}</span>` : '', esc(d.name), extra ? `<span class="dish-detail small">${esc(extra)}</span>` : ''].join('');
+  return `<div class="menu-line"><span class="dish-text">${lines}</span><span class="dish-price">${esc(price(d.price))}</span></div>`;
+}
+function renderList() {
+  document.getElementById('listView').innerHTML = '<div class="list">' + DATA.restaurants.map(r => {
+    // Karte ohne Datum (Westpol): kein Hinweiskasten. Ist sie über einen Wochenwechsel unverändert geblieben
+    // ("stale"), gilt sie als veraltet – dann keine Gerichte, sondern nur der kurze Hinweis.
+    const stale = r.menuHintState === 'stale';
+    const items = stale ? [] : ((r.days || {})[selected] || []);
+    const note = (stale && r.menuHint) || (r.emptyNotes || {})[selected] || r.emptyNote || 'Noch nicht veröffentlicht';
+    // Gilt dieselbe Angabe für alle Gerichte (z. B. "Gemüsesuppe und Sommerrolle inklusive"), steht sie nur einmal oben.
+    const details = items.map(d => detail(d.description)), shared = items.length > 1 && details[0] && details.every(x => x === details[0]) ? details[0] : '';
+    const info = [(r.dayNotes || {})[selected] && items.length ? `<p class="day-note">ⓘ ${esc(r.dayNotes[selected])}</p>` : '',
+                  shared ? `<p class="day-note">${esc(shared)}</p>` : ''].join('');
+    const hint = '';
+    return `<article class="row" id="row-${esc(r.id)}"><div class="logo-cell"><div class="logo-box" style="background:${esc(r.brandColor)}" aria-hidden="true">${esc(letters(r))}</div></div>
+      <div class="menu-cell"><div class="restaurant-title"><h3>${esc(r.name)}</h3></div>
+      <div class="menu-lines">${info}${hint}${items.length ? items.map(d => dishLine(d, shared)).join('') : `<div class="empty-row">${esc(note)}</div>`}</div>
+      <div class="restaurant-links">${(r.menuSourceUrl || r.url) ? `<a class="source-link" href="${esc(r.menuSourceUrl || r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.linkLabel || 'Zum Restaurant')}</a>` : ''}<a class="source-link" href="${esc(mapsUrl(r))}" target="_blank" rel="noopener noreferrer">Google Maps</a></div></div></article>`;
+  }).join('') + '</div>';
+}
+function select(iso) { selected = iso; renderTabs(); renderList(); }
+document.getElementById('dayTabs').addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (b) select(b.dataset.day); });
+document.getElementById('swipeDots').addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (b) select(b.dataset.day); });
+document.addEventListener('keydown', e => { if (e.target.closest('input,textarea')) return; const i = week.findIndex(d => d.iso === selected);
+  if (e.key === 'ArrowRight' && week[i + 1]) select(week[i + 1].iso); if (e.key === 'ArrowLeft' && week[i - 1]) select(week[i - 1].iso); });
+let swipe = null;
+document.getElementById('listView').addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') swipe = {x: e.clientX, y: e.clientY}; }, {passive: true});
+document.getElementById('listView').addEventListener('pointerup', e => { if (!swipe) return; const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y; swipe = null;
+  const i = week.findIndex(d => d.iso === selected); if (Math.abs(dx) >= 56 && Math.abs(dx) > Math.abs(dy) * 1.4) { const next = week[i + (dx < 0 ? 1 : -1)]; if (next) select(next.iso); } }, {passive: true});
+
+// Straßen aus OpenStreetMap als SVG (Kartenkacheln laden in dieser Ansicht nicht).
+const [south, north, west, east] = STREETS.bbox;
+const xy = (lat, lon) => [(lon - west) / (east - west) * STREETS.width, (north - lat) / (north - south) * STREETS.height];
+const placed = DATA.restaurants.map(r => ({r, base: xy(r.latitude, r.longitude), dx: 0}));
+placed.forEach((item, i) => { const twins = placed.slice(0, i).filter(o => Math.hypot(o.base[0] - item.base[0], o.base[1] - item.base[1]) < 4); if (twins.length) { twins.forEach(t => t.dx -= 20); item.dx = 20 * twins.length; } });
+const pinShape = color => `<path d="M-14 -40 h28 a5 5 0 0 1 5 5 v19 l-19 16 l-19 -16 v-19 a5 5 0 0 1 5 -5z" fill="${esc(color)}"/>`;
+function streetsSvg(labels) {
+  const edges = STREETS.paths.map(([c, d]) => `<path class="street ${c}-edge" d="${d}"/>`).join('');
+  const roads = STREETS.paths.map(([c, d]) => `<path class="street ${c}" d="${d}"/>`).join('');
+  if (!labels) return edges + roads;
+  const shown = ['Burggasse', 'Neustiftgasse', 'Lerchenfelder Gürtel', 'Neubaugürtel', 'Lerchenfelder Straße', 'Zieglergasse', 'Schottenfeldgasse', 'Kaiserstraße', 'Josefstädter Straße', 'Neubaugasse'];
+  let defs = '', names = '';
+  Object.entries(STREETS.labels).filter(([n]) => shown.includes(n)).forEach(([n, pts], i) => { const run = pts[0][0] <= pts[pts.length - 1][0] ? pts : [...pts].reverse();
+    defs += `<path id="${labels}-${i}" d="M${run.map(p => p.join(' ')).join(' L')}"/>`; names += `<text class="street-label" dy="4"><textPath href="#${labels}-${i}" startOffset="50%" text-anchor="middle">${esc(n)}</textPath></text>`; });
+  return `<defs>${defs}</defs>` + edges + roads + names;
+}
+const hq = placed.find(p => p.r.id === 'kantine');   // ÖHV (Lerchengasse 3–5): Mittelpunkt der Karte
+const metre = STREETS.width / ((east - west) * 111320 * Math.cos((south + north) / 2 * Math.PI / 180));
+function fit(svg, padX, padY, extraY = 0) {
+  const box = svg.getBoundingClientRect(), unit = Math.min(STREETS.width / (box.width || 1000), STREETS.height / (box.height || 300));
+  const vw = (box.width || 1000) * unit, vh = (box.height || 300) * unit, xs = placed.map(p => p.base[0]), ys = placed.map(p => p.base[1]);
+  if (hq) {
+    const reachX = Math.max(...xs.map(x => Math.abs(x - hq.base[0])), 1), reachY = Math.max(...ys.map(y => Math.abs(y - hq.base[1])), 1);
+    const s = Math.min(5, Math.max(0.6, Math.min(vw * padX / (2 * reachX), vh * padY / (2 * reachY))));
+    return {scale: s, tx: STREETS.width / 2 - hq.base[0] * s, ty: STREETS.height / 2 - (hq.base[1] + extraY / s) * s};
+  }
+  const scale = Math.min(5, Math.max(0.6, Math.min(vw * padX / (Math.max(...xs) - Math.min(...xs) || 1), vh * padY / (Math.max(...ys) - Math.min(...ys) || 1))));
+  const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2 + extraY / scale;
+  return {scale, tx: STREETS.width / 2 - cx * scale, ty: STREETS.height / 2 - cy * scale};
+}
+function drawMap() {
+  const stage = document.getElementById('mapStage');
+  stage.innerHTML = `<svg viewBox="0 0 ${STREETS.width} ${STREETS.height}" preserveAspectRatio="xMidYMid slice" aria-label="Karte der Lokale"><g class="view">${streetsSvg('map-street')}${hq ? `<circle class="walk-ring" cx="${hq.base[0]}" cy="${hq.base[1]}" r="${(400 * metre).toFixed(1)}"/><text class="walk-label" x="${hq.base[0]}" y="${(hq.base[1] - 400 * metre - 8).toFixed(1)}">5 Minuten zu Fuß</text>` : ''}</g><g class="pins">${placed.map(p => p === hq
+      ? `<g class="pin hq" tabindex="0" role="button" data-pin="${esc(p.r.id)}" aria-label="ÖHV – ${esc(p.r.name)}"><circle class="hq-halo" r="30" cy="-2"/><path d="M-30 -52 h60 a7 7 0 0 1 7 7 v22 a7 7 0 0 1 -7 7 h-20 l-10 14 l-10 -14 h-20 a7 7 0 0 1 -7 -7 v-22 a7 7 0 0 1 7 -7z" fill="#3f5f0c"/><text y="-28" class="hq-label">ÖHV</text></g>`
+      : `<g class="pin" tabindex="0" role="button" data-pin="${esc(p.r.id)}" aria-label="${esc(p.r.name)}">${pinShape(p.r.brandColor)}<text y="-21">${esc(letters(p.r))}</text></g>`).join('')}</g></svg>
+    <div class="map-zoom"><button type="button" data-zoom="1.4" aria-label="Vergrößern">+</button><button type="button" data-zoom="0.714" aria-label="Verkleinern">−</button></div><span class="map-credit">© OpenStreetMap</span>`;
+  const svg = stage.querySelector('svg'), view = svg.querySelector('.view'), pins = [...svg.querySelectorAll('.pin')];
+  const top = svg.querySelector('.pin.hq'); if (top) top.parentNode.appendChild(top);
+  let {scale, tx, ty} = fit(svg, 0.85, 0.7, 16);
+  const apply = () => { view.setAttribute('transform', `translate(${tx} ${ty}) scale(${scale})`); pins.forEach((pin, i) => pin.setAttribute('transform', `translate(${placed[i].base[0] * scale + tx + placed[i].dx} ${placed[i].base[1] * scale + ty})`)); };
+  const unit = () => { const b = svg.getBoundingClientRect(); return Math.min(STREETS.width / b.width, STREETS.height / b.height); };
+  const toSvg = e => { const b = svg.getBoundingClientRect(), u = unit(); return [(e.clientX - b.left - b.width / 2) * u + STREETS.width / 2, (e.clientY - b.top - b.height / 2) * u + STREETS.height / 2]; };
+  const zoomAt = (f, px = STREETS.width / 2, py = STREETS.height / 2) => { const n = Math.min(6, Math.max(0.6, scale * f)); tx = px - (px - tx) * n / scale; ty = py - (py - ty) * n / scale; scale = n; apply(); };
+  apply();
+  stage.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => zoomAt(Number(b.dataset.zoom))));
+  svg.addEventListener('wheel', e => { e.preventDefault(); const [px, py] = toSvg(e); zoomAt(e.deltaY < 0 ? 1.15 : 0.87, px, py); }, {passive: false});
+  let drag = null, moved = false;
+  svg.addEventListener('pointerdown', e => { drag = {x: e.clientX, y: e.clientY, tx, ty}; moved = false; });
+  svg.addEventListener('pointermove', e => { if (!drag) return; const u = unit(), dx = (e.clientX - drag.x) * u, dy = (e.clientY - drag.y) * u; if (Math.abs(dx) + Math.abs(dy) > 6) moved = true; tx = drag.tx + dx; ty = drag.ty + dy; apply(); });
+  ['pointerup', 'pointerleave'].forEach(t => svg.addEventListener(t, () => drag = null));
+  const show = id => {
+    pins.forEach(p => p.classList.toggle('active', p.dataset.pin === id));
+    stage.querySelector('.map-card')?.remove();
+    const r = DATA.restaurants.find(x => x.id === id); if (!r) return;
+    const items = (r.days || {})[selected] || [];
+    stage.insertAdjacentHTML('beforeend', `<a class="map-card" href="#row-${esc(r.id)}" data-row="${esc(r.id)}"><span class="logo-box" style="background:${esc(r.brandColor)}">${esc(letters(r))}</span><span><b>${esc(r.name)}</b>${items.length ? items.length + ' Gerichte am ' + week.find(d => d.iso === selected).name : 'Heute kein Mittagsmenü'} · Menü ansehen</span></a>`);
+  };
+  pins.forEach(pin => { pin.addEventListener('click', e => { e.stopPropagation(); if (!moved) show(pin.dataset.pin); }); pin.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(pin.dataset.pin); } }); });
+  stage.addEventListener('click', e => { const card = e.target.closest('.map-card'); if (!card) return; e.preventDefault(); const row = document.getElementById('row-' + card.dataset.row);
+    if (row) { row.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'}); row.classList.add('highlight'); setTimeout(() => row.classList.remove('highlight'), 1600); } });
+}
+let resizeTimer; addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(drawMap, 150); });
+select(selected);
+  drawMap();
+}
+start();
+</script>
+</body>
+</html>

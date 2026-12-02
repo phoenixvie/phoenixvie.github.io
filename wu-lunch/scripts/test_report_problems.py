@@ -91,13 +91,22 @@ class ReportProblemsTests(unittest.TestCase):
                          [("POST", "issues/7/comments"), ("PATCH", "issues/7")])
         self.assertEqual(recovered.calls[-1][2], {"state": "closed"})
 
+    def test_wien_reports_like_wels_but_never_the_canteen(self):
+        data = {"weekStart": "2026-11-30", "restaurants": [
+            {"id": "kantine", "name": "ÖHV Kantine", "days": {"2026-11-30": []}, "import": {"state": "error", "message": "ValueError: x"}},
+            {"id": "lana", "name": "Pizzeria Lana", "url": "https://lana", "days": {"2026-11-30": []},
+             "import": {"state": "error", "message": "ValueError: Lana: Wochenkarte nicht sicher gelesen"}}]}
+        problems = report.wien_problems(data)
+        self.assertEqual(list(problems), ["wien:lana"])
+        self.assertEqual(problems["wien:lana"]["place"], "Wien")
+
     def test_dry_run_changes_nothing(self):
         github = FakeGitHub([{"number": 8, "body": report.marker("wels:old")}])
         report.sync(report.wels_problems(wels("fallback", "x")), "wels", run=github, dry_run=True)
         self.assertEqual([call[0] for call in github.calls], ["GET"])
 
     def test_workflows_run_the_report_after_every_import(self):
-        for name, scope in (("wu-lunch-menus.yml", "wu"), ("wels-mittag.yml", "wels")):
+        for name, scope in (("wu-lunch-menus.yml", "wu"), ("wels-mittag.yml", "wels"), ("wien-mittag.yml", "wien")):
             text = (report.ROOT / ".github/workflows" / name).read_text(encoding="utf-8")
             self.assertIn(f"report_problems.py --scope {scope}", text, name)
             self.assertIn("issues: write", text, name)

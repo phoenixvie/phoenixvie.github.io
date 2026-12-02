@@ -1,0 +1,91 @@
+name: Wien – Mittagsmenüs aktualisieren
+
+# Dritte Ausgabe: ÖHV Mittagsmenüs rund um die Lerchenfelder Straße (wufood.at/wien/).
+# Bewusst getrennt von WU und Wels: eigene Datei (wien/menus.json), eigener Workflow. Ein Fehler hier stört die
+# anderen Ausgaben nicht. Keine KI und keine Zugangsschlüssel.
+#
+# Zeitpunkte wie bei Wels: GitHubs eigener Zeitplan startet oft spät; deshalb läuft der Workflow zusätzlich nach
+# jedem WU-Import mit (workflow_run). Die Kantine hat keine Webseite: Ihr Plan steht in wien/kantine.txt.
+
+on:
+  workflow_run:
+    workflows: ['WU Lunch – Speisepläne aktualisieren']
+    types: [completed]
+    branches: [master]
+  schedule:
+    - cron: '41 5-15 * * 1-5'
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'wu-lunch/scripts/update_wien.py'
+      - 'wien/kantine.txt'
+      - '.github/workflows/wien-mittag.yml'
+
+permissions:
+  contents: write
+  # Störungsmeldungen als Issues (wu-lunch/scripts/report_problems.py).
+  issues: write
+
+concurrency:
+  group: wien-mittag
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      # Immer der aktuelle Stand von master (siehe wels-mittag.yml).
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wu-lunch/requirements.txt
+      - name: Abhängigkeiten installieren
+        run: pip install -r wu-lunch/requirements.txt
+      - name: Mittagsmenüs rund um die Lerchenfelder Straße lesen
+        run: python wu-lunch/scripts/update_wien.py
+      - name: Nur bei Änderung veröffentlichen
+        shell: bash
+        run: |
+          set -euo pipefail
+          file="wien/menus.json"
+          git add "$file"
+          if git diff --cached --quiet; then
+            echo "Keine Änderung"
+            exit 0
+          fi
+          git config user.name "wu-lunch-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp "$file" "$RUNNER_TEMP/wien-menus.json"
+          # Die Datei schreibt nur dieser Workflow, und seine Läufe laufen nacheinander. Wird der Push
+          # abgelehnt (andere Dateien auf master sind neuer), wird der eigene Stand auf den neuen master gesetzt.
+          for attempt in 1 2 3 4 5; do
+            git commit -q -m "Wien: Mittagsmenüs $(TZ=Europe/Vienna date +%F)"
+            if git push origin HEAD:master; then
+              exit 0
+            fi
+            echo "Push abgelehnt ($attempt/5), neuer Stand wird eingearbeitet"
+            git fetch origin master
+            git reset -q --hard origin/master
+            cp "$RUNNER_TEMP/wien-menus.json" "$file"
+            git add "$file"
+            if git diff --cached --quiet; then
+              echo "Stand ist inzwischen veröffentlicht"
+              exit 0
+            fi
+          done
+          echo "::warning::Wien-Daten konnten nicht veröffentlicht werden"
+          exit 1
+      - name: Störungen melden (ein Issue je Lokal, schließt sich nach der Behebung)
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 wu-lunch/scripts/report_problems.py --scope wien

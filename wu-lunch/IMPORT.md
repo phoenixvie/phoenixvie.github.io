@@ -224,3 +224,20 @@ sicher erkennen. Deshalb fragt der Wels-Import in der Rückfallebene jetzt **bei
 hat der Ersatzleser nur mehr gelesen), gilt der Ersatzleser; weichen sie ab, gilt die wörtlich geprüfte KI-Lesung;
 belegt die KI-Lesung eine andere Woche, wird nichts gezeigt. Je Kartentext bleibt es bei höchstens einem KI-Aufruf.
 
+
+## Wien-Ausgabe: ÖHV Mittagsmenüs (seit 2.12.2026)
+
+Dritte Ausgabe neben WU und Wels, Seite unter wufood.at/wien/ (`wien/index.html`). Sie zeigt die Kantine der
+Österreichischen Hagelversicherung und sechs Lokale mit Mittagsmenü rund um die Lerchenfelder Straße
+(höchstens etwa 10 Gehminuten).
+
+- Import: `wu-lunch/scripts/update_wien.py`, Workflow `wien-mittag.yml` (nach jedem WU-Import, zusätzlich
+  werktags stündlich). Schreibt nur `wien/menus.json`; ein Fehler stört WU und Wels nicht.
+- Kantine: keine Webseite. Ihr Plan steht in `wien/kantine.txt` (Text aus dem internen Bestellsystem). Neue Wochen
+  einfach unten anfügen. Zeilen zu eigenen Bestellungen werden nicht übernommen.
+- Datierte Karten (Pizzeria Lana, Marks) gelten nur für ihre Woche, Lanas Tagesmenü nur für seinen Tag.
+- Feste Karten (Chili & Pfeffer, Pars, Nguyen's) gelten jede Woche an ihren Tagen, nicht an Feiertagen.
+- Westpol hat eine Wochenkarte ohne Datum. Der Import merkt sich einen Fingerabdruck und den Tag, an dem er den Inhalt
+  zum ersten Mal gesehen hat. Ändert sich die Karte, ist das die neue Wochenkarte. Bleibt sie über einen Wochenwechsel
+  gleich, gilt sie als veraltet: Die Seite zeigt dann keine Gerichte, sondern einen Hinweis.
+- Störungen meldet `report_problems.py --scope wien` wie bei Wels (nicht für die Kantine).

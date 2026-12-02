@@ -6,12 +6,13 @@ nachsah (Karma Food, Dok Khun und OX am 23.11.2026). Dieses Skript läuft nach j
 dass für jede anhaltende Störung genau ein offenes Issue mit dem Etikett "import-stoerung" existiert –
 GitHub benachrichtigt den Betreiber per E-Mail. Ist die Störung weg, wird das Issue geschlossen.
 
-Aufruf:  python wu-lunch/scripts/report_problems.py --scope wu|wels [--dry-run]
+Aufruf:  python wu-lunch/scripts/report_problems.py --scope wu|wels|wien [--dry-run]
 
 Gemeldet wird:
   WU    Quelle im Zustand "error" seit mindestens 3 Abrufen in Folge (kurze Netzstörungen bleiben still).
   Wels  Leser scheitert an der Karte ("error", kein reiner Abruffehler) oder der Ersatzleser musste
         einspringen ("fallback").
+  Wien  wie Wels (wufood.at/wien/); die ÖHV Kantine nicht – ihr Plan wird von Hand eingefügt.
   Beide: Lokal ganz ohne Karte für diese Woche – ab Dienstag 8 Uhr. "Noch nicht veröffentlicht" ist am
         Montag normal; steht am Dienstag immer noch nichts da, hat entweder das Lokal nichts veröffentlicht oder
         die Karte wird still nicht erkannt (falsche Überschrift, zurückgehaltene Freigabe). Beides soll ein
@@ -31,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[2]
 WU_STATUS = ROOT / "wu-lunch/status.json"
 WU_DATA = ROOT / "wu-lunch/data/menus.json"
 WELS_DATA = ROOT / "wu-lunch-app/preview/wels/menus.json"
+WIEN_DATA = ROOT / "wien/menus.json"
 LABEL = "import-stoerung"
 OWNER = "phoenixvie"
 NETWORK = ("OSError", "ConnectionError", "Timeout", "HTTPError", "ReadTimeout", "ConnectTimeout", "SSLError",
@@ -87,10 +89,12 @@ def wu_problems(status, data, now=None):
     return found
 
 
-def wels_problems(data, now=None):
+def wels_problems(data, now=None, scope="wels", place="Wels", skip=()):
     found = {}
     this_week = now is not None and data.get("weekStart") == (now.date() - timedelta(days=now.weekday())).isoformat()
     for row in data.get("restaurants", []):
+        if row.get("id") in skip:
+            continue
         record = row.get("import") or {}
         state, message = record.get("state"), str(record.get("message") or "")
         if state == "fallback":
@@ -103,9 +107,14 @@ def wels_problems(data, now=None):
             detail, message = SILENT, message or "keine Karte gelesen"
         else:
             continue
-        found["wels:" + row["id"]] = {"name": row.get("name") or row["id"], "place": "Wels", "url": row.get("url") or "",
+        found[scope + ":" + row["id"]] = {"name": row.get("name") or row["id"], "place": place, "url": row.get("url") or "",
                                       "message": message or "ohne Angabe", "detail": detail}
     return found
+
+
+def wien_problems(data, now=None):
+    """Wien-Ausgabe: dieselben Regeln wie Wels. Die Kantine hat keine Webseite (Plan von Hand), daher ohne Meldung."""
+    return wels_problems(data, now, scope="wien", place="Wien", skip=("kantine",))
 
 
 def marker(key):
@@ -169,13 +178,15 @@ def sync(problems, scope, run=api, dry_run=False):
 
 def main(argv=None):
     parser = argparse.ArgumentParser()
-    parser.add_argument("--scope", choices=("wu", "wels"), required=True)
+    parser.add_argument("--scope", choices=("wu", "wels", "wien"), required=True)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
     now = datetime.now(ZoneInfo("Europe/Vienna"))
     if args.scope == "wu":
         problems = wu_problems(json.loads(WU_STATUS.read_text(encoding="utf-8")),
                                json.loads(WU_DATA.read_text(encoding="utf-8")), now)
+    elif args.scope == "wien":
+        problems = wien_problems(json.loads(WIEN_DATA.read_text(encoding="utf-8")), now)
     else:
         problems = wels_problems(json.loads(WELS_DATA.read_text(encoding="utf-8")), now)
     print("Störungen:", ", ".join(f"{key} ({value['message'][:80]})" for key, value in problems.items()) or "keine")
