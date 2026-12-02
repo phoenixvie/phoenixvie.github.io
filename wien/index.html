@@ -344,7 +344,7 @@ html, body { background: #fff }
 <body>
 <div class="page">
   <header class="hero leaf-hero" role="img" aria-label="Grüner Blätterrand auf hellem Hintergrund">
-    <h1 class="hero-title">ÖHV Mittagsmenüs<small>Kantine und 12 Lokale mit Mittagsmenü · Weihnachtsgeschenk der STI</small></h1>
+    <h1 class="hero-title">ÖHV Mittagsmenüs<small>Kantine und 14 Lokale mit Mittagsmenü · Weihnachtsgeschenk der STI</small></h1>
     <div class="leaf-band"></div>
   </header>
   <section class="toolbar" aria-label="Navigation">
@@ -391,7 +391,7 @@ const week = WEEKDAYS.map((name, i) => { const d = new Date(monday.getTime() + i
 const todayIso = new Date().toLocaleDateString('sv-SE', {timeZone: 'Europe/Vienna'});
 let selected = (week.find(d => d.iso === todayIso) || week[0]).iso;
 const letters = (() => { const first = r => r.name[0].toUpperCase(); const count = {}; DATA.restaurants.forEach(r => count[first(r)] = (count[first(r)] || 0) + 1);
-  return r => count[first(r)] < 2 ? first(r) : first(r) + (r.name.split(/\s+/)[1] || '')[0].toUpperCase(); })();
+  return r => count[first(r)] < 2 ? first(r) : first(r) + ((r.name.split(/\s+/)[1] || '')[0] || '').toUpperCase(); })();
 const mapsUrl = r => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(r.name + ' ' + (r.address || 'Wien'));
 
 function renderTabs() {

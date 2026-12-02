@@ -70,6 +70,14 @@ RESTAURANTS = [
      "latitude": 48.2066391, "longitude": 16.3485413,
      "hours": ["Mittagsmenü Mittwoch bis Freitag 11:30–15 Uhr (laut Webseite, außer Feiertag)", "Dienstag Ruhetag"],
      "brandColor": "#d4a017"},
+    {"id": "matchakomachi", "name": "Matcha Komachi", "restaurantType": "Japanisch",
+     "url": "https://www.matchakomachi.com/", "address": "1080 Wien (Josefstadt)",
+     "latitude": 48.2105535, "longitude": 16.3446973, "phone": "0678 1291207",
+     "hours": ["Montag bis Samstag 11–21:30 Uhr", "Sonntag 11:30–21 Uhr"], "brandColor": "#4f7a3a"},
+    {"id": "mitalles", "name": "Mit Alles", "restaurantType": "Döner",
+     "url": "https://mitalles.at/", "address": "Lerchenfelder Straße 88–90, 1080 Wien",
+     "latitude": 48.2072993, "longitude": 16.3451989,
+     "hours": ["Montag bis Samstag 11–22 Uhr"], "brandColor": "#e0442e"},
     {"id": "kimizu", "name": "Kimizu", "restaurantType": "Asiatisch · Business Lunch",
      "url": "https://kimizu.at/", "address": "Lerchenfelder Straße 86, 1080 Wien",
      "latitude": 48.2072197, "longitude": 16.3455441,
@@ -108,7 +116,11 @@ def distance_m(row):
     return math.hypot((row["latitude"] - OEHV[0]) * 111320, (row["longitude"] - OEHV[1]) * 111320 * math.cos(math.radians(OEHV[0])))
 
 
-RESTAURANTS.sort(key=lambda row: (row["id"] != "kantine", distance_m(row)))
+# Reihenfolge laut Betreiber (2.12.2026): Kantine, Westpol, Radatz, Marks; danach österreichische Küche zuerst,
+# dann die übrigen; Bombay und Lin ganz unten. Neue Lokale ohne Platz in der Liste kommen vor Bombay und Lin.
+ORDER = ("kantine", "westpol", "radatz", "marks", "froemmel", "lana", "ditta", "mitalles", "matchakomachi", "kimizu",
+         "chilipfeffer", "nguyen", "pars", "bombay", "lin")
+RESTAURANTS.sort(key=lambda row: (ORDER.index(row["id"]) if row["id"] in ORDER else ORDER.index("bombay") - 0.5, distance_m(row)))
 SOURCES = {
     "westpol": "https://www.westpol-wien.at/mittagsmen%C3%BC",
     "lana": "https://www.lana-pizza.at/wochenkarte/",
@@ -120,6 +132,8 @@ SOURCES = {
     "nguyen": "https://drive.google.com/uc?export=download&id=1qMGQqZf-UZ5Bl-xY-_FXhzQIvsvUOfWe",
     # Die Business-Lunch-Karte liegt als PDF auf der eigenen Seite; der Dateiname kann sich ändern (siehe kimizu_pdf).
     "kimizu": "https://kimizu.at/",
+    "matchakomachi": "https://www.matchakomachi.com/",
+    "mitalles": "https://mitalles.at/",
     "ditta": "https://ditta.at/",
     "radatz": "https://www.radatz.at/wochenkarte/fleischerei-radatz-josefstaedter-strasse-wien",
     "bombay": "https://www.restaurant-bombay.net/tagesmen%C3%BC-updates",
@@ -134,7 +148,7 @@ CLOSED_DAYS = {"chilipfeffer": {0: "Montag geschlossen. Mittagskarte Dienstag bi
                "bombay": {0: "Montag Ruhetag."}}
 NGUYEN_DAYS = (2, 3, 4)
 # Karten ohne Datum bzw. feste Karten: Fingerabdruck merken; an Feiertagen nicht anzeigen.
-UNDATED_OR_STANDING = ("westpol", "chilipfeffer", "pars", "nguyen", "kimizu", "bombay", "lin")
+UNDATED_OR_STANDING = ("westpol", "chilipfeffer", "pars", "nguyen", "kimizu", "bombay", "lin", "matchakomachi", "mitalles")
 
 
 class NotThisWeek(w.NotThisWeek):
@@ -620,6 +634,81 @@ def parse_lin(text, monday):
     return {(monday + timedelta(days=i)).isoformat(): [dict(item, description=detail) for item in items] for i in range(5)}
 
 
+CJK = re.compile(r"[\u3000-\u30ff\u4e00-\u9fff]")
+
+
+def parse_matchakomachi(text, monday):
+    """Speisekarte (PDF): Bento des Tages (wechselt Mo/Di, Mi/Do, Fr–So) und die Ramen."""
+    rows = w.lines_of(text)
+    price_line = re.compile(r"^(\d{1,2}),(\d{2})$")
+    start = next((i for i, r in enumerate(rows) if r.replace(" ", "") == "BENTO" and i + 1 < len(rows) and "Bentos" in rows[i + 1]), None)
+    if start is None:
+        raise ValueError("Matcha Komachi: Bento-Teil nicht gefunden")
+    included = "Misosuppe, Reis und 3 Beilagen inklusive" if re.search(r"Misosuppe, Reis und\s+3 verschiedenen Beilagen", text) else ""
+    groups = {"MO・DI": (0, 1), "MI・DO": (2, 3), "FR・SA・SO": (4,)}
+    days, current, pending = {}, None, None
+    for row in rows[start + 1:]:
+        key = row.replace(" ", "")
+        if key in groups:
+            current, pending = groups[key], None
+            continue
+        if re.fullmatch(r"[A-Z]{6,}\*?", row) or row.startswith("DESSERT"):
+            break
+        if current is None or CJK.search(row):
+            continue
+        cost = price_line.match(row)
+        if cost and pending:
+            for i in current:
+                days.setdefault((monday + timedelta(days=i)).isoformat(), []).append(
+                    w.dish(pending, euro(row), description=included))
+            pending = None
+        elif row.endswith("Bento"):
+            pending = row
+    ramen, pending = [], None
+    for row in rows[next((i for i, r in enumerate(rows) if r.replace(" ", "") == "RAMEN"), 0):]:
+        name = re.match(r"((?:Miso|Shoyu|Chili) Ramen)\s", row)
+        if name:
+            pending = name.group(1)
+        elif pending and price_line.match(row):
+            ramen.append(w.dish(pending, euro(row)))
+            pending = None
+        if len(ramen) == 3:
+            break
+    if len(days) < 5:
+        raise ValueError("Matcha Komachi: Bentos nicht für alle Tage gelesen")
+    for rows_of_day in days.values():
+        rows_of_day.extend(dict(item) for item in ramen)
+    return days
+
+
+def parse_mitalles(text, monday):
+    """Döner-Karte auf der Startseite (gilt Montag bis Samstag): Hausbrot/Dürüm/Tombik, Falafel, Teller."""
+    def block(title, following):
+        found = re.search(re.escape(title) + r"\n(.*?)\n" + following, text, re.S)
+        if not found:
+            raise ValueError("Mit Alles: Abschnitt fehlt: " + title)
+        return found.group(1)
+    def sizes(part, meat):
+        found = re.search(meat + r"\n(\d{1,2},\d{2}) / (\d{1,2},\d{2}) €", part)
+        if not found:
+            raise ValueError("Mit Alles: Preis fehlt: " + meat)
+        return euro(found.group(1)), found.group(2)
+    bread = block("Hausbrot\nA, G", "Dürüm")
+    plate = block("Teller\nA, G, L**", "Alexander der Große")
+    falafel = re.search(r"Hippie Hummus Falafel\n.*?\nHausbrot\n(\d{1,2},\d{2}) €", text, re.S)
+    sauces = "2 Saucen nach Wahl inklusive" if re.search(r"Döner Saucen \(2 nach Wahl inklusive\)", text) else ""
+    items = []
+    for meat in ("Hendl", "Rind"):
+        small, large = sizes(bread, meat)
+        items.append(w.dish(f"Döner {meat} im Hausbrot, Dürüm oder Tombik-Sandwich (120 g, 170 g: {large} €)", small, description=sauces))
+    if falafel:
+        items.append(w.dish("Hippie Hummus Falafel im Hausbrot, Dürüm oder Sandwich", euro(falafel.group(1))))
+    for meat in ("Hendl", "Rind"):
+        small, large = sizes(plate, meat)
+        items.append(w.dish(f"Döner-Teller {meat} mit Salat und Pommes oder Reis (150 g, 200 g: {large} €)", small))
+    return {day.isoformat(): [dict(item) for item in items] for day in w.week_dates(monday)}
+
+
 KANTINE_INFO = {}  # Hinweise je Tag der zuletzt gelesenen Kantinenwoche
 KANTINE_COURSES = {"🍲": "Suppe", "🍽": "Hauptspeise", "🥗": "Salat"}
 
@@ -739,6 +828,11 @@ def read(identifier, monday, get):
         return parse_pars(w.pdf_text(get(SOURCES["pars"])), monday), {}
     if identifier == "nguyen":
         return parse_nguyen(nguyen_blocks(get(SOURCES["nguyen"])), monday), {}
+    if identifier == "matchakomachi":
+        page = get(SOURCES["matchakomachi"])
+        return parse_matchakomachi(w.pdf_text(get(pdf_link(page, SOURCES["matchakomachi"], r"\.pdf"))), monday), {}
+    if identifier == "mitalles":
+        return parse_mitalles(html(get, "mitalles"), monday), {}
     if identifier == "kimizu":
         return parse_kimizu(nguyen_blocks(get(pdf_link(get(SOURCES["kimizu"]), SOURCES["kimizu"], r"LUNCH"))), monday), {}
     if identifier == "ditta":

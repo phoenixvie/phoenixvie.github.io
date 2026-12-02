@@ -124,11 +124,27 @@ class NearbyReaders(unittest.TestCase):
         page = b'<a href="/wp-content/uploads/2026/06/FRUeHSTUeCK.pdf">FR\xc3\x9cHST\xc3\x9cCK</a><a href="/wp/MITTAGSKARTE-5.pdf">MITTAGSKARTE</a>'
         self.assertEqual(wien.pdf_link(page, "https://ditta.at/", "MITTAGSKARTE"), "https://ditta.at/wp/MITTAGSKARTE-5.pdf")
 
-    def test_order_is_canteen_first_then_by_distance(self):
+    def test_order_follows_the_operator_list(self):
         ids = [r["id"] for r in wien.RESTAURANTS]
-        self.assertEqual(ids[:2], ["kantine", "kimizu"])                                # Kimizu: 45 m
-        distances = [wien.distance_m(r) for r in wien.RESTAURANTS[1:]]
-        self.assertEqual(distances, sorted(distances))
+        self.assertEqual(ids[:4], ["kantine", "westpol", "radatz", "marks"])          # Wunsch des Betreibers
+        self.assertEqual(ids[-2:], ["bombay", "lin"])
+        self.assertTrue(all(wien.distance_m(r) < 450 for r in wien.RESTAURANTS))       # alle innerhalb von 5 Gehminuten
+
+
+class OnTopOfTheList(unittest.TestCase):
+    def test_matcha_komachi_bento_of_the_day_and_ramen(self):
+        days = wien.parse_matchakomachi(read("matchakomachi-2026-12-02.txt"), MONDAY)
+        self.assertEqual(names(days["2026-11-30"])[:2], [("Lachs Bento", 16.9), ("Sushi Bento", 15.9)])      # Mo/Di
+        self.assertEqual(names(days["2026-12-03"])[:2], [("Hühnerspieß Bento", 15.9), ("Kürbiskroketten Bento", 14.9)])
+        self.assertEqual(names(days["2026-12-04"])[:2], [("Rindfleisch Bento", 15.9), ("Curry Gyoza Bento", 14.9)])
+        self.assertEqual([r["name"] for r in days["2026-12-04"][2:]], ["Miso Ramen", "Shoyu Ramen", "Chili Ramen"])
+        self.assertEqual(days["2026-11-30"][0]["description"], "Misosuppe, Reis und 3 Beilagen inklusive")
+
+    def test_mit_alles_doener_card(self):
+        days = wien.parse_mitalles(read("mitalles-2026-12-02.txt"), MONDAY)
+        self.assertEqual(len(days), 5)
+        self.assertEqual([r["price"] for r in days["2026-12-01"]], [8.9, 9.9, 7.9, 14.9, 15.9])
+        self.assertIn("170 g: 12,80 €", days["2026-12-01"][0]["name"])
 
 
 class Kantine(unittest.TestCase):
