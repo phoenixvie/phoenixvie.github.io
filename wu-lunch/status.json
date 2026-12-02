@@ -1,25 +1,24 @@
 {
-  "checked_at": "2026-12-02T07:00:50+01:00",
+  "checked_at": "2026-12-02T08:47:01+01:00",
   "week_start": "2026-11-30",
   "week_end": "2026-12-04",
   "health": "degraded",
   "sources": {
     "karmafood": {
-      "state": "cached",
-      "last_success": "2026-11-30T09:56:56+01:00",
-      "checked_at": "2026-11-30T09:56:56+01:00",
+      "state": "ok",
+      "last_success": "2026-12-02T08:49:48+01:00",
+      "checked_at": "2026-12-02T08:49:48+01:00",
       "consecutive_failures": 0,
-      "content_sha256": "b23139a994311d26a6e12aeab19a39d3bf3cdf90a6475f2b6bfa33354a4a4236",
+      "content_sha256": "b1ff3773310468b8cf0ccc3f07cb93bd90c4b1bb75cd83f6be02093329ed6147",
       "source_image": null,
       "review_version": null,
       "review_week_start": "2026-11-30",
-      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganes-Mittagsmenu-Wien-KW48.pdf?v=1795902095",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganes-Mittagsmenu-Wien-KW48.pdf?v=1795902095"
     },
     "finn": {
       "state": "cached",
       "last_success": "2026-11-29T13:00:52+01:00",
-      "checked_at": "2026-11-30T09:56:56+01:00",
+      "checked_at": "2026-12-02T08:49:48+01:00",
       "consecutive_failures": 0,
       "content_sha256": "2c2ddcb2315cff961741e18646b248562540fbba8917ecb9b56011e67fb7372e",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw49.jpg?v=1795943609",
@@ -30,25 +29,40 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-02T07:00:50+01:00",
+      "last_success": "2026-12-02T08:47:01+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
     "mensa": {
-      "state": "cached",
-      "last_success": "2026-11-30T09:56:51+01:00",
+      "state": "ok",
+      "last_success": "2026-12-02T08:49:47+01:00",
       "consecutive_failures": 0,
       "parser_version": "ai-pdf-9-notice-wording",
-      "content_sha256": "d42584f1f4a2d2018ab06f656d2bca76bff979b17d64bb05b7327e47d4a62085",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "content_sha256": "edd87222fc8a3e488d7103ba29b8673ba89ad0e2190f92d02924dcca66d4db74",
+      "model": "gpt-6-luna",
+      "usage": {
+        "input_tokens": 19192,
+        "input_tokens_details": {
+          "cache_write_tokens": 10179,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 10179
+          },
+          "cached_tokens": 9010
+        },
+        "output_tokens": 9845,
+        "output_tokens_details": {
+          "reasoning_tokens": 1104
+        },
+        "total_tokens": 29037
+      }
     },
     "glashaus": {
-      "state": "cached",
-      "last_success": "2026-11-30T09:56:51+01:00",
+      "state": "ok",
+      "last_success": "2026-12-02T08:47:01+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": "51be528edebf1666e9416f518eed686dd3d6705265c7e629e4a0250c30c801e1",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "content_sha256": "d1f90a9d30ccd524b565299e002161410c3061d48753a0944e76543c242d4c34"
     },
     "campus": {
       "state": "cached",
@@ -58,7 +72,7 @@
       "content_sha256": "520fa7d2d9c495e109c457a1a6e75f59841b5859405f140ff37b0abec82ad856"
     },
     "baschly": {
-      "state": "ok",
+      "state": "cached",
       "last_success": "2026-12-02T07:00:50+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
@@ -73,27 +87,30 @@
       "content_sha256": null
     },
     "topfdeckel": {
-      "state": "ok",
-      "last_success": "2026-12-02T07:00:50+01:00",
+      "state": "ok_browser",
+      "last_success": "2026-12-02T08:50:16+01:00",
       "consecutive_failures": 0,
-      "parser_version": null,
-      "content_sha256": null
+      "day_sha256": {
+        "2026-11-30": "a73ebc632195b7772e18ad8bf3deaab686b3f03718d3e9b88e28975871392231",
+        "2026-12-01": "923a8f3cc05192c89c6cff7f53b2ee09155719143fdcfc8f589771214fcd9913",
+        "2026-12-02": "a9e4602386ed131ac4e20e2354dfc530965d0688e1b682437f14a164bcffe91d",
+        "2026-12-03": "23a8b6f652cec7fc33f2e52c5f465a18334a9faea4bb28d5bbdef1ac103888d4",
+        "2026-12-04": "0832ff13e880baa07947117413114ab79fc5d03ba49fa95a4289644b59e8ed99"
+      }
     },
     "gruenehuette": {
       "state": "cached",
       "last_success": "2026-11-30T14:49:18+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": "f29be291176cde1abe05755d52bf70390c0649d57c796d6bad25ba0d1743a42d",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "content_sha256": "f29be291176cde1abe05755d52bf70390c0649d57c796d6bad25ba0d1743a42d"
     },
     "lia": {
-      "state": "cached",
-      "last_success": "2026-11-30T09:56:51+01:00",
+      "state": "ok",
+      "last_success": "2026-12-02T08:47:01+01:00",
       "consecutive_failures": 0,
       "parser_version": 4,
-      "content_sha256": null,
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "content_sha256": "47073e247183d3760ca205cea8de692869077ffb7bb5ae7021f219622dc3d418"
     }
   },
   "problems": [],
@@ -101,10 +118,10 @@
   "format_version": 1,
   "ai_repair": {
     "lia": {
-      "last_checked": "2026-11-30T09:56:59+01:00",
+      "last_checked": "2026-12-02T08:50:58+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-11-30",
-      "source_fingerprint": null,
+      "source_fingerprint": "47073e247183d3760ca205cea8de692869077ffb7bb5ae7021f219622dc3d418",
       "model": "gpt-6-luna",
       "action": "review_only",
       "repairs": 0,
@@ -121,20 +138,20 @@
       "error": null
     },
     "glashaus": {
-      "last_checked": "2026-11-30T09:56:59+01:00",
+      "last_checked": "2026-12-02T08:50:58+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-11-30",
-      "source_fingerprint": "51be528edebf1666e9416f518eed686dd3d6705265c7e629e4a0250c30c801e1",
+      "source_fingerprint": "d1f90a9d30ccd524b565299e002161410c3061d48753a0944e76543c242d4c34",
       "model": "gpt-6-luna",
       "action": "review_only",
       "repairs": 0,
       "error": null
     },
     "gruenehuette": {
-      "last_checked": "2026-11-30T05:30:43+01:00",
+      "last_checked": "2026-12-02T08:50:58+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-11-30",
-      "source_fingerprint": null,
+      "source_fingerprint": "f29be291176cde1abe05755d52bf70390c0649d57c796d6bad25ba0d1743a42d",
       "model": "gpt-6-luna",
       "action": "review_only",
       "repairs": 0,
@@ -161,10 +178,10 @@
       "error": null
     },
     "karmafood": {
-      "last_checked": "2026-11-30T09:56:59+01:00",
+      "last_checked": "2026-12-02T08:50:58+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-11-30",
-      "source_fingerprint": "b23139a994311d26a6e12aeab19a39d3bf3cdf90a6475f2b6bfa33354a4a4236",
+      "source_fingerprint": "b1ff3773310468b8cf0ccc3f07cb93bd90c4b1bb75cd83f6be02093329ed6147",
       "model": "gpt-6-luna",
       "action": "review_only",
       "repairs": 0,
@@ -174,53 +191,53 @@
   "topf_luna_audit": {
     "state": "review_needed",
     "model": "gpt-6-luna",
-    "fingerprint": "8eebb9e464c1320e29a071b184cf4580d425d4b4676190ae12e2689194b9363a",
-    "checked_at": "2026-11-29T09:02:19+01:00",
+    "fingerprint": "f6749d081e0bb7db34cae61a8364bcc0f013658c4e91ad8c1efb2673bc855c35",
+    "checked_at": "2026-12-02T08:50:58+01:00",
     "validation_issues": [
       "Über 55 Gerichte: Ausgabe gekürzt/verdächtig"
     ],
     "ai_only_examples": {
-      "2026-12-04": [
-        "tan tan faschiertes mit asian slaw, basmatireis, limetten-sesam-mayo & nori crunch"
+      "2026-12-03": [
+        "vegane hamshuka mit cremigem hummus & salat"
       ]
     },
     "warnings": [
-      "Die Preise sind als Abschnittstarife für Vorspeisen und Hauptspeisen angegeben, nicht jeweils direkt am Gericht.",
-      "Es wird keine kostenlose Suppe oder ausdrücklich inkludierte Menü-Kombination angezeigt."
+      "Beim Chicken Fajita steht im Gerichtstitel „Safranreis“, in der Beilagenangabe dagegen „Langkornreis & frischer Blattsalat“. Die Abweichung ist nicht auflösbar; beide Angaben werden nicht zu einem neuen Gericht kombiniert.",
+      "Die Tabs weisen keine gesonderten Kombinationspreise für Suppe, Salat, Hauptspeise oder Dessert aus."
     ],
     "usage": {
-      "input_tokens": 50727,
+      "input_tokens": 49737,
       "input_tokens_details": {
-        "cache_write_tokens": 50724,
+        "cache_write_tokens": 49734,
         "cache_write_tokens_details": {
           "ttl_12h_tokens": 0,
-          "ttl_30m_tokens": 50724
+          "ttl_30m_tokens": 49734
         },
         "cached_tokens": 0
       },
-      "output_tokens": 8575,
+      "output_tokens": 8543,
       "output_tokens_details": {
-        "reasoning_tokens": 867
+        "reasoning_tokens": 1051
       },
-      "total_tokens": 59302
+      "total_tokens": 58280
     }
   },
   "mensa_luna_audit": {
-    "checked_at": "2026-11-30T09:56:57+01:00",
-    "source_sha256": "d42584f1f4a2d2018ab06f656d2bca76bff979b17d64bb05b7327e47d4a62085",
+    "checked_at": "2026-12-02T08:47:09+01:00",
+    "source_sha256": "edd87222fc8a3e488d7103ba29b8673ba89ad0e2190f92d02924dcca66d4db74",
     "source_url": "https://www.wumensa.at/menuplan-deutsch/",
     "week_start": "2026-11-30",
     "version": "ai-pdf-9-notice-wording",
-    "last_attempt_at": "2026-11-28T08:01:01+01:00",
-    "state": "cached",
+    "last_attempt_at": "2026-12-02T08:47:09+01:00",
+    "state": "ok",
     "error": null,
-    "last_success": "2026-11-28T08:01:01+01:00",
-    "published_days_sha256": "240158900b6c91f9156071b16abcbccff4c66aedcef3153bb29585b7a877e66a",
+    "last_success": "2026-12-02T08:47:09+01:00",
+    "published_days_sha256": "d80243b0534142592b4a49839b9e961e6b7c8144a11e6215f7d571ff0c8115b9",
     "attempts": {
-      "identity": "2026-11-30|ai-pdf-9-notice-wording|d42584f1f4a2d2018ab06f656d2bca76bff979b17d64bb05b7327e47d4a62085",
-      "day": "2026-11-28",
-      "count": 2,
-      "last_at": "2026-11-28T08:01:02+01:00"
+      "identity": "2026-11-30|ai-pdf-9-notice-wording|edd87222fc8a3e488d7103ba29b8673ba89ad0e2190f92d02924dcca66d4db74",
+      "day": "2026-12-02",
+      "count": 1,
+      "last_at": "2026-12-02T08:47:10+01:00"
     }
   },
   "quality_warnings": [
@@ -229,5 +246,27 @@
     "mensa 2026-12-02: Preis fehlt: Spezialpasta laut Aushang"
   ],
   "quality_warning_count": 3,
-  "next_run": "Wachlauf Fr-Nacht bis Mo-Abend (Sa/So je 3x, Mo vormittags alle 15 Minuten, solange Menüs fehlen), sonst nach GitHub-Zeitplan (Europe/Vienna)"
+  "next_run": "Wachlauf Fr-Nacht bis Mo-Abend (Sa/So je 3x, Mo vormittags alle 15 Minuten, solange Menüs fehlen), sonst nach GitHub-Zeitplan (Europe/Vienna)",
+  "topf_week_mains": {
+    "week": "2026-11-30",
+    "mains": [
+      "chicken fajita pfanne mit safranreis zitronen joghurt",
+      "cremiger spinatspätzle mozzarella auflauf mit getrockneten tomaten",
+      "cremiges pilzgeschnetzeltes mit kräuterreis",
+      "gnocchi pomodoro mit burrata stückchen",
+      "halloumi pfanne mit mediterranem schmorgemüse joghurt kräuter dip",
+      "indisches butter chicken in cremiger cashewsauce mit joghurt dip",
+      "knusprige backhendl streifen mit erdäpfel vogerlsalat gerösteten kürbiskernen",
+      "mediterrane hühnerpfanne mit ofengemüse getrockneten tomaten joghurt zitronen dip",
+      "ofenfrische burritos chili con carne mit geschmolzenem käse guacamole dip",
+      "ofenfrischer faschierter braten mit bratensaft kartoffelpüree bratensaft",
+      "paprikahühnchen in cremiger rahmsauce",
+      "quesadillas mit faschiertem geschmolzenem cheddar sour cream dip",
+      "red thai curry in cremiger kokos sauce wokgemüse vegan",
+      "smashed sweet potato mit saftigem faschierten feta crumble",
+      "süsskartoffel cashew tikka masala in cremiger kokossauce vegan",
+      "zartes kalbsrahmgulasch in paprika oberssauce mit sauerrahm dip",
+      "zitronen zucchini risotto mit parmesan"
+    ]
+  }
 }
