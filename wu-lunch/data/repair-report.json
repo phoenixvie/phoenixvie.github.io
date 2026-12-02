@@ -1,9 +1,87 @@
 {
-  "checked_at": "2026-12-01T10:30:50+01:00",
+  "checked_at": "2026-12-02T07:00:54+01:00",
   "week_start": "2026-11-30",
   "model": "gpt-6-luna",
-  "api_calls": 0,
+  "api_calls": 2,
   "results": [
+    {
+      "restaurant": "baschly",
+      "issues": [],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Die Bildinhalte selbst sind in den übergebenen Quellen nicht lesbar; daraus wurden keine Angaben abgeleitet.",
+        "Keine datierten Mittagsgerichte für die gesuchte Woche erkennbar.",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 10,
+      "ai_only_examples": [],
+      "parser_only_examples": [
+        "2026-11-30: butter chicken masala mit basmatireis allergene glutenfrei laktosefrei",
+        "2026-11-30: knackiger gemüse wok mit jasminreis frühlingsrollen und sweet chili sauce",
+        "2026-12-01: hühnerschnitzel mit pommes",
+        "2026-12-01: kichererbsen curry mit basmatireis",
+        "2026-12-02: crispy chicken mit gebratenem eierreis"
+      ],
+      "source_hashes": {
+        "https://shop.baschly.com/collections/lunch-special/products/lunch-special-veggie": "ac95c272145411a47d0490b225cbb13fe2c8041b1b4a073b5e3718fb64c4915c",
+        "https://shop.baschly.com/collections/lunch-special/products/lunch-special-mit-fleisch": "176090e9259f2928f946ee884830a4c518562f91702593a12e005e6e8ddd7607"
+      },
+      "usage": {
+        "input_tokens": 2747,
+        "input_tokens_details": {
+          "cache_write_tokens": 2744,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 2744
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 326,
+        "output_tokens_details": {
+          "reasoning_tokens": 165
+        },
+        "total_tokens": 3073
+      }
+    },
+    {
+      "restaurant": "losteria",
+      "issues": [],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Die Quelle bestätigt nicht, dass diese Saisonkarte speziell für die Woche 2026-11-30 bis 2026-12-04 gültig war."
+      ],
+      "ai_only_items": 4,
+      "parser_only_items": 0,
+      "ai_only_examples": [
+        "None: crema di patate con tartufo kartoffelsuppe mit sahne pfeffer und schwarzem trüffel",
+        "None: pizza bianca tacchino e cipolletartufo di cielo",
+        "None: tagliatelle tartufo e funghi pasta mit trüffel sahne sauce champignons steinpilzen pfeffer und petersilie",
+        "None: tortina di mandorle warmer italienischer mandelkuchen mit crema di mascarpone bratapfelragout und pistazien"
+      ],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://losteria.net/at/menue/menu-della-casa/": "099d1323ee0ac40016e3de4d0f8850b1908bb5ab3ddaff7cbbcb10aa2cf43bb7"
+      },
+      "usage": {
+        "input_tokens": 1922,
+        "input_tokens_details": {
+          "cache_write_tokens": 1919,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 1919
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 918,
+        "output_tokens_details": {
+          "reasoning_tokens": 111
+        },
+        "total_tokens": 2840
+      }
+    },
     {
       "restaurant": "mensa",
       "issues": [
