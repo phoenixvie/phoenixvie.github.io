@@ -80,6 +80,57 @@ class Readers(unittest.TestCase):
         self.assertEqual({r["price"] for r in days["2026-12-02"]}, {11.0})
 
 
+class NearbyReaders(unittest.TestCase):
+    """Die fünf nächstgelegenen Lokale mit Mittagskarte (innerhalb von 5 Gehminuten) und Radatz, Stand 2.12.2026."""
+
+    def test_kimizu_business_lunch_column_only(self):
+        days = wien.parse_kimizu(json.loads(read("kimizu-blocks-2026-12.json")), MONDAY)
+        self.assertEqual(sorted(days), ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04"])   # Di–Fr
+        rows = days["2026-12-02"]
+        self.assertEqual(names(rows[:2]), [("Ramen Chicken", 13.9), ("Ramen Beef", 15.9)])
+        self.assertIn(("Thai Basil Chicken (auch Beef 11,90 / Garnelen 11,90 €)", 10.9), names(rows))
+        self.assertFalse(any("Tee" in r["name"] or "Coca" in r["name"] or "Gyoza" in r["name"] for r in rows))   # Getränke/Extras nicht
+        self.assertEqual(rows[0]["description"], "Salat und Obst inklusive (Obst nur vor Ort)")
+
+    def test_ditta_daily_dish_with_soup_and_weekly_dishes(self):
+        days = wien.parse_ditta(read("ditta-2026-12-02.txt"), MONDAY)
+        wednesday = days["2026-12-02"]
+        self.assertEqual((wednesday[0]["name"], wednesday[0]["price"], wednesday[0]["included_soup"]),
+                         ("Kartoffel-Sellerie Gratin mit Äpfeln, Bergkäse, rosa Zwiebel und Salat", 12.3, "Tomaten-Salbei Suppe"))
+        self.assertEqual([r["price"] for r in wednesday[1:]], [11.3, 11.3])
+        with self.assertRaises(wien.NotThisWeek):
+            wien.parse_ditta(read("ditta-2026-12-02.txt"), MONDAY + timedelta(days=7))
+
+    def test_radatz_branch_week_without_saturday(self):
+        days = wien.parse_radatz(read("radatz-2026-12-02.txt"), MONDAY)
+        self.assertEqual(sorted(days), ["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04"])
+        self.assertEqual(names(days["2026-11-30"]), [("Szegediner Krautfleisch mit Kümmelerdäpfel", 7.9),
+                                                     ("Hascheenudeln mit Blattsalat", 7.6), ("Topfen-Marillen-Strudel", 3.6)])
+
+    def test_bombay_and_lin_standing_cards(self):
+        bombay = wien.parse_bombay(read("bombay-2026-12-02.txt"), MONDAY)
+        self.assertEqual(sorted(bombay), ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04"])
+        self.assertEqual(names(bombay["2026-12-01"])[0], ("Chicken Curry mit Reis", 10.9))
+        lin = wien.parse_lin(read("lin-2026-12-02.txt"), MONDAY)
+        self.assertEqual(len(lin["2026-11-30"]), 17)
+        self.assertIn(("Gebratene Nudeln mit knuspriger Entenbrust", 10.8), names(lin["2026-11-30"]))
+
+    def test_froemmel_week_without_allergens(self):
+        days = wien.parse_froemmel(read("froemmel-2026-12-02.txt"), MONDAY)
+        self.assertEqual(names(days["2026-12-04"]), [("Topfenstrudel mit Vanillesoße", 9.5),
+                                                     ("Zanderfilet natur mit Petersilerdäpfeln", 11.9)])
+
+    def test_pdf_links_are_found_by_label(self):
+        page = b'<a href="/wp-content/uploads/2026/06/FRUeHSTUeCK.pdf">FR\xc3\x9cHST\xc3\x9cCK</a><a href="/wp/MITTAGSKARTE-5.pdf">MITTAGSKARTE</a>'
+        self.assertEqual(wien.pdf_link(page, "https://ditta.at/", "MITTAGSKARTE"), "https://ditta.at/wp/MITTAGSKARTE-5.pdf")
+
+    def test_order_is_canteen_first_then_by_distance(self):
+        ids = [r["id"] for r in wien.RESTAURANTS]
+        self.assertEqual(ids[:2], ["kantine", "kimizu"])                                # Kimizu: 45 m
+        distances = [wien.distance_m(r) for r in wien.RESTAURANTS[1:]]
+        self.assertEqual(distances, sorted(distances))
+
+
 class Kantine(unittest.TestCase):
     def test_plan_from_the_order_system_text(self):
         text = wien.KANTINE.read_text(encoding="utf-8")
@@ -122,9 +173,16 @@ class Build(unittest.TestCase):
     PAGES = {
         "westpol": "westpol-2026-12-02.txt", "lana": "lana-woche-2026-11-30.txt", "lana-tag": "lana-tag-2026-12-02.txt",
         "marks": "marks-2026-12-01.txt", "chilipfeffer": "chilipfeffer-2026-12-02.txt",
+        "radatz": "radatz-2026-12-02.txt", "bombay": "bombay-2026-12-02.txt", "froemmel": "froemmel-2026-12-02.txt",
     }
 
     def get(self, url):
+        pdfs = {"kimizu.pdf": b"%PDF-kimizu", "ditta.pdf": b"%PDF-ditta", "lin.pdf": b"%PDF-lin"}
+        if url.split("/")[-1] in pdfs:
+            return pdfs[url.split("/")[-1]]
+        if url in (wien.SOURCES["kimizu"], wien.SOURCES["ditta"], wien.SOURCES["lin"]):
+            name = {wien.SOURCES["kimizu"]: "kimizu", wien.SOURCES["ditta"]: "ditta", wien.SOURCES["lin"]: "lin"}[url]
+            return f'<a href="/files/{name}.pdf">LUNCH MITTAGSKARTE Mittagsmenüs</a>'.encode("utf-8")
         key = next(k for k, v in wien.SOURCES.items() if v == url)
         if key == "pars":
             return b"%PDF-pars"
@@ -134,8 +192,9 @@ class Build(unittest.TestCase):
 
     def run_build(self, previous, now, monday=MONDAY):
         original = (wels.pdf_text, wien.nguyen_blocks, wels.html_text)
-        wels.pdf_text = lambda raw: read("pars-2025-09.txt")
-        wien.nguyen_blocks = lambda raw: json.loads(read("nguyen-blocks-2025-10.json"))
+        texts = {b"%PDF-ditta": "ditta-2026-12-02.txt", b"%PDF-lin": "lin-2026-12-02.txt"}
+        wels.pdf_text = lambda raw: read(texts.get(raw, "pars-2025-09.txt"))
+        wien.nguyen_blocks = lambda raw: json.loads(read("kimizu-blocks-2026-12.json" if raw == b"%PDF-kimizu" else "nguyen-blocks-2025-10.json"))
         wels.html_text = lambda raw: raw.decode("utf-8").replace("<html><body><pre>", "").replace("</pre></body></html>", "")
         try:
             return wien.build(previous, monday, now, get=self.get)

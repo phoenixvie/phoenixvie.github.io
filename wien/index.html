@@ -326,6 +326,9 @@ html, body { background: #fff }
 .restaurant-title .kind { font-size: 12px; color: #8a8f98; font-weight: 400 }
 .row.highlight { background: #f3f8ff; transition: background .4s }
 .dish-detail.small { font-size: 12.5px; color: #777 }
+.more-dishes { align-self: flex-start; margin-top: 2px; padding: 4px 0; border: 0; background: none; color: #2f79df; font: 600 13px Arial, Helvetica, sans-serif; cursor: pointer }
+.more-dishes:hover { text-decoration: underline }
+.more-dishes:focus-visible { outline: 2px solid #3e87ea; outline-offset: 2px }
 /* Dezenter Hover auf den Gerichtzeilen (nur mit Maus/Trackpad) */
 @media (hover: hover) {
   .menu-line { margin: 0 -8px; padding: 3px 8px; border-radius: 5px; transition: background-color .15s ease }
@@ -339,7 +342,7 @@ html, body { background: #fff }
 <body>
 <div class="page">
   <header class="hero leaf-hero" role="img" aria-label="Grüner Blätterrand auf hellem Hintergrund">
-    <h1 class="hero-title">ÖHV Mittagsmenüs<small>Kantine und 6 Lokale mit Mittagsmenü · Weihnachtsgeschenk der STI</small></h1>
+    <h1 class="hero-title">ÖHV Mittagsmenüs<small>Kantine und 12 Lokale mit Mittagsmenü · Weihnachtsgeschenk der STI</small></h1>
   </header>
   <section class="toolbar" aria-label="Navigation">
     <div class="day-tabs" id="dayTabs"></div>
@@ -400,6 +403,8 @@ function dishLine(d, shared = '') {
   const lines = [d.included_soup ? `<span class="dish-detail">${esc(d.included_soup)}</span>` : '', esc(d.name), extra ? `<span class="dish-detail small">${esc(extra)}</span>` : ''].join('');
   return `<div class="menu-line"><span class="dish-text">${lines}</span><span class="dish-price">${esc(price(d.price))}</span></div>`;
 }
+// Lange Karten (z. B. Business Lunch mit über 20 Gerichten): zuerst nur die ersten Gerichte, Rest auf Klick.
+const LIMIT = 6, open = new Set();
 function renderList() {
   document.getElementById('listView').innerHTML = '<div class="list">' + DATA.restaurants.map(r => {
     // Karte ohne Datum (Westpol): kein Hinweiskasten. Ist sie über einen Wochenwechsel unverändert geblieben
@@ -414,11 +419,12 @@ function renderList() {
     const hint = '';
     return `<article class="row" id="row-${esc(r.id)}"><div class="logo-cell"><div class="logo-box" style="background:${esc(r.brandColor)}" aria-hidden="true">${esc(letters(r))}</div></div>
       <div class="menu-cell"><div class="restaurant-title"><h3>${esc(r.name)}</h3></div>
-      <div class="menu-lines">${info}${hint}${items.length ? items.map(d => dishLine(d, shared)).join('') : `<div class="empty-row">${esc(note)}</div>`}</div>
+      <div class="menu-lines">${info}${hint}${items.length ? items.slice(0, open.has(r.id) ? items.length : LIMIT).map(d => dishLine(d, shared)).join('') + (items.length > LIMIT ? `<button type="button" class="more-dishes" data-more="${esc(r.id)}" aria-expanded="${open.has(r.id)}">${open.has(r.id) ? 'Weniger anzeigen' : `${items.length - LIMIT} weitere Gerichte anzeigen`}</button>` : '') : `<div class="empty-row">${esc(note)}</div>`}</div>
       <div class="restaurant-links">${(r.menuSourceUrl || r.url) ? `<a class="source-link" href="${esc(r.menuSourceUrl || r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.linkLabel || 'Zum Restaurant')}</a>` : ''}${(r.extraLinks || []).map(link => `<a class="source-link" href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${esc(link.label)}</a>`).join('')}<a class="source-link" href="${esc(mapsUrl(r))}" target="_blank" rel="noopener noreferrer">Google Maps</a></div></div></article>`;
   }).join('') + '</div>';
 }
 function select(iso) { selected = iso; renderTabs(); renderList(); }
+document.getElementById('listView').addEventListener('click', e => { const b = e.target.closest('[data-more]'); if (!b) return; const id = b.dataset.more; open.has(id) ? open.delete(id) : open.add(id); renderList(); });
 document.getElementById('dayTabs').addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (b) select(b.dataset.day); });
 document.getElementById('swipeDots').addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (b) select(b.dataset.day); });
 document.addEventListener('keydown', e => { if (e.target.closest('input,textarea')) return; const i = week.findIndex(d => d.iso === selected);

@@ -70,11 +70,45 @@ RESTAURANTS = [
      "latitude": 48.2066391, "longitude": 16.3485413,
      "hours": ["Mittagsmenü Mittwoch bis Freitag 11:30–15 Uhr (laut Webseite, außer Feiertag)", "Dienstag Ruhetag"],
      "brandColor": "#d4a017"},
+    {"id": "kimizu", "name": "Kimizu", "restaurantType": "Asiatisch · Business Lunch",
+     "url": "https://kimizu.at/", "address": "Lerchenfelder Straße 86, 1080 Wien",
+     "latitude": 48.2072197, "longitude": 16.3455441,
+     "hours": ["Business Lunch Dienstag bis Freitag 11–17 Uhr (außer Feiertage)"], "brandColor": "#b5463a"},
+    {"id": "ditta", "name": "ditta", "restaurantType": "Vegetarisch · vegan",
+     "url": "https://ditta.at/", "address": "Lerchenfelder Straße 94–98/6–7, 1080 Wien",
+     "latitude": 48.2074556, "longitude": 16.3444383,
+     "hours": ["Mittag Montag bis Freitag 11:30–15:30 Uhr (solange der Vorrat reicht)"], "brandColor": "#7a8f3a"},
+    {"id": "radatz", "name": "Radatz Josefstädter Straße", "restaurantType": "Fleischerei · Wiener Küche",
+     "url": "https://www.radatz.at/tagesmenue/fleischerei-radatz-josefstaedter-strasse-wien",
+     "address": "Josefstädter Straße 65, 1080 Wien", "latitude": 48.2102305, "longitude": 16.3452121,
+     "phone": "01 4092243", "hours": ["Tagesgerichte ab 10:30 Uhr"], "brandColor": "#c8102e"},
+    {"id": "bombay", "name": "Bombay", "restaurantType": "Indisch",
+     "url": "https://www.restaurant-bombay.net/tagesmen%C3%BC-updates", "address": "Neubaugasse 75, 1070 Wien",
+     "latitude": 48.2053507, "longitude": 16.3489667, "phone": "01 5234450",
+     "hours": ["Mittagsmenüs Dienstag bis Freitag 11:30–14:30 Uhr", "Montag Ruhetag"], "brandColor": "#d9822b"},
+    {"id": "froemmel", "name": "froemmel's", "restaurantType": "Conditorei · Café",
+     "url": "https://www.froemmel.at/mittagsteller/", "address": "Zieglergasse 70, 1070 Wien",
+     "latitude": 48.2041947, "longitude": 16.3451655, "phone": "01 5267898",
+     "hours": ["Mittagsteller Montag bis Freitag ab 12 Uhr", "Sonn- und Feiertage geschlossen"], "brandColor": "#8c5a3c"},
+    {"id": "lin", "name": "Lin", "restaurantType": "Asiatisch",
+     "url": "https://www.lin8.at/", "address": "Albertgasse 30, 1080 Wien",
+     "latitude": 48.2111711, "longitude": 16.3441342,
+     "hours": ["Mittagsmenü Montag bis Freitag 11–16 Uhr (außer an Feiertagen)"], "brandColor": "#3b6e8f"},
     {"id": "marks", "name": "Marks", "restaurantType": "Österreichisch · Fusion",
      "url": "https://www.restaurant-marks.at/", "address": "Neustiftgasse 82, 1070 Wien",
      "latitude": 48.2057938, "longitude": 16.3447451,
      "hours": ["Dienstag bis Samstag 10–24 Uhr", "Sonntag 9:30–15 Uhr", "Montag Ruhetag"], "brandColor": "#34495e"},
 ]
+# Reihenfolge auf der Seite: die Kantine zuerst, danach nach Entfernung zur ÖHV (Lerchengasse 3–5).
+OEHV = (48.2076237, 16.3455568)
+
+
+def distance_m(row):
+    import math
+    return math.hypot((row["latitude"] - OEHV[0]) * 111320, (row["longitude"] - OEHV[1]) * 111320 * math.cos(math.radians(OEHV[0])))
+
+
+RESTAURANTS.sort(key=lambda row: (row["id"] != "kantine", distance_m(row)))
 SOURCES = {
     "westpol": "https://www.westpol-wien.at/mittagsmen%C3%BC",
     "lana": "https://www.lana-pizza.at/wochenkarte/",
@@ -84,12 +118,23 @@ SOURCES = {
     "pars": "https://www.pars.at/wp-content/uploads/2025/09/Pars_Speisekarte_2025_Neu.pdf",
     # Die Mittagskarte von Nguyen's liegt als PDF in Google Drive (verlinkt auf der eigenen Webseite).
     "nguyen": "https://drive.google.com/uc?export=download&id=1qMGQqZf-UZ5Bl-xY-_FXhzQIvsvUOfWe",
+    # Die Business-Lunch-Karte liegt als PDF auf der eigenen Seite; der Dateiname kann sich ändern (siehe kimizu_pdf).
+    "kimizu": "https://kimizu.at/",
+    "ditta": "https://ditta.at/",
+    "radatz": "https://www.radatz.at/wochenkarte/fleischerei-radatz-josefstaedter-strasse-wien",
+    "bombay": "https://www.restaurant-bombay.net/tagesmen%C3%BC-updates",
+    "froemmel": "https://www.froemmel.at/mittagsteller/",
+    "lin": "https://www.lin8.at/speisekarte/",
 }
 # Feste Wochentage und Ruhetage, die nicht auf der Mittagskarte selbst stehen (Webseite des Lokals).
 CLOSED_DAYS = {"chilipfeffer": {0: "Montag geschlossen. Mittagskarte Dienstag bis Freitag."},
                "pars": {0: "Montag Ruhetag."},
-               "nguyen": {0: "Mittagsmenü laut Webseite Mittwoch bis Freitag.", 1: "Dienstag Ruhetag."}}
+               "nguyen": {0: "Mittagsmenü laut Webseite Mittwoch bis Freitag.", 1: "Dienstag Ruhetag."},
+               "kimizu": {0: "Montag kein Business Lunch."},
+               "bombay": {0: "Montag Ruhetag."}}
 NGUYEN_DAYS = (2, 3, 4)
+# Karten ohne Datum bzw. feste Karten: Fingerabdruck merken; an Feiertagen nicht anzeigen.
+UNDATED_OR_STANDING = ("westpol", "chilipfeffer", "pars", "nguyen", "kimizu", "bombay", "lin")
 
 
 class NotThisWeek(w.NotThisWeek):
@@ -401,6 +446,180 @@ def parse_nguyen(blocks, monday):
     return {(monday + timedelta(days=i)).isoformat(): [dict(item) for item in items] for i in NGUYEN_DAYS}
 
 
+def pdf_link(raw, base, label):
+    """Link auf das aktuelle Karten-PDF über die Beschriftung oder den Dateinamen (Dateinamen ändern sich)."""
+    from urllib.parse import urljoin
+    page = raw.decode("utf-8", "replace")
+    for href, text in re.findall(r'<a[^>]+href="([^"]+\.pdf)"[^>]*>(.*?)</a>', page, re.S):
+        if re.search(label, re.sub(r"<[^>]+>", " ", text) + " " + href, re.I):
+            return urljoin(base, href)
+    raise ValueError("Karten-PDF nicht verlinkt: " + label)
+
+
+def strip_codes(text):
+    """Allergen- und Ernährungskürzel am Ende entfernen: "(A,C,E)", " A,F", "(v gf)", "(gf, opt. v)"."""
+    text = re.sub(r"\s*\((?:[A-R](?:\s*,\s*[A-R])*|v|gf|v\s*gf|gf,\s*opt\.\s*v|opt\.\s*v)\)", "", text)
+    return w.clean(re.sub(r"\s+[A-R](?:,[A-R])*\s*$", "", text))
+
+
+def parse_kimizu(blocks, monday):
+    """Business Lunch (PDF, mehrspaltig): nur die mittlere Spalte unter "BUSINESS LUNCH", gegliedert nach Überschriften."""
+    head = next((b for b in blocks if b[4].strip().startswith("BUSINESS LUNCH")), None)
+    if not head:
+        raise ValueError("Kimizu: Business Lunch im PDF nicht gefunden")
+    column = sorted((b for b in blocks if head[0] - 75 <= b[0] <= head[0] + 100 and b[1] > head[1]), key=lambda b: b[1])
+    section, items = "", []
+    for block in column:
+        for line in (x.strip() for x in block[4].splitlines()):
+            if not line or line.startswith("Gerne erhalten"):
+                continue
+            if re.fullmatch(r"[A-ZÄÖÜ&\s]{6,}", line):
+                section = line.title()
+                continue
+            found = re.match(r"(.+?)\s+(\d{1,2})\.(\d{2})\b(.*)$", line)
+            if not found or re.search(r"\d+\s*Stk\.|0,\d+L", line):
+                continue
+            name, price = w.clean(found.group(1)), int(found.group(2)) + int(found.group(3)) / 100
+            more = [f"{n.strip()} {a},{c}" for n, a, c in re.findall(r"\|\s*([^|\d]+?)\s+(\d{1,2})\.(\d{2})", found.group(4))]
+            if section.startswith("Ramen"):
+                name = "Ramen " + name
+            items.append(w.dish(name + (f" (auch {' / '.join(more)} €)" if more else ""), round(price, 2)))
+    if len(items) < 8:
+        raise ValueError("Kimizu: Business Lunch nicht sicher gelesen")
+    text = " ".join(b[4] for b in blocks)
+    detail = "Salat und Obst inklusive (Obst nur vor Ort)" if re.search(r"MIT SALAT UND OBST", text) else ""
+    open_days = (1, 2, 3, 4) if re.search(r"DI\s*[–-]\s*FR", text) else tuple(range(5))
+    return {(monday + timedelta(days=i)).isoformat(): [dict(item, description=detail) if detail else dict(item) for item in items]
+            for i in open_days}
+
+
+def parse_ditta(text, monday):
+    """Wochenkarte "MITTAG 30.11.-4.12.": je Tag Suppe und Tagesspeise, dazu Eintopf und Salat der Woche."""
+    rows = w.lines_of(text)
+    period = re.search(r"MITTAG\s+(\d{1,2})\.(\d{1,2})\.?\s*[-–]\s*(\d{1,2})\.(\d{1,2})\.?", text)
+    if not period:
+        raise ValueError("ditta: Zeitraum fehlt")
+    start = w.near_date(int(period.group(1)), int(period.group(2)), monday)
+    if start != monday:
+        raise NotThisWeek(f"ditta zeigt die Woche ab {start.isoformat()}")
+    price = lambda label: euro(re.search(label + r"\s+" + PRICE, text).group(0))
+    daily, small_soup = price(r"Tagesspeise"), price(r"Suppe klein")
+    weekly_small, weekly_large = price(r"klein"), price(r"groß")
+    def block(start_label, end_label):
+        first = next(i for i, r in enumerate(rows) if r.upper().startswith(start_label))
+        last = next((i for i in range(first + 1, len(rows)) if end_label and rows[i].upper().startswith(end_label)), len(rows))
+        return rows[first + 1:last]
+    def dish_text(lines):
+        return strip_codes(" ".join(l for l in lines if not re.fullmatch(r"(WOCHE|klein.*|groß.*|MENÜ)", l)))
+    weekly = [w.dish(dish_text(block("EINTOPF", "SALAT")), weekly_large, description=f"Eintopf der Woche · klein {weekly_small:.2f} €".replace(".", ",")),
+              w.dish(dish_text(block("SALAT", "WOCHE")), weekly_large, description=f"Salat der Woche · klein {weekly_small:.2f} €".replace(".", ","))]
+    days = {}
+    names = ("MONTAG", "DIENSTAG", "MITTWOCH", "DONNERSTAG", "FREITAG")
+    for index, name in enumerate(names):
+        lines = block(name, names[index + 1] if index < 4 else "SUPPE KLEIN")
+        soup = strip_codes(lines[0]) if lines and re.search(r"suppe", lines[0], re.I) else ""
+        main = dish_text(lines[1:] if soup else lines)
+        if len(main) < 4:
+            continue
+        days[(monday + timedelta(days=index)).isoformat()] = [
+            w.dish(main, daily, included_soup=soup, description="Tagesspeise")] + [dict(x) for x in weekly]
+    if len(days) < 3:
+        raise ValueError("ditta: Tagesspeisen nicht sicher gelesen")
+    return days
+
+
+def parse_radatz(text, monday):
+    """Wochenkarte der Filiale: "30.11.2026 - 06.12.2026", je Tag Gerichte mit Beilage, Allergenen und Preis."""
+    period = re.search(r"(\d{1,2})\.(\d{1,2})\.(\d{4})\s*-\s*(\d{1,2})\.(\d{1,2})\.(\d{4})", text)
+    if not period:
+        raise ValueError("Radatz: Zeitraum fehlt")
+    start = date(int(period.group(3)), int(period.group(2)), int(period.group(1)))
+    if start != monday:
+        raise NotThisWeek(f"Radatz zeigt die Woche ab {start.isoformat()}")
+    rows = w.lines_of(text[period.end():])
+    days, current, pending = {}, None, []
+    for row in rows:
+        heading = re.fullmatch(r"(Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag),\s*\d{1,2}\.\d{1,2}\.", row)
+        if heading:
+            current = DAY_NAMES.index(heading.group(1)) if heading.group(1) in DAY_NAMES else None
+            pending = []
+            continue
+        if re.match(r"Saisonale|Unsere Tagesgerichte", row):
+            break
+        if current is None:
+            continue
+        if re.fullmatch(r"\d{1,2},\d{1,2}", row):
+            if pending:
+                day = (monday + timedelta(days=current)).isoformat()
+                days.setdefault(day, []).append(w.dish(strip_codes(" ".join(pending)), euro(row)))
+            pending = []
+        elif not re.fullmatch(r"\([A-R](,\s*[A-R])*\)", row):
+            pending.append(row)
+    if len(days) < 3:
+        raise ValueError("Radatz: Wochenkarte nicht sicher gelesen")
+    return days
+
+
+def parse_bombay(text, monday):
+    """Feste Mittagsmenüs (Dienstag bis Freitag): "Chicken Curry mit Reis - 10,90 €", davor die Tagessuppe."""
+    found = re.findall(r"([A-ZÄÖÜ][^\n*]+?)\s+-\s+" + PRICE + r"\s*€", text)
+    if len(found) < 3:
+        raise ValueError("Bombay: Mittagsmenüs nicht sicher gelesen")
+    soup = "Tagessuppe" if re.search(r"Tagessuppe\s*\n?\s*\*\*\*", text) else ""
+    items = [w.dish(w.clean(name), euro(f"{a},{b}"), included_soup=soup) for name, a, b in found]
+    open_days = (1, 2, 3, 4) if re.search(r"Dienstag\s*-\s*Freitag", text) else tuple(range(5))
+    return {(monday + timedelta(days=i)).isoformat(): [dict(item) for item in items] for i in open_days}
+
+
+def parse_froemmel(text, monday):
+    """Mittagstisch "Mo 30.11.2026 – Fr 04.12.2026": je Tag zwei Gerichte mit "EUR 10,90"."""
+    period = re.search(r"Mo\s+(\d{1,2})\.(\d{1,2})\.(\d{4})", text)
+    if not period:
+        raise ValueError("froemmel's: Zeitraum fehlt")
+    if date(int(period.group(3)), int(period.group(2)), int(period.group(1))) != monday:
+        raise NotThisWeek("froemmel's zeigt eine andere Woche")
+    rows = w.lines_of(text[period.end():])
+    days, current, pending = {}, None, ""
+    for row in rows:
+        if row in DAY_NAMES:
+            current, pending = DAY_NAMES.index(row), ""
+            continue
+        if row.startswith("Vorbestellungen"):
+            break
+        cost = re.fullmatch(r"EUR\s+" + PRICE, row)
+        if cost and current is not None and pending:
+            days.setdefault((monday + timedelta(days=current)).isoformat(), []).append(w.dish(strip_codes(pending), euro(row)))
+            pending = ""
+        elif current is not None:
+            pending = row
+    if len(days) < 3:
+        raise ValueError("froemmel's: Mittagstisch nicht sicher gelesen")
+    return days
+
+
+def parse_lin(text, monday):
+    """Mittagsmenü-Karte (PDF): M1–M17 mit Preis; Suppe oder Mini-Frühlingsrollen inklusive."""
+    rows = w.lines_of(text)
+    items, group, pending = [], "", None
+    for row in rows:
+        number = re.match(r"M\d{1,2}\.\s*(.+)$", row)
+        if number:
+            pending = number.group(1)
+            if group and re.match(r"Mit\b", pending):
+                pending = group + " " + pending[0].lower() + pending[1:]
+            continue
+        if re.fullmatch(PRICE, row) and pending:
+            items.append(w.dish(strip_codes(pending), euro(row)))
+            pending = None
+        elif re.fullmatch(r"(Gebratene[rn]?\s+\w+)", row):
+            group = row
+    if len(items) < 8:
+        raise ValueError("Lin: Mittagsmenü nicht sicher gelesen")
+    detail = ("Miso Suppe, pikante Suppe oder Mini-Frühlingsrollen inklusive"
+              if re.search(r"Menüs mit Miso Suppe", text) else "")
+    return {(monday + timedelta(days=i)).isoformat(): [dict(item, description=detail) for item in items] for i in range(5)}
+
+
 KANTINE_INFO = {}  # Hinweise je Tag der zuletzt gelesenen Kantinenwoche
 KANTINE_COURSES = {"🍲": "Suppe", "🍽": "Hauptspeise", "🥗": "Salat"}
 
@@ -520,6 +739,18 @@ def read(identifier, monday, get):
         return parse_pars(w.pdf_text(get(SOURCES["pars"])), monday), {}
     if identifier == "nguyen":
         return parse_nguyen(nguyen_blocks(get(SOURCES["nguyen"])), monday), {}
+    if identifier == "kimizu":
+        return parse_kimizu(nguyen_blocks(get(pdf_link(get(SOURCES["kimizu"]), SOURCES["kimizu"], r"LUNCH"))), monday), {}
+    if identifier == "ditta":
+        return parse_ditta(w.pdf_text(get(pdf_link(get(SOURCES["ditta"]), SOURCES["ditta"], r"MITTAGSKARTE"))), monday), {}
+    if identifier == "radatz":
+        return parse_radatz(html(get, "radatz"), monday), {}
+    if identifier == "bombay":
+        return parse_bombay(html(get, "bombay"), monday), {}
+    if identifier == "froemmel":
+        return parse_froemmel(html(get, "froemmel"), monday), {}
+    if identifier == "lin":
+        return parse_lin(w.pdf_text(get(pdf_link(get(SOURCES["lin"]), SOURCES["lin"], r"Mittagsmen"))), monday), {}
     raise KeyError(identifier)
 
 
@@ -554,7 +785,7 @@ def build(previous, monday, now, get=w.http_get):
                     daily = [row for row in rows if row.get("description") == "Mittagsmenü"]
                     if daily and day < today.isoformat() and not any(r.get("description") == "Mittagsmenü" for r in days.get(day, [])):
                         days[day] = daily + days.get(day, [])
-            if identifier in ("westpol", "chilipfeffer", "pars", "nguyen"):
+            if identifier in UNDATED_OR_STANDING:
                 # Fingerabdruck des Karteninhalts ohne Datum: wann hat er sich zuletzt geändert?
                 content = mark([[r["name"], r.get("price"), r.get("included_soup", "")] for _, rows in sorted(days.items())
                                 for r in rows] if identifier == "westpol" else sorted({r["name"] for rows in days.values() for r in rows}))
@@ -584,7 +815,7 @@ def build(previous, monday, now, get=w.http_get):
         for day in w.week_dates(monday):
             name = holiday(day)
             if name and identifier != "kantine":
-                if identifier in ("westpol", "chilipfeffer", "pars", "nguyen") or identifier == "lana":
+                if identifier in UNDATED_OR_STANDING or identifier in ("lana", "froemmel"):
                     days.pop(day.isoformat(), None)
                 if not days.get(day.isoformat()):
                     notes[day.isoformat()] = f"Feiertag ({name}) – kein Mittagsmenü angegeben."
