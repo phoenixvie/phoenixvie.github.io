@@ -4,7 +4,12 @@ import {createHash} from 'node:crypto';
 
 const root = resolve(import.meta.dirname, '..');
 const read = async path => (await readFile(resolve(root, path), 'utf8')).replace(/\r\n/g, '\n');
-const [template, css, js, meet, font] = await Promise.all([read('preview/index.html'), read('preview/style.css'), read('preview/app.js'), read('preview/meet-live.js'), read('assets/material-symbols-font.json')]);
+const [webTemplate, css, js, meet, font] = await Promise.all([read('preview/index.html'), read('preview/style.css'), read('preview/app.js'), read('preview/meet-live.js'), read('assets/material-symbols-font.json')]);
+// Der Statistik-Zählcode gehört nur zur Webseite wufood.at, nie in die App: vor allem anderen entfernen,
+// damit Prüfsumme und eingebaute Fassung genau so bleiben, als gäbe es ihn nicht.
+const statsBlock = /\n[ \t]*<!-- Statistik nur auf wufood\.at[^\n]*-->\n[ \t]*<script>[^\n]*statistik\.startit\.at[^\n]*<\/script>/;
+const template = webTemplate.replace(statsBlock, '');
+if (template.includes('statistik.startit.at')) throw new Error('Statistik-Zählcode: konnte nicht aus der App-Fassung entfernt werden');
 const i18n=await read('../wu-lunch/i18n.js');
 // Das Treffpunkt-Foto wird fest in die App eingebaut. Sonst lädt die installierte App es von der Webseite und
 // zeigt je nach deren Stand ein anderes (älteres) Bild als das, mit dem sie gebaut wurde – und offline gar keines.
