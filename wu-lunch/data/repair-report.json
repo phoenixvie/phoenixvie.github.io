@@ -1,15 +1,61 @@
 {
-  "checked_at": "2026-12-02T15:00:17+01:00",
+  "checked_at": "2026-12-02T19:37:49+01:00",
   "week_start": "2026-11-30",
   "model": "gpt-6-luna",
-  "api_calls": 0,
+  "api_calls": 1,
   "results": [
+    {
+      "restaurant": "karmafood",
+      "issues": [],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Die unter „Extras“ aufgeführten Samosas, Sweets & Mango Lassi, Kashmiri Chili Crisp und Masala Chai sind keinem einzelnen Tag zugeordnet und wurden daher nicht als datierte Tagesgerichte ausgegeben.",
+        "Für die Gerichte ohne ausdrücklich zugeordneten Einzelpreis ist price_eur=null. Es sind keine separaten Tages-Suppen, Salate oder Nachspeisen in den Tagesabschnitten ausgewiesen.",
+        "Allergenkennzeichnungen nach den Codes A–R sind im vorgelegten HTML nicht angegeben."
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "c81d7b086c08779eb5a877ab3583bafd617ea55c83f2af09ffa056b2dcfc4205"
+      },
+      "usage": {
+        "input_tokens": 2648,
+        "input_tokens_details": {
+          "cache_write_tokens": 2645,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 2645
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 2804,
+        "output_tokens_details": {
+          "reasoning_tokens": 1007
+        },
+        "total_tokens": 5452
+      }
+    },
     {
       "restaurant": "mensa",
       "issues": [
         "missing_price"
       ],
       "action": "dedicated_pdf_ai",
+      "repairs": []
+    },
+    {
+      "restaurant": "topfdeckel",
+      "issues": [],
+      "action": "browser_import",
+      "repairs": []
+    },
+    {
+      "restaurant": "finn",
+      "issues": [],
+      "action": "dedicated_image_ai",
       "repairs": []
     },
     {
