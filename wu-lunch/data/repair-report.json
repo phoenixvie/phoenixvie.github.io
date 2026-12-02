@@ -1,85 +1,149 @@
 {
-  "checked_at": "2026-12-02T07:00:54+01:00",
+  "checked_at": "2026-12-02T08:50:58+01:00",
   "week_start": "2026-11-30",
   "model": "gpt-6-luna",
-  "api_calls": 2,
+  "api_calls": 4,
   "results": [
     {
-      "restaurant": "baschly",
+      "restaurant": "lia",
       "issues": [],
       "action": "review_only",
       "repairs": [],
       "validation_issues": [
-        "Die Bildinhalte selbst sind in den übergebenen Quellen nicht lesbar; daraus wurden keine Angaben abgeleitet.",
-        "Keine datierten Mittagsgerichte für die gesuchte Woche erkennbar.",
-        "Keine eindeutig veröffentlichte aktuelle Karte"
+        "Für diese Woche sind keine einzelnen Tagessuppen, Salate oder Nachspeisen im WU-Campus-Menü aufgeführt.",
+        "Einzelpreise für Suppe oder Salat als Menüergänzung sind nicht angegeben."
       ],
       "ai_only_items": 0,
-      "parser_only_items": 10,
+      "parser_only_items": 0,
       "ai_only_examples": [],
-      "parser_only_examples": [
-        "2026-11-30: butter chicken masala mit basmatireis allergene glutenfrei laktosefrei",
-        "2026-11-30: knackiger gemüse wok mit jasminreis frühlingsrollen und sweet chili sauce",
-        "2026-12-01: hühnerschnitzel mit pommes",
-        "2026-12-01: kichererbsen curry mit basmatireis",
-        "2026-12-02: crispy chicken mit gebratenem eierreis"
-      ],
+      "parser_only_examples": [],
       "source_hashes": {
-        "https://shop.baschly.com/collections/lunch-special/products/lunch-special-veggie": "ac95c272145411a47d0490b225cbb13fe2c8041b1b4a073b5e3718fb64c4915c",
-        "https://shop.baschly.com/collections/lunch-special/products/lunch-special-mit-fleisch": "176090e9259f2928f946ee884830a4c518562f91702593a12e005e6e8ddd7607"
+        "https://lia.coffee/": "e1c05799e6d4d2c453e06c10a8381d4f6bbe1f3ba12b8e5799b1a43d30e67430"
       },
       "usage": {
-        "input_tokens": 2747,
+        "input_tokens": 7896,
         "input_tokens_details": {
-          "cache_write_tokens": 2744,
+          "cache_write_tokens": 7893,
           "cache_write_tokens_details": {
             "ttl_12h_tokens": 0,
-            "ttl_30m_tokens": 2744
+            "ttl_30m_tokens": 7893
           },
           "cached_tokens": 0
         },
-        "output_tokens": 326,
+        "output_tokens": 2604,
         "output_tokens_details": {
-          "reasoning_tokens": 165
+          "reasoning_tokens": 610
         },
-        "total_tokens": 3073
+        "total_tokens": 10500
       }
     },
     {
-      "restaurant": "losteria",
+      "restaurant": "glashaus",
       "issues": [],
       "action": "review_only",
       "repairs": [],
       "validation_issues": [
-        "Die Quelle bestätigt nicht, dass diese Saisonkarte speziell für die Woche 2026-11-30 bis 2026-12-04 gültig war."
+        "„FEIERTAG“ steht im Quelltext bei jedem Wochentag; die Gerichte sind dennoch ausdrücklich darunter aufgeführt.",
+        "Die Quelle weist keine einzelnen Suppen, Salate oder Nachspeisen mit Namen und Einzelpreis aus."
       ],
-      "ai_only_items": 4,
+      "ai_only_items": 0,
       "parser_only_items": 0,
-      "ai_only_examples": [
-        "None: crema di patate con tartufo kartoffelsuppe mit sahne pfeffer und schwarzem trüffel",
-        "None: pizza bianca tacchino e cipolletartufo di cielo",
-        "None: tagliatelle tartufo e funghi pasta mit trüffel sahne sauce champignons steinpilzen pfeffer und petersilie",
-        "None: tortina di mandorle warmer italienischer mandelkuchen mit crema di mascarpone bratapfelragout und pistazien"
-      ],
+      "ai_only_examples": [],
       "parser_only_examples": [],
       "source_hashes": {
-        "https://losteria.net/at/menue/menu-della-casa/": "099d1323ee0ac40016e3de4d0f8850b1908bb5ab3ddaff7cbbcb10aa2cf43bb7"
+        "https://www.dasglashaus.at/menues": "143efd6c0674376fce83106a1c70e129e193b90ee3f40d9e8eae37dee19604ca"
       },
       "usage": {
-        "input_tokens": 1922,
+        "input_tokens": 2784,
         "input_tokens_details": {
-          "cache_write_tokens": 1919,
+          "cache_write_tokens": 2781,
           "cache_write_tokens_details": {
             "ttl_12h_tokens": 0,
-            "ttl_30m_tokens": 1919
+            "ttl_30m_tokens": 2781
           },
           "cached_tokens": 0
         },
-        "output_tokens": 918,
+        "output_tokens": 2513,
         "output_tokens_details": {
-          "reasoning_tokens": 111
+          "reasoning_tokens": 633
         },
-        "total_tokens": 2840
+        "total_tokens": 5297
+      }
+    },
+    {
+      "restaurant": "gruenehuette",
+      "issues": [],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Für die Suppen wird kein Einzelpreis genannt; €2,00 ist nur als Aufpreis zum Tagesteller ausgewiesen.",
+        "Die Gesamtkombipreise in extra_costs sind aus dem jeweiligen Tagestellerpreis und dem ausdrücklich genannten Suppenaufpreis berechnet.",
+        "Keine separat bepreisten Salate oder Nachspeisen im Tagesmenü ausgewiesen; der Kaffeepausenhinweis wurde nicht als Tagesmenü erfasst."
+      ],
+      "ai_only_items": 20,
+      "parser_only_items": 5,
+      "ai_only_examples": [
+        "2026-11-30: frittatensuppe",
+        "2026-11-30: griessnockerlsuppe",
+        "2026-11-30: leberknödelsuppe",
+        "2026-11-30: selleriecremesuppe mit weissbrotcroutons",
+        "2026-12-01: frittatensuppe"
+      ],
+      "parser_only_examples": [
+        "2026-11-30: suppen zur auswahl frittatensuppe griessnockerlsuppe leberknödelsuppe oder selleriecremesuppe mit weissbrotcroutons",
+        "2026-12-01: suppen zur auswahl frittatensuppe griessnockerlsuppe leberknödelsuppe oder selleriecremesuppe mit weissbrotcroutons",
+        "2026-12-02: suppen zur auswahl frittatensuppe griessnockerlsuppe leberknödelsuppe oder selleriecremesuppe mit weissbrotcroutons",
+        "2026-12-03: suppen zur auswahl frittatensuppe griessnockerlsuppe leberknödelsuppe oder selleriecremesuppe mit weissbrotcroutons",
+        "2026-12-04: suppen zur auswahl frittatensuppe griessnockerlsuppe leberknödelsuppe oder selleriecremesuppe mit weissbrotcroutons"
+      ],
+      "source_hashes": {
+        "https://www.zurgruenenhuette.com/mittags-menu": "5d31585dfe19be667228e6a23bbc3707fa4c009e07e4001b0f3ea923734551f0"
+      },
+      "usage": {
+        "input_tokens": 2306,
+        "input_tokens_details": {
+          "cache_write_tokens": 2303,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 2303
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 7607,
+        "output_tokens_details": {
+          "reasoning_tokens": 1769
+        },
+        "total_tokens": 9913
+      }
+    },
+    {
+      "restaurant": "karmafood",
+      "issues": [],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "cfb0cabfa8ac5bea9ae4ac5e804a9559cabd38571ce74924f9496b32522dac5a"
+      },
+      "usage": {
+        "input_tokens": 2648,
+        "input_tokens_details": {
+          "cache_write_tokens": 2645,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 2645
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 1946,
+        "output_tokens_details": {
+          "reasoning_tokens": 358
+        },
+        "total_tokens": 4594
       }
     },
     {
@@ -94,6 +158,12 @@
       "restaurant": "topfdeckel",
       "issues": [],
       "action": "browser_import",
+      "repairs": []
+    },
+    {
+      "restaurant": "finn",
+      "issues": [],
+      "action": "dedicated_image_ai",
       "repairs": []
     },
     {
