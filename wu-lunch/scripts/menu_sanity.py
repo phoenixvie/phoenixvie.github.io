@@ -49,9 +49,34 @@ def contains(text, phrase):
                for i in range(len(words)-len(terms)+1))
 
 
+def without_repeated_side(name):
+    """Eine wörtlich doppelt aufgezählte Beilage einmal streichen.
+
+    30.11.2026: Topf & Deckel schrieb „Faschierter Braten mit Bratensaft,
+    Kartoffelpüree & Bratensaft“. Die Schlusskontrolle hielt deshalb die ganze
+    neue Wochenkarte zurück, und online blieb die alte. Gestrichen wird nur ein
+    exakt gleicher Listenteil nach „mit“; sonst bleibt der Name unverändert.
+    """
+    if not isinstance(name, str):
+        return name
+    head, sep, tail = name.partition(' mit ')
+    if not sep:
+        return name
+    pieces = re.split(r'(\s*,\s*|\s+&\s+|\s+und\s+)', tail)
+    kept, seen = [pieces[0]], {normalized(pieces[0])}
+    for separator, piece in zip(pieces[1::2], pieces[2::2]):
+        if normalized(piece) and normalized(piece) in seen:
+            continue
+        seen.add(normalized(piece))
+        kept += [separator, piece]
+    return head + sep + ''.join(kept)
+
+
 def clean_item(item):
-    """Keep every distinct fact; do not infer synonyms or change the dish name."""
+    """Keep every distinct fact; do not infer synonyms. The dish name only loses a word-for-word repeated side."""
     result = copy.deepcopy(item)
+    if 'name' in result:
+        result['name'] = without_repeated_side(result['name'])
     name = result.get('name', '')
     for key in ('included_items', 'included_choices'):
         if not isinstance(result.get(key), list):

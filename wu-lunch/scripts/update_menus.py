@@ -212,6 +212,9 @@ def parse_campus(raw,monday):
     lines=html_lines(raw)
     all_text="\n".join(lines)
     p=period(all_text)
+    if p and p[1]<monday:
+        # Seite zeigt noch die Vorwoche (29.11.2026: Sonntag, Karte bis 26.11.): noch nicht veröffentlicht, kein Lesefehler.
+        raise ValueError(f"Campus: Plan nicht von aktueller Woche (zeigt {p[0].isoformat()} bis {p[1].isoformat()})")
     if not p or not (p[0]<=monday<=p[1]):
         raise ValueError(f"Campus: Plan nicht für KW {monday}: {p}")
     marker=next((i for i,s in enumerate(lines) if re.search("Mittagsmenüs",s,re.I)),0)
@@ -234,6 +237,8 @@ def parse_campus(raw,monday):
 def parse_glashaus(raw,monday):
     lines=html_lines(raw); whole="\n".join(lines)
     p=period(whole)
+    if p and p[1]<monday:
+        raise ValueError(f"Glashaus: Plan nicht von aktueller Woche (zeigt {p[0].isoformat()} bis {p[1].isoformat()})")
     if not p or not (p[0]<=monday<=p[1]):
         raise ValueError(f"Glashaus: Plan nicht für KW {monday}: {p}; Textanfang: {whole[:230]!r}")
     blocks=day_blocks(lines)
@@ -1219,7 +1224,7 @@ def run(today):
         except Exception as exc:
             desc=f"{type(exc).__name__}: {str(exc)[:220]}"
             # Noch nicht veröffentlichte Pläne sind kein technischer Ausfall.
-            if ident in ("topfdeckel","gruenehuette","lia","baschly") and isinstance(exc,ValueError) and any(
+            if ident in ("topfdeckel","gruenehuette","lia","baschly","campus","glashaus") and isinstance(exc,ValueError) and any(
                 fragment in str(exc).lower() for fragment in (
                   "kein datierter plan für heute","kein datierter plan", "nicht von aktueller woche",
                   "veraltete datumsangabe", "tag nicht veröffentlicht",
@@ -1265,6 +1270,9 @@ def run(today):
     # Zeitpunkt des letzten gescheiterten Topf-Browserabrufs für den Wiederholtakt.
     if isinstance(state.get("topf_browser_attempt"),dict):
         status["topf_browser_attempt"]=state["topf_browser_attempt"]
+    # Hauptgerichte der zuletzt veröffentlichten Topf-Woche (Schutz vor der Vorwochen-Karte mit neuem Datum).
+    if isinstance(state.get("topf_week_mains"),dict):
+        status["topf_week_mains"]=state["topf_week_mains"]
     validate_meal_components(data)
     warnings=quality_warnings(data,today)
     status["quality_warnings"]=warnings

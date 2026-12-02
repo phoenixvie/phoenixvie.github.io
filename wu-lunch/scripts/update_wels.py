@@ -1188,6 +1188,11 @@ def parse_huber(text, monday):
         if line == "DESSERT":
             dessert, buffer = True, []
             continue
+        # 01.12.2026: "Zur Info !! / Wir haben am Montag 7. Dez 2026 geschlossen" stand über dem
+        # ersten Gericht und wurde Teil seines Namens. Hinweise gehören nicht auf die Karte.
+        if not buffer and (re.match(r"(?:zur\s+)?(?:info|hinweis|achtung)\b", line, re.I)
+                           or re.search(r"\b(?:geschlossen|betriebsurlaub|ruhetag)\b", line, re.I)):
+            continue
         cost = re.fullmatch(PRICE + r"\s*€", line)
         if cost and buffer:
             entries.append(dish(tidy_caps(" ".join(buffer)), euro(cost.group(1), cost.group(2)),
@@ -1280,6 +1285,9 @@ def parse_sorrymama(text, monday):
                 break
             continue
         name = clean(re.sub(r"\s*[\]\[|]\s*", " | ", match.group(1)).replace(" - ", " – "))
+        # Ein Fleck vor dem ersten Buchstaben wird manchmal als Anführungszeichen gelesen ("‚Gefüllte Ravioli",
+        # 01.12.2026): Nur eine der beiden Lesungen hatte ihn, und die Karte galt als uneinig.
+        name = re.sub(r"^[^\w(]+", "", name)
         entries.append(dish(name, euro(match.group(2), match.group(3)),
                             category="Suppe" if re.match(r"Suppe\b", name) else ""))
     if len(entries) < 2:

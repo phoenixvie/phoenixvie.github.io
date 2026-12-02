@@ -29,6 +29,37 @@ STATUS=ROOT/"status.json"
 
 CLOSED_DAY=re.compile(r"\b(geschlossen|feiertag|betriebsurlaub|ruhetag)\b",re.I)
 
+
+class LastWeekMenu(ValueError):
+    """Die Seite trägt schon das neue Wochendatum, zeigt aber noch die Gerichte der Vorwoche."""
+
+
+def main_dishes(days):
+    return sorted({re.sub(r"\W+"," ",x["name"].casefold()).strip()
+                   for items in days.values() for x in items if x.get("category")=="Hauptgericht"})
+
+
+def previous_mains(monday,status,restaurant):
+    """Hauptgerichte der Vorwoche: aus dem Status, sonst aus den noch gespeicherten Tagen."""
+    last=(monday-timedelta(days=7)).isoformat()
+    stored=status.get("topf_week_mains") or {}
+    if stored.get("week")==last and stored.get("mains"):
+        return set(stored["mains"])
+    if restaurant.get("validFrom")==last:
+        return set(main_dishes(restaurant.get("days") or {}))
+    return set()
+
+
+def reject_last_week(monday,days,previous):
+    """30.11.2026: Am Sonntag stand auf der Seite schon „30. November – 4. Dezember“,
+    darunter aber unverändert die Gerichte der Vorwoche. Sie wurden als neue Woche
+    übernommen und die ganze Woche falsch angezeigt. Stimmen die Hauptgerichte fast
+    vollständig mit der Vorwoche überein, gilt die Karte als noch nicht veröffentlicht."""
+    current=set(main_dishes(days))
+    if previous and current and len(current&previous)>=0.8*len(current):
+        raise LastWeekMenu(f"Topf-Browser: Seite zeigt die Woche ab {monday.isoformat()}, "
+                           "aber noch die Gerichte der Vorwoche – noch nicht veröffentlicht")
+
 def verify_week(text,monday):
     m=re.search(r"(\d{1,2})\.\s*(Jänner|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s*[–-]\s*(\d{1,2})\.\s*(Jänner|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s*(\d{4})",text,re.I)
     if not m:raise ValueError("Topf-Browser: sichtbares Wochendatum fehlt")
@@ -196,6 +227,8 @@ def main():
     if data.get("weekStart")!=monday.isoformat():
         raise ValueError("Topf-Browser: Datenbank-Woche stimmt nicht überein")
     r=next(x for x in data["restaurants"] if x["id"]=="topfdeckel")
+    status=json.loads(STATUS.read_text(encoding="utf-8"))
+    reject_last_week(monday,days,previous_mains(monday,status,r))
     r["days"]=days
     r["status"]="verified"
     r["validFrom"]=monday.isoformat()
@@ -207,7 +240,7 @@ def main():
     validate_meal_components(data)
     DATA.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     FRONTEND.write_text("window.CAMPUS_LUNCH_DATA = "+json.dumps(data,ensure_ascii=False,separators=(",",":"))+";\n",encoding="utf-8")
-    status=json.loads(STATUS.read_text(encoding="utf-8"))
+    status["topf_week_mains"]={"week":monday.isoformat(),"mains":main_dishes(days)}
     try:
         status["topf_luna_audit"]=audit_with_luna(
             monday,days,hashes,snapshots,status.get("topf_luna_audit",{}),
@@ -225,16 +258,18 @@ def main():
     STATUS.write_text(json.dumps(status,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Topf week published locally:",json.dumps({k:len(v) for k,v in days.items()}))
 
-def record_failed_attempt(error):
+def record_failed_attempt(error,count=True):
     """Fehlversuch vermerken: Der nächste Import versucht es bald erneut
-    (siehe retry_minutes in update-policy.json), aber nicht im Minutentakt."""
+    (siehe retry_minutes in update-policy.json), aber nicht im Minutentakt.
+    Eine noch nicht veröffentlichte Karte (count=False) ist kein Fehler und zählt nicht."""
     try:
         status=json.loads(STATUS.read_text(encoding="utf-8"))
+        failures=int((status.get("topf_browser_attempt") or {}).get("failures") or 0)
         status["topf_browser_attempt"]={
             "at":datetime.now(ZoneInfo("Europe/Vienna")).isoformat(timespec="seconds"),
             "error":str(error)[:220],
             # Zähler für die Störungsmeldung (report_problems.py): ein einzelner Fehlversuch bleibt still.
-            "failures":int((status.get("topf_browser_attempt") or {}).get("failures") or 0)+1}
+            "failures":failures+1 if count else failures}
         STATUS.write_text(json.dumps(status,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     except (OSError,ValueError):
         pass
@@ -242,6 +277,9 @@ def record_failed_attempt(error):
 
 if __name__=="__main__":
     try:main()
+    except LastWeekMenu as error:
+        record_failed_attempt(error,count=False)
+        print("::notice::"+str(error)[:240],flush=True)
     except Exception as error:
         record_failed_attempt(error)
         print("::error::Topf browser import failed: "+str(error)[:240],file=sys.stderr)
