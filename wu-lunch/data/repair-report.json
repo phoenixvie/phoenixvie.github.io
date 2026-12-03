@@ -1,41 +1,45 @@
 {
-  "checked_at": "2026-12-02T19:37:49+01:00",
+  "checked_at": "2026-12-03T07:01:23+01:00",
   "week_start": "2026-11-30",
   "model": "gpt-6-luna",
   "api_calls": 1,
   "results": [
     {
-      "restaurant": "karmafood",
+      "restaurant": "losteria",
       "issues": [],
       "action": "review_only",
       "repairs": [],
       "validation_issues": [
-        "Die unter „Extras“ aufgeführten Samosas, Sweets & Mango Lassi, Kashmiri Chili Crisp und Masala Chai sind keinem einzelnen Tag zugeordnet und wurden daher nicht als datierte Tagesgerichte ausgegeben.",
-        "Für die Gerichte ohne ausdrücklich zugeordneten Einzelpreis ist price_eur=null. Es sind keine separaten Tages-Suppen, Salate oder Nachspeisen in den Tagesabschnitten ausgewiesen.",
-        "Allergenkennzeichnungen nach den Codes A–R sind im vorgelegten HTML nicht angegeben."
+        "Die Quelle belegt keine Gültigkeit speziell für den 30.11.2026 bis 04.12.2026.",
+        "Die verlinkte Allergenkarte ist im übergebenen Quelleninhalt nicht enthalten; Allergene sind daher nicht zugeordnet."
       ],
-      "ai_only_items": 0,
+      "ai_only_items": 4,
       "parser_only_items": 0,
-      "ai_only_examples": [],
+      "ai_only_examples": [
+        "None: crema di patate con tartufo",
+        "None: pizza bianca tacchino e cipolletartufo di cielo",
+        "None: tagliatelle tartufo e funghi",
+        "None: tortina di mandorle"
+      ],
       "parser_only_examples": [],
       "source_hashes": {
-        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "c81d7b086c08779eb5a877ab3583bafd617ea55c83f2af09ffa056b2dcfc4205"
+        "https://losteria.net/at/menue/menu-della-casa/": "099d1323ee0ac40016e3de4d0f8850b1908bb5ab3ddaff7cbbcb10aa2cf43bb7"
       },
       "usage": {
-        "input_tokens": 2648,
+        "input_tokens": 1922,
         "input_tokens_details": {
-          "cache_write_tokens": 2645,
+          "cache_write_tokens": 1919,
           "cache_write_tokens_details": {
             "ttl_12h_tokens": 0,
-            "ttl_30m_tokens": 2645
+            "ttl_30m_tokens": 1919
           },
           "cached_tokens": 0
         },
-        "output_tokens": 2804,
+        "output_tokens": 753,
         "output_tokens_details": {
-          "reasoning_tokens": 1007
+          "reasoning_tokens": 136
         },
-        "total_tokens": 5452
+        "total_tokens": 2675
       }
     },
     {
@@ -44,18 +48,6 @@
         "missing_price"
       ],
       "action": "dedicated_pdf_ai",
-      "repairs": []
-    },
-    {
-      "restaurant": "topfdeckel",
-      "issues": [],
-      "action": "browser_import",
-      "repairs": []
-    },
-    {
-      "restaurant": "finn",
-      "issues": [],
-      "action": "dedicated_image_ai",
       "repairs": []
     },
     {
