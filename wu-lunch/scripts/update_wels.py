@@ -665,7 +665,9 @@ MEAT_OR_FISH = re.compile(
     # Bewusst ohne "Ragout" und "Bolognese": beides gibt es oft vegetarisch (Kirschtomatenragout, Linsen-Bolognese).
     r"tafelspitz|beiried|rostbraten|kotelett|karree|stelze|haxe|leber|cordon bleu|"
     r"ribs|wings|chicken|pork|fleisch(?!tomate)|kassler|geselcht|salami|prosciutto|cevapcici|kebap|döner|"
-    r"saibling|karpfen|scholle|dorsch|seelachs|calamari|tintenfisch|shrimp|scampi|truthahn|backhuhn", re.I)
+    r"saibling|karpfen|scholle|dorsch|seelachs|calamari|tintenfisch|shrimp|scampi|truthahn|backhuhn|"
+    # Ergänzt am 3.12.2026: "Gebackenes Welsfilet" (In's Haas) blieb ohne Preis.
+    r"welsfilet|vom wels|barsch|hecht", re.I)
 
 
 def parse_inshaas(text, monday):
@@ -1074,8 +1076,22 @@ def parse_lalina(text, monday):
 # OX: Mittagsmenü ohne Datum (siehe UNDATED), je Tag zwei Gerichte zu einem Preis
 # ---------------------------------------------------------------------------
 
+# Vorspeise am Tagesanfang und Nachspeise am Tagesende. Ergänzt am 3.12.2026: Am Donnerstag der KW 49 hieß die
+# Suppe nur "Minestrone" und die Nachspeise "Marmorkuchen" – der Leser hielt beides für das Ende der Karte und
+# verlor Donnerstag und Freitag, ohne einen Fehler zu melden.
+OX_STARTER = re.compile(r"suppe|salat|minestrone|consomm|bouillon|brühe|gazpacho|bisque", re.I)
+OX_DESSERT = re.compile(r"kuchen|torte|mousse|pudding|dessert|tiramisu|parfait|panna cotta|brownie|muffin|"
+                        r"(?:karotten|schoko|nuss|topfen|mohn|apfel)schnitte", re.I)
+
+
 def parse_ox(text, monday):
-    """Zwei Formen der Karte: früher ein Preis je Tag, seit KW 48/2026 Zeitraum und ein Preis im Kopf."""
+    """Zwei Formen der Karte: früher ein Preis je Tag, seit KW 48/2026 Zeitraum und ein Preis im Kopf.
+
+    Endet ein Tag mit einer Preiszeile, gehört alles zwischen Wochentag und Preis zu diesem Tag. Nur ohne
+    Preiszeile entscheidet die Form der Zeile, wo die Karte aufhört. Bricht die Karte ab, obwohl danach noch
+    Wochentage derselben Karte folgen, ist das ein Lesefehler (Ersatzleser und Störungsmeldung greifen) –
+    nie stillschweigend weniger Tage.
+    """
     rows = lines_of(text)
     try:
         start = next(index for index, line in enumerate(rows) if line == "Mittagsmenü")
@@ -1092,18 +1108,32 @@ def parse_ox(text, monday):
     general = re.search(r"(ab\s*)?€\s*" + PRICE, head)
     general_price = euro(general.group(2), general.group(3)) if general else None
     note = f"Mittagsmenü ab € {general.group(2)},{general.group(3)}" if general and general.group(1) else ""
+    cost_line = re.compile(r"€\s*" + PRICE)
     days, weekday, names, most = {}, None, [], 0
 
     def finish(price):
         nonlocal names, most
         if weekday is not None and names:
-            starter = names[0] if re.search(r"suppe|salat", names[0], re.I) and len(names) > 1 else ""
-            days[weekday] = [dish(name, price, included_starter=starter, description="" if price != general_price else note)
-                             for name in names[1 if starter else 0:]]
+            starter = names[0] if OX_STARTER.search(names[0]) and len(names) > 1 else ""
+            mains = names[1 if starter else 0:]
+            dessert = mains[-1] if len(mains) > 1 and OX_DESSERT.search(mains[-1]) else ""
+            mains = mains[:-1] if dessert else mains
+            days[weekday] = [dish(name, price, included_starter=starter, included_dessert=dessert,
+                                  description="" if price != general_price else note) for name in mains]
             most = max(most, len(names))
         names = []
 
-    for line in rows[first_day:]:
+    def priced(index):
+        """Folgt in diesem Tag noch eine Preiszeile (vor dem nächsten Wochentag)?"""
+        for line in rows[index + 1:index + 7]:
+            if line in DAY_NAMES:
+                return False
+            if cost_line.fullmatch(line):
+                return True
+        return False
+
+    for index in range(first_day, len(rows)):
+        line = rows[index]
         if line in DAY_NAMES:
             finish(general_price)
             if DAY_NAMES.index(line) in days or (weekday is not None and DAY_NAMES.index(line) <= weekday):
@@ -1111,14 +1141,22 @@ def parse_ox(text, monday):
                 break  # die Seite enthält die Karte zweimal (Handy- und Desktop-Ansicht)
             weekday = DAY_NAMES.index(line)
             continue
-        cost = re.fullmatch(r"€\s*" + PRICE, line)
+        cost = cost_line.fullmatch(line)
         if cost:
             finish(euro(cost.group(1), cost.group(2)))
+            weekday = None  # Tag abgeschlossen; danach folgt ein Wochentag oder das Ende der Karte
             continue
+        if weekday is None:
+            break
         # Ende der Karte: Nach dem letzten Tag folgt Seitentext ("OX", "Steaks & Grill" …). Ein Gericht hat
-        # mindestens zwei Wörter (oder ist Suppe/Salat), und kein Tag ist länger als der bisher längste.
-        plausible = (len(line) >= 8 and (" " in line or re.search(r"suppe|salat", line, re.I))) and line != "Mittagsmenü"
-        if not plausible or (most and len(names) >= most):
+        # mindestens zwei Wörter (oder ist Vor-/Nachspeise), und kein Tag ist länger als der bisher längste.
+        plausible = priced(index) or (
+            (len(line) >= 8 and (" " in line or OX_STARTER.search(line) or OX_DESSERT.search(line)))
+            and line != "Mittagsmenü" and not (most and len(names) >= most))
+        if not plausible:
+            later = [DAY_NAMES.index(row) for row in rows[index + 1:index + 9] if row in DAY_NAMES]
+            if later and later[0] > weekday:
+                raise ValueError(f"OX: {DAY_NAMES[weekday]} nicht lesbar (Zeile {line!r}), danach folgt noch {DAY_NAMES[later[0]]}")
             break
         names.append(line)
     finish(general_price)
