@@ -1432,6 +1432,8 @@ def check(days, monday):
         for row in rows:
             if not 4 <= len(row["name"]) <= 260 or not re.search(r"[A-Za-zÄÖÜäöü]{3}", row["name"]):
                 raise ValueError(f"unplausibler Gerichtname am {day}: {row['name'][:60]!r}")
+            if re.search(r"[<>]", row["name"]) or re.search(r"[<>]", str(row.get("description") or "")):
+                raise ValueError(f"HTML-Zeichen im Gerichttext am {day}: {row['name'][:60]!r}")
             if row.get("price") is not None and not 2 <= row["price"] <= 45:
                 raise ValueError(f"unplausibler Preis am {day}: {row['price']}")
             if CLOSED.search(row["name"]):
