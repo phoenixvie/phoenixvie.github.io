@@ -715,6 +715,10 @@ function mensaStations(raw){
     function escapeHtml(value){
       return String(value??'').replace(/[&<>"']/g,chr=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[chr]));
     }
+    // Links, Logos und Farben aus den Admin-Einstellungen (Supabase) nur in harmloser Form ausgeben:
+    // http(s)- und relative Adressen bleiben unverändert, alles andere (z. B. javascript:) wird zu '#'.
+    function safeHttpUrl(value){const raw=String(value??'');if(!raw.trim())return raw;try{const protocol=new URL(raw,location.href).protocol;return protocol==='https:'||protocol==='http:'?raw:'#';}catch(error){return '#';}}
+    function safeColor(value){return /^#[0-9a-f]{6}$/i.test(value||'')?value:'';}
     function renderMenuDishText(restaurantId,item){
       if(restaurantId==='mensa'&&item.starter&&/^Ausgabe/.test(item.name)){const lines=item.name.split('\n'),header=lines.shift();return '<span class="mensa-station">'+escapeHtml(header)+'</span><span class="dish-detail">'+escapeHtml(item.starter+'\n'+lines.join('\n'))+'</span>'+(item.dessert?'<span class="dish-detail">'+escapeHtml(item.dessert)+'</span>':'');}
       if(item.starter||item.dessert)return (item.starter?'<span class="dish-detail">'+escapeHtml(item.starter)+'</span>':'')+escapeHtml(item.name)+(item.detail?'<span class="dish-detail">'+escapeHtml(item.detail)+'</span>':'')+(item.dessert?'<span class="dish-detail">'+escapeHtml(item.dessert)+'</span>':'');
@@ -737,10 +741,10 @@ function mensaStations(raw){
       const dishRows=items.length ? items.map(item=>
         '<div class="menu-line"><span class="dish-text">'+renderMenuDishText(restaurant.id,item)+'</span><span class="dish-price">'+(item.priceDisplay!=null?escapeHtml(item.priceDisplay):(item.price==null?'':escapeHtml(formatPrice(item.price))))+'</span></div>'
       ).join('') : '<div class="empty-row">Noch nicht veröffentlicht</div>';
-      row.innerHTML='<div class="logo-cell"><div class="logo-box '+escapeHtml(brandClasses[restaurant.id]||'')+'" style="'+(restaurant.brand_color?'background:'+escapeHtml(restaurant.brand_color):'')+'" aria-label="'+escapeHtml(restaurant.name)+'">'+(restaurant.logo_url?'<img class="logo-image" src="'+escapeHtml(restaurant.logo_url)+'" alt="">':escapeHtml(label))+'</div></div>'
+      row.innerHTML='<div class="logo-cell"><div class="logo-box '+escapeHtml(brandClasses[restaurant.id]||'')+'" style="'+(safeColor(restaurant.brand_color)?'background:'+safeColor(restaurant.brand_color):'')+'" aria-label="'+escapeHtml(restaurant.name)+'">'+(restaurant.logo_url?'<img class="logo-image" src="'+escapeHtml(safeHttpUrl(restaurant.logo_url))+'" alt="">':escapeHtml(label))+'</div></div>'
        +'<div class="menu-cell"><div class="restaurant-title"><h3>'+escapeHtml(restaurant.name)+'</h3></div>'
        +'<div class="menu-lines">'+dishRows+'</div>'
-       +'<div class="restaurant-links"><a class="source-link" href="'+escapeHtml(restaurant.url)+'" target="_blank" rel="noopener noreferrer">Zum Restaurant</a>'
+       +'<div class="restaurant-links"><a class="source-link" href="'+escapeHtml(safeHttpUrl(restaurant.url))+'" target="_blank" rel="noopener noreferrer">Zum Restaurant</a>'
        +'<a class="source-link" href="'+escapeHtml(googleMapsUrl(restaurant,locationInfo[restaurant.id]))+'" target="_blank" rel="noopener noreferrer">Google Maps</a></div></div>';
       return row;
     }
