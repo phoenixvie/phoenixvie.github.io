@@ -379,7 +379,7 @@
       }catch(error){historyContent.textContent=error.message||'Archiv konnte nicht vollständig geladen werden.';return;}
       const byDay=new Map(manual.map(item=>[item.restaurant_id+'|'+item.menu_date,item.dishes]));
       const dates=Object.keys(menu.restaurants?.[0]?.days||{});const date=dates[0];
-      const tab='<div class="history-tabs">'+dates.map((value,index)=>'<button class="history-tab '+(index===0?'active':'')+'" type="button" data-date="'+value+'">'+new Date(value+'T12:00:00Z').toLocaleDateString(LOCALE,{weekday:'short',day:'2-digit',month:'2-digit'})+'</button>').join('')+'</div>';
+      const tab='<div class="history-tabs">'+dates.map((value,index)=>'<button class="history-tab '+(index===0?'active':'')+'" type="button" data-date="'+escape(value)+'">'+escape(new Date(value+'T12:00:00Z').toLocaleDateString(LOCALE,{weekday:'short',day:'2-digit',month:'2-digit'}))+'</button>').join('')+'</div>';
       historyContent.innerHTML=tab+'<div id="archiveList"></div>';
       const display=selected=>{const list=document.getElementById('archiveList');list.innerHTML=(menu.restaurants||[]).map(restaurant=>{const dishes=byDay.get(restaurant.id+'|'+selected)??restaurant.days?.[selected]??[];return '<section class="day"><h3>'+escape(restaurant.name)+'</h3>'+(dishes.length?dishes.map(item=>'<div class="dish"><span>'+escape(item.name)+'</span><span>'+money(item.price)+'</span></div>').join(''):'<p class="muted">Noch nicht veröffentlicht</p>')+'</section>';}).join('');};
       historyContent.querySelectorAll('.history-tab').forEach(button=>button.addEventListener('click',()=>{historyContent.querySelectorAll('.history-tab').forEach(item=>item.classList.toggle('active',item===button));display(button.dataset.date);}));display(date);
