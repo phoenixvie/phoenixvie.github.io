@@ -19,6 +19,7 @@ Grundsätze (wie bei WU Food):
 from __future__ import annotations
 
 import hashlib
+import ipaddress
 import json
 import os
 import re
@@ -27,7 +28,7 @@ import sys
 import tempfile
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -1324,13 +1325,41 @@ def fingerprint(days):
 # Abruf und Zusammenführen
 # ---------------------------------------------------------------------------
 
+def public_web_url(url):
+    """Nur http(s)-Adressen mit echtem Hostnamen: keine IP-Adressen, kein localhost, keine Zugangsdaten in der URL.
+
+    Links auf den Restaurantseiten (PDF, Bild) sind fremdbestimmt; so kann eine manipulierte Seite den Runner
+    nicht auf interne Adressen schicken.
+    """
+    parsed = urlparse(str(url))
+    host = (parsed.hostname or "").rstrip(".").lower()
+    if parsed.scheme not in ("http", "https") or not host or parsed.username or parsed.password:
+        return False
+    if host == "localhost" or host.endswith(".localhost"):
+        return False
+    try:
+        ipaddress.ip_address(host)
+        return False
+    except ValueError:
+        pass
+    # Zahlen-Schreibweisen von IPv4 (z. B. 2130706433, 0x7f.1), die der Resolver sonst als Adresse liest
+    return not re.fullmatch(r"\d+|0x[0-9a-f]*", host.rsplit(".", 1)[-1])
+
+
 def http_get(url, max_bytes=12_000_000):
     import requests
-    response = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=40)
-    response.raise_for_status()
-    if len(response.content) > max_bytes:
-        raise ValueError("Quelle zu groß")
-    return response.content
+    if not public_web_url(url):
+        raise ValueError("Unzulässiges Abrufziel: " + str(url)[:80])
+    with requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=40, stream=True) as response:
+        response.raise_for_status()
+        if not public_web_url(response.url):   # Weiterleitung auf ein unzulässiges Ziel: Inhalt nicht lesen
+            raise ValueError("Unzulässiges Weiterleitungsziel")
+        body = bytearray()
+        for chunk in response.iter_content(65536):
+            body.extend(chunk)
+            if len(body) > max_bytes:   # schon beim Herunterladen abbrechen, nicht erst danach
+                raise ValueError("Quelle zu groß")
+    return bytes(body)
 
 
 # Zuletzt gelesener Kartentext je Lokal – damit bei einem Lesefehler der Ersatzleser einspringen kann.
