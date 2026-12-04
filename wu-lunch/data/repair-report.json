@@ -1,15 +1,277 @@
 {
-  "checked_at": "2026-12-04T15:02:29+01:00",
-  "week_start": "2026-11-30",
+  "checked_at": "2026-12-05T00:13:11+01:00",
+  "week_start": "2026-12-07",
   "model": "gpt-6-luna",
-  "api_calls": 0,
+  "api_calls": 7,
   "results": [
     {
-      "restaurant": "mensa",
+      "restaurant": "lia",
       "issues": [
-        "missing_price"
+        "source_not_published"
       ],
-      "action": "dedicated_pdf_ai",
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Die Quelle zeigt eine ältere Woche; deren Gerichte und Preise wurden nicht der gesuchten Woche zugeordnet. Vorhandener Text: „Montag, 30.11.“ bis „Freitag, 4.12.“.",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://lia.coffee/": "2d8fbff3e523b6a11543b4c3a2458010569b4c50335ea8d86f4dfffed2836427"
+      },
+      "usage": {
+        "input_tokens": 7892,
+        "input_tokens_details": {
+          "cache_write_tokens": 7889,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 7889
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 299,
+        "output_tokens_details": {
+          "reasoning_tokens": 156
+        },
+        "total_tokens": 8191
+      }
+    },
+    {
+      "restaurant": "campus",
+      "issues": [
+        "source_not_published"
+      ],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Die angezeigte Karte nennt den Zeitraum „30.11.26 – 03.12.26“ und belegt nicht das Menü vom 07.12.26 bis 11.12.26.",
+        "Für die gesuchte Woche sind auf der übergebenen Seite keine Preise, Gerichte oder separat angebotenen Speisen ausgewiesen.",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://www.dascampus.at/dc-mittagsmenues": "8867438e69c9b1376dd3bcf4c59661e7da3bf69796917886fae603df99b5ef8c"
+      },
+      "usage": {
+        "input_tokens": 2308,
+        "input_tokens_details": {
+          "cache_write_tokens": 2305,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 2305
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 260,
+        "output_tokens_details": {
+          "reasoning_tokens": 91
+        },
+        "total_tokens": 2568
+      }
+    },
+    {
+      "restaurant": "glashaus",
+      "issues": [],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Die auf der Seite aufgeführte Woche liegt vor der gesuchten Woche; ihre Gerichte und Preise wurden daher nicht übernommen.",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 8,
+      "ai_only_examples": [],
+      "parser_only_examples": [
+        "2026-12-07: hühnerburger mit glashaus fries",
+        "2026-12-07: melanzani schnitzel in sesampanade mit aioli",
+        "2026-12-09: hühnerschnitzel mit erdäpfelsalat",
+        "2026-12-09: süsskartoffel curry mit basmatireis",
+        "2026-12-10: gemüselasagne"
+      ],
+      "source_hashes": {
+        "https://www.dasglashaus.at/menues": "589716a4d28bbbd37ba37def2dd0875a6267f2a3e67aad68e2f9f3ea85ed4112"
+      },
+      "usage": {
+        "input_tokens": 2786,
+        "input_tokens_details": {
+          "cache_write_tokens": 2783,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 2783
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 219,
+        "output_tokens_details": {
+          "reasoning_tokens": 97
+        },
+        "total_tokens": 3005
+      }
+    },
+    {
+      "restaurant": "gruenehuette",
+      "issues": [
+        "source_not_published"
+      ],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Die Quelle ist auf den 30.11.2026 datiert und liegt vor der gesuchten Woche.",
+        "Die auf der älteren Karte aufgeführten Gerichte, Suppen und Tarife sind nicht als Angebot der gesuchten Woche bestätigt.",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://www.zurgruenenhuette.com/mittags-menu": "8fd693e5ff2b4f0df92576060dcb27f46d55ccbbb333806aad8cd8226f5b7e52"
+      },
+      "usage": {
+        "input_tokens": 2307,
+        "input_tokens_details": {
+          "cache_write_tokens": 2304,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 2304
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 265,
+        "output_tokens_details": {
+          "reasoning_tokens": 82
+        },
+        "total_tokens": 2572
+      }
+    },
+    {
+      "restaurant": "baschly",
+      "issues": [
+        "source_not_published"
+      ],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Die Bildinhalte sind im übergebenen Quelltext nicht lesbar und wurden daher nicht zur Extraktion herangezogen.",
+        "Quellen: https://shop.baschly.com/collections/lunch-special/products/lunch-special-veggie ; https://shop.baschly.com/collections/lunch-special/products/lunch-special-mit-fleisch",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://shop.baschly.com/collections/lunch-special/products/lunch-special-veggie": "07822b67a08d6ea4dfa2f16b4cb82d57dfe99ec192b2986fa8121b6ed2c6cb3e",
+        "https://shop.baschly.com/collections/lunch-special/products/lunch-special-mit-fleisch": "784e050a6c8a877a412f378309d9d12ce4eec8a0152ced42e47d99ae99cff908"
+      },
+      "usage": {
+        "input_tokens": 2753,
+        "input_tokens_details": {
+          "cache_write_tokens": 2750,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 2750
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 298,
+        "output_tokens_details": {
+          "reasoning_tokens": 141
+        },
+        "total_tokens": 3051
+      }
+    },
+    {
+      "restaurant": "losteria",
+      "issues": [],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Die Gültigkeit dieser Saisonkarte für die angefragte Woche ist in der Quelle nicht ausdrücklich bestätigt.",
+        "Keine separat angebotenen Tagessuppen, Salate oder Hauptgericht-Menükombinationen für die angefragte Woche belegt."
+      ],
+      "ai_only_items": 4,
+      "parser_only_items": 0,
+      "ai_only_examples": [
+        "None: crema di patate con tartufo",
+        "None: pizza bianca tacchino e cipolletartufo di cielo",
+        "None: tagliatelle tartufo e funghi",
+        "None: tortina di mandorle"
+      ],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://losteria.net/at/menue/menu-della-casa/": "099d1323ee0ac40016e3de4d0f8850b1908bb5ab3ddaff7cbbcb10aa2cf43bb7"
+      },
+      "usage": {
+        "input_tokens": 1922,
+        "input_tokens_details": {
+          "cache_write_tokens": 1919,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 1919
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 1011,
+        "output_tokens_details": {
+          "reasoning_tokens": 225
+        },
+        "total_tokens": 2933
+      }
+    },
+    {
+      "restaurant": "karmafood",
+      "issues": [
+        "source_not_published"
+      ],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Die aktuelle Menüwoche ist in der übergebenen Quelle nicht veröffentlicht bzw. nicht belegt.",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "20263da1e63ef30559df523f1e65274fabc2f931474a35d713a55ebd67e66485"
+      },
+      "usage": {
+        "input_tokens": 2648,
+        "input_tokens_details": {
+          "cache_write_tokens": 2645,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 2645
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 196,
+        "output_tokens_details": {
+          "reasoning_tokens": 73
+        },
+        "total_tokens": 2844
+      }
+    },
+    {
+      "restaurant": "topfdeckel",
+      "issues": [],
+      "action": "browser_import",
+      "repairs": []
+    },
+    {
+      "restaurant": "finn",
+      "issues": [
+        "source_not_published"
+      ],
+      "action": "dedicated_image_ai",
       "repairs": []
     },
     {
