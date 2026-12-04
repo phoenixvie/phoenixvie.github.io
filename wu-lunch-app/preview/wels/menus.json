@@ -513,8 +513,8 @@
     ]
    },
    "import": {
-    "state": "ok",
-    "message": ""
+    "state": "error",
+    "message": "ConnectTimeout: HTTPSConnectionPool(host='www.restaurant-hannibal.at', port=443): Max retries exceeded with url: /mittagskarte/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.restaurant-hannibal.at', port=443) at 0x756c757c6180>,"
    }
   },
   {
@@ -973,8 +973,8 @@
     ]
    },
    "import": {
-    "state": "ok",
-    "message": ""
+    "state": "error",
+    "message": "ConnectTimeout: HTTPSConnectionPool(host='www.inshaas.at', port=443): Max retries exceeded with url: /mittagskarte/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.inshaas.at', port=443) at 0x756c7a311460>, 'Connection to www.insh"
    }
   },
   {
@@ -1201,14 +1201,34 @@
       "description": "Mittagsmenü ab € 13,90"
      }
     ],
-    "2026-12-03": [],
-    "2026-12-04": []
+    "2026-12-03": [
+     {
+      "name": "Grillteller mit Pommes frites und Gemüse",
+      "price": 14.9,
+      "included_starter": "Minestrone",
+      "included_dessert": "Marmorkuchen"
+     }
+    ],
+    "2026-12-04": [
+     {
+      "name": "Backfisch mit Erdäpfelsalat",
+      "price": 13.9,
+      "included_starter": "Klare Rindsuppe mit Nudeln",
+      "description": "Mittagsmenü ab € 13,90"
+     },
+     {
+      "name": "Gegrillte Truthahnbrust auf marinierte Blattsalate",
+      "price": 13.9,
+      "included_starter": "Klare Rindsuppe mit Nudeln",
+      "description": "Mittagsmenü ab € 13,90"
+     }
+    ]
    },
    "import": {
     "state": "ok",
     "message": "",
     "stale": "8f35aed7c10ee4e9",
-    "fingerprint": "2a379cf326b66748"
+    "fingerprint": "db252322da10a122"
    }
   },
   {
@@ -1325,10 +1345,10 @@
     ]
    },
    "import": {
-    "state": "ok",
-    "message": ""
+    "state": "error",
+    "message": "ConnectTimeout: HTTPSConnectionPool(host='www.sorrymama.at', port=443): Max retries exceeded with url: /mittagskarte/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.sorrymama.at', port=443) at 0x756c79f43440>, 'Connection to www."
    }
   }
  ],
- "updatedAt": "2026-12-04T10:32:21+01:00"
+ "updatedAt": "2026-12-04T12:55:07+01:00"
 }
