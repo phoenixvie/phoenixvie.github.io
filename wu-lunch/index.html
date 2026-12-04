@@ -284,7 +284,9 @@ html,body,.page { background:#fff; }
 .logo-omakueche{background:#c9a581;color:#fff}.logo-topfdeckel{background:#6cb78e;color:#173d2b}.logo-gruenehuette{background:#448b54;color:#fff}.logo-lia{background:#4a579b;color:#fff}.logo-karmafood{background:#c65b40;color:#fff}.logo-finn{background:#49654e;color:#fff}
 .selected-day-heading{font-size:14px;text-align:center;color:#444;margin:3px 0 0;font-weight:400}
 .dish-text{font-weight:700}.dish-detail{font-weight:400;color:#555;display:block}
-.row:not(.restaurant-losteria) .dish-text{font-weight:400}.mensa-station{font-weight:700}.dish-detail{white-space:pre-line}.dish-detail.inline{display:inline}
+.row:not(.restaurant-losteria) .dish-text{font-weight:400}.mensa-station{font-weight:700}.dish-detail{white-space:pre-line}.dish-detail.inline{display:inline}.mensa-dish{display:block}
+@media (hover:hover){.menu-line{margin:0 -8px;padding:3px 8px;border-radius:5px;transition:background-color .15s ease}.menu-line:hover{background:#f3f6fa}.menu-line:hover .dish-price{color:var(--blue-dark)}}
+@media (hover:hover) and (prefers-reduced-motion:reduce){.menu-line{transition:none}}
  .restaurant-title h3{font-weight:700!important;color:#6b7280} </style>
 </head>
 <body>
@@ -680,12 +682,24 @@ function mensaStations(raw){
       // independent sale/price is NOT documented. Don't invent a standalone
       // soup offer. Preserve the correct inclusion semantics for this source.
       if(restaurant.id==='mensa'){
-        return mensaStations(raw).map(item=>({
-          name:item.category||item.name,
-          detail:[item.name,item.description,item.energy_kcal?item.energy_kcal+' kcal':null].filter(Boolean).join(' · '),
-          price:item.price,
-          priceDisplay:item.category==='Ausgabe 5'?'':item.priceLabel||(item.price==null?'X €':null)
-        }));
+        // Ohne Ausgabe-Nummern ("Ausgabe 1+2" …): Die Tagessuppe steht klein über dem Gericht, darunter die Gerichte.
+        const soup=raw.find(item=>/^(tagess?uppe)$/i.test(item.category||''));
+        // Kein Gericht, nur ein Hinweis ohne Preis (z. B. "Stop Food Waste Day" an Ausgabe 8): nicht anzeigen.
+        const noDish=/food waste|geschlossen|kein(?:e|en)?\s+(?:angebot|speise|gericht|ausgabe)|entfällt|^\s*[-–—]*\s*$/i;
+        return mensaStations(raw).map(item=>{
+          const station=/^Ausgabe\b/.test(item.category||'');
+          let text=String(item.name||''),starter='';
+          if(station&&soup&&text.startsWith(soup.name+'\n')){starter=soup.name;text=text.slice(soup.name.length+1);}
+          const extra=[item.description,item.energy_kcal?item.energy_kcal+' kcal':null];
+          return {
+            name:station?text:(item.category||item.name),
+            station,
+            starter:starter||undefined,
+            detail:(station?extra:[item.name,...extra]).filter(Boolean).join(' · '),
+            price:item.price,
+            priceDisplay:item.category==='Ausgabe 5'?'':item.priceLabel||(item.price==null?'X €':null)
+          };
+        }).filter(item=>!(item.station&&item.price==null&&String(item.name).split(/\n{2,}/).every(dish=>noDish.test(dish.split('\n')[0]))));
       }
       const rank=item=>restaurant.id==='topfdeckel'&&/menükombo|light lunch|big lunch/i.test([item.category,item.name].join(' '))?0.5:mealPosition(item);
       const sorted=[...raw].sort((a,b)=>rank(a)-rank(b));
@@ -716,7 +730,12 @@ function mensaStations(raw){
       return String(value??'').replace(/[&<>"']/g,chr=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[chr]));
     }
     function renderMenuDishText(restaurantId,item){
-      if(restaurantId==='mensa'&&item.starter&&/^Ausgabe/.test(item.name)){const lines=item.name.split('\n'),header=lines.shift();return '<span class="mensa-station">'+escapeHtml(header)+'</span><span class="dish-detail">'+escapeHtml(item.starter+'\n'+lines.join('\n'))+'</span>'+(item.dessert?'<span class="dish-detail">'+escapeHtml(item.dessert)+'</span>':'');}
+      if(restaurantId==='mensa'&&item.station){
+        const dishes=String(item.name).split(/\n{2,}/).map(chunk=>{const [first,...rest]=chunk.split('\n');return '<span class="mensa-dish">'+escapeHtml(first)+(rest.length?'<span class="dish-detail">'+escapeHtml(rest.join('\n'))+'</span>':'')+'</span>';}).join('');
+        return (item.starter?'<span class="dish-detail">'+escapeHtml(item.starter)+'</span>':'')+dishes+(item.detail?'<span class="dish-detail">'+escapeHtml(item.detail)+'</span>':'');
+      }
+      // Händisch eingetragene Mensa-Gerichte können noch mit "Ausgabe …" beginnen: diese Zeile nicht anzeigen.
+      if(restaurantId==='mensa'&&/^Ausgabe\b/.test(item.name)){const lines=item.name.split('\n').slice(1),rest=lines.join(' ').trim();item={...item,name:rest||String(item.detail||''),detail:rest?item.detail:''};}
       if(item.starter||item.dessert)return (item.starter?'<span class="dish-detail">'+escapeHtml(item.starter)+'</span>':'')+escapeHtml(item.name)+(item.detail?'<span class="dish-detail">'+escapeHtml(item.detail)+'</span>':'')+(item.dessert?'<span class="dish-detail">'+escapeHtml(item.dessert)+'</span>':'');
       const cleanName=restaurantId==='losteria'?item.name:item.name.replace(/\s+Allergene:\s*.*$/i,'').replace(/:\s*[ABCDEFGHLMNOPR](?:\s*,\s*[ABCDEFGHLMNOPR])*\s*$/,'');
       const name=escapeHtml(cleanName), detail=String(item.detail||'').trim();
@@ -725,7 +744,7 @@ function mensaStations(raw){
       if(restaurantId==='campus'&&detail==='Suppe oder Salat · Dessert')return '<span class="dish-detail">Suppe oder Salat</span>'+name+'<span class="dish-detail">Dessert</span>';
       const included=/^Mit\s+((?:Tages)?suppe|(?:kleinem|kleiner|grünem|grüner)\s+Salat|Salat)(?:\s+(?:oder|und)\s+((?:Tages)?suppe|(?:kleinem|kleiner|grünem|grüner)\s+Salat|Salat))?\.?$/i.test(detail);
       if(!item.detailInline&&included)return '<span class="dish-detail">'+escapeHtml(course(detail).replace(/\.$/,''))+'</span>'+name;
-      const title=restaurantId==='mensa'&&/^Ausgabe\b/.test(item.name)?'<span class="mensa-station">'+name+'</span>':name;
+      const title=name;
       return title+(detail?'<span class="dish-detail'+(item.detailInline?' inline':'')+'">'+(item.detailInline?' ':'')+escapeHtml(detail)+'</span>':'');
     }
     function renderRow(restaurant){
