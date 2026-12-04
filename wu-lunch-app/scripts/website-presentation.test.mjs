@@ -31,10 +31,32 @@ test('website distinguishes included starters, final dessert, optional extras an
   assert.equal(render('lia','Pasta',''),'Pasta');
   assert.equal(render('karmafood','Lasagne mit Salat',''),'Lasagne mit Salat');
   assert.equal(render('gruenehuette','Frittatensuppe','Optional zum Tagesteller',true),'Frittatensuppe<span class="dish-detail inline"> Optional zum Tagesteller</span>');
-  assert.equal(render('mensa','Ausgabe 1+2','Suppe\nTortillas'),'<span class="mensa-station">Ausgabe 1+2</span><span class="dish-detail">Suppe\nTortillas</span>');
+  // Mensa ohne Ausgabe-Nummern (seit 4.12.2026): Suppe klein darüber, dann das Gericht; alte Form ohne die Ausgabe-Zeile.
+  assert.equal(c.renderMenuDishText('mensa',{name:'Tortillas',starter:'Suppe',station:true}),'<span class="dish-detail">Suppe</span><span class="mensa-dish">Tortillas</span>');
+  assert.equal(render('mensa','Ausgabe 1+2','Suppe\nTortillas'),'Suppe\nTortillas');
+  assert.ok(!render('mensa','Ausgabe 8','Burger').includes('Ausgabe'));
   assert.equal(render('baschly','Kürbisrisotee: A, G',''),'Kürbisrisotee');
   assert.equal(render('baschly','Curry Allergene: Glutenfrei, laktosefrei',''),'Curry');
   assert.equal(render('losteria','Gericht','Mit Suppe'),'Gericht<span class="dish-detail">Mit Suppe</span>');
   assert.ok(render('glashaus','<Gericht>','Mit Suppe oder Salat').includes('&lt;Gericht>'));
   assert.ok(render('baschly','Curry','Mit Reis').startsWith('Curry'));
+});
+
+test('Mensa: no serving-station labels, and an entry without a dish is not shown',async()=>{
+  // 4.12.2026: Freitag stand an "Ausgabe 8" nur "Stop Food Waste Day" ohne Preis – kein Gericht, also nicht anzeigen.
+  const web=await readFile(new URL('../../wu-lunch/index.html',import.meta.url),'utf8');
+  const raw=[
+    {name:'Klare Gemüsesuppe | Einlage',category:'Tagessuppe',price:null},
+    {name:'Planted Thai Curry | Jasminreis (vegan)',category:'Powered by plants / Veggie',price:5.8,diet:'veggie'},
+    {name:'Gebackener Seelachs | Petersil-Erdäpfel',category:'Meaty',price:6.4},
+    {name:'Stop Food Waste Day',category:'Global & Grill',price:null},
+  ];
+  const c={Intl,dishesForRestaurant:()=>raw};vm.createContext(c);
+  vm.runInContext(web.slice(web.indexOf('function cleanDisplayText('),web.indexOf('    function escapeHtml(')),c);
+  vm.runInContext(web.slice(web.indexOf('    function includedDetail('),web.indexOf('function cleanDisplayText(')),c);
+  const rows=c.visibleDishes({id:'mensa'});
+  assert.deepEqual(JSON.parse(JSON.stringify(rows.map(row=>[row.name,row.starter,row.price]))),[
+    ['Planted Thai Curry | Jasminreis (vegan)','Klare Gemüsesuppe | Einlage',5.8],
+    ['Gebackener Seelachs | Petersil-Erdäpfel','Klare Gemüsesuppe | Einlage',6.4]]);
+  assert.ok(rows.every(row=>!/Ausgabe|Food Waste/.test(row.name)));
 });
