@@ -513,8 +513,8 @@
     ]
    },
    "import": {
-    "state": "error",
-    "message": "ConnectTimeout: HTTPSConnectionPool(host='www.restaurant-hannibal.at', port=443): Max retries exceeded with url: /mittagskarte/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.restaurant-hannibal.at', port=443) at 0x756c757c6180>,"
+    "state": "ok",
+    "message": ""
    }
   },
   {
@@ -949,21 +949,16 @@
     "2026-12-04": [
      {
       "name": "Gebackenes Welsfilet / Kartoffel-Vogerlsalat / Sauce Tartare",
-      "price": null,
-      "priceLabel": " ",
-      "description": "Fleisch/Fisch 12,50 € · Vegetarisch 11,90 € · Salat 11,50 €"
+      "price": 12.5
      },
      {
       "name": "Pasta Arrabbiata / Oliven / Rucola / Parmesan",
-      "price": null,
-      "priceLabel": " ",
-      "description": "Fleisch/Fisch 12,50 € · Vegetarisch 11,90 € · Salat 11,50 €"
+      "price": 11.9
      },
      {
       "name": "Mediterraner Nudelsalat / Mozzarella / Kirschtomaten / Rucola",
-      "price": null,
-      "priceLabel": " ",
-      "description": "Fleisch/Fisch 12,50 € · Vegetarisch 11,90 € · Salat 11,50 €"
+      "price": 11.5,
+      "category": "Salat"
      },
      {
       "name": "Tagessuppe",
@@ -973,8 +968,8 @@
     ]
    },
    "import": {
-    "state": "error",
-    "message": "ConnectTimeout: HTTPSConnectionPool(host='www.inshaas.at', port=443): Max retries exceeded with url: /mittagskarte/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.inshaas.at', port=443) at 0x756c7a311460>, 'Connection to www.insh"
+    "state": "ok",
+    "message": ""
    }
   },
   {
@@ -1345,10 +1340,10 @@
     ]
    },
    "import": {
-    "state": "error",
-    "message": "ConnectTimeout: HTTPSConnectionPool(host='www.sorrymama.at', port=443): Max retries exceeded with url: /mittagskarte/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.sorrymama.at', port=443) at 0x756c79f43440>, 'Connection to www."
+    "state": "ok",
+    "message": ""
    }
   }
  ],
- "updatedAt": "2026-12-04T12:55:07+01:00"
+ "updatedAt": "2026-12-04T12:58:16+01:00"
 }
