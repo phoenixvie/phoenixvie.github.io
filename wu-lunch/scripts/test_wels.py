@@ -178,12 +178,45 @@ class SecondListTests(unittest.TestCase):
         # Seit KW 48/2026: Zeitraum und "ab € 13,90" im Kopf, kein Preis mehr je Tag – vorher "keine Tage erkannt".
         week = date(2026, 11, 23)
         days = wels.check(wels.parse_ox(read('ox-2026-11-23.txt'), week), week)
-        self.assertEqual([len(days[day]) for day in sorted(days)], [2, 2, 2, 2, 1])
+        # Donnerstag: "OMÁS Karottenschnitte" ist die Nachspeise zum Cordon Bleu, kein eigenes Gericht (seit 3.12.2026).
+        self.assertEqual([len(days[day]) for day in sorted(days)], [2, 2, 2, 1, 1])
+        self.assertEqual([(row['name'], row['included_starter'], row['included_dessert']) for row in days['2026-11-26']],
+                         [('Cordon Bleu vom Hühnerfilet mit Reis und Kartoffeln', 'Broccolicremesuppe', 'OMÁS Karottenschnitte')])
         self.assertEqual([(row['name'], row['price'], row['included_starter'], row['description']) for row in days['2026-11-27']],
                          [('Gegrilltes Lachsfilet auf Tomaten-Basilikum-Risotto', 13.9, 'Klare Rindsuppe mit Profiteroles', 'Mittagsmenü ab € 13,90')])
         self.assertFalse(any('Steaks' in row['name'] or row['name'] == 'OX' for rows in days.values() for row in rows))
         with self.assertRaises(wels.NotThisWeek):
             wels.parse_ox(read('ox-2026-11-23.txt'), date(2026, 11, 30))
+
+    def test_ox_soup_without_the_word_suppe_and_a_dessert_do_not_end_the_card(self):
+        # KW 49/2026 (3.12.): Donnerstag "Minestrone" + Hauptspeise + "Marmorkuchen" zu € 14,90. Der Leser hielt
+        # "Minestrone" für das Ende der Karte; Donnerstag und Freitag fehlten, ohne dass eine Störung gemeldet wurde.
+        week = date(2026, 11, 30)
+        days = wels.check(wels.parse_ox(read('ox-2026-12-03.txt'), week), week)
+        self.assertEqual(sorted(days), ['2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04'])
+        self.assertEqual([(row['name'], row['price'], row['included_starter'], row.get('included_dessert')) for row in days['2026-12-03']],
+                         [('Grillteller mit Pommes frites und Gemüse', 14.9, 'Minestrone', 'Marmorkuchen')])
+        self.assertEqual([(row['name'], row['price'], row['included_starter']) for row in days['2026-12-04']], [
+            ('Backfisch mit Erdäpfelsalat', 13.9, 'Klare Rindsuppe mit Nudeln'),
+            ('Gegrillte Truthahnbrust auf marinierte Blattsalate', 13.9, 'Klare Rindsuppe mit Nudeln')])
+        self.assertEqual(names(days['2026-12-01']), ['Burgerbuffet mit Wedges', 'Penne Cabonara'])
+        self.assertFalse(any(row['name'] in ('OX', 'Steaks & Grill') for rows in days.values() for row in rows))
+
+    def test_ox_never_drops_later_days_silently(self):
+        # Eine unlesbare Zeile mitten in der Woche ist ein Lesefehler (Ersatzleser + Störungsmeldung), kein Kartenende.
+        week = date(2026, 11, 30)
+        broken = read('ox-2026-12-03.txt').replace('Grillteller mit Pommes frites und Gemüse\nMarmorkuchen\n€ 14,90',
+                                                   'Grill\nMarmorkuchen')
+        self.assertNotEqual(broken, read('ox-2026-12-03.txt'))
+        with self.assertRaisesRegex(ValueError, 'Donnerstag nicht lesbar'):
+            wels.parse_ox(broken, week)
+
+    def test_inshaas_fish_named_welsfilet_gets_the_fish_price(self):
+        # 3.12.2026: Freitag "Gebackenes Welsfilet" wurde nicht als Fisch erkannt – alle drei Freitagspreise fehlten.
+        week = date(2026, 11, 30)
+        days = wels.check(wels.parse_inshaas(read('inshaas-2026-12-03.txt'), week), week)
+        self.assertEqual([(row['name'].split(' / ')[0], row['price']) for row in days['2026-12-04']], [
+            ('Gebackenes Welsfilet', 12.5), ('Pasta Arrabbiata', 11.9), ('Mediterraner Nudelsalat', 11.5), ('Tagessuppe', 4.9)])
 
     def test_fallback_reader_reads_dated_cards_of_any_layout_and_refuses_without_week_proof(self):
         # Maßstab: die echten Seiten vom 17.11. und 23.11.2026, gelesen ohne Wissen über das jeweilige Lokal.
