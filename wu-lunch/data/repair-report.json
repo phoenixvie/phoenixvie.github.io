@@ -1,61 +1,15 @@
 {
-  "checked_at": "2026-12-04T12:56:48+01:00",
+  "checked_at": "2026-12-04T15:02:29+01:00",
   "week_start": "2026-11-30",
   "model": "gpt-6-luna",
-  "api_calls": 1,
+  "api_calls": 0,
   "results": [
-    {
-      "restaurant": "karmafood",
-      "issues": [],
-      "action": "review_only",
-      "repairs": [],
-      "validation_issues": [
-        "Für die übrigen Hauptgerichte ist kein Einzelpreis ausgewiesen.",
-        "Die undatierten Einträge im Bereich „Extras“ sowie „Lassi & Lunch“ sind keinem konkreten Wochentag oder eindeutig belegten Preis zugeordnet und wurden daher nicht als Tagesgerichte erfasst.",
-        "Es sind keine separat angebotenen Tagessuppen, Salate oder Nachspeisen mit belegbarem Einzelpreis aufgeführt."
-      ],
-      "ai_only_items": 0,
-      "parser_only_items": 0,
-      "ai_only_examples": [],
-      "parser_only_examples": [],
-      "source_hashes": {
-        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "5ab58ba059161b478b5edc7dd5c07158f8a7dbda5e3b1b1f917f68a0e9a8116e"
-      },
-      "usage": {
-        "input_tokens": 2657,
-        "input_tokens_details": {
-          "cache_write_tokens": 2654,
-          "cache_write_tokens_details": {
-            "ttl_12h_tokens": 0,
-            "ttl_30m_tokens": 2654
-          },
-          "cached_tokens": 0
-        },
-        "output_tokens": 3514,
-        "output_tokens_details": {
-          "reasoning_tokens": 1006
-        },
-        "total_tokens": 6171
-      }
-    },
     {
       "restaurant": "mensa",
       "issues": [
         "missing_price"
       ],
       "action": "dedicated_pdf_ai",
-      "repairs": []
-    },
-    {
-      "restaurant": "topfdeckel",
-      "issues": [],
-      "action": "browser_import",
-      "repairs": []
-    },
-    {
-      "restaurant": "finn",
-      "issues": [],
-      "action": "dedicated_image_ai",
       "repairs": []
     },
     {
