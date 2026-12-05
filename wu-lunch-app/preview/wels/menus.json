@@ -19,7 +19,7 @@
    },
    "import": {
     "state": "error",
-    "message": "ValueError: BILLA: Zeile 2 hat nicht genau zwei Menüs"
+    "message": "ValueError: BILLA: Zeile 1 hat nicht genau zwei Menüs"
    }
   },
   {
@@ -583,14 +583,54 @@
    "brandColor": "#b0607a",
    "days": {
     "2026-12-07": [],
-    "2026-12-08": [],
-    "2026-12-09": [],
-    "2026-12-10": [],
-    "2026-12-11": []
+    "2026-12-08": [
+     {
+      "name": "Feiertag- a la carte",
+      "price": 14.9
+     },
+     {
+      "name": "Sellerieschnitzel mit Kartoffeln",
+      "price": 14.9,
+      "description": "Vegetarisches Wochengericht"
+     }
+    ],
+    "2026-12-09": [
+     {
+      "name": "Fisolencremesuppe – Gefüllte Hühnerbrust mit Reis",
+      "price": 14.9
+     },
+     {
+      "name": "Sellerieschnitzel mit Kartoffeln",
+      "price": 14.9,
+      "description": "Vegetarisches Wochengericht"
+     }
+    ],
+    "2026-12-10": [
+     {
+      "name": "Fritattensuppe – Pasta Bolognese",
+      "price": 14.9
+     },
+     {
+      "name": "Sellerieschnitzel mit Kartoffeln",
+      "price": 14.9,
+      "description": "Vegetarisches Wochengericht"
+     }
+    ],
+    "2026-12-11": [
+     {
+      "name": "Chicken Wrap mit Pommes – Palatschinken",
+      "price": 14.9
+     },
+     {
+      "name": "Sellerieschnitzel mit Kartoffeln",
+      "price": 14.9,
+      "description": "Vegetarisches Wochengericht"
+     }
+    ]
    },
    "import": {
-    "state": "not_published",
-    "message": "La lina zeigt die Woche ab 2026-12-01"
+    "state": "ok",
+    "message": ""
    }
   },
   {
@@ -781,5 +821,5 @@
    }
   }
  ],
- "updatedAt": "2026-12-05T18:02:05+01:00"
+ "updatedAt": "2026-12-05T21:35:48+01:00"
 }
