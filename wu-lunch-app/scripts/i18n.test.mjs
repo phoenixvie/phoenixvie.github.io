@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
-import {validateTranslations,translateBatch,translateResilient,fetchWithRetry} from '../../wu-lunch/scripts/translate_menus.mjs';
+import {validateTranslations,translateBatch,translateResilient,readAnswer} from '../../wu-lunch/scripts/translate_menus.mjs';
 
 const script=await readFile(new URL('../../wu-lunch/i18n.js',import.meta.url),'utf8');
 test('translation review feedback is repaired and rechecked; persistent rejection never publishes',async()=>{
@@ -121,13 +121,8 @@ test('one unreviewable source text no longer blocks every other English translat
   // Technische Fehler werden nicht durch Teilen vervielfacht, sondern beim nächsten Lauf wiederholt.
   await assert.rejects(()=>translateResilient(batch,async()=>{throw new Error('Translation model HTTP 401');}),/HTTP 401/);
 });
-test('translation model calls survive a short outage',async()=>{
-  const replies=[{status:503,ok:false},{status:200,ok:true}],waits=[];
-  const response=await fetchWithRetry('https://example.test',{},{send:async()=>replies.shift(),sleep:async ms=>waits.push(ms)});
-  assert.equal(response.status,200);assert.deepEqual(waits,[4000]);
-  const denied=await fetchWithRetry('https://example.test',{},{send:async()=>({status:401,ok:false}),sleep:async ms=>waits.push(ms)});
-  assert.equal(denied.status,401);assert.equal(waits.length,1);
-  let sent=0;
-  const down=await fetchWithRetry('https://example.test',{},{send:async()=>{sent++;return {status:529,ok:false};},sleep:async()=>{}});
-  assert.equal(down.status,529);assert.equal(sent,3);
+test('Claude answers are read only when complete',()=>{
+  assert.deepEqual(readAnswer({stop_reason:'end_turn',content:[{type:'thinking',thinking:''},{type:'text',text:'{"items":[]}'}]}),{items:[]});
+  assert.throws(()=>readAnswer({stop_reason:'max_tokens',content:[{type:'text',text:'{"it'}]}),/Incomplete/);
+  assert.throws(()=>readAnswer({stop_reason:'refusal',content:[]}),/refused/);
 });

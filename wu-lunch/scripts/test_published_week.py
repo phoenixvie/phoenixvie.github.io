@@ -84,7 +84,7 @@ class ImporterSkipsPublishedWeeks(unittest.TestCase):
                                 STATUS_PATH=paths["status.json"]), \
                  patch.multiple(newer, DATA=paths["menus.json"], FRONT=paths["data.js"], STATUS=paths["status.json"]), \
                  patch.object(legacy, "safe_get", side_effect=offline), patch.object(legacy.time, "sleep"), \
-                 patch.dict("os.environ", {"WU_RECHECK_ALL": "0", "OPENAI_API_KEY": "", **(environment or {})}):
+                 patch.dict("os.environ", {"WU_RECHECK_ALL": "0", "ANTHROPIC_API_KEY": "", **(environment or {})}):
                 legacy.run(TUE)
                 newer.run(TUE)
             return fetched, json.loads(paths["menus.json"].read_text(encoding="utf-8")), \
@@ -134,7 +134,7 @@ class ControlReadingSkipsPublishedWeeks(unittest.TestCase):
             paths["status.json"].write_text(json.dumps(status), encoding="utf-8")
             with patch.multiple(repair, DATA=paths["menus.json"], FRONTEND=paths["data.js"],
                                 STATUS=paths["status.json"], REPORT=paths["report.json"]), \
-                 patch.dict("os.environ", {"WU_RECHECK_ALL": "0", "OPENAI_API_KEY": ""}):
+                 patch.dict("os.environ", {"WU_RECHECK_ALL": "0", "ANTHROPIC_API_KEY": ""}):
                 report = repair.run(TUE)
         checked = {row["restaurant"] for row in report["results"]}
         self.assertIn("campus", checked)

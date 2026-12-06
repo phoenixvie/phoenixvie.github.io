@@ -6,7 +6,6 @@ never replaces good menu data. Runs after the conventional WU Lunch importer.
 """
 from __future__ import annotations
 import argparse
-import base64
 from datetime import date, datetime, timedelta, timezone
 import hashlib
 from difflib import SequenceMatcher
@@ -369,7 +368,7 @@ def fetch_finn(monday, *, key, previous, now=None):
         and previous.get("review_week_start") == monday.isoformat()):
         return None, sha, image_url
     if not key:
-        raise ValueError("Finn: OPENAI_API_KEY fehlt für Originalbild-Analyse")
+        raise ValueError("Finn: ANTHROPIC_API_KEY fehlt für die Originalbild-Analyse (Secret für die Claude API)")
     clock = now or datetime.now(TZ)
     now = clock.isoformat(timespec="seconds")
     # Begrenzte Wiederholungen statt "erst morgen wieder": Eine einzelne
@@ -413,12 +412,15 @@ def fetch_finn(monday, *, key, previous, now=None):
         "Verwende das Bild selbst, nicht Metadaten als Beweis für Gerichtnamen."
     )
     payload = [{"role": "user", "content": [
-        {"type": "input_text", "text": prompt},
-        {"type": "input_image", "image_url": "data:image/jpeg;base64,"+base64.b64encode(image).decode()},
+        {"type": "text", "text": prompt},
+        ai.claude_ai.image_block(image),
     ]}]
-    first, _ = ai.call_model(key, "gpt-6-luna", payload)
-    second, _ = ai.call_model(key, "gpt-6.1-terra", payload)
-    for label, res in (("Luna", first), ("Terra", second)):
+    # Zwei unabhängige Lesungen mit zwei verschiedenen Modellen (zentral in ai-models.json):
+    # das starke Modell für die schwierige Bildkarte, das kleine als zweite Meinung.
+    strong, small = ai.claude_ai.HARD, ai.claude_ai.SIMPLE
+    first, _ = ai.call_model(key, strong, payload)
+    second, _ = ai.call_model(key, small, payload)
+    for label, res in ((strong, first), (small, second)):
         print("Finn analysis", label, "status", res.get("status"),
               "items", len(res.get("items") or []),
               "warnings", (res.get("warnings") or [])[:4],
@@ -434,7 +436,7 @@ def fetch_finn(monday, *, key, previous, now=None):
         # reader independently rescans the original image. Require two
         # sufficiently agreeing full reads, not a single model's assertion.
         print("Finn: Widerspruch in der Doppelanalyse, dritte Kontrolle:", str(initial_error)[:120], flush=True)
-        third, _ = ai.call_model(key, "gpt-6.1-terra", payload)
+        third, _ = ai.call_model(key, strong, payload)
         issues = ai.validate(third, [{"url": image_url, "fetched": True}], monday, "finn")
         if issues:
             raise ValueError("Finn: dritte KI-Validierung fehlgeschlagen: "+"; ".join(issues[:3]))
@@ -458,12 +460,12 @@ def fetch_finn(monday, *, key, previous, now=None):
         "Bei fehlenden/unklaren Zusatzpreisen status=unclear, nie raten."
     )
     extras_payload=[{"role":"user","content":[
-        {"type":"input_text","text":extras_prompt},
-        {"type":"input_image","image_url":"data:image/jpeg;base64,"+base64.b64encode(image).decode()},
+        {"type":"text","text":extras_prompt},
+        ai.claude_ai.image_block(image),
     ]}]
     try:
-        a,_=ai.call_model(key,"gpt-6-luna",extras_payload)
-        b,_=ai.call_model(key,"gpt-6.1-terra",extras_payload)
+        a,_=ai.call_model(key,small,extras_payload)
+        b,_=ai.call_model(key,strong,extras_payload)
         extras=verify_finn_weekly_extras(a,b,image_url)
         days=attach_finn_weekly_extras(days,extras,image_url)
         print("Finn: bestätigte Zusatzangebote",extras,flush=True)
@@ -480,7 +482,7 @@ def run(today, *, karma_only=False):
     if data.get("weekStart") != monday.isoformat():
         raise ValueError("Neue Restaurants: Datenbank enthält andere Woche")
     now = datetime.now(TZ).isoformat(timespec="seconds")
-    key = __import__("os").environ.get("OPENAI_API_KEY", "").strip()
+    key = __import__("os").environ.get("ANTHROPIC_API_KEY", "").strip()
     source_states = status.setdefault("sources", {})
     previous_problems = [p for p in status.get("problems", [])
                          if not p.startswith(("karmafood:", "finn:"))]

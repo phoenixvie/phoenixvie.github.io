@@ -20,13 +20,14 @@ BeautifulSoup entfernt lediglich Navigation, Skripte und unsichtbare Elemente;
 
 ## Einmalige Einrichtung
 
-1. OpenAI-API-Abrechnung in https://platform.openai.com/ einrichten.
+1. Abrechnung für die Claude API in der Anthropic-Konsole (https://platform.claude.com/) einrichten.
 2. In **Repository Settings → Secrets and variables → Actions → New repository secret**
-   einen Schlüssel mit Namen **OPENAI_API_KEY** hinzufügen. **Niemals hier, im Chat,
+   einen Schlüssel mit Namen **ANTHROPIC_API_KEY** hinzufügen. **Niemals hier, im Chat,
    im Quellcode oder in den GitHub-Issues eintragen.**
 3. Auf GitHub unter **Actions → WU Lunch – KI-Direktanalyse (getrennter Test)**
    → **Run workflow** die Auswahl **all** (alle elf Restaurants) und
-   **gpt-6.1-terra** (gründlicher) oder **gpt-6-luna** (günstiger) treffen.
+   **schwierig** (Claude Sonnet 5.5, gründlicher) oder **einfach** (Claude Haiku 5.5, günstiger) treffen.
+   Die Modellnamen stehen zentral in `scripts/ai-models.json`.
 4. Nach erfolgreichem Lauf den eigenen Ergebnisbericht öffnen. Pro Restaurant
    werden KI-Vorschlag, Originalbelege, Quellen, Warnungen, Preis- und
    Namensvergleich sowie Produktionsdaten getrennt angezeigt.
@@ -41,7 +42,7 @@ BeautifulSoup entfernt lediglich Navigation, Skripte und unsichtbare Elemente;
   Unbekannte Preise bleiben null; verdächtige Preise, Daten und Quellen werden
   markiert. Kein KI-Ergebnis wird als produktives Menü veröffentlicht.
 - Das KI-Modell erhält die öffentlich zugänglichen Menüinhalte. Die Daten werden
-  **über die OpenAI-API** übertragen; store=false wird gesetzt.
+  **über die Claude API von Anthropic** übertragen.
 - Das Report-HTML/JSON liegt anschließend **öffentlich im GitHub-Pages-Repository**.
   Es enthält öffentliches Restaurantmaterial und Modellresultate, keine API-Schlüssel.
 - PDF-Bildanalyse kann zusätzliche Bild-Token verbrauchen. Größenlimits und eine
@@ -68,7 +69,7 @@ Der Produktionsworkflow verwendet für Karma Food den datierten HTML-Wochenplan
 **und** die offiziell verlinkte PDF zur Kontrolle der Standard-/Specialpreise.
 Für Finn werden die Original-JPEG-Bilder über
 `scripts/update_new_restaurants.py` geprüft: aktuelle ISO-KW, plausibler
-Shopify-Uploadzeitpunkt, Abgleich durch Luna und Terra, nötigenfalls ein
+Shopify-Uploadzeitpunkt, Abgleich zweier unabhängiger Lesungen (Claude Sonnet und Claude Haiku), nötigenfalls ein
 dritter Kontrolllauf. Der isolierte `ai_direct.py`-Pilot liest Finn-Bilder
 nicht automatisch aus; die produktive Bildanalyse erfolgt ausschließlich
 über den gesonderten, geprüften Importpfad.

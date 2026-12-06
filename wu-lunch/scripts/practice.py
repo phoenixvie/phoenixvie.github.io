@@ -118,11 +118,11 @@ def judge(generic, ai):
     return ("andere_woche" if generic.get("other_week") or ai.get("other_week") else "beide_gescheitert"), None
 
 
-def practise(source, monday, text, ai_key="", ai_post=None, stored_ai=None):
+def practise(source, monday, text, ai_key="", ai_send=None, stored_ai=None):
     generic = read_with(wels.generic_week, text, monday)
     ai = stored_ai
     if ai is None and ai_key:
-        ai = read_with(wels.ai_week, text, monday, ai_key, ai_post)
+        ai = read_with(wels.ai_week, text, monday, ai_key, ai_send)
     verdict, detail = judge(generic, ai)
     return {"id": source["id"], "week": monday.isoformat(), "verdict": verdict, "detail": detail,
             "generic": generic, "ai": ai}
@@ -184,7 +184,7 @@ def prune(today):
             (RESULTS / path.parent.name / (path.stem + ".json")).unlink(missing_ok=True)
 
 
-def run(monday, sources, get=wels.http_get, ai_key="", ai_post=None, log=print):
+def run(monday, sources, get=wels.http_get, ai_key="", ai_send=None, log=print):
     """Neue Karten holen, lesen, ablegen."""
     for source in sources:
         try:
@@ -200,7 +200,7 @@ def run(monday, sources, get=wels.http_get, ai_key="", ai_post=None, log=print):
         card = CARDS / source["id"] / (monday.isoformat() + ".txt")
         card.parent.mkdir(parents=True, exist_ok=True)
         card.write_text(text, encoding="utf-8")
-        result = practise(source, monday, text, ai_key, ai_post)
+        result = practise(source, monday, text, ai_key, ai_send)
         _dump(RESULTS / source["id"] / (monday.isoformat() + ".json"), result)
         log(f"{source['id']}: {result['verdict']}")
 
@@ -234,7 +234,7 @@ def main():
     monday = wels.target_week(now)
     if not arguments.rescore:
         sources = [source for source in _load(SOURCES, []) if not arguments.only or source["id"] == arguments.only]
-        run(monday, sources, ai_key=os.environ.get("OPENAI_API_KEY", "").strip())
+        run(monday, sources, ai_key=wels.claude_ai.api_key())
         prune(now.date())
     board = rescore()
     for week in board[-4:]:

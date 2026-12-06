@@ -37,7 +37,7 @@ jobs:
         run: pip install -r wu-lunch/requirements.txt
       - name: Karten der Übungslokale holen und von beiden Lesern lesen lassen
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         working-directory: wu-lunch/scripts
         shell: bash
         run: python practice.py | tee "$RUNNER_TEMP/uebung.txt"

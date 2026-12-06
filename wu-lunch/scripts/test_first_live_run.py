@@ -123,7 +123,7 @@ class MensaNoticeWordingRegression(unittest.TestCase):
         with TemporaryDirectory() as tmp, patch.object(mensa, 'CANDIDATE', Path(tmp) / 'candidate.json'), \
              patch.object(mensa, 'RESULTS', Path(tmp) / 'results'), patch.object(mensa.ai, 'call_model', side_effect=model):
             try:
-                days, _, _ = mensa.extract_for_week(MON, 'test-key', 'gpt-6-luna', (self.RAW, text, self.ANSWER['source']))
+                days, _, _ = mensa.extract_for_week(MON, 'test-key', 'claude-sonnet-5-5', (self.RAW, text, self.ANSWER['source']))
                 return days, len(calls)
             except ValueError as error:
                 return error, len(calls)
