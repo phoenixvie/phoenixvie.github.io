@@ -7,7 +7,6 @@ restaurant-specific menu parsers. Never touches production menus or data.js.
 from __future__ import annotations
 
 import argparse
-import base64
 from datetime import datetime, date, timedelta
 import difflib
 import hashlib
@@ -27,11 +26,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from source_archive import capture, failure, owner
 from menu_sanity import clean_item, row_issues
+import claude_ai
 OUTPUT = Path(__file__).resolve().parent / "results"
 PRODUCTION = ROOT / "data" / "menus.json"
 TIMEZONE = ZoneInfo("Europe/Vienna")
-MODEL_DEFAULT = "gpt-6.1-terra"
-ALLOWED_MODELS = {"gpt-6.1-terra", "gpt-6-luna"}
+# Modellnamen stehen zentral in scripts/ai-models.json (claude_ai.SIMPLE / claude_ai.HARD).
+MODEL_DEFAULT = claude_ai.HARD
+ALLOWED_MODELS = claude_ai.ALLOWED_MODELS
 # Explicit sources; there are no restaurant-specific extraction functions.
 SOURCES = {
     "mensa": ["https://www.wumensa.at/menuplan-deutsch/"],
@@ -196,13 +197,12 @@ def build_inputs(restaurant, now, week_start):
             sha=hashlib.sha256(raw).hexdigest()
             if raw.startswith(b"%PDF-"):
                 if len(raw)>7_000_000:raise ValueError("PDF für direkten API-Eingang zu groß")
-                content.append({"type":"input_text","text":f"ORIGINAL-PDF-QUELLE: {url}\nSHA256: {sha}"})
-                content.append({"type":"input_file","filename":"wu-mensa-menu.pdf",
-                                "file_data":"data:application/pdf;base64,"+base64.b64encode(raw).decode()})
+                content.append(claude_ai.text_block(f"ORIGINAL-PDF-QUELLE: {url}\nSHA256: {sha}"))
+                content.append(claude_ai.pdf_block(raw))
                 src_type="pdf"; truncated=False
             else:
                 html,truncated=generic_html_for_model(raw)
-                content.append({"type":"input_text","text":f"ORIGINAL-HTML-QUELLE: {url}\nSHA256: {sha}\n"+
+                content.append({"type":"text","text":f"ORIGINAL-HTML-QUELLE: {url}\nSHA256: {sha}\n"+
                                 ("HINWEIS: HTML wegen Größe gekürzt.\n" if truncated else "")+html})
                 src_type="html"
             source_info.append({"url":url,"sha256":sha,"type":src_type,"bytes":len(raw),
@@ -227,61 +227,12 @@ def build_inputs(restaurant, now, week_start):
            "Bei nicht bestätigter Preiszuordnung price_eur=null. "
            "Aus jedem Gericht ein eigenes JSON-Item; gib höchstens 55 Items aus. "
            "Keine Werbeblöcke/normalen Speisekarten mit Tagesmenüs vermischen.")
-    return [{"role":"user","content":[{"type":"input_text","text":intro},*content]}],source_info
+    return [{"role":"user","content":[{"type":"text","text":intro},*content]}],source_info
 
-def read_text(response):
-    if response.get("status")!="completed":
-        raise ValueError("Modellantwort nicht vollständig: "+str(response.get("status")))
-    fragments=[]
-    for block in response.get("output",[]):
-        if block.get("type")=="message":
-            for part in block.get("content",[]):
-                if part.get("type")=="output_text":
-                    fragments.append(part.get("text",""))
-    if not fragments:
-        raise ValueError("API hat keinen JSON-Ausgabetext zurückgegeben")
-    return "".join(fragments)
-
-TRANSIENT_HTTP = {408, 409, 425, 429, 500, 502, 503, 504, 520, 522, 524, 529}
-RETRY_WAITS = (4, 15, 40)
-
-def post_with_retry(post, url, *, sleep=None, waits=RETRY_WAITS, **kwargs):
-    """POST that survives short outages instead of losing a whole import step.
-
-    Only network errors and HTTP codes that mean "try again later" are retried,
-    with growing pauses. Authentication or request errors fail immediately.
-    """
-    import time
-    pause = sleep or time.sleep
-    last = None
-    for attempt in range(len(waits) + 1):
-        try:
-            response = post(url, **kwargs)
-        except requests.RequestException as exc:
-            last = ValueError("KI-Dienst nicht erreichbar: " + type(exc).__name__)
-        else:
-            if response.status_code not in TRANSIENT_HTTP:
-                return response
-            last = ValueError(f"KI-Dienst vorübergehend nicht verfügbar (HTTP {response.status_code})")
-        if attempt < len(waits):
-            print(f"KI-Aufruf: Versuch {attempt + 1} fehlgeschlagen ({last}); neuer Versuch in {waits[attempt]} s", flush=True)
-            pause(waits[attempt])
-    raise last
-
-def call_model(key, model, inputs, timeout=160, max_output_tokens=11500, *, sleep=None):
-    body={"model":model,"store":False,"instructions":SYSTEM,
-          "input":inputs,"max_output_tokens":max_output_tokens,
-          "text":{"format":{"type":"json_schema","name":"lunch_menu_extraction",
-                            "strict":True,"schema":SCHEMA}}}
-    resp=post_with_retry(SESSION.post,"https://api.openai.com/v1/responses",sleep=sleep,
-                         headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"},
-                         json=body,timeout=timeout)
-    if resp.status_code>=400:
-        raise ValueError(f"OpenAI API HTTP {resp.status_code}: "+
-                         resp.text[:280].replace(key,"[REDACTED]"))
-    answer=resp.json()
-    result=json.loads(read_text(answer))
-    return result,answer.get("usage",{})
+def call_model(key, model, inputs, max_output_tokens=11500, *, cache_prefix=False):
+    """Claude liest die Originalquellen; Antwort im festen JSON-Schema, Verbrauch für den Bericht."""
+    return claude_ai.ask_json(key, model, SYSTEM, inputs, SCHEMA, max_tokens=max_output_tokens,
+                              cache_prefix=cache_prefix)
 
 def correction_inputs(inputs, previous_result, problems):
     """Follow-up request for one self-correction round.
@@ -298,7 +249,7 @@ def correction_inputs(inputs, previous_result, problems):
           "und wird als Warnung genannt – nichts erfinden, nichts raten, nichts weglassen, "
           "nur um die Prüfung zu bestehen.\n\nVorige Antwort:\n"
           +json.dumps(previous_result,ensure_ascii=False)[:60000])
-    return [*inputs,{"role":"user","content":[{"type":"input_text","text":note}]}]
+    return [*inputs,{"role":"user","content":[{"type":"text","text":note}]}]
 
 def validate(result, sources, week_start, restaurant):
     """Safety checks independent of any restaurant parser; never writes production."""
@@ -455,8 +406,8 @@ def html_report(report):
 def run(model, selected, now):
     if model not in ALLOWED_MODELS:raise ValueError("Modell nicht auf Freigabeliste")
     if selected!="all" and selected not in SOURCES:raise ValueError("Unbekanntes Restaurant")
-    key=os.environ.get("OPENAI_API_KEY","").strip()
-    if not key:raise RuntimeError("OPENAI_API_KEY fehlt als GitHub Actions Repository Secret")
+    key=claude_ai.api_key()
+    if not key:raise RuntimeError(claude_ai.missing_key("Der KI-Test"))
     monday=now.date()-timedelta(days=now.weekday())
     report={"mode":"manual_ai_pilot","checked_at":now.isoformat(timespec="seconds"),
             "week_start":monday.isoformat(),"model":model,"api_calls":0,"restaurants":{}}
@@ -491,9 +442,11 @@ def run(model, selected, now):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--restaurant",default="all",choices=["all",*SOURCES])
-    parser.add_argument("--model",default=MODEL_DEFAULT,choices=sorted(ALLOWED_MODELS))
+    # "einfach"/"schwierig" verweisen auf die zentralen Modellnamen in scripts/ai-models.json.
+    parser.add_argument("--model",default="schwierig",choices=["schwierig","einfach",*sorted(ALLOWED_MODELS)])
     args=parser.parse_args()
-    try:return run(args.model,args.restaurant,datetime.now(TIMEZONE))
+    model=claude_ai.MODELS.get(args.model,args.model)
+    try:return run(model,args.restaurant,datetime.now(TIMEZONE))
     except (ValueError,RuntimeError) as e:
         print("KI-Test nicht ausgeführt: "+str(e),file=sys.stderr)
         return 2

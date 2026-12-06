@@ -175,21 +175,23 @@ def collect_week(monday, *, with_snapshots=False):
     return (days,hashes,snapshots) if with_snapshots else (days,hashes)
 
 def audit_with_luna(monday, days, hashes, snapshots, prior, key):
-    """Check all five actual browser tabs using Luna, not static initial HTML.
+    """Check all five actual browser tabs with a second AI reader, not static initial HTML.
 
     AI is a second reader: uncertain/missing menu rows are logged for
     investigation; it cannot silently overwrite proven browser tab prices.
     """
     digest=hashlib.sha256(json.dumps(hashes,sort_keys=True).encode()).hexdigest()
-    if prior.get("fingerprint")==digest and prior.get("model")=="gpt-6-luna":
-        return prior
-    if not key:
-        return {"state":"skipped_no_key","fingerprint":digest,
-                "note":"OPENAI_API_KEY fehlt"}
     spec=importlib.util.spec_from_file_location("topf_luna",ROOT/"ai-pilot"/"ai_direct.py")
     ai=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(ai)
-    content=[{"type":"input_text","text":(
+    # Kontrolllesung (keine Veröffentlichung): einfaches, günstiges Modell aus ai-models.json.
+    model=ai.claude_ai.SIMPLE
+    if prior.get("fingerprint")==digest and prior.get("model")==model:
+        return prior
+    if not key:
+        return {"state":"skipped_no_key","fingerprint":digest,
+                "note":"ANTHROPIC_API_KEY fehlt (Secret für die Claude API)"}
+    content=[{"type":"text","text":(
         "Prüfe diese fünf browsergerenderten Tages-Tabs. Erfasse ALLE Suppen, "
         "Hauptgerichte, klein/groß-Preise und Menükombinationen. "
         "Die Tabdaten sind bereits auf die Woche verifiziert. "
@@ -197,8 +199,8 @@ def audit_with_luna(monday, days, hashes, snapshots, prior, key):
         f"Kalenderwoche: {monday.isoformat()} bis {(monday+timedelta(days=4)).isoformat()}. "
         "Melde Unklarheiten in warnings, nicht als erfundenen Inhalt.")}]
     for day,html in sorted(snapshots.items()):
-        content.append({"type":"input_text","text":f"DATUM {day} (sichtbarer Browser-Tab):\\n{html[:45000]}"})
-    result,usage=ai.call_model(key,"gpt-6-luna",[{"role":"user","content":content}])
+        content.append({"type":"text","text":f"DATUM {day} (sichtbarer Browser-Tab):\\n{html[:45000]}"})
+    result,usage=ai.call_model(key,model,[{"role":"user","content":content}])
     issues=ai.validate(result,[{"url":URL,"fetched":True}],monday,"topfdeckel")
     parser_names={day:{re.sub(r"\\W+"," ",x["name"].casefold()).strip() for x in items}
                   for day,items in days.items()}
@@ -213,7 +215,7 @@ def audit_with_luna(monday, days, hashes, snapshots, prior, key):
             if absent:
                 missing[day]=absent[:5]
     return {"state":"review_needed" if issues or missing or result.get("warnings") else "ok",
-            "model":"gpt-6-luna","fingerprint":digest,
+            "model":model,"fingerprint":digest,
             "checked_at":datetime.now(ZoneInfo("Europe/Vienna")).isoformat(timespec="seconds"),
             "validation_issues":issues[:5],"ai_only_examples":missing,
             "warnings":(result.get("warnings") or [])[:5],"usage":usage}
@@ -244,10 +246,10 @@ def main():
     try:
         status["topf_luna_audit"]=audit_with_luna(
             monday,days,hashes,snapshots,status.get("topf_luna_audit",{}),
-            os.environ.get("OPENAI_API_KEY","").strip())
+            os.environ.get("ANTHROPIC_API_KEY","").strip())
     except Exception as error:
         status["topf_luna_audit"]={"state":"error","note":str(error)[:220]}
-        print("::warning::Topf Luna Kontrollanalyse nicht verfügbar:",str(error)[:180],flush=True)
+        print("::warning::Topf KI-Kontrollanalyse nicht verfügbar:",str(error)[:180],flush=True)
     status["sources"]["topfdeckel"]={"state":"ok_browser","last_success":r["browser_verified_at"],
         "consecutive_failures":0,"day_sha256":hashes}
     status.pop("topf_browser_attempt",None)

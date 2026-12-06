@@ -131,7 +131,7 @@ python -m unittest discover -s wu-lunch/ai-pilot -p 'test_*.py'
 
 ## Benötigte Einstellungen
 
-GitHub-Secrets `OPENAI_API_KEY` (KI-Lesungen) und `SUPABASE_SERVICE_ROLE_KEY` (Archiv, Übersetzungen). Die Workflows brauchen Schreibrechte auf
+GitHub-Secrets `ANTHROPIC_API_KEY` (KI-Lesungen über die Claude API; Modelle in `scripts/ai-models.json`, Kosten in `AI-REPAIR.md`) und `SUPABASE_SERVICE_ROLE_KEY` (Archiv, Übersetzungen). Die Workflows brauchen Schreibrechte auf
 Repository-Inhalte sowie das Recht, Workflows zu starten (`actions: write`, in den Dateien gesetzt). Keine Geheimnisse im Frontend.
 
 ## Robustheit gegen geänderte Karten (Stand 23.11.2026)
@@ -153,7 +153,7 @@ Vier Schichten:
    er zeigt nichts ohne Beleg für die Woche (Zeitraum, Tagesdatum oder Kalenderwoche in der Karte). Zustand
    `fallback`.
 3. **KI-Leser (Wels, `ai_week`)** – letzte Rückfallebene, wenn auch der Ersatzleser scheitert. Braucht das
-   Secret `OPENAI_API_KEY`; je Kartentext höchstens ein Aufruf. Übernommen wird nur, was wörtlich in der Karte
+   Secret `ANTHROPIC_API_KEY`; je Kartentext höchstens ein Aufruf. Übernommen wird nur, was wörtlich in der Karte
    steht (Gerichtnamen und Preise werden im Text gesucht); den Beleg für die Woche prüft der Code, nicht das
    Modell. Probelauf ohne Veröffentlichung: Workflow „Wels – Mittagsmenüs aktualisieren" mit `ki_probe`.
 4. **Störungsmeldung (`scripts/report_problems.py`)** – läuft nach jedem Import. Für jede anhaltende Störung

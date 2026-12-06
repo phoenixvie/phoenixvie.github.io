@@ -22,11 +22,11 @@ on:
       model:
         description: 'KI-Modell für den direkten Quellenvergleich'
         required: true
-        default: gpt-6.1-terra
+        default: schwierig
         type: choice
         options:
-          - gpt-6.1-terra
-          - gpt-6-luna
+          - schwierig
+          - einfach
   push:
     paths:
       - '.github/workflows/wu-lunch-ai-pilot.yml'
@@ -50,7 +50,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Abhängigkeiten
-        run: pip install 'requests>=2.31,<3' 'beautifulsoup4>=4.12,<5'
+        run: pip install -r wu-lunch/requirements.txt
       - name: Syntax und unabhängige Offline-Tests
         run: |
           python -m py_compile wu-lunch/ai-pilot/ai_direct.py
@@ -64,33 +64,38 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
-      - name: OpenAI API-Authentifizierung ohne Menüdaten testen
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Claude-SDK installieren
+        run: pip install -r wu-lunch/requirements.txt
+      - name: Claude API-Authentifizierung ohne Menüdaten testen
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         shell: bash
         run: |
           python - <<'PY'
-          import json, os, sys, urllib.request, urllib.error
-          key=os.environ.get("OPENAI_API_KEY","").strip()
+          import json, os, sys
+          import anthropic
+          key=os.environ.get("ANTHROPIC_API_KEY","").strip()
           if not key:
-              print("::error::Repository Secret OPENAI_API_KEY fehlt oder ist leer.")
+              print("::error::Repository Secret ANTHROPIC_API_KEY fehlt oder ist leer.")
               sys.exit(1)
-          request=urllib.request.Request(
-              "https://api.openai.com/v1/models",
-              headers={"Authorization":"Bearer "+key,
-                       "User-Agent":"WU-Lunch-AI-Connection-Check/1.0"})
+          models=json.load(open("wu-lunch/scripts/ai-models.json",encoding="utf-8"))
+          client=anthropic.Anthropic(api_key=key,base_url="https://api.anthropic.com")
           try:
-              with urllib.request.urlopen(request,timeout=20) as response:
-                  payload=json.load(response)
-              models={m.get("id") for m in payload.get("data",[])}
-              print("OpenAI-API: Authentifizierung erfolgreich (HTTP 200).")
-              for model in ("gpt-6.1-terra","gpt-6-luna"):
-                  print(f"Im Konto sichtbares Modell {model}: "+("ja" if model in models else "nein"))
-          except urllib.error.HTTPError as exc:
-              print(f"::error::OpenAI API HTTP {exc.code} – Authentifizierung/Berechtigungen prüfen.")
+              for role in ("einfach","schwierig"):
+                  info=client.models.retrieve(models[role])   # kostenlos, keine Menüdaten
+                  print(f"Claude-API: Modell für '{role}' verfügbar: {info.id}")
+          except anthropic.AuthenticationError:
+              print("::error::Claude API HTTP 401 – Schlüssel ANTHROPIC_API_KEY ungültig.")
               sys.exit(1)
-          except (OSError,ValueError) as exc:
-              print("::error::OpenAI API nicht erreichbar oder Antwort ungültig: "+str(exc)[:150])
+          except anthropic.APIStatusError as exc:
+              print(f"::error::Claude API HTTP {exc.status_code} – Berechtigungen/Modelle prüfen.")
+              sys.exit(1)
+          except anthropic.APIConnectionError as exc:
+              print("::error::Claude API nicht erreichbar: "+type(exc).__name__)
               sys.exit(1)
           PY
 
@@ -108,16 +113,16 @@ jobs:
         with:
           python-version: '3.12'
       - name: Abhängigkeiten
-        run: pip install 'requests>=2.31,<3' 'beautifulsoup4>=4.12,<5'
+        run: pip install -r wu-lunch/requirements.txt
       - name: API-Schlüssel prüfen und Originalquellen direkt analysieren
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SELECTED_RESTAURANT: ${{ inputs.restaurant }}
           SELECTED_MODEL: ${{ inputs.model }}
         shell: bash
         run: |
-          if [[ -z "$OPENAI_API_KEY" ]]; then
-            echo "::error::OPENAI_API_KEY fehlt. Unter Settings > Secrets and variables > Actions als Repository Secret hinterlegen."
+          if [[ -z "$ANTHROPIC_API_KEY" ]]; then
+            echo "::error::ANTHROPIC_API_KEY fehlt. Unter Settings > Secrets and variables > Actions als Repository Secret hinterlegen."
             exit 2
           fi
           python wu-lunch/ai-pilot/ai_direct.py --restaurant "$SELECTED_RESTAURANT" --model "$SELECTED_MODEL"

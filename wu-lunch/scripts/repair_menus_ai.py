@@ -144,7 +144,7 @@ def source_snapshots(inputs, sources):
     html_inputs = {}
     for block in inputs:
         for part in block.get("content", []):
-            if part.get("type") != "input_text":
+            if part.get("type") != "text":
                 continue
             value = part.get("text", "")
             if not value.startswith("ORIGINAL-HTML-QUELLE: "):
@@ -378,7 +378,7 @@ def analyze_one(ident, data, status, monday, today, key, model):
     }
 
 
-def run(today, *, model="gpt-6-luna", max_calls=2, selected=None):
+def run(today, *, model=ai.claude_ai.HARD, max_calls=2, selected=None):
     monday = legacy.target_week_monday(today)
     data = json.loads(DATA.read_text(encoding="utf-8"))
     status = json.loads(STATUS.read_text(encoding="utf-8"))
@@ -403,7 +403,7 @@ def run(today, *, model="gpt-6-luna", max_calls=2, selected=None):
                    if not (legacy.week_published(data, ident, monday) and not issue_codes(data, status, ident, today))]
     if any(x not in IDS for x in targets):
         raise ValueError("Unbekanntes Restaurant")
-    key = os.environ.get("OPENAI_API_KEY", "").strip()
+    key = ai.claude_ai.api_key()
     report = {"checked_at": datetime.now(TZ).isoformat(timespec="seconds"),
               "week_start": monday.isoformat(), "model": model,
               "api_calls": 0, "results": []}
@@ -470,7 +470,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--date", help="YYYY-MM-DD Europe/Vienna")
     p.add_argument("--restaurant", choices=["all", *IDS])
-    p.add_argument("--model", choices=sorted(ai.ALLOWED_MODELS), default="gpt-6-luna")
+    p.add_argument("--model", choices=sorted(ai.ALLOWED_MODELS), default=ai.claude_ai.HARD)
     p.add_argument("--max-calls", type=int, default=7)
     args = p.parse_args()
     if not 0 <= args.max_calls <= 11:

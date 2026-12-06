@@ -1,4 +1,5 @@
 import {readFile} from 'node:fs/promises';
+import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
@@ -7,7 +8,8 @@ import {resolve} from 'node:path';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const url=process.env.SUPABASE_URL||'https://vswnqdqnohbuzbwmsdvv.supabase.co';
 const key=process.env.SUPABASE_SERVICE_ROLE_KEY;
-const model='gpt-6-luna';
+// Übersetzen und unabhängig prüfen sind einfache Aufgaben: kleines Modell, Name zentral in ai-models.json.
+const model=JSON.parse(readFileSync(new URL('./ai-models.json',import.meta.url),'utf8')).einfach;
 const sha=text=>createHash('sha256').update(text).digest('hex');
 async function rest(path,options={}){
   const response=await fetch(url+'/rest/v1/'+path,{...options,headers:{apikey:key,'Content-Type':'application/json',...options.headers},signal:AbortSignal.timeout(30000)});
@@ -29,22 +31,36 @@ export function validateTranslations(sources,items){
   }
   return [...items].sort((a,b)=>a.id-b.id);
 }
-// Kurze Störungen des KI-Dienstes überbrücken, statt den ganzen Lauf zu verlieren.
-export async function fetchWithRetry(url,options,{send=fetch,waits=[4000,15000],sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms))}={}){
-  for(let attempt=0;;attempt++){
-    let response,failure;
-    try{response=await send(url,typeof options==='function'?options():options);}catch(error){failure=error;}
-    if(response&&![408,409,425,429,500,502,503,504,520,522,524,529].includes(response.status))return response;
-    if(attempt>=waits.length){if(failure)throw failure;return response;}
-    await sleep(waits[attempt]);
+// Claude API über das offizielle SDK (kurze Störungen wiederholt das SDK selbst).
+// Das Paket wird erst beim ersten Aufruf geladen; die Tests brauchen es nicht.
+let claudeClient;
+async function claude(){
+  if(!claudeClient){
+    const {default:Anthropic}=await import('@anthropic-ai/sdk');
+    claudeClient=new Anthropic({apiKey:process.env.ANTHROPIC_API_KEY,baseURL:'https://api.anthropic.com',maxRetries:4,timeout:180000});
   }
+  return claudeClient;
+}
+export function readAnswer(message){
+  if(message.stop_reason==='refusal')throw new Error('Translation model refused the request');
+  if(message.stop_reason==='max_tokens')throw new Error('Incomplete model response');
+  const text=(message.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('');
+  if(!text.trim())throw new Error('Incomplete model response');
+  return JSON.parse(text);
 }
 async function ask(instructions,input,schema){
-  const response=await fetchWithRetry('https://api.openai.com/v1/responses',()=>({method:'POST',headers:{Authorization:'Bearer '+process.env.OPENAI_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({model,store:false,instructions,input:JSON.stringify(input),max_output_tokens:12000,text:{format:{type:'json_schema',name:'lunch_translation',strict:true,schema}}}),signal:AbortSignal.timeout(180000)}));
-  if(!response.ok)throw new Error('Translation model HTTP '+response.status);
-  const result=await response.json();if(result.status!=='completed')throw new Error('Incomplete model response');
-  const text=(result.output||[]).flatMap(x=>x.content||[]).filter(x=>x.type==='output_text').map(x=>x.text).join('');
-  return JSON.parse(text);
+  const client=await claude();
+  let message;
+  try{
+    message=await client.messages.stream({model,max_tokens:20000,
+      // Gleichbleibende Anweisungen werden gecacht.
+      system:[{type:'text',text:instructions,cache_control:{type:'ephemeral'}}],
+      messages:[{role:'user',content:JSON.stringify(input)}],
+      output_config:{effort:'low',format:{type:'json_schema',schema}}}).finalMessage();
+  }catch(error){
+    throw new Error('Translation model HTTP '+(error?.status??('unreachable: '+(error?.name||'error'))));
+  }
+  return readAnswer(message);
 }
 const translationSchema={type:'object',additionalProperties:false,properties:{items:{type:'array',items:{type:'object',additionalProperties:false,properties:{id:{type:'integer'},english:{type:'string'}},required:['id','english']}}},required:['items']};
 const reviewSchema={type:'object',additionalProperties:false,properties:{faithful:{type:'boolean'},problems:{type:'array',items:{type:'string'}}},required:['faithful','problems']};
@@ -81,7 +97,7 @@ export async function translateResilient(batch,translate=translateBatch){
   }
 }
 export async function main(){
-  if(!key||!process.env.OPENAI_API_KEY)throw new Error('Translation secrets are not configured');
+  if(!key||!process.env.ANTHROPIC_API_KEY)throw new Error('Translation secrets are not configured (SUPABASE_SERVICE_ROLE_KEY / ANTHROPIC_API_KEY)');
   const menu=JSON.parse(await readFile(new URL('../data/menus.json',import.meta.url),'utf8'));
   const [profiles,manual,announcements,known,history]=await Promise.all([all('restaurant_overrides?select=*'),all('menu_day_overrides?select=*'),all('lunch_announcement?select=*'),all('lunch_translations?select=source_text'),all('menu_history?select=week_start,menu_data')]);
   const contact=JSON.parse(await readFile(new URL('../data/restaurant-contact.json',import.meta.url),'utf8')).restaurants;

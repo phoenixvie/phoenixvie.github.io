@@ -108,7 +108,7 @@ class MenuSanityTests(unittest.TestCase):
         for failure in ([{'restaurant': 'mensa', 'day': '2026-11-16', 'index': 0, 'reason': 'Widerspruch'}], RuntimeError('API nicht verfügbar')):
             tmp, root, data = self.run_in_temp()
             with tmp, patch.object(sanity, 'ROOT', root), patch.object(sanity, 'REPORT', root / 'data/report.json'), \
-                 patch.dict('os.environ', {'OPENAI_API_KEY': 'test'}), \
+                 patch.dict('os.environ', {'ANTHROPIC_API_KEY': 'test'}), \
                  patch.object(sanity, 'review_with_luna', **({'side_effect': failure} if isinstance(failure, Exception) else {'return_value': failure})):
                 original = data.read_bytes()
                 with self.assertRaises(ValueError):
@@ -122,7 +122,7 @@ class MenuSanityTests(unittest.TestCase):
     def test_success_is_cached_but_price_change_requires_new_luna_review(self):
         tmp, root, data = self.run_in_temp()
         with tmp, patch.object(sanity, 'ROOT', root), patch.object(sanity, 'REPORT', root / 'data/report.json'), \
-             patch.dict('os.environ', {'OPENAI_API_KEY': 'test'}), patch.object(sanity, 'review_with_luna', return_value=[]) as reviewer:
+             patch.dict('os.environ', {'ANTHROPIC_API_KEY': 'test'}), patch.object(sanity, 'review_with_luna', return_value=[]) as reviewer:
             sanity.run()
             self.assertEqual(reviewer.call_count, 1)
             self.assertEqual(json.loads(data.read_text())['restaurants'][0]['days']['2026-11-16'][0]['description'], '')
@@ -172,7 +172,7 @@ class MenuSanityTests(unittest.TestCase):
         tmp, root = self.two_restaurants(new_finn)
         finding = [{'restaurant': 'finn', 'day': '2026-11-16', 'index': 0, 'reason': 'Preis widersprüchlich'}]
         with tmp, patch.object(sanity, 'ROOT', root), patch.object(sanity, 'REPORT', root / 'data/report.json'), \
-             patch.dict('os.environ', {'OPENAI_API_KEY': 'test'}), \
+             patch.dict('os.environ', {'ANTHROPIC_API_KEY': 'test'}), \
              patch.object(sanity, 'published_menu', return_value=self.published(old_finn)), \
              patch.object(sanity, 'review_with_luna', return_value=finding) as reviewer:
             report = sanity.run()
@@ -212,7 +212,7 @@ class MenuSanityTests(unittest.TestCase):
         duplicate = [{'name': 'Doppeltes Gericht', 'price': 9.9, 'category': 'Fleisch'}] * 2
         tmp, root = self.two_restaurants(duplicate)
         with tmp, patch.object(sanity, 'ROOT', root), patch.object(sanity, 'REPORT', root / 'data/report.json'), \
-             patch.dict('os.environ', {'OPENAI_API_KEY': 'test'}), \
+             patch.dict('os.environ', {'ANTHROPIC_API_KEY': 'test'}), \
              patch.object(sanity, 'published_menu', return_value=self.published([], week='2026-11-09')), \
              patch.object(sanity, 'review_with_luna', return_value=[]) as reviewer:
             report = sanity.run()
@@ -230,7 +230,7 @@ class MenuSanityTests(unittest.TestCase):
         old_finn = [{'name': 'Bisheriges Finn Gericht', 'price': 9.5, 'category': 'Fleisch'}]
         tmp, root = self.two_restaurants(new_finn)
         with tmp, patch.object(sanity, 'ROOT', root), patch.object(sanity, 'REPORT', root / 'data/report.json'), \
-             patch.dict('os.environ', {'OPENAI_API_KEY': 'test'}), \
+             patch.dict('os.environ', {'ANTHROPIC_API_KEY': 'test'}), \
              patch.object(sanity, 'published_menu', return_value=self.published(old_finn)), \
              patch.object(sanity, 'review_with_luna', side_effect=RuntimeError('HTTP 503')) as reviewer:
             report = sanity.run()
@@ -251,7 +251,7 @@ class MenuSanityTests(unittest.TestCase):
         tmp, root = self.two_restaurants([{'name': 'Neues Finn Gericht', 'price': 9.9, 'category': 'Fleisch'}])
         vague = [{'restaurant': 'unbekannt', 'day': '2026-11-16', 'index': 0, 'reason': 'Widerspruch'}]
         with tmp, patch.object(sanity, 'ROOT', root), patch.object(sanity, 'REPORT', root / 'data/report.json'), \
-             patch.dict('os.environ', {'OPENAI_API_KEY': 'test'}), \
+             patch.dict('os.environ', {'ANTHROPIC_API_KEY': 'test'}), \
              patch.object(sanity, 'published_menu', return_value=self.published([])), \
              patch.object(sanity, 'review_with_luna', return_value=vague):
             original = (root / 'data/menus.json').read_bytes()
@@ -261,19 +261,27 @@ class MenuSanityTests(unittest.TestCase):
             self.assertEqual(json.loads((root / 'data/report.json').read_text())['state'], 'blocked')
 
     def test_model_must_confirm_all_reviewed_restaurants(self):
-        def response(payload, status='completed'):
-            obj = unittest.mock.Mock(status_code=200)
-            obj.json.return_value = {'status': status, 'output': [{'type': 'message',
-                'content': [{'type': 'output_text', 'text': json.dumps(payload)}]}]}
-            return obj
-        with patch.object(sanity.requests, 'post', return_value=response({'reviewed_restaurants': [], 'issues': []})):
+        sent = []
+
+        def answer(payload, stop='end_turn'):
+            def send(key, params):
+                sent.append((key, params))
+                return sanity.claude_ai.fake_answer(payload, stop_reason=stop)
+            return send
+        with patch.object(sanity.claude_ai, 'send', answer({'reviewed_restaurants': [], 'issues': []})):
             with self.assertRaises(ValueError):
                 sanity.review_with_luna(menu()['restaurants'], '2026-11-16', 'test')
-        with patch.object(sanity.requests, 'post', return_value=response({'reviewed_restaurants': ['mensa'], 'issues': []})):
+        with patch.object(sanity.claude_ai, 'send', answer({'reviewed_restaurants': ['mensa'], 'issues': []})):
             self.assertEqual(sanity.review_with_luna(menu()['restaurants'], '2026-11-16', 'test'), [])
-        with patch.object(sanity.requests, 'post', return_value=response({}, status='incomplete')):
+        with patch.object(sanity.claude_ai, 'send', answer({}, stop='max_tokens')):
             with self.assertRaises(ValueError):
                 sanity.review_with_luna(menu()['restaurants'], '2026-11-16', 'test')
+        # Einfache Prüfung: kleines Modell, gleichbleibende Anweisung gecacht, Schlüssel nie im Inhalt.
+        key, params = sent[0]
+        self.assertEqual((key, params['model']), ('test', sanity.claude_ai.SIMPLE))
+        self.assertEqual(params['system'][0]['cache_control'], {'type': 'ephemeral'})
+        self.assertEqual(params['output_config']['format']['type'], 'json_schema')
+        self.assertNotIn('fallbacks', params)
 
 
 if __name__ == '__main__':

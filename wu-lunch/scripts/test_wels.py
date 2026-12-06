@@ -327,20 +327,19 @@ class SecondListTests(unittest.TestCase):
         calls = []
 
         def answering(result):
-            def post(url, **kwargs):
-                calls.append(kwargs)
-                return type("Response", (), {"status_code": 200, "json": lambda self: {
-                    "status": "completed", "output": [{"type": "message", "content": [
-                        {"type": "output_text", "text": json.dumps(result)}]}]}})()
-            return post
+            def send(key, params):
+                calls.append((key, params))
+                return wels.claude_ai.fake_answer(result)
+            return send
 
         days = wels.check(wels.ai_week(card, week, "geheim", answering(good)), week)
         self.assertEqual(sorted(days), ['2026-11-23', '2026-11-24'])                        # fremde Woche fällt weg
         self.assertEqual([(row['name'], row['price']) for row in days['2026-11-24']],
                          [('Gebackener Karpfen mit Erdäpfelsalat', 14.5), ('Linsen mit Knödel', None)])  # 9,90 steht nirgends
         self.assertEqual(days['2026-11-23'][0]['name'], 'Krautfleckerl mit Speck')           # umbrochene Zeile
-        self.assertEqual(calls[0]['headers']['Authorization'], 'Bearer geheim')
-        self.assertNotIn('geheim', json.dumps(calls[0]['json']))
+        self.assertEqual(calls[0][0], 'geheim')
+        self.assertNotIn('geheim', json.dumps(calls[0][1]))
+        self.assertEqual(calls[0][1]['model'], wels.claude_ai.HARD)
         invented = json.loads(json.dumps(good))
         invented['days'][0]['dishes'] = [{"name": "Wiener Schnitzel vom Kalb", "price": 11.9}]
         with self.assertRaisesRegex(ValueError, 'nicht wörtlich'):
@@ -362,11 +361,9 @@ class SecondListTests(unittest.TestCase):
             {"date": "2026-11-24", "dishes": [{"name": "Linsen mit Knödel", "price": 10.9}]}]}
         asked = []
 
-        def post(url, **kwargs):
-            asked.append(url)
-            return type("Response", (), {"status_code": 200, "json": lambda self: {
-                "status": "completed", "output": [{"type": "message", "content": [
-                    {"type": "output_text", "text": json.dumps(answer)}]}]}})()
+        def post(key, params):
+            asked.append(params['model'])
+            return wels.claude_ai.fake_answer(answer)
 
         def get(url):
             if 'ox-wels' in url:
@@ -379,17 +376,17 @@ class SecondListTests(unittest.TestCase):
             wels.parse_ox = lambda text, monday: (_ for _ in ()).throw(ValueError('OX: neue Form'))
             without_key = wels.build(None, week, now, get)
             self.assertEqual((ox(without_key)['import']['state'], asked), ('error', []))       # ohne Schlüssel kein Aufruf
-            first = wels.build(without_key, week, now, get, ai_key='geheim', ai_post=post)
+            first = wels.build(without_key, week, now, get, ai_key='geheim', ai_send=post)
             self.assertEqual((ox(first)['import']['state'], ox(first)['import']['reader'], len(asked)), ('fallback', 'ki', 1))
             self.assertEqual(names(ox(first)['days']['2026-11-24']), ['Linsen mit Knödel'])
-            second = wels.build(first, week, now, get, ai_key='geheim', ai_post=post)
+            second = wels.build(first, week, now, get, ai_key='geheim', ai_send=post)
             self.assertEqual((ox(second)['import'], len(asked)), (ox(first)['import'], 1))       # gleiche Karte: kein neuer Aufruf
             self.assertEqual(second['updatedAt'], first['updatedAt'])
             # Antwort ohne Beleg: nichts wird gezeigt, und dieselbe Karte wird nicht noch einmal gesendet.
             answer['week_evidence'] = ''
-            failed = wels.build(None, week, now, get, ai_key='geheim', ai_post=post)
+            failed = wels.build(None, week, now, get, ai_key='geheim', ai_send=post)
             self.assertEqual((ox(failed)['import']['state'], names(ox(failed)['days']['2026-11-24']), len(asked)), ('error', [], 2))
-            wels.build(failed, week, now, get, ai_key='geheim', ai_post=post)
+            wels.build(failed, week, now, get, ai_key='geheim', ai_send=post)
             self.assertEqual(len(asked), 2)
         finally:
             wels.parse_ox = original
@@ -408,11 +405,9 @@ class SecondListTests(unittest.TestCase):
             {"date": day, "dishes": [{"name": row["name"], "price": None} for row in rows]} for day, rows in shifted.items()]}
         answer, asked = {}, []
 
-        def post(url, **kwargs):
-            asked.append(url)
-            return type("Response", (), {"status_code": 200, "json": lambda self: {
-                "status": "completed", "output": [{"type": "message", "content": [
-                    {"type": "output_text", "text": json.dumps(answer)}]}]}})()
+        def post(key, params):
+            asked.append(params['model'])
+            return wels.claude_ai.fake_answer(answer)
 
         def get(url):
             if 'ox-wels' in url:
@@ -424,19 +419,19 @@ class SecondListTests(unittest.TestCase):
         try:
             wels.parse_ox = lambda text, monday: (_ for _ in ()).throw(ValueError('OX: neue Form'))
             answer.update(right)
-            result = wels.build(None, week, now, get, ai_key='geheim', ai_post=post)
+            result = wels.build(None, week, now, get, ai_key='geheim', ai_send=post)
             self.assertEqual((ox(result)['import']['state'], ox(result)['import']['reader'], len(asked)), ('fallback', 'ki', 1))
             self.assertEqual(names(ox(result)['days']['2026-11-23']), ["Cannelloni mit Ricotta und Spinat"])
             # Sind sich beide einig, gilt der Ersatzleser.
             answer.clear(); answer.update(same)
-            agreed = wels.build(None, week, now, get, ai_key='geheim', ai_post=post)
+            agreed = wels.build(None, week, now, get, ai_key='geheim', ai_send=post)
             self.assertEqual((ox(agreed)['import']['state'], ox(agreed)['import']['reader']), ('fallback', 'ersatzleser'))
             # Ohne Schlüssel bleibt es beim Ersatzleser allein.
             alone = wels.build(None, week, now, get)
             self.assertEqual((ox(alone)['import']['state'], ox(alone)['import']['reader']), ('fallback', 'ersatzleser'))
             # Belegt die KI-Lesung eine andere Woche, wird nichts gezeigt – auch nicht das Ergebnis des Ersatzlesers.
             with mock.patch.object(wels, 'ai_week', side_effect=wels.NotThisWeek('KI-Leser: Karte gilt für eine andere Woche')):
-                other = wels.build(None, week, now, get, ai_key='geheim', ai_post=post)
+                other = wels.build(None, week, now, get, ai_key='geheim', ai_send=post)
             self.assertEqual((ox(other)['import']['state'], names(ox(other)['days']['2026-11-23'])), ('error', []))
         finally:
             wels.parse_ox = original
