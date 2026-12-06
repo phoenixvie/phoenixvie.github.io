@@ -1,8 +1,8 @@
 {
   "version": "menu-sanity-v2-word-forms-and-courses",
-  "model": "gpt-6-luna",
+  "model": "claude-haiku-5-5",
   "week_start": "2026-12-07",
-  "checked_at": "2026-12-06T21:33:21.421050+00:00",
+  "checked_at": "2026-12-06T21:36:53.936229+00:00",
   "cleanup": [
     {
       "restaurant": "glashaus",
@@ -12,49 +12,19 @@
       "rule": "redundant_inclusions"
     }
   ],
-  "issues": [
-    "Plausibilitätsprüfung nicht verfügbar: Luna-Plausibilitätsprüfung HTTP 401",
-    "Plausibilitätsprüfung nicht verfügbar: Luna-Plausibilitätsprüfung HTTP 401",
-    "Plausibilitätsprüfung nicht verfügbar: Luna-Plausibilitätsprüfung HTTP 401"
-  ],
-  "state": "partial",
+  "issues": [],
+  "state": "passed",
   "reviewed": {
     "mensa": "d3da67b0b3e84da08b714feb03e10b894aae3b37f31c5704fb4904195ca4f3e4",
-    "baschly": "58e3e71a1d036ec3c4a1fc1a867f6baa4d41109bc3da8e18876bcb0c5454a6fa",
+    "baschly": "b3270ee984727394527107523a6b9d5b8024df64bece46cf2d578d8663163f5d",
     "finn": "1df0765dd53495dc0db09a54d846cf8fc758195a96a54fb14ea4d341740a6d9a",
-    "lia": "3f81e6acbfe51475ba278ba41a96b91faa2b284508193cabebad6aa858337c94",
+    "lia": "7a27d6538a8f8f3d8a84eb0f3cab7c06f2e96fb8ee67d0b042b8890c58cee32e",
     "campus": "f56efff93cf77abf41de0d611017ea796daf5721d0bc3de9d6fe93519958a919",
-    "karmafood": "dc55a8c082be4a1c5c4e91922b62710fdd4cae9e9939f556b65011d4a224c9ab",
+    "karmafood": "2f603f0a78e405a0932aa5464893a170e8ac78ceec788381c93c8075dd40df21",
     "topfdeckel": "2fac70cac5ee4cb6baebc7f54c8feee2ce839c10132dc3555863942a7427cd9b",
     "omakueche": "2803073079766506ea72e13e536e84b79042f086bacbb7ff36971431b868e962",
     "gruenehuette": "3d840bbb399de9ad4f2e63dfa826d5b47df1c9fa97205a87f4bbf3df0e29fe0d",
     "glashaus": "fac7a3cad4c719462d401976dd350cee860e7fab172a4cb3eb13f8f7bbea1ed9",
     "losteria": "cfbd967545c0ef85587f78e78e66f095c1e165e444a8cafff1da75c21ec355b4"
-  },
-  "withheld": {
-    "baschly": {
-      "candidate_digest": "b3270ee984727394527107523a6b9d5b8024df64bece46cf2d578d8663163f5d",
-      "issues": [
-        "Plausibilitätsprüfung nicht verfügbar: Luna-Plausibilitätsprüfung HTTP 401"
-      ],
-      "source": "outage",
-      "since": "2026-12-06T21:33:21.423713+00:00"
-    },
-    "lia": {
-      "candidate_digest": "7a27d6538a8f8f3d8a84eb0f3cab7c06f2e96fb8ee67d0b042b8890c58cee32e",
-      "issues": [
-        "Plausibilitätsprüfung nicht verfügbar: Luna-Plausibilitätsprüfung HTTP 401"
-      ],
-      "source": "outage",
-      "since": "2026-12-06T21:33:21.423713+00:00"
-    },
-    "karmafood": {
-      "candidate_digest": "5878232974078fa984f75519fcd2572f5bf21e13a9fac005088c5e40e5df64a6",
-      "issues": [
-        "Plausibilitätsprüfung nicht verfügbar: Luna-Plausibilitätsprüfung HTTP 401"
-      ],
-      "source": "outage",
-      "since": "2026-12-06T21:33:21.423713+00:00"
-    }
   }
 }

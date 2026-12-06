@@ -2,7 +2,7 @@
   "weekStart": "2026-12-07",
   "weekEnd": "2026-12-11",
   "timezone": "Europe/Vienna",
-  "checkedAt": "2026-12-06T22:32:45+01:00",
+  "checkedAt": "2026-12-06T22:35:48+01:00",
   "origin": "Originalquellen; Mensa KW45 direkt aus frisch heruntergeladener PDF geprüft (nicht durch bisherigen PDF-Parser)",
   "sources": [
     {
@@ -18,7 +18,7 @@
       "id": "baschly",
       "name": "Baschly",
       "url": "https://shop.baschly.com/collections/lunch-special",
-      "status": "not_published",
+      "status": "undated",
       "note": "",
       "validFrom": null,
       "validUntil": null
@@ -36,10 +36,10 @@
       "id": "lia",
       "name": "Lia Coffee WU",
       "url": "https://lia.coffee/",
-      "status": "not_published",
+      "status": "verified",
       "note": "",
-      "validFrom": null,
-      "validUntil": null
+      "validFrom": "2026-12-07",
+      "validUntil": "2026-12-11"
     },
     {
       "id": "campus",
@@ -54,10 +54,10 @@
       "id": "karmafood",
       "name": "Karma Food Messe/Prater",
       "url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
-      "status": "empty",
+      "status": "verified",
       "note": "Wochenmenü der Wiener Standorte; Messe/Prater, Ausstellungsstraße 63",
-      "validFrom": null,
-      "validUntil": null
+      "validFrom": "2026-12-07",
+      "validUntil": "2026-12-11"
     },
     {
       "id": "topfdeckel",
@@ -1089,16 +1089,124 @@
       "name": "Baschly",
       "monogram": "BA",
       "url": "https://shop.baschly.com/collections/lunch-special",
-      "status": "not_published",
+      "status": "undated",
       "note": "",
       "validFrom": null,
       "validUntil": null,
       "days": {
-        "2026-12-07": [],
+        "2026-12-07": [
+          {
+            "name": "Knackiger Gemüse-Wok mit Jasminreis, Frühlingsrollen und Sweet-Chili-Sauce",
+            "price": 9.5,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "Mit Tagessuppe oder kleinem Salat",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [
+              "Tagessuppe",
+              "kleiner Salat"
+            ]
+          },
+          {
+            "name": "Chicken Tikka Masala mit Basmatireis Allergene: Glutenfrei, Laktosefrei",
+            "price": 9.5,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "Mit Tagessuppe oder kleinem Salat",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [
+              "Tagessuppe",
+              "kleiner Salat"
+            ]
+          }
+        ],
         "2026-12-08": [],
-        "2026-12-09": [],
-        "2026-12-10": [],
-        "2026-12-11": []
+        "2026-12-09": [
+          {
+            "name": "Süßkartoffel Gemüse Curry mit Basmatireis",
+            "price": 9.5,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "Mit Tagessuppe oder kleinem Salat",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [
+              "Tagessuppe",
+              "kleiner Salat"
+            ]
+          },
+          {
+            "name": "Crispy Chicken Burger mit Pommes",
+            "price": 9.5,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "Mit Tagessuppe oder kleinem Salat",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [
+              "Tagessuppe",
+              "kleiner Salat"
+            ]
+          }
+        ],
+        "2026-12-10": [
+          {
+            "name": "Thai Kokos Gemüse Curry mit Basmatireis",
+            "price": 9.5,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "Mit Tagessuppe oder kleinem Salat",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [
+              "Tagessuppe",
+              "kleiner Salat"
+            ]
+          },
+          {
+            "name": "Faschierte Laibchen mit Kartoffelpüree",
+            "price": 9.5,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "Mit Tagessuppe oder kleinem Salat",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [
+              "Tagessuppe",
+              "kleiner Salat"
+            ]
+          }
+        ],
+        "2026-12-11": [
+          {
+            "name": "Falafel-Bowl mit Reis, Hummus, frischem Salat & Gemüse",
+            "price": 9.5,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "Mit Tagessuppe oder kleinem Salat",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [
+              "Tagessuppe",
+              "kleiner Salat"
+            ]
+          },
+          {
+            "name": "Gebackener Fisch mit Petersilien-Kartoffeln",
+            "price": 9.5,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "Mit Tagessuppe oder kleinem Salat",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [
+              "Tagessuppe",
+              "kleiner Salat"
+            ]
+          }
+        ]
       }
     },
     {
@@ -1124,16 +1232,111 @@
       "name": "Lia Coffee WU",
       "monogram": "L",
       "url": "https://lia.coffee/",
-      "status": "not_published",
+      "status": "verified",
       "note": "",
-      "validFrom": null,
-      "validUntil": null,
+      "validFrom": "2026-12-07",
+      "validUntil": "2026-12-11",
       "days": {
-        "2026-12-07": [],
-        "2026-12-08": [],
-        "2026-12-09": [],
-        "2026-12-10": [],
-        "2026-12-11": []
+        "2026-12-07": [
+          {
+            "name": "Gegrillte Hühnerbrust auf Paprika-Pilz-Tomatensauce, dazu Reis",
+            "price": 10.0,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Suppe oder Salat auf Wunsch; Preis bestätigt; AG-Sticker -1,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Süßkartoffel-Gemüse-Curry mit cremiger Kokosmilch, dazu Reis",
+            "price": 10.0,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Suppe oder Salat auf Wunsch; Preis bestätigt; AG-Sticker -1,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
+        "2026-12-08": [
+          {
+            "name": "Wir haben geschlossen",
+            "price": null,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Suppe oder Salat auf Wunsch; Preis nicht bestätigt; AG-Sticker -1,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
+        "2026-12-09": [
+          {
+            "name": "Rindergeschnetzeltes Stroganoff, klassisch und cremig, dazu Reis",
+            "price": 10.0,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Suppe oder Salat auf Wunsch; Preis bestätigt; AG-Sticker -1,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Cremiges Spinat-Gemüse-Risotto mit Parmesan, dazu bunter Blattsalat",
+            "price": 10.0,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Suppe oder Salat auf Wunsch; Preis bestätigt; AG-Sticker -1,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
+        "2026-12-10": [
+          {
+            "name": "Geschmortes Rindfleisch in kräftigem Bratensaft mit Gemüse und Kartoffelpüree",
+            "price": 10.0,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Suppe oder Salat auf Wunsch; Preis bestätigt; AG-Sticker -1,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Cremige Gnocchi mit Champignons, Gemüse und Parmesan",
+            "price": 10.0,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Suppe oder Salat auf Wunsch; Preis bestätigt; AG-Sticker -1,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
+        "2026-12-11": [
+          {
+            "name": "Melanzani al forno mit Rindfaschiertem, überbacken, mit Gemüse & Reis",
+            "price": 10.0,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Suppe oder Salat auf Wunsch; Preis bestätigt; AG-Sticker -1,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Melanzani-Kartoffel-Gemüse al forno, herzhaft überbacken, dazu Reis",
+            "price": 10.0,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Suppe oder Salat auf Wunsch; Preis bestätigt; AG-Sticker -1,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ]
       }
     },
     {
@@ -1159,17 +1362,217 @@
       "monogram": "KF",
       "url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
       "note": "HTML-Tageskarte + unabhängiger Original-PDF-Tarifabgleich",
-      "status": "not_published",
+      "status": "verified",
       "days": {
-        "2026-12-07": [],
-        "2026-12-08": [],
-        "2026-12-09": [],
-        "2026-12-10": [],
-        "2026-12-11": []
+        "2026-12-07": [
+          {
+            "name": "Tajín Süßkartoffel Quinoa Bowl mit Tomato Dip",
+            "price": 10.5,
+            "category": "Hauptgericht",
+            "diet": "vegan",
+            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
+            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796576244",
+            "source_sha256": "921668edbdb0b726d2f7b8dc5416556373d87e760c4991a71bec652829ed043b"
+          },
+          {
+            "name": "Shahi Paneer Veggie Curry",
+            "price": 11.5,
+            "category": "Special",
+            "diet": "veggie",
+            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
+            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796576244",
+            "source_sha256": "921668edbdb0b726d2f7b8dc5416556373d87e760c4991a71bec652829ed043b"
+          },
+          {
+            "name": "Kurkuma Linsen Dal",
+            "price": 10.5,
+            "category": "Hauptgericht",
+            "diet": "vegan",
+            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
+            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796576244",
+            "source_sha256": "921668edbdb0b726d2f7b8dc5416556373d87e760c4991a71bec652829ed043b"
+          }
+        ],
+        "2026-12-08": [
+          {
+            "name": "Indian Ratatouille Lasagne mit Salat",
+            "price": 10.5,
+            "category": "Hauptgericht",
+            "diet": "veggie",
+            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
+            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796576244",
+            "source_sha256": "921668edbdb0b726d2f7b8dc5416556373d87e760c4991a71bec652829ed043b"
+          },
+          {
+            "name": "Cremiges Erbsen Minz Curry",
+            "price": 10.5,
+            "category": "Hauptgericht",
+            "diet": "vegan",
+            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
+            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796576244",
+            "source_sha256": "921668edbdb0b726d2f7b8dc5416556373d87e760c4991a71bec652829ed043b"
+          },
+          {
+            "name": "Chana Linsen Dal",
+            "price": 10.5,
+            "category": "Hauptgericht",
+            "diet": "vegan",
+            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
+            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796576244",
+            "source_sha256": "921668edbdb0b726d2f7b8dc5416556373d87e760c4991a71bec652829ed043b"
+          }
+        ],
+        "2026-12-09": [
+          {
+            "name": "Kichererbsen Masala Veggie Biryani mit pink Raita",
+            "price": 10.5,
+            "category": "Hauptgericht",
+            "diet": "vegan",
+            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
+            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796576244",
+            "source_sha256": "921668edbdb0b726d2f7b8dc5416556373d87e760c4991a71bec652829ed043b"
+          },
+          {
+            "name": "Baingan Bharta Style Curry",
+            "price": 10.5,
+            "category": "Hauptgericht",
+            "diet": "vegan",
+            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
+            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796576244",
+            "source_sha256": "921668edbdb0b726d2f7b8dc5416556373d87e760c4991a71bec652829ed043b"
+          },
+          {
+            "name": "Protein PowerChili mit Quinoa",
+            "price": 11.5,
+            "category": "Special",
+            "diet": "vegan",
+            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
+            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796576244",
+            "source_sha256": "921668edbdb0b726d2f7b8dc5416556373d87e760c4991a71bec652829ed043b"
+          }
+        ],
+        "2026-12-10": [
+          {
+            "name": "Veggie Bolognese Lasagne mit Salat",
+            "price": 10.5,
+            "category": "Hauptgericht",
+            "diet": "veggie",
+            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
+            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796576244",
+            "source_sha256": "921668edbdb0b726d2f7b8dc5416556373d87e760c4991a71bec652829ed043b"
+          },
+          {
+            "name": "Schmorgemüse Quinoa Bowl mit Hummus Dip",
+            "price": 10.5,
+            "category": "Hauptgericht",
+            "diet": "vegan",
+            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
+            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796576244",
+            "source_sha256": "921668edbdb0b726d2f7b8dc5416556373d87e760c4991a71bec652829ed043b"
+          },
+          {
+            "name": "Karotten Linsen Dal",
+            "price": 10.5,
+            "category": "Hauptgericht",
+            "diet": "vegan",
+            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
+            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796576244",
+            "source_sha256": "921668edbdb0b726d2f7b8dc5416556373d87e760c4991a71bec652829ed043b"
+          }
+        ],
+        "2026-12-11": [
+          {
+            "name": "Zitronen Veggie Biryani mit Salzzitronen Raita",
+            "price": 10.5,
+            "category": "Hauptgericht",
+            "diet": "vegan",
+            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
+            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796576244",
+            "source_sha256": "921668edbdb0b726d2f7b8dc5416556373d87e760c4991a71bec652829ed043b"
+          },
+          {
+            "name": "Cremiges Korma Veggie Curry",
+            "price": 10.5,
+            "category": "Hauptgericht",
+            "diet": "vegan",
+            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
+            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796576244",
+            "source_sha256": "921668edbdb0b726d2f7b8dc5416556373d87e760c4991a71bec652829ed043b"
+          },
+          {
+            "name": "Mama Masala Linsen Dal",
+            "price": 10.5,
+            "category": "Hauptgericht",
+            "diet": "vegan",
+            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
+            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796576244",
+            "source_sha256": "921668edbdb0b726d2f7b8dc5416556373d87e760c4991a71bec652829ed043b"
+          }
+        ]
       },
       "seasonal": [],
-      "validFrom": null,
-      "validUntil": null
+      "validFrom": "2026-12-07",
+      "validUntil": "2026-12-11"
     },
     {
       "id": "topfdeckel",
