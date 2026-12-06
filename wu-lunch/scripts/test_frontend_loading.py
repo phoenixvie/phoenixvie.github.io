@@ -22,6 +22,21 @@ class FrontendLoadingTests(unittest.TestCase):
     def test_list_is_rendered_before_map_library_is_loaded(self):
         html=(ROOT/"index.html").read_text(encoding="utf-8")
         self.assertNotIn('<script src="https://unpkg.com/leaflet',html)
+        # Bibliotheken selbst ausliefern, keine Adress-Suche im Browser (Datenschutz, 6.12.2026)
+        self.assertNotIn('unpkg.com',html)
+        self.assertNotIn('jsdelivr',html)
+        self.assertNotIn('nominatim',html)
+        self.assertIn("vendor/leaflet-1.9.4/leaflet.js",html)
+        self.assertTrue((ROOT/"vendor/leaflet-1.9.4/leaflet.js").is_file())
+        imprint=(ROOT/"impressum.html").read_text(encoding="utf-8")
+        self.assertIn("Offenlegung nach § 25 Mediengesetz",imprint)
+        self.assertIn("tile.openstreetmap.org",imprint)
+        self.assertIn("EU-US-Datenschutzrahmens",imprint)
+        app_dir=ROOT.parent/"wu-lunch-app"
+        for path in ["preview/index.html","preview/wels/index.html","preview/app.js","src/pdfViewer.ts"]:
+            text=(app_dir/path).read_text(encoding="utf-8")
+            for host in ("unpkg.com","jsdelivr","fonts.googleapis.com","fonts.gstatic.com","nominatim"):
+                self.assertNotIn(host,text,path)
         self.assertIn("DATA.restaurants.sort(",html)
         self.assertIn("window.addEventListener('load',requestMapAfterPageLoad",html)
         self.assertIn("window.requestIdleCallback(loadLeafletAssets",html)
