@@ -69,7 +69,7 @@ Der Produktionsworkflow verwendet für Karma Food den datierten HTML-Wochenplan
 **und** die offiziell verlinkte PDF zur Kontrolle der Standard-/Specialpreise.
 Für Finn werden die Original-JPEG-Bilder über
 `scripts/update_new_restaurants.py` geprüft: aktuelle ISO-KW, plausibler
-Shopify-Uploadzeitpunkt, Abgleich zweier unabhängiger Lesungen (Claude Sonnet und Claude Haiku), nötigenfalls ein
+Shopify-Uploadzeitpunkt, Abgleich zweier unabhängiger Lesungen (Claude Sonnet), nötigenfalls ein
 dritter Kontrolllauf. Der isolierte `ai_direct.py`-Pilot liest Finn-Bilder
 nicht automatisch aus; die produktive Bildanalyse erfolgt ausschließlich
 über den gesonderten, geprüften Importpfad.

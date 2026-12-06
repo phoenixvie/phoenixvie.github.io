@@ -184,8 +184,8 @@ def audit_with_luna(monday, days, hashes, snapshots, prior, key):
     spec=importlib.util.spec_from_file_location("topf_luna",ROOT/"ai-pilot"/"ai_direct.py")
     ai=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(ai)
-    # Kontrolllesung (keine Veröffentlichung): einfaches, günstiges Modell aus ai-models.json.
-    model=ai.claude_ai.SIMPLE
+    # Kontrolllesung echter Karten: starkes Modell (ai-models.json); nur bei geänderten Tabs.
+    model=ai.claude_ai.HARD
     if prior.get("fingerprint")==digest and prior.get("model")==model:
         return prior
     if not key:

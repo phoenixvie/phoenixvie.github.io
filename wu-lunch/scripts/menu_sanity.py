@@ -27,8 +27,9 @@ import claude_ai  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = 'menu-sanity-v2-word-forms-and-courses'
-# Einfache Plausibilitätsprüfung: kleines, günstiges Modell (zentral in ai-models.json).
-MODEL = claude_ai.SIMPLE
+# Letzte Prüfung vor der Freigabe: Qualität hat Vorrang, daher das starke Modell (ai-models.json).
+# Gespart wird über Caching und darüber, dass nur geänderte Karten geprüft werden.
+MODEL = claude_ai.HARD
 REPORT = ROOT / 'data/menu-sanity-report.json'
 
 

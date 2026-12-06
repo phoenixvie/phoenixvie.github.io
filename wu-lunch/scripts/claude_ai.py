@@ -2,8 +2,10 @@
 
 Eine Stelle für Modellwahl, Schlüssel, Prompt-Caching und Fehlermeldungen:
 
-* ``SIMPLE`` (siehe ai-models.json "einfach") für einfache Prüfungen und Übersetzungen,
-* ``HARD`` ("schwierig") für schwierige Karten, PDFs, Bilder und Reparaturen.
+* ``HARD`` ("schwierig") für alles, was Karten liest oder prüft: PDFs, Bilder, HTML-Karten,
+  Reparaturen und die Plausibilitätsprüfung vor der Freigabe (Qualität hat Vorrang),
+* ``SIMPLE`` ("einfach") nur dort, wo es nachweislich gleich gut ist: Übersetzung ins Englische
+  (Vergleich an echten Gerichten am 6.12.2026).
 
 Die gleichbleibenden Anweisungen (System-Prompt) werden gecacht; auf Wunsch auch die
 Originalquellen der ersten Nachricht, damit eine Korrekturrunde sie billig wiederverwendet.
@@ -24,7 +26,7 @@ HARD = MODELS["schwierig"]
 ALLOWED_MODELS = {SIMPLE, HARD}
 SECRET_NAME = "ANTHROPIC_API_KEY"
 BASE_URL = "https://api.anthropic.com"
-# Denktiefe: einfache Prüfungen knapp, schwierige Karten gründlich, aber nicht maximal (Kosten).
+# Denktiefe: Übersetzung knapp, Karten gründlich, aber nicht maximal (Kosten).
 EFFORT = {SIMPLE: "low", HARD: "medium"}
 # Das Modell denkt vor der Antwort; dieser Puffer kommt zur gewünschten Antwortlänge dazu.
 THINKING_HEADROOM = 8000
@@ -127,7 +129,8 @@ def send(key: str, params: dict) -> dict:
         with api.stream(**params) as stream:
             message = stream.get_final_message()
     except anthropic.AuthenticationError as exc:
-        raise ValueError(f"Claude API HTTP 401: {SECRET_NAME} ist ungültig oder abgelaufen") from exc
+        raise ValueError(f"Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret "
+                         f"{SECRET_NAME} eintragen") from exc
     except anthropic.PermissionDeniedError as exc:
         raise ValueError("Claude API HTTP 403: Schlüssel ohne Berechtigung") from exc
     except anthropic.RateLimitError as exc:

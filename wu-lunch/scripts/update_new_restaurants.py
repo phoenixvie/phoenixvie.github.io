@@ -415,12 +415,12 @@ def fetch_finn(monday, *, key, previous, now=None):
         {"type": "text", "text": prompt},
         ai.claude_ai.image_block(image),
     ]}]
-    # Zwei unabhängige Lesungen mit zwei verschiedenen Modellen (zentral in ai-models.json):
-    # das starke Modell für die schwierige Bildkarte, das kleine als zweite Meinung.
-    strong, small = ai.claude_ai.HARD, ai.claude_ai.SIMPLE
+    # Zwei unabhängige Lesungen der schwierigen Bildkarte, beide mit dem starken Modell
+    # (zentral in ai-models.json); sie müssen übereinstimmen.
+    strong = small = ai.claude_ai.HARD
     first, _ = ai.call_model(key, strong, payload)
     second, _ = ai.call_model(key, small, payload)
-    for label, res in ((strong, first), (small, second)):
+    for label, res in (("Lesung 1", first), ("Lesung 2", second)):
         print("Finn analysis", label, "status", res.get("status"),
               "items", len(res.get("items") or []),
               "warnings", (res.get("warnings") or [])[:4],
