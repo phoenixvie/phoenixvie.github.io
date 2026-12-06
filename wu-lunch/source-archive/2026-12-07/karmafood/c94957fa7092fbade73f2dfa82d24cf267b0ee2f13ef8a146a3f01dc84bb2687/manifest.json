@@ -1,0 +1,226 @@
+{
+  "version": 1,
+  "restaurant_id": "karmafood",
+  "week_start": "2026-12-07",
+  "menu_sha256": "c94957fa7092fbade73f2dfa82d24cf267b0ee2f13ef8a146a3f01dc84bb2687",
+  "captured_at": "2026-12-06T21:37:27+00:00",
+  "run_id": "47704779699",
+  "code_commit": "79614c45c60f678160d177f8f51a6538aa939d8d",
+  "menu_status": "verified",
+  "publication_time_confirmed": false,
+  "training_review_required": true,
+  "source_state": {
+    "state": "ok",
+    "last_success": "2026-12-06T22:35:55+01:00",
+    "checked_at": "2026-12-06T22:35:55+01:00",
+    "consecutive_failures": 0,
+    "content_sha256": "921668edbdb0b726d2f7b8dc5416556373d87e760c4991a71bec652829ed043b",
+    "source_image": null,
+    "review_version": null,
+    "review_week_start": "2026-12-07",
+    "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796576244"
+  },
+  "ai_audit": {
+    "last_checked": "2026-12-06T22:33:20+01:00",
+    "review_version": "complete-v4-row-evidence",
+    "review_week_start": "2026-12-07",
+    "source_fingerprint": "365a80fc3c125594c7dd4757eb69de8940012eb87b819fba8ac6c81d3c3af216",
+    "model": "gpt-6-luna",
+    "action": "failed_no_changes",
+    "repairs": 0,
+    "error": "OpenAI API HTTP 401: {\n  \"error\": {\n    \"message\": \"Your API key has expired. Create a new API key to continue.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"expired_secret_key\",\n    \"param\": null\n  },\n  \"status\": 401\n}"
+  },
+  "sources": [
+    {
+      "restaurant_id": "karmafood",
+      "url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
+      "at": "2026-12-06T21:35:56+00:00",
+      "sha256": "8a7e7a7dfd20e548cc8707f88ac4f0f5baeeb50becf98aa8072461cfba87f42a",
+      "bytes": 375414,
+      "format": "html",
+      "blob": "8a7e7a7dfd20e548cc8707f88ac4f0f5baeeb50becf98aa8072461cfba87f42a.html",
+      "stage": "finn_karma",
+      "context": null,
+      "used_for_extraction": true
+    },
+    {
+      "restaurant_id": "karmafood",
+      "url": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796576244",
+      "at": "2026-12-06T21:35:56+00:00",
+      "sha256": "f00b9d8a32861b2d8ea202427137006f11ca4954ecd67fb727dc9b997f8d8c84",
+      "bytes": 344036,
+      "format": "pdf",
+      "blob": "f00b9d8a32861b2d8ea202427137006f11ca4954ecd67fb727dc9b997f8d8c84.pdf",
+      "stage": "finn_karma",
+      "context": null,
+      "used_for_extraction": true
+    }
+  ],
+  "menu": {
+    "days": {
+      "2026-12-07": [
+        {
+          "name": "Tajín Süßkartoffel Quinoa Bowl mit Tomato Dip",
+          "price": 10.5,
+          "category": "Hauptgericht",
+          "diet": "vegan",
+          "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Shahi Paneer Veggie Curry",
+          "price": 11.5,
+          "category": "Special",
+          "diet": "veggie",
+          "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Kurkuma Linsen Dal",
+          "price": 10.5,
+          "category": "Hauptgericht",
+          "diet": "vegan",
+          "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        }
+      ],
+      "2026-12-08": [
+        {
+          "name": "Indian Ratatouille Lasagne mit Salat",
+          "price": 10.5,
+          "category": "Hauptgericht",
+          "diet": "veggie",
+          "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Cremiges Erbsen Minz Curry",
+          "price": 10.5,
+          "category": "Hauptgericht",
+          "diet": "vegan",
+          "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Chana Linsen Dal",
+          "price": 10.5,
+          "category": "Hauptgericht",
+          "diet": "vegan",
+          "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        }
+      ],
+      "2026-12-09": [
+        {
+          "name": "Kichererbsen Masala Veggie Biryani mit pink Raita",
+          "price": 10.5,
+          "category": "Hauptgericht",
+          "diet": "vegan",
+          "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Baingan Bharta Style Curry",
+          "price": 10.5,
+          "category": "Hauptgericht",
+          "diet": "vegan",
+          "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Protein PowerChili mit Quinoa",
+          "price": 11.5,
+          "category": "Special",
+          "diet": "vegan",
+          "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        }
+      ],
+      "2026-12-10": [
+        {
+          "name": "Veggie Bolognese Lasagne mit Salat",
+          "price": 10.5,
+          "category": "Hauptgericht",
+          "diet": "veggie",
+          "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Schmorgemüse Quinoa Bowl mit Hummus Dip",
+          "price": 10.5,
+          "category": "Hauptgericht",
+          "diet": "vegan",
+          "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Karotten Linsen Dal",
+          "price": 10.5,
+          "category": "Hauptgericht",
+          "diet": "vegan",
+          "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        }
+      ],
+      "2026-12-11": [
+        {
+          "name": "Zitronen Veggie Biryani mit Salzzitronen Raita",
+          "price": 10.5,
+          "category": "Hauptgericht",
+          "diet": "vegan",
+          "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Cremiges Korma Veggie Curry",
+          "price": 10.5,
+          "category": "Hauptgericht",
+          "diet": "vegan",
+          "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Mama Masala Linsen Dal",
+          "price": 10.5,
+          "category": "Hauptgericht",
+          "diet": "vegan",
+          "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        }
+      ]
+    },
+    "seasonal": [],
+    "validFrom": "2026-12-07",
+    "validUntil": "2026-12-11"
+  }
+}
