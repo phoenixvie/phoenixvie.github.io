@@ -35,14 +35,14 @@ class RefreshTests(unittest.TestCase):
 
     def test_quarantined_candidate_must_match_week_bytes_model_and_prompt(self):
         source={'url':'https://www.wumensa.at/menuplan-deutsch/','sha256':'verified-bytes'}
-        record={'week_start':str(MON),'source':source,'model':'gpt-6-luna','extraction_version':mensa.EXTRACTION_VERSION,
+        record={'week_start':str(MON),'source':source,'model':'claude-sonnet-5-5','extraction_version':mensa.EXTRACTION_VERSION,
                 'result':{},'validated_by':mensa.REVIEW_VERSION}
         with TemporaryDirectory() as tmp:
             path=Path(tmp)/'candidate.json';path.write_text(json.dumps(record),encoding='utf-8')
             with patch.object(mensa,'CANDIDATE',path):
-                self.assertIsNotNone(mensa.cached_candidate(MON,source,'gpt-6-luna'))
-                self.assertIsNone(mensa.cached_candidate(MON,{**source,'sha256':'changed'},'gpt-6-luna'))
-                self.assertIsNone(mensa.cached_candidate(MON+timedelta(days=7),source,'gpt-6-luna'))
+                self.assertIsNotNone(mensa.cached_candidate(MON,source,'claude-sonnet-5-5'))
+                self.assertIsNone(mensa.cached_candidate(MON,{**source,'sha256':'changed'},'claude-sonnet-5-5'))
+                self.assertIsNone(mensa.cached_candidate(MON+timedelta(days=7),source,'claude-sonnet-5-5'))
                 self.assertIsNone(mensa.cached_candidate(MON,source,'other-model'))
 
     def test_compound_spelling_needs_an_attested_other_component(self):
@@ -56,9 +56,9 @@ class RefreshTests(unittest.TestCase):
         old={day:rows+[{'name':'Removed in the new original PDF'}] for day,rows in days.items()}
         data={'restaurants':[{'id':'mensa','days':old}],'sources':[{'id':'mensa'}]}
         status={'mensa_luna_audit':{'source_sha256':'old'}}
-        mensa.apply_candidate(copy.deepcopy(data),copy.deepcopy(status),days,MON,{'sha256':'new'}, {},'gpt-6-luna')
+        mensa.apply_candidate(copy.deepcopy(data),copy.deepcopy(status),days,MON,{'sha256':'new'}, {},'claude-sonnet-5-5')
         with self.assertRaisesRegex(ValueError,'löschen'):
-            mensa.apply_candidate(copy.deepcopy(data),copy.deepcopy(status),days,MON,{'sha256':'old'}, {},'gpt-6-luna')
+            mensa.apply_candidate(copy.deepcopy(data),copy.deepcopy(status),days,MON,{'sha256':'old'}, {},'claude-sonnet-5-5')
 
     def test_pdf_category_continues_into_an_unlabelled_subrow(self):
         doc=fitz.open();p=doc.new_page(width=1050,height=590)
@@ -148,7 +148,7 @@ class RefreshTests(unittest.TestCase):
             self.assertIsNone(finn.fetch_finn(MON,key='',previous=previous)[0])
             self.assertEqual(get.call_count,2)
         with patch.object(finn,'select_finn_image',return_value=url), patch.object(finn.legacy,'safe_get',side_effect=[b'html',image+b'changed']):
-            with self.assertRaisesRegex(ValueError,'OPENAI_API_KEY'):
+            with self.assertRaisesRegex(ValueError,'ANTHROPIC_API_KEY'):
                 finn.fetch_finn(MON,key='',previous=previous)
 
     def test_mensa_cache_is_bound_to_bytes_week_and_validator_version(self):
@@ -166,20 +166,20 @@ class RefreshTests(unittest.TestCase):
             # Veröffentlichte, KI-geprüfte Wochenkarte: kein Abruf und keine KI – auch nicht,
             # wenn das PDF inzwischen ausgetauscht wurde (Vorgabe des Betreibers, 17.11.2026).
             for source in (unchanged,changed):
-                with patch.multiple(mensa,DATA=dp,STATUS=sp,JS=jp), patch.dict('os.environ',{'OPENAI_API_KEY':'fake-test-key','WU_RECHECK_ALL':'0'}), \
+                with patch.multiple(mensa,DATA=dp,STATUS=sp,JS=jp), patch.dict('os.environ',{'ANTHROPIC_API_KEY':'fake-test-key','WU_RECHECK_ALL':'0'}), \
                      patch.object(mensa,'acquire_pdf',return_value=source) as acquire, patch.object(mensa,'extract_for_week') as extract:
-                    self.assertFalse(mensa.run(MON,'gpt-6-luna'))
+                    self.assertFalse(mensa.run(MON,'claude-sonnet-5-5'))
                     acquire.assert_not_called()
                     extract.assert_not_called()
             # Ausdrückliche Vollprüfung: unverändertes PDF bleibt ohne KI-Aufruf ...
-            with patch.multiple(mensa,DATA=dp,STATUS=sp,JS=jp), patch.dict('os.environ',{'OPENAI_API_KEY':'fake-test-key','WU_RECHECK_ALL':'1'}), \
+            with patch.multiple(mensa,DATA=dp,STATUS=sp,JS=jp), patch.dict('os.environ',{'ANTHROPIC_API_KEY':'fake-test-key','WU_RECHECK_ALL':'1'}), \
                  patch.object(mensa,'acquire_pdf',return_value=unchanged), patch.object(mensa,'extract_for_week') as extract:
-                self.assertFalse(mensa.run(MON,'gpt-6-luna'))
+                self.assertFalse(mensa.run(MON,'claude-sonnet-5-5'))
                 extract.assert_not_called()
             # ... ein geändertes PDF wird neu gelesen; scheitert das, bleibt der Stand unberührt.
-            with patch.multiple(mensa,DATA=dp,STATUS=sp,JS=jp), patch.dict('os.environ',{'OPENAI_API_KEY':'fake-test-key','WU_RECHECK_ALL':'1'}), \
+            with patch.multiple(mensa,DATA=dp,STATUS=sp,JS=jp), patch.dict('os.environ',{'ANTHROPIC_API_KEY':'fake-test-key','WU_RECHECK_ALL':'1'}), \
                  patch.object(mensa,'acquire_pdf',return_value=changed), patch.object(mensa,'extract_for_week',side_effect=ValueError('test validation blocked')) as extract:
-                self.assertFalse(mensa.run(MON,'gpt-6-luna'))
+                self.assertFalse(mensa.run(MON,'claude-sonnet-5-5'))
                 extract.assert_called_once()
             self.assertEqual(json.loads(dp.read_text(encoding='utf-8')),data)
             self.assertEqual(json.loads(sp.read_text(encoding='utf-8'))['sources']['mensa']['state'],'error')

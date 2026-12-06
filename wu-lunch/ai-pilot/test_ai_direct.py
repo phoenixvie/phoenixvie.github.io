@@ -65,49 +65,66 @@ class DirectAITests(unittest.TestCase):
             res,[{"url":ai.SOURCES["lia"][0],"fetched":True}],date(2026,11,2),"lia")))
 
     def test_api_decodes_structured_response(self):
-        class FakeResponse:
-            status_code=200
-            def json(self):
-                return {"status":"completed",
-                        "output":[{"type":"message","content":[{"type":"output_text",
-                        "text":json.dumps({"status":"not_published","period":None,"notes":"",
-                             "warnings":[],"items":[]})}]}],
-                        "usage":{"input_tokens":100,"output_tokens":40}}
-        with patch.object(ai.SESSION,"post",return_value=FakeResponse()) as mock:
-            result,usage=ai.call_model("fake-key","gpt-6.1-terra",[{"role":"user","content":[]}])
-        self.assertEqual(result["status"],"not_published")
-        self.assertEqual(usage["input_tokens"],100)
-        self.assertTrue(mock.call_args.kwargs["json"]["text"]["format"]["strict"])
-        self.assertFalse(mock.call_args.kwargs["json"]["store"])
-
-    def test_short_outage_is_retried_and_auth_error_is_not(self):
         payload={"status":"not_published","period":None,"notes":"","warnings":[],"items":[]}
-        class Reply:
-            def __init__(self,code):self.status_code=code;self.text="detail"
-            def json(self):
-                return {"status":"completed","output":[{"type":"message","content":[
-                    {"type":"output_text","text":json.dumps(payload)}]}],"usage":{}}
-        waits=[]
-        # Überlastung und ein Verbindungsabbruch: danach klappt es ohne Zutun.
-        with patch.object(ai.SESSION,"post",side_effect=[Reply(503),ai.requests.ConnectionError("reset"),Reply(200)]) as post:
-            result,_=ai.call_model("fake-key","gpt-6-luna",[],sleep=waits.append)
+        sent=[]
+        def send(key,params):
+            sent.append((key,params))
+            return ai.claude_ai.fake_answer(payload,usage={"input_tokens":100,"output_tokens":40,
+                                                            "cache_read_input_tokens":90})
+        source=[{"role":"user","content":[{"type":"text","text":"QUELLE"}]}]
+        with patch.object(ai.claude_ai,"send",side_effect=send):
+            result,usage=ai.call_model("fake-key",ai.claude_ai.HARD,source,cache_prefix=True)
         self.assertEqual(result["status"],"not_published")
-        self.assertEqual(post.call_count,3)
-        self.assertEqual(waits,list(ai.RETRY_WAITS[:2]))
-        # Falscher Schlüssel: sofortiger Fehler, kein sinnloses Wiederholen.
-        waits.clear()
-        with patch.object(ai.SESSION,"post",return_value=Reply(401)) as post:
-            with self.assertRaisesRegex(ValueError,"HTTP 401"):
-                ai.call_model("fake-key","gpt-6-luna",[],sleep=waits.append)
-        self.assertEqual((post.call_count,waits),(1,[]))
-        # Dauerhafte Störung: begrenzte Versuche, dann klarer Fehler.
-        with patch.object(ai.SESSION,"post",return_value=Reply(529)) as post:
-            with self.assertRaisesRegex(ValueError,"vorübergehend nicht verfügbar"):
-                ai.call_model("fake-key","gpt-6-luna",[],sleep=waits.append)
-        self.assertEqual(post.call_count,len(ai.RETRY_WAITS)+1)
+        self.assertEqual((usage["input_tokens"],usage["cache_read_input_tokens"]),(100,90))
+        key,params=sent[0]
+        self.assertEqual((key,params["model"]),("fake-key",ai.claude_ai.HARD))
+        self.assertEqual(params["output_config"]["format"]["type"],"json_schema")
+        self.assertEqual(params["output_config"]["effort"],"medium")
+        # Gleichbleibende Anweisungen und (auf Wunsch) die Originalquelle werden gecacht.
+        self.assertEqual(params["system"][0]["cache_control"],{"type":"ephemeral"})
+        self.assertEqual(params["messages"][0]["content"][-1]["cache_control"],{"type":"ephemeral"})
+        self.assertNotIn("cache_control",source[0]["content"][-1])   # Eingabe bleibt unverändert
+        self.assertEqual(params["fallbacks"],"default")
+        # Typlisten werden in die von Claude unterstützte Form gebracht.
+        self.assertNotIn("'type': ['",str(params["output_config"]["format"]["schema"]))
+        self.assertNotIn("fake-key",json.dumps(params))
+
+    def test_unusable_answers_and_api_errors_give_clear_messages(self):
+        with self.assertRaisesRegex(ValueError,"abgelehnt"):
+            ai.claude_ai.read_json(ai.claude_ai.fake_answer({},stop_reason="refusal"))
+        with self.assertRaisesRegex(ValueError,"nicht vollständig"):
+            ai.claude_ai.read_json(ai.claude_ai.fake_answer({},stop_reason="max_tokens"))
+        with self.assertRaisesRegex(ValueError,"ANTHROPIC_API_KEY fehlt"):
+            ai.call_model("",ai.claude_ai.SIMPLE,[])
+        with self.assertRaisesRegex(ValueError,"Freigabeliste"):
+            ai.call_model("fake-key","anderes-modell",[])
+        import anthropic
+        try:
+            import httpx2 as httpx          # neuere SDK-Versionen
+        except ImportError:
+            import httpx
+        request=httpx.Request("POST","https://api.anthropic.com/v1/messages")
+        def failing(error):
+            class Stream:
+                def __enter__(self):raise error
+                def __exit__(self,*args):return False
+            class Client:
+                def __init__(self,**kwargs):
+                    self.options=kwargs
+                    self.messages=self.beta=self
+                def stream(self,**params):return Stream()
+            return Client
+        cases=[(anthropic.AuthenticationError("bad",response=httpx.Response(401,request=request),body=None),"HTTP 401"),
+               (anthropic.RateLimitError("slow",response=httpx.Response(429,request=request),body=None),"HTTP 429"),
+               (anthropic.APIConnectionError(request=request),"nicht erreichbar")]
+        for error,expected in cases:
+            with patch.object(anthropic,"Anthropic",failing(error)):
+                with self.assertRaisesRegex(ValueError,expected) as caught:
+                    ai.claude_ai.send("geheimer-schluessel",{"model":ai.claude_ai.SIMPLE})
+                self.assertNotIn("geheimer-schluessel",str(caught.exception))
 
     def test_correction_request_keeps_the_source_and_names_the_findings(self):
-        original=[{"role":"user","content":[{"type":"input_text","text":"QUELLE"}]}]
+        original=[{"role":"user","content":[{"type":"text","text":"QUELLE"}]}]
         follow=ai.correction_inputs(original,{"status":"found","items":[{"name":"Suppe"}]},
                                     ["Preis fehlt [2026-11-16 · Menüoption · Smart Menü]"])
         self.assertEqual(follow[0],original[0])
@@ -118,7 +135,7 @@ class DirectAITests(unittest.TestCase):
             self.assertIn(expected,text)
 
     def test_render_html_escapes_source_data(self):
-        report={"week_start":"2026-11-02","checked_at":"now","model":"gpt-6-luna",
+        report={"week_start":"2026-11-02","checked_at":"now","model":"claude-sonnet-5-5",
                 "api_calls":1,"restaurants":{"lia":{"name":"Lia","sources":[],
                 "production":{"status":"empty","items":[]},"result":{"status":"found",
                   "notes":"<img src=x onerror=alert(1)>","warnings":[],"items":[]}}}}

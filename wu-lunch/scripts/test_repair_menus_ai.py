@@ -1,6 +1,6 @@
 """Offline regression tests for AI-assisted lunch menu auditing/repair.
 
-These tests NEVER contact websites or use OpenAI billing.
+These tests NEVER contact websites or use paid AI calls.
 """
 import copy
 from datetime import date
@@ -113,7 +113,7 @@ class RepairTests(unittest.TestCase):
 
     def test_source_snapshots_are_bound_to_real_hash_and_nontruncated(self):
         inputs = [{"role": "user", "content": [
-            {"type": "input_text", "text": f"ORIGINAL-HTML-QUELLE: {URL}\nSHA256: {'a'*64}\n<p>{QUOTE}</p>"}]}]
+            {"type": "text", "text": f"ORIGINAL-HTML-QUELLE: {URL}\nSHA256: {'a'*64}\n<p>{QUOTE}</p>"}]}]
         snapshots = repair.source_snapshots(inputs, source())
         self.assertIn(URL, snapshots)
         self.assertIn(repair.normalized(QUOTE), snapshots[URL]["text"])
@@ -208,7 +208,7 @@ class RepairTests(unittest.TestCase):
         status = {"sources": {}}
         for ident, expected in (("mensa", "dedicated_pdf_ai"), ("topfdeckel", "browser_import")):
             result = repair.analyze_one(ident, data, status, WEEK,
-                                        date(2026, 11, 6), "", "gpt-6-luna")
+                                        date(2026, 11, 6), "", "claude-sonnet-5-5")
             self.assertEqual(result["action"], expected)
 
 

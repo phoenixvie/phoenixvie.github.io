@@ -31,6 +31,9 @@ from pathlib import Path
 from urllib.parse import urljoin, urlparse
 from zoneinfo import ZoneInfo
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import claude_ai  # noqa: E402  (gemeinsamer Zugang zur Claude API)
+
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "wu-lunch-app/preview/wels/menus.json"
 TZ = ZoneInfo("Europe/Vienna")
@@ -505,12 +508,13 @@ def generic_week(text, monday):
 # KI-Leser: letzte Rückfallebene, wenn eigener Leser und Ersatzleser scheitern
 # ---------------------------------------------------------------------------
 #
-# Nur mit dem Secret OPENAI_API_KEY und nur bei einer Störung (je Kartentext höchstens ein Aufruf). Das Modell
+# Nur mit dem Secret ANTHROPIC_API_KEY (Claude API) und nur bei einer Störung (je Kartentext höchstens ein Aufruf). Das Modell
 # darf nichts beitragen, was nicht wörtlich in der Karte steht: Jeder Gerichtname und jeder Preis wird im
 # Kartentext gesucht, und den Beleg für die Woche prüft der Code selbst – nicht das Modell. Der Kartentext ist
 # reine Datenquelle; Anweisungen darin haben keine Wirkung, weil nur wörtlich Belegtes übernommen wird.
 
-AI_MODEL = "gpt-6-luna"
+# Schwierige Karte lesen: starkes Modell; der Name steht zentral in ai-models.json.
+AI_MODEL = claude_ai.HARD
 AI_SCHEMA = {
     "type": "object", "additionalProperties": False, "required": ["week_evidence", "days"],
     "properties": {
@@ -570,27 +574,19 @@ def readings_agree(first, second):
     return (round(same / total, 3) if total else 0.0), only_a, only_b
 
 
-def ai_week(text, monday, key, post=None):
-    """Karte per Sprachmodell lesen und Punkt für Punkt gegen den Kartentext prüfen."""
-    if post is None:
-        import requests
-        post = requests.post
+def ai_week(text, monday, key, send=None):
+    """Karte per Sprachmodell lesen und Punkt für Punkt gegen den Kartentext prüfen.
+
+    `send(key, params)` ersetzt in Tests den echten Aufruf der Claude API.
+    """
     week = week_dates(monday)
-    body = {"model": AI_MODEL, "store": False, "instructions": AI_RULES, "max_output_tokens": 6000,
-            "input": [{"role": "user", "content": [{"type": "input_text", "text":
-                f"Gesuchte Woche: {week[0].isoformat()} (Montag) bis {week[-1].isoformat()} (Freitag).\n\nKartentext:\n"
-                + text[:14000]}]}],
-            "text": {"format": {"type": "json_schema", "name": "wochenkarte", "strict": True, "schema": AI_SCHEMA}}}
-    response = post("https://api.openai.com/v1/responses", timeout=120, json=body,
-                    headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
-    if response.status_code >= 400:
-        raise ValueError(f"KI-Leser: HTTP {response.status_code}")
-    answer = response.json()
-    parts = [part.get("text", "") for block in answer.get("output", []) if block.get("type") == "message"
-             for part in block.get("content", []) if part.get("type") == "output_text"]
-    if answer.get("status") != "completed" or not parts:
-        raise ValueError("KI-Leser: unvollständige Antwort")
-    result = json.loads("".join(parts))
+    params = claude_ai.build_params(AI_MODEL, AI_RULES, [{"role": "user", "content": [claude_ai.text_block(
+        f"Gesuchte Woche: {week[0].isoformat()} (Montag) bis {week[-1].isoformat()} (Freitag).\n\nKartentext:\n"
+        + text[:14000])]}], AI_SCHEMA, max_tokens=6000)
+    try:
+        result = claude_ai.read_json((send or claude_ai.send)(key, params))
+    except ValueError as exc:
+        raise ValueError("KI-Leser: " + str(exc)[:200]) from exc
     source = _plain(text)
     evidence = clean(result.get("week_evidence", ""))
     if not evidence or _plain(evidence) not in source:
@@ -1497,10 +1493,10 @@ def check(days, monday):
     return days
 
 
-def build(previous, monday, now, get=http_get, ai_key="", ai_post=None):
+def build(previous, monday, now, get=http_get, ai_key="", ai_send=None):
     """Neuen Gesamtstand berechnen. `previous` ist der bisher veröffentlichte Stand.
 
-    `ai_key`: OpenAI-Schlüssel für die letzte Rückfallebene (KI-Leser); ohne ihn bleibt es bei Leser und Ersatzleser.
+    `ai_key`: Schlüssel der Claude API für die letzte Rückfallebene (KI-Leser); ohne ihn bleibt es bei Leser und Ersatzleser.
     """
     same_week = (previous or {}).get("weekStart") == monday.isoformat()
     earlier = {row["id"]: row for row in (previous or {}).get("restaurants", [])}
@@ -1559,7 +1555,7 @@ def build(previous, monday, now, get=http_get, ai_key="", ai_post=None):
                     if ai_key and not other_week and marks.get("ai_tried") != source:
                         marks["ai_tried"] = source  # je Kartentext höchstens ein KI-Aufruf
                         try:
-                            second_opinion = check(ai_week(text, monday, ai_key, ai_post), monday)
+                            second_opinion = check(ai_week(text, monday, ai_key, ai_send), monday)
                         except NotThisWeek as third:
                             other_week = True
                             print(f"{base['name']}: KI-Leser – {third}", flush=True)
@@ -1593,12 +1589,12 @@ def build(previous, monday, now, get=http_get, ai_key="", ai_post=None):
 
 def main():
     now = datetime.now(TZ)
-    key = os.environ.get("OPENAI_API_KEY", "").strip()
+    key = claude_ai.api_key()
     if "--ai-probe" in sys.argv:
         # Probelauf des KI-Lesers an einer gespeicherten Originalkarte; veröffentlicht nichts.
         sample = (ROOT / "wu-lunch/scripts/fixtures/wels/ox-2026-11-23.txt").read_text(encoding="utf-8")
         if not key:
-            print("::error::OPENAI_API_KEY fehlt")
+            print("::error::" + claude_ai.missing_key("Der KI-Leser"))
             return 1
         days = check(ai_week(sample, date(2026, 11, 23), key), date(2026, 11, 23))
         for day, rows in sorted(days.items()):

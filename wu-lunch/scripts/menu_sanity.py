@@ -1,4 +1,4 @@
-"""Final publication gate: lossless redundancy cleanup, hard checks and Luna review.
+"""Final publication gate: lossless redundancy cleanup, hard checks and AI review (Claude, see claude_ai.py).
 
 Never invent or rewrite a dish/price. Only remove inclusion metadata when its
 entire wording already occurs in the dish name.
@@ -20,11 +20,15 @@ import re
 import subprocess
 import unicodedata
 
-import requests
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import claude_ai  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = 'menu-sanity-v2-word-forms-and-courses'
-MODEL = 'gpt-6-luna'
+# Einfache Plausibilitätsprüfung: kleines, günstiges Modell (zentral in ai-models.json).
+MODEL = claude_ai.SIMPLE
 REPORT = ROOT / 'data/menu-sanity-report.json'
 
 
@@ -180,10 +184,6 @@ def review_with_luna(restaurants, week, key):
     This is a plausibility check, never an independent proof of source accuracy.
     Existing original-source/date/price/coverage checks remain mandatory.
     """
-    from importlib.util import module_from_spec, spec_from_file_location
-    spec = spec_from_file_location('sanity_ai_reader', ROOT / 'ai-pilot/ai_direct.py')
-    reader = module_from_spec(spec)
-    spec.loader.exec_module(reader)
     schema = {'type': 'object', 'properties': {
         'reviewed_restaurants': {'type': 'array', 'items': {'type': 'string'}},
         'issues': {'type': 'array', 'items': {'type': 'object', 'properties': {
@@ -215,19 +215,14 @@ def review_with_luna(restaurants, week, key):
     Prüfe ALLE übergebenen Restaurants und deren sämtliche Tage/Angebote.
     reviewed_restaurants enthält exakt alle geprüften Restaurant-IDs.
     Gib issues=[] zurück, wenn keine konkreten Fehler erkennbar sind.'''
-    # Kurze Störungen des KI-Dienstes überbrücken, statt die Freigabe zu verlieren.
-    response = reader.post_with_retry(requests.post, 'https://api.openai.com/v1/responses',
-        headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'},
-        json={'model': MODEL, 'store': False, 'instructions': instruction,
-              'input': json.dumps({'week': week, 'restaurants': restaurants}, ensure_ascii=False),
-              'max_output_tokens': 4000, 'text': {'format': {'type': 'json_schema',
-              'name': 'menu_sanity_review', 'strict': True, 'schema': schema}}}, timeout=180)
-    if response.status_code != 200:
-        raise ValueError(f'Luna-Plausibilitätsprüfung HTTP {response.status_code}')
-    result = json.loads(reader.read_text(response.json()))
+    # Kurze Störungen des KI-Dienstes überbrückt das SDK selbst (mehrere Versuche).
+    payload = json.dumps({'week': week, 'restaurants': restaurants}, ensure_ascii=False)
+    result, _ = claude_ai.ask_json(key, MODEL, instruction,
+                                   [{'role': 'user', 'content': [claude_ai.text_block(payload)]}],
+                                   schema, max_tokens=4000)
     if (not isinstance(result.get('issues'), list) or
             sorted(result.get('reviewed_restaurants', [])) != sorted(r['id'] for r in restaurants)):
-        raise ValueError('Luna-Prüfung unvollständig')
+        raise ValueError('KI-Plausibilitätsprüfung unvollständig')
     return result['issues']
 
 
@@ -332,10 +327,10 @@ def run(*, offline=False):
                 pending.remove(r)
     if pending and not offline:
         luna_count = len(pending)
-        key = os.environ.get('OPENAI_API_KEY', '').strip()
+        key = claude_ai.api_key()
         outage = None
         if not key:
-            outage = 'OPENAI_API_KEY fehlt; neue Menüs nicht freigegeben'
+            outage = claude_ai.SECRET_NAME + ' fehlt (Secret für die Claude API); neue Menüs nicht freigegeben'
         else:
             try:
                 for issue in review_with_luna(pending, week, key):
