@@ -17,6 +17,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from source_archive import capture
+from robots_check import USER_AGENT, ensure_allowed
 from update_menus import ROOT, target_week_monday, topf_starters, topf_main_items, topf_desserts, topf_combo_items, html_lines, quality_warnings, validate_meal_components, tidy
 
 URL="https://topfdeckel.at/wochenmenu"
@@ -130,9 +131,11 @@ def collect_week(monday, *, with_snapshots=False):
     hashes={}
     snapshots={}
     with sync_playwright() as p:
+        ensure_allowed(URL)   # robots.txt beachten, bevor der Browser startet
         browser=p.chromium.launch(headless=True)
         try:
-            page=browser.new_page(locale="de-AT",viewport={"width":1360,"height":900})
+            # Offene Kennung statt der Standard-Kennung des Headless-Browsers; keine vorgetäuschte Browser-Kennung.
+            page=browser.new_page(locale="de-AT",viewport={"width":1360,"height":900},user_agent=USER_AGENT)
             page.goto(URL,wait_until="domcontentloaded",timeout=60000)
             page.wait_for_timeout(1200)
             verify_week(page.locator("main").inner_text(),monday)

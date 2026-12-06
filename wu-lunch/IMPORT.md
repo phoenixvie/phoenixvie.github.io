@@ -12,6 +12,11 @@ Details zu Prüfregeln stehen in `IMPORT-QUALITY.md`, `AI-REPAIR.md` und `knowle
 
 Die KI "surft" nie selbst: Das Programm lädt die Originale herunter und übergibt sie dem Modell.
 
+**Offener Abruf (seit 6.12.2026):** Alle Abrufe fremder Seiten (Hauptimport, Wels, Leseübung, Browser-Abruf Topf & Deckel, KI-Pilot)
+melden sich mit der offenen Kennung `WU-Lunch-Menu-Indexer/1.2 (+https://wufood.at/wu-lunch/impressum.html)` und prüfen vorher die
+robots.txt der Seite (`scripts/robots_check.py`, RFC 9309). Verbietet sie den Abruf oder antwortet sie mit Serverfehler, gilt das Lokal als
+„nicht abrufbar“ (Meldung im Lauf-Protokoll und im Status); es wird nichts umgangen.
+
 ## Wann wird geprüft?
 
 GitHub startet zeitgesteuerte Läufe dieses Repositorys erfahrungsgemäß **nur wenige Male pro Tag und oft viele Stunden verspätet**

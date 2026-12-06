@@ -21,6 +21,7 @@ import fitz
 import requests
 from bs4 import BeautifulSoup
 from source_archive import capture, failure
+from robots_check import USER_AGENT, RobotsBlocked, ensure_allowed
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data.js"
@@ -134,7 +135,7 @@ def load_status():
 def safe_get(url, max_size=4_000_000):
     """Nur explizit erlaubte Hosts; Redirects, Größen, Timeouts und Versuche begrenzt."""
     session=requests.Session()
-    session.headers.update({"User-Agent":"WU-Lunch-Menu-Indexer/1.1 (source-link: https://phoenixvie.github.io/wu-lunch/)",
+    session.headers.update({"User-Agent":USER_AGENT,
                             "Accept":"application/pdf,text/html;q=0.9,*/*;q=0.1"})
     last_error=None
     for attempt in range(3):
@@ -144,6 +145,7 @@ def safe_get(url, max_size=4_000_000):
                 p=urlparse(u)
                 if p.scheme!="https" or p.hostname not in ALLOWED or p.port not in (None,443) or p.username:
                     raise ValueError("Unzulässiges Abrufziel")
+                ensure_allowed(u)   # robots.txt beachten; verbietet sie den Abruf, nichts umgehen
                 with session.get(u,timeout=(6,20),allow_redirects=False,stream=True) as r:
                     if r.is_redirect:
                         u=urljoin(u,r.headers.get("Location",""))
@@ -157,6 +159,9 @@ def safe_get(url, max_size=4_000_000):
                     capture(u,bytes(body))
                     return bytes(body)
             raise ValueError("Zu viele Redirects")
+        except RobotsBlocked as exc:   # kein erneuter Versuch: das Lokal ist nicht abrufbar
+            last_error=exc
+            break
         except (requests.RequestException, ValueError) as exc:
             last_error=exc
             if attempt<2: time.sleep(1+2*attempt)
