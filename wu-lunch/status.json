@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-06T21:36:33+01:00",
+  "checked_at": "2026-12-06T22:32:45+01:00",
   "week_start": "2026-12-07",
   "week_end": "2026-12-11",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "withheld",
-      "last_success": "2026-12-06T21:36:37+01:00",
-      "checked_at": "2026-12-06T21:36:37+01:00",
+      "last_success": "2026-12-06T22:32:53+01:00",
+      "checked_at": "2026-12-06T22:32:53+01:00",
       "consecutive_failures": 0,
       "content_sha256": null,
       "source_image": null,
@@ -19,42 +19,41 @@
     "finn": {
       "state": "error",
       "last_success": "2026-11-29T13:00:52+01:00",
-      "checked_at": "2026-12-06T21:36:37+01:00",
-      "consecutive_failures": 2,
+      "checked_at": "2026-12-06T22:32:53+01:00",
+      "consecutive_failures": 3,
       "content_sha256": "2c2ddcb2315cff961741e18646b248562540fbba8917ecb9b56011e67fb7372e",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
       "review_version": "image-v2-year-warning",
       "review_week_start": "2026-11-30",
       "source_pdf": null,
-      "note": "Finn: diese Bildversion letzter KI-Versuch vor 35 Minuten; nächster Versuch frühestens nach 60 Minuten",
+      "note": "OpenAI API HTTP 401: {\n  \"error\": {\n    \"message\": \"Your API key has expired. Create a new API key to continue.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"expired_secret_key\",\n    \"param\": null\n  },\n  \"status\": ",
       "attempts": {
         "identity": "2026-12-07|image-v2-year-warning|8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
         "day": "2026-12-06",
-        "count": 1,
-        "last_at": "2026-12-06T21:00:51+01:00"
+        "count": 2,
+        "last_at": "2026-12-06T22:32:54+01:00"
       },
       "last_attempt_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
-      "last_attempt_at": "2026-12-06T21:00:51+01:00",
+      "last_attempt_at": "2026-12-06T22:32:54+01:00",
       "last_attempt_version": "image-v2-year-warning",
       "last_attempt_week_start": "2026-12-07"
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-06T21:36:33+01:00",
+      "last_success": "2026-12-06T22:32:45+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
     "mensa": {
       "state": "cached",
-      "last_success": "2026-12-06T09:39:48+01:00",
+      "last_success": "2026-12-06T22:32:45+01:00",
       "consecutive_failures": 0,
       "parser_version": "ai-pdf-9-notice-wording",
-      "content_sha256": "cfcf912d15a31d32d6d78139a82630c60478ff945335df35493ccd5a5971fc3a",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "content_sha256": "cfcf912d15a31d32d6d78139a82630c60478ff945335df35493ccd5a5971fc3a"
     },
     "glashaus": {
       "state": "ok",
-      "last_success": "2026-12-06T21:36:33+01:00",
+      "last_success": "2026-12-06T22:32:45+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
       "content_sha256": "d1f90a9d30ccd524b565299e002161410c3061d48753a0944e76543c242d4c34"
@@ -67,7 +66,7 @@
     },
     "baschly": {
       "state": "withheld",
-      "last_success": "2026-12-06T21:36:33+01:00",
+      "last_success": "2026-12-06T22:32:45+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
       "content_sha256": null,
@@ -96,7 +95,7 @@
     },
     "lia": {
       "state": "withheld",
-      "last_success": "2026-12-06T21:36:33+01:00",
+      "last_success": "2026-12-06T22:32:45+01:00",
       "consecutive_failures": 0,
       "parser_version": 4,
       "content_sha256": null,
@@ -104,7 +103,7 @@
     }
   },
   "problems": [
-    "finn: ValueError: Finn: diese Bildversion letzter KI-Versuch vor 35 Minuten; nächster Versuch frühestens nach 60 Minuten",
+    "finn: ValueError: OpenAI API HTTP 401: {\n  \"error\": {\n    \"message\": \"Your API key has expired. Create a new API key to continue.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"expired_secret_key\",\n    \"param\": null\n  },\n  \"status\": ",
     "baschly: Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Luna-Plausibilitätsprüfung HTTP 401",
     "lia: Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Luna-Plausibilitätsprüfung HTTP 401",
     "karmafood: Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Luna-Plausibilitätsprüfung HTTP 401"
@@ -173,14 +172,14 @@
       "error": null
     },
     "karmafood": {
-      "last_checked": "2026-12-05T00:13:11+01:00",
+      "last_checked": "2026-12-06T22:33:20+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-07",
-      "source_fingerprint": "470c11dfe48c6684084066e073b7159d5a5dd1ba5beba2ee890470af30fbbd72",
+      "source_fingerprint": "365a80fc3c125594c7dd4757eb69de8940012eb87b819fba8ac6c81d3c3af216",
       "model": "gpt-6-luna",
-      "action": "review_only",
+      "action": "failed_no_changes",
       "repairs": 0,
-      "error": null
+      "error": "OpenAI API HTTP 401: {\n  \"error\": {\n    \"message\": \"Your API key has expired. Create a new API key to continue.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"expired_secret_key\",\n    \"param\": null\n  },\n  \"status\": 401\n}"
     }
   },
   "topf_luna_audit": {
@@ -216,7 +215,7 @@
     }
   },
   "mensa_luna_audit": {
-    "checked_at": "2026-12-06T09:39:53+01:00",
+    "checked_at": "2026-12-06T22:32:51+01:00",
     "source_sha256": "cfcf912d15a31d32d6d78139a82630c60478ff945335df35493ccd5a5971fc3a",
     "source_url": "https://www.wumensa.at/menuplan-deutsch/",
     "week_start": "2026-12-07",
@@ -234,9 +233,9 @@
     }
   },
   "topf_browser_attempt": {
-    "at": "2026-12-06T21:01:19+01:00",
+    "at": "2026-12-06T22:33:20+01:00",
     "error": "Topf&Deckel: Menübereich fehlt: {'vorspeisen', 'starters', 'suppen & vorspeisen'}",
-    "failures": 10
+    "failures": 11
   },
   "topf_week_mains": {
     "week": "2026-11-30",
