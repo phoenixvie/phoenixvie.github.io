@@ -23,7 +23,7 @@ message="${2:?Commit-Nachricht fehlt}"
 shared="wu-lunch/data/publication-observations.json"
 
 git add wu-lunch/data.js wu-lunch/data/menus.json wu-lunch/status.json
-git add wu-lunch/data/update-status.json wu-lunch/source-archive
+git add wu-lunch/data/update-status.json
 for optional in wu-lunch/data/menu-sanity-report.json wu-lunch/data/mensa-ai-candidate.json \
                 wu-lunch/data/repair-report.json "$shared"; do
   if [[ -f "$optional" ]]; then git add "$optional"; fi
