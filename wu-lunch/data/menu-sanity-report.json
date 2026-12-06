@@ -2,7 +2,7 @@
   "version": "menu-sanity-v2-word-forms-and-courses",
   "model": "gpt-6-luna",
   "week_start": "2026-12-07",
-  "checked_at": "2026-12-06T14:01:17.064270+00:00",
+  "checked_at": "2026-12-06T20:01:20.768130+00:00",
   "cleanup": [
     {
       "restaurant": "glashaus",
@@ -12,8 +12,12 @@
       "rule": "redundant_inclusions"
     }
   ],
-  "issues": [],
-  "state": "passed",
+  "issues": [
+    "Plausibilitätsprüfung nicht verfügbar: Luna-Plausibilitätsprüfung HTTP 401",
+    "Plausibilitätsprüfung nicht verfügbar: Luna-Plausibilitätsprüfung HTTP 401",
+    "Plausibilitätsprüfung nicht verfügbar: Luna-Plausibilitätsprüfung HTTP 401"
+  ],
+  "state": "partial",
   "reviewed": {
     "mensa": "d3da67b0b3e84da08b714feb03e10b894aae3b37f31c5704fb4904195ca4f3e4",
     "baschly": "58e3e71a1d036ec3c4a1fc1a867f6baa4d41109bc3da8e18876bcb0c5454a6fa",
@@ -26,5 +30,31 @@
     "gruenehuette": "3d840bbb399de9ad4f2e63dfa826d5b47df1c9fa97205a87f4bbf3df0e29fe0d",
     "glashaus": "fac7a3cad4c719462d401976dd350cee860e7fab172a4cb3eb13f8f7bbea1ed9",
     "losteria": "cfbd967545c0ef85587f78e78e66f095c1e165e444a8cafff1da75c21ec355b4"
+  },
+  "withheld": {
+    "baschly": {
+      "candidate_digest": "b3270ee984727394527107523a6b9d5b8024df64bece46cf2d578d8663163f5d",
+      "issues": [
+        "Plausibilitätsprüfung nicht verfügbar: Luna-Plausibilitätsprüfung HTTP 401"
+      ],
+      "source": "outage",
+      "since": "2026-12-06T20:01:20.771974+00:00"
+    },
+    "lia": {
+      "candidate_digest": "7a27d6538a8f8f3d8a84eb0f3cab7c06f2e96fb8ee67d0b042b8890c58cee32e",
+      "issues": [
+        "Plausibilitätsprüfung nicht verfügbar: Luna-Plausibilitätsprüfung HTTP 401"
+      ],
+      "source": "outage",
+      "since": "2026-12-06T20:01:20.771974+00:00"
+    },
+    "karmafood": {
+      "candidate_digest": "26632d8aff34288cd059f73ee33bdeafc3f4ddf28fcf27541fea0075f585d3f1",
+      "issues": [
+        "Plausibilitätsprüfung nicht verfügbar: Luna-Plausibilitätsprüfung HTTP 401"
+      ],
+      "source": "outage",
+      "since": "2026-12-06T20:01:20.771974+00:00"
+    }
   }
 }
