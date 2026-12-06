@@ -114,7 +114,7 @@ class DirectAITests(unittest.TestCase):
                     self.messages=self.beta=self
                 def stream(self,**params):return Stream()
             return Client
-        cases=[(anthropic.AuthenticationError("bad",response=httpx.Response(401,request=request),body=None),"HTTP 401"),
+        cases=[(anthropic.AuthenticationError("bad",response=httpx.Response(401,request=request),body=None),"Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"),
                (anthropic.RateLimitError("slow",response=httpx.Response(429,request=request),body=None),"HTTP 429"),
                (anthropic.APIConnectionError(request=request),"nicht erreichbar")]
         for error,expected in cases:

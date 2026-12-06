@@ -144,19 +144,23 @@ Seit 6.12.2026 laufen alle KI-Schritte über die Claude API von Anthropic (vorhe
 dort scheiterten die Aufrufe mit HTTP 401). Gemeinsamer Zugang: `scripts/claude_ai.py`.
 Die Modellnamen stehen an **einer** Stelle: `scripts/ai-models.json` (Python und Node lesen sie).
 
+Grundsatz des Eigentümers: **sparsam, aber die Ergebnisse müssen sehr gut sein.** Gespart wird über
+Caching, keine doppelten Aufrufe und nur geänderte Karten – nicht über schwächere Modelle.
+
 | Rolle | Modell | Verwendet für |
 | --- | --- | --- |
-| `einfach` | Claude Haiku 5.5 | Plausibilitätsprüfung vor der Freigabe (`menu_sanity.py`), Topf-Kontrolllesung, Übersetzung ins Englische und deren Prüfung, zweite unabhängige Finn-Bildlesung |
-| `schwierig` | Claude Sonnet 5.5 | Mensa-PDF mit Korrekturrunden, HTML-Reparatur (`repair_menus_ai.py`), Finn-Wochenbild, Wels-KI-Leser, KI-Pilot |
+| `schwierig` | Claude Sonnet 5.5 | alles, was Karten liest oder prüft: Mensa-PDF mit Korrekturrunden, HTML-Reparatur (`repair_menus_ai.py`), Finn-Wochenbild (zwei unabhängige Lesungen), Topf-Kontrolllesung, Plausibilitätsprüfung vor der Freigabe (`menu_sanity.py`), Wels-KI-Leser, KI-Pilot |
+| `einfach` | Claude Haiku 5.5 | nur die Übersetzung ins Englische und deren Prüfung – am 6.12.2026 an 16 echten Gerichten mit Sonnet verglichen: gleichwertige Ergebnisse |
 
 - **Prompt-Caching:** Die gleichbleibenden Anweisungen werden bei jedem Aufruf gecacht. Bei der
   Mensa wird zusätzlich die Originalquelle (PDF und Layout-Messung) gecacht, sodass eine
   Korrekturrunde sie zum Zehntel des Preises wiederverwendet (im Probelauf bestätigt).
-- **Denktiefe:** `einfach` mit niedriger, `schwierig` mit mittlerer Stufe (Kosten vs. Gründlichkeit).
+- **Denktiefe:** Übersetzung mit niedriger, Kartenlesen mit mittlerer Stufe (Kosten vs. Gründlichkeit).
 - **Ablehnungen:** Lehnt Sonnet eine Anfrage aus Sicherheitsgründen ab, beantwortet der Dienst sie
   automatisch mit einem Ersatzmodell; sonst gilt die Lesung als gescheitert (keine Veröffentlichung).
 - **Fehlender oder ungültiger Schlüssel:** Die Skripte brechen nicht ab, sondern vermerken
-  „ANTHROPIC_API_KEY fehlt …“ bzw. „HTTP 401“ im Status; daraus entsteht wie bisher ein Issue
+  „ANTHROPIC_API_KEY fehlt …“ bzw. bei HTTP 401 „Anthropic-Schlüssel abgelaufen – neuen Schlüssel
+  ins Secret ANTHROPIC_API_KEY eintragen“ im Status (der aktuelle Schlüssel läuft am 5.1.2027 ab); daraus entsteht wie bisher ein Issue
   mit dem Etikett `import-stoerung`. Neue Menüs gehen dann nicht ungeprüft live.
 
 **Grobe Monatsschätzung** (Listenpreise in US-Dollar je Million Token: Sonnet 5.5 2 $ Eingabe /
@@ -164,12 +168,19 @@ Die Modellnamen stehen an **einer** Stelle: `scripts/ai-models.json` (Python und
 
 | Schritt | Annahme pro Monat | ca. Kosten |
 | --- | --- | --- |
-| Mensa-PDF (Sonnet) | ~4 neue PDFs × bis 3 Aufrufe à ~15 000 Eingabe- / ~10 000 Ausgabe-Token (inkl. Denken) | 2–4 $ |
+| Mensa-PDF (Sonnet) | ~4 neue PDFs × bis 3 Aufrufe à ~15 000 Eingabe- / ~10 000 Ausgabe-Token (inkl. Denken); Korrekturen lesen das PDF aus dem Cache | 2–4 $ |
 | HTML-Reparatur (Sonnet) | ~50 Aufrufe à ~20 000 / ~6 000 Token (höchstens 7 je Lauf, nur bei geänderter Quelle) | 4–8 $ |
-| Finn-Bild (Sonnet + Haiku) | ~4 Wochen × 3–5 Aufrufe | ~1 $ |
+| Plausibilitätsprüfung (Sonnet) | ~30–60 Läufe mit geänderten Karten à ~30 000 / ~4 000 Token | 3–6 $ |
+| Topf-Kontrolllesung (Sonnet) | ~8–12 geänderte Wochenstände à ~50 000 / ~10 000 Token | 2–3 $ |
+| Finn-Bild (Sonnet) | ~4 Wochen × 4–5 Aufrufe | 1–2 $ |
 | Wels-KI-Leser (Sonnet) | nur bei Leser-Störung, ~10 Aufrufe | < 1 $ |
-| Plausibilitätsprüfung, Topf-Kontrolle, Übersetzung (Haiku) | ~30–60 Aufrufe | < 1 $ |
-| **Summe** | | **etwa 8–15 $ im Monat**, Obergrenze bei vielen Störungen/Wiederholungen ~25 $ |
+| Übersetzung (Haiku) | einige kurze Stapel täglich | < 1 $ |
+| **Summe** | | **etwa 13–25 $ im Monat**, Obergrenze bei vielen Störungen/Wiederholungen ~35 $ |
+
+**Guthaben (Stand 6.12.2026):** 95,38 $, davon 91,05 $ Aktionsguthaben bis 29.12.2026 – das reicht für
+Dezember gut. Danach bleiben 4,31 $ (Auto-Aufladen aus); das deckt nur wenige Tage. **Vor Jahresende
+aufladen**, sonst scheitern die KI-Schritte ab etwa Anfang Jänner (Meldung „Claude API HTTP 400 …
+credit balance“ im Issue) und neue Menüs werden nicht freigegeben.
 
 Die tatsächlichen Werte stehen je Aufruf im Feld `usage` der Berichte (`input_tokens`,
 `output_tokens`, `cache_read_input_tokens`, `cache_creation_input_tokens`) und in der

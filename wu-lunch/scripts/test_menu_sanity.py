@@ -276,12 +276,11 @@ class MenuSanityTests(unittest.TestCase):
         with patch.object(sanity.claude_ai, 'send', answer({}, stop='max_tokens')):
             with self.assertRaises(ValueError):
                 sanity.review_with_luna(menu()['restaurants'], '2026-11-16', 'test')
-        # Einfache Prüfung: kleines Modell, gleichbleibende Anweisung gecacht, Schlüssel nie im Inhalt.
+        # Freigabeprüfung: starkes Modell, gleichbleibende Anweisung gecacht, Schlüssel nie im Inhalt.
         key, params = sent[0]
-        self.assertEqual((key, params['model']), ('test', sanity.claude_ai.SIMPLE))
+        self.assertEqual((key, params['model']), ('test', sanity.claude_ai.HARD))
         self.assertEqual(params['system'][0]['cache_control'], {'type': 'ephemeral'})
         self.assertEqual(params['output_config']['format']['type'], 'json_schema')
-        self.assertNotIn('fallbacks', params)
 
 
 if __name__ == '__main__':
