@@ -1,0 +1,17 @@
+# Das Repo ist öffentlich (GitHub Pages): lokale Geheimnisse und Schlüssel nie committen.
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.p8
+*.jks
+*.keystore
+*service-account*.json
+
+# Lokale Arbeits- und Zwischendateien
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+.source-capture/

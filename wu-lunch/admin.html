@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
+  <!-- Zweite Schutzschicht für den Admin (GitHub Pages kann keine HTTP-Header setzen): Skripte nur von hier, Datenabrufe nur
+       zur eigenen Seite, zu Supabase und zu GitHub (Archiv-Nachtrag). Wer neue Quellen einbaut, muss sie hier ergänzen. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://vswnqdqnohbuzbwmsdvv.supabase.co https://api.github.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Admin – WU Lunch</title>
   <style>
     :root{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#20252b;background:#f7f8fa}*{box-sizing:border-box}body{margin:0}.page{max-width:900px;margin:0 auto;padding:28px 18px 48px}a{color:#176da8}.back{font-size:14px}.panel{background:#fff;border:1px solid #e1e5e9;border-radius:12px;padding:20px;margin-top:18px;box-shadow:0 2px 12px #18263a0a}h1{font-size:25px;margin:20px 0 4px}h2{font-size:18px;margin:0 0 14px}p{line-height:1.5}.muted{color:#66727e;font-size:14px}.notice{min-height:22px;color:#35566d;font-size:14px}.error{color:#b42318}.success{color:#087443}.schedule-list{margin:8px 0;padding-left:20px;line-height:1.7;font-size:14px}label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;padding:10px;border:1px solid #cdd5dd;border-radius:7px;background:#fff}textarea{min-height:78px;resize:vertical}button{cursor:pointer;border:1px solid #0d6ead;background:#1379bd;color:#fff;border-radius:7px;padding:9px 12px;margin:12px 7px 0 0}button.secondary{background:#fff;color:#176da8;border-color:#aeb9c3}button:disabled{opacity:.55;cursor:wait}.hidden{display:none!important}.restaurant{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #edf0f2;flex-wrap:wrap}.restaurant:first-of-type{border-top:0}.restaurant-name{flex:1;min-width:140px}.restaurant label{display:flex;align-items:center;gap:7px;margin:0;font-weight:500}.restaurant input{width:auto}.restaurant .restaurant-type-input{width:165px;padding:7px}.icon-button{padding:4px 9px;margin:0;background:#fff;color:#176da8;border-color:#cbd5dc}.history-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.history-tab{margin:0;background:#fff;color:#176da8;border-color:#cbd5dc}.history-tab.active{background:#1379bd;color:#fff;border-color:#1379bd}.day{margin-top:12px}.day h3{font-size:15px;margin:0 0 5px}.dish{display:flex;justify-content:space-between;gap:14px;padding:5px 0;border-top:1px solid #edf0f2;font-size:14px}.dish span:last-child{white-space:nowrap}.footer{margin-top:26px;color:#68737e;font-size:13px}@media(max-width:560px){.page{padding:20px 12px}.panel{padding:16px}.restaurant{align-items:flex-start}.restaurant-name{line-height:1.25}.icon-button{padding:4px 8px}}
@@ -121,6 +125,7 @@
   <script src="update-info.js?v=20261114-policy1"></script><script src="supabase-config.js?v=1"></script><script src="i18n.js?v=20261122-tage1"></script><script src="admin-menu-rules.js"></script>
   <script>
   (()=>{
+    if(window.top!==window.self){document.body.replaceChildren();return;}   // Admin nie in fremden Seiten (iframe) bedienbar machen (Clickjacking)
     const config=window.WU_LUNCH_SUPABASE;
     const LOCALE=window.WULunchI18n?.locale||'de-AT';
     const email=document.getElementById('email'),password=document.getElementById('password');
@@ -379,7 +384,7 @@
       }catch(error){historyContent.textContent=error.message||'Archiv konnte nicht vollständig geladen werden.';return;}
       const byDay=new Map(manual.map(item=>[item.restaurant_id+'|'+item.menu_date,item.dishes]));
       const dates=Object.keys(menu.restaurants?.[0]?.days||{});const date=dates[0];
-      const tab='<div class="history-tabs">'+dates.map((value,index)=>'<button class="history-tab '+(index===0?'active':'')+'" type="button" data-date="'+value+'">'+new Date(value+'T12:00:00Z').toLocaleDateString(LOCALE,{weekday:'short',day:'2-digit',month:'2-digit'})+'</button>').join('')+'</div>';
+      const tab='<div class="history-tabs">'+dates.map((value,index)=>'<button class="history-tab '+(index===0?'active':'')+'" type="button" data-date="'+escape(value)+'">'+escape(new Date(value+'T12:00:00Z').toLocaleDateString(LOCALE,{weekday:'short',day:'2-digit',month:'2-digit'}))+'</button>').join('')+'</div>';
       historyContent.innerHTML=tab+'<div id="archiveList"></div>';
       const display=selected=>{const list=document.getElementById('archiveList');list.innerHTML=(menu.restaurants||[]).map(restaurant=>{const dishes=byDay.get(restaurant.id+'|'+selected)??restaurant.days?.[selected]??[];return '<section class="day"><h3>'+escape(restaurant.name)+'</h3>'+(dishes.length?dishes.map(item=>'<div class="dish"><span>'+escape(item.name)+'</span><span>'+money(item.price)+'</span></div>').join(''):'<p class="muted">Noch nicht veröffentlicht</p>')+'</section>';}).join('');};
       historyContent.querySelectorAll('.history-tab').forEach(button=>button.addEventListener('click',()=>{historyContent.querySelectorAll('.history-tab').forEach(item=>item.classList.toggle('active',item===button));display(button.dataset.date);}));display(date);
