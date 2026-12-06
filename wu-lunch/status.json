@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-06T22:35:48+01:00",
+  "checked_at": "2026-12-06T22:51:07+01:00",
   "week_start": "2026-12-07",
   "week_end": "2026-12-11",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "ok",
-      "last_success": "2026-12-06T22:35:55+01:00",
-      "checked_at": "2026-12-06T22:35:55+01:00",
+      "last_success": "2026-12-06T22:51:15+01:00",
+      "checked_at": "2026-12-06T22:51:15+01:00",
       "consecutive_failures": 0,
-      "content_sha256": "921668edbdb0b726d2f7b8dc5416556373d87e760c4991a71bec652829ed043b",
+      "content_sha256": "54269feecc20ce149b5f27af5f399d22e36921bda73af06fce552d9616776abb",
       "source_image": null,
       "review_version": null,
       "review_week_start": "2026-12-07",
@@ -18,8 +18,8 @@
     "finn": {
       "state": "error",
       "last_success": "2026-11-29T13:00:52+01:00",
-      "checked_at": "2026-12-06T22:35:55+01:00",
-      "consecutive_failures": 4,
+      "checked_at": "2026-12-06T22:51:15+01:00",
+      "consecutive_failures": 5,
       "content_sha256": "2c2ddcb2315cff961741e18646b248562540fbba8917ecb9b56011e67fb7372e",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
       "review_version": "image-v2-year-warning",
@@ -39,23 +39,24 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-06T22:35:48+01:00",
+      "last_success": "2026-12-06T22:51:07+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
     "mensa": {
       "state": "cached",
-      "last_success": "2026-12-06T22:35:48+01:00",
+      "last_success": "2026-12-06T22:51:07+01:00",
       "consecutive_failures": 0,
       "parser_version": "ai-pdf-9-notice-wording",
       "content_sha256": "cfcf912d15a31d32d6d78139a82630c60478ff945335df35493ccd5a5971fc3a"
     },
     "glashaus": {
-      "state": "ok",
-      "last_success": "2026-12-06T22:35:48+01:00",
+      "state": "withheld",
+      "last_success": "2026-12-06T22:51:07+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": "d1f90a9d30ccd524b565299e002161410c3061d48753a0944e76543c242d4c34"
+      "content_sha256": null,
+      "note": "Freigabe zurückgehalten: glashaus 2026-12-11 [1]: Beschreibung nennt 'Mit Suppe oder Salat', aber included_choices enthält nur 'Suppe' – widersprüchliche Inklusivleistung gegenüber den anderen Gerichten."
     },
     "campus": {
       "state": "not_published",
@@ -64,7 +65,7 @@
       "note": "Campus: Plan nicht von aktueller Woche (zeigt 2026-11-30 bis 2026-12-03)"
     },
     "baschly": {
-      "state": "ok",
+      "state": "cached",
       "last_success": "2026-12-06T22:35:48+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
@@ -93,14 +94,15 @@
     },
     "lia": {
       "state": "ok",
-      "last_success": "2026-12-06T22:35:48+01:00",
+      "last_success": "2026-12-06T22:51:07+01:00",
       "consecutive_failures": 0,
       "parser_version": 4,
       "content_sha256": null
     }
   },
   "problems": [
-    "finn: ValueError: Finn: diese Bildversion heute bereits 2-mal mit KI geprüft; neuer Versuch erst bei geänderter Quelle oder morgen"
+    "finn: ValueError: Finn: diese Bildversion heute bereits 2-mal mit KI geprüft; neuer Versuch erst bei geänderter Quelle oder morgen",
+    "glashaus: Freigabe zurückgehalten: glashaus 2026-12-11 [1]: Beschreibung nennt 'Mit Suppe oder Salat', aber included_choices enthält nur 'Suppe' – widersprüchliche Inklusivleistung gegenüber den anderen Gerichten."
   ],
   "schedule_url": "update-policy.json",
   "format_version": 1,
@@ -209,7 +211,7 @@
     }
   },
   "mensa_luna_audit": {
-    "checked_at": "2026-12-06T22:35:54+01:00",
+    "checked_at": "2026-12-06T22:51:14+01:00",
     "source_sha256": "cfcf912d15a31d32d6d78139a82630c60478ff945335df35493ccd5a5971fc3a",
     "source_url": "https://www.wumensa.at/menuplan-deutsch/",
     "week_start": "2026-12-07",
@@ -227,9 +229,9 @@
     }
   },
   "topf_browser_attempt": {
-    "at": "2026-12-06T22:36:45+01:00",
+    "at": "2026-12-06T22:51:42+01:00",
     "error": "Topf&Deckel: Menübereich fehlt: {'starters', 'vorspeisen', 'suppen & vorspeisen'}",
-    "failures": 12
+    "failures": 13
   },
   "topf_week_mains": {
     "week": "2026-11-30",
