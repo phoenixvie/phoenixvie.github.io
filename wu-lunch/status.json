@@ -1,36 +1,46 @@
 {
-  "checked_at": "2026-12-06T15:00:37+01:00",
+  "checked_at": "2026-12-06T21:00:44+01:00",
   "week_start": "2026-12-07",
   "week_end": "2026-12-11",
-  "health": "healthy",
+  "health": "degraded",
   "sources": {
     "karmafood": {
-      "state": "not_published",
-      "last_success": "2026-12-04T12:55:34+01:00",
-      "checked_at": "2026-12-06T15:00:45+01:00",
+      "state": "withheld",
+      "last_success": "2026-12-06T21:00:49+01:00",
+      "checked_at": "2026-12-06T21:00:49+01:00",
       "consecutive_failures": 0,
-      "content_sha256": "470c11dfe48c6684084066e073b7159d5a5dd1ba5beba2ee890470af30fbbd72",
+      "content_sha256": null,
       "source_image": null,
       "review_version": null,
-      "review_week_start": "2026-11-30",
-      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganes-Mittagsmenu-Wien-KW48.pdf?v=1795902095",
-      "note": "Karma Food: nur ein Plan für eine andere Woche veröffentlicht"
+      "review_week_start": "2026-12-07",
+      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796576244",
+      "note": "Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Luna-Plausibilitätsprüfung HTTP 401"
     },
     "finn": {
-      "state": "not_published",
+      "state": "error",
       "last_success": "2026-11-29T13:00:52+01:00",
-      "checked_at": "2026-12-06T15:00:45+01:00",
-      "consecutive_failures": 0,
+      "checked_at": "2026-12-06T21:00:49+01:00",
+      "consecutive_failures": 1,
       "content_sha256": "2c2ddcb2315cff961741e18646b248562540fbba8917ecb9b56011e67fb7372e",
-      "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw49.jpg?v=1795943609",
+      "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
       "review_version": "image-v2-year-warning",
       "review_week_start": "2026-11-30",
       "source_pdf": null,
-      "note": "Finn: aktuelle deutschsprachige Wochenkarte noch nicht veröffentlicht"
+      "note": "OpenAI API HTTP 401: {\n  \"error\": {\n    \"message\": \"Your API key has expired. Create a new API key to continue.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"expired_secret_key\",\n    \"param\": null\n  },\n  \"status\": ",
+      "attempts": {
+        "identity": "2026-12-07|image-v2-year-warning|8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
+        "day": "2026-12-06",
+        "count": 1,
+        "last_at": "2026-12-06T21:00:51+01:00"
+      },
+      "last_attempt_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
+      "last_attempt_at": "2026-12-06T21:00:51+01:00",
+      "last_attempt_version": "image-v2-year-warning",
+      "last_attempt_week_start": "2026-12-07"
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-06T15:00:37+01:00",
+      "last_success": "2026-12-06T21:00:44+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
@@ -44,7 +54,7 @@
     },
     "glashaus": {
       "state": "ok",
-      "last_success": "2026-12-06T15:00:37+01:00",
+      "last_success": "2026-12-06T21:00:44+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
       "content_sha256": "d1f90a9d30ccd524b565299e002161410c3061d48753a0944e76543c242d4c34"
@@ -56,12 +66,13 @@
       "note": "Campus: Plan nicht von aktueller Woche (zeigt 2026-11-30 bis 2026-12-03)"
     },
     "baschly": {
-      "state": "not_published",
-      "last_success": "2026-12-02T07:00:50+01:00",
+      "state": "withheld",
+      "last_success": "2026-12-06T21:00:44+01:00",
       "consecutive_failures": 0,
-      "note": "Baschly: Karte seit der Vorwoche unverändert; kein gültiger Wochenplan",
-      "content_sha256": "8ad457f8e8dd7f7041f0322afded0855a97202669db1e03c313acdf0aa685ca8",
-      "shown_week": "2026-11-30"
+      "parser_version": null,
+      "content_sha256": null,
+      "shown_week": "2026-12-07",
+      "note": "Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Luna-Plausibilitätsprüfung HTTP 401"
     },
     "losteria": {
       "state": "cached",
@@ -84,13 +95,20 @@
       "note": "Grüne Hütte: Plan ist nicht von aktueller Woche: 2026-11-30"
     },
     "lia": {
-      "state": "not_published",
-      "last_success": "2026-12-02T08:47:01+01:00",
+      "state": "withheld",
+      "last_success": "2026-12-06T21:00:44+01:00",
       "consecutive_failures": 0,
-      "note": "Lia WU: kein gültiger Wochenplan für 2026-12-07 (veröffentlichte Daten: 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04)"
+      "parser_version": 4,
+      "content_sha256": null,
+      "note": "Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Luna-Plausibilitätsprüfung HTTP 401"
     }
   },
-  "problems": [],
+  "problems": [
+    "finn: ValueError: OpenAI API HTTP 401: {\n  \"error\": {\n    \"message\": \"Your API key has expired. Create a new API key to continue.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"expired_secret_key\",\n    \"param\": null\n  },\n  \"status\": ",
+    "baschly: Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Luna-Plausibilitätsprüfung HTTP 401",
+    "lia: Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Luna-Plausibilitätsprüfung HTTP 401",
+    "karmafood: Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Luna-Plausibilitätsprüfung HTTP 401"
+  ],
   "schedule_url": "update-policy.json",
   "format_version": 1,
   "ai_repair": {
@@ -135,14 +153,14 @@
       "error": null
     },
     "baschly": {
-      "last_checked": "2026-12-05T00:13:11+01:00",
+      "last_checked": "2026-12-06T21:01:19+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-07",
-      "source_fingerprint": "8ad457f8e8dd7f7041f0322afded0855a97202669db1e03c313acdf0aa685ca8",
+      "source_fingerprint": "84c01cd98be39d78a31dcdfbe8f6cf57e9e01633a43c8177f412089113471576",
       "model": "gpt-6-luna",
-      "action": "review_only",
+      "action": "failed_no_changes",
       "repairs": 0,
-      "error": null
+      "error": "OpenAI API HTTP 401: {\n  \"error\": {\n    \"message\": \"Your API key has expired. Create a new API key to continue.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"expired_secret_key\",\n    \"param\": null\n  },\n  \"status\": 401\n}"
     },
     "losteria": {
       "last_checked": "2026-12-06T09:01:14+01:00",
@@ -216,9 +234,9 @@
     }
   },
   "topf_browser_attempt": {
-    "at": "2026-12-06T15:01:16+01:00",
-    "error": "Topf&Deckel: Menübereich fehlt: {'starters', 'suppen & vorspeisen', 'vorspeisen'}",
-    "failures": 9
+    "at": "2026-12-06T21:01:19+01:00",
+    "error": "Topf&Deckel: Menübereich fehlt: {'vorspeisen', 'starters', 'suppen & vorspeisen'}",
+    "failures": 10
   },
   "topf_week_mains": {
     "week": "2026-11-30",
