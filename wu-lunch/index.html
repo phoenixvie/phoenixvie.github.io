@@ -729,6 +729,10 @@ function mensaStations(raw){
     function escapeHtml(value){
       return String(value??'').replace(/[&<>"']/g,chr=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[chr]));
     }
+    // Links, Logos und Farben aus den Admin-Einstellungen (Supabase) nur in harmloser Form ausgeben:
+    // http(s)- und relative Adressen bleiben unverändert, alles andere (z. B. javascript:) wird zu '#'.
+    function safeHttpUrl(value){const raw=String(value??'');if(!raw.trim())return raw;try{const protocol=new URL(raw,location.href).protocol;return protocol==='https:'||protocol==='http:'?raw:'#';}catch(error){return '#';}}
+    function safeColor(value){return /^#[0-9a-f]{6}$/i.test(value||'')?value:'';}
     function renderMenuDishText(restaurantId,item){
       if(restaurantId==='mensa'&&item.station){
         const dishes=String(item.name).split(/\n{2,}/).map(chunk=>{const [first,...rest]=chunk.split('\n');return '<span class="mensa-dish">'+escapeHtml(first)+(rest.length?'<span class="dish-detail">'+escapeHtml(rest.join('\n'))+'</span>':'')+'</span>';}).join('');
@@ -756,10 +760,10 @@ function mensaStations(raw){
       const dishRows=items.length ? items.map(item=>
         '<div class="menu-line"><span class="dish-text">'+renderMenuDishText(restaurant.id,item)+'</span><span class="dish-price">'+(item.priceDisplay!=null?escapeHtml(item.priceDisplay):(item.price==null?'':escapeHtml(formatPrice(item.price))))+'</span></div>'
       ).join('') : '<div class="empty-row">Noch nicht veröffentlicht</div>';
-      row.innerHTML='<div class="logo-cell"><div class="logo-box '+escapeHtml(brandClasses[restaurant.id]||'')+'" style="'+(restaurant.brand_color?'background:'+escapeHtml(restaurant.brand_color):'')+'" aria-label="'+escapeHtml(restaurant.name)+'">'+(restaurant.logo_url?'<img class="logo-image" src="'+escapeHtml(restaurant.logo_url)+'" alt="">':escapeHtml(label))+'</div></div>'
+      row.innerHTML='<div class="logo-cell"><div class="logo-box '+escapeHtml(brandClasses[restaurant.id]||'')+'" style="'+(safeColor(restaurant.brand_color)?'background:'+safeColor(restaurant.brand_color):'')+'" aria-label="'+escapeHtml(restaurant.name)+'">'+(restaurant.logo_url?'<img class="logo-image" src="'+escapeHtml(safeHttpUrl(restaurant.logo_url))+'" alt="">':escapeHtml(label))+'</div></div>'
        +'<div class="menu-cell"><div class="restaurant-title"><h3>'+escapeHtml(restaurant.name)+'</h3></div>'
        +'<div class="menu-lines">'+dishRows+'</div>'
-       +'<div class="restaurant-links"><a class="source-link" href="'+escapeHtml(restaurant.url)+'" target="_blank" rel="noopener noreferrer">Zum Restaurant</a>'
+       +'<div class="restaurant-links"><a class="source-link" href="'+escapeHtml(safeHttpUrl(restaurant.url))+'" target="_blank" rel="noopener noreferrer">Zum Restaurant</a>'
        +'<a class="source-link" href="'+escapeHtml(googleMapsUrl(restaurant,locationInfo[restaurant.id]))+'" target="_blank" rel="noopener noreferrer">Google Maps</a></div></div>';
       return row;
     }
@@ -906,7 +910,9 @@ function mensaStations(raw){
     renderNextUpdate();
     let liveRefreshing=false,liveSignature=JSON.stringify(DATA);
     async function refreshLiveData(){void window.WULunchI18n.refresh();if(liveRefreshing)return;liveRefreshing=true;const previous=JSON.parse(JSON.stringify(DATA));try{const response=await fetch('./data/menus.json?t='+Date.now(),{cache:'no-store'});if(!response.ok)return;const incoming=await response.json();const next={...DATA,...incoming};await Promise.all([applyRestaurantOverrides(next),loadAnnouncement(),applyManualMenus(next)]);if(!profileFetchSucceeded||!manualFetchSucceeded)return;Object.assign(DATA,next);const signature=JSON.stringify(DATA);if(signature!==liveSignature){liveSignature=signature;for(const r of DATA.restaurants){const info=locationInfo[r.id];if(info){info.address=r.address||info.address;info.color=r.brand_color||info.color;if(Number.isFinite(r.latitude)&&Number.isFinite(r.longitude)){info.lat=r.latitude;info.lon=r.longitude;}}}update();if(realMap){realMap.remove();realMap=null;loadRealMap();}}}catch(e){Object.assign(DATA,previous);console.warn('Aktualisierung fehlgeschlagen',e)}finally{liveRefreshing=false}}
-    window.setInterval(refreshLiveData,3000);window.addEventListener('focus',refreshLiveData);
+    // Nur sichtbare Tabs fragen alle 3 s nach; Hintergrund-Tabs erzeugen keine Supabase-Anfragen und holen beim Zurückkehren sofort den neuesten Stand.
+    function refreshLiveDataWhenVisible(){if(document.visibilityState!=='hidden')void refreshLiveData();}
+    window.setInterval(refreshLiveDataWhenVisible,3000);window.addEventListener('focus',refreshLiveData);document.addEventListener('visibilitychange',refreshLiveDataWhenVisible);
 
 
 

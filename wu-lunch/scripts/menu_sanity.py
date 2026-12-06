@@ -119,7 +119,9 @@ def row_issues(rows):
         if not isinstance(name, str) or not normalized(name):
             issues.append(f'{index}: leerer Gerichtname')
             continue
-        if re.search(r'<\s*/?\s*(?:script|iframe|a)\b', name, re.I):
+        # Spitzklammern gehören in keinen Gerichttext: als Tiefenschutz gar nicht erst veröffentlichen
+        # (Webseite und App escapen zusätzlich).
+        if re.search(r'[<>]', name) or re.search(r'[<>]', str(row.get('description') or '')):
             issues.append(f'{index}: HTML statt Gerichttext')
         price = row.get('price_eur', row.get('price'))
         if price is not None and (isinstance(price, bool) or not isinstance(price, (int, float)) or not math.isfinite(price) or not 0 < price <= 150):
