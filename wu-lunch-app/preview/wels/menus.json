@@ -11,15 +11,65 @@
    ],
    "brandColor": "#d8a400",
    "days": {
-    "2026-12-07": [],
-    "2026-12-08": [],
-    "2026-12-09": [],
-    "2026-12-10": [],
-    "2026-12-11": []
+    "2026-12-07": [
+     {
+      "name": "Gebackener Emmentaler mit Preiselbeeren & Salatbouquet",
+      "price": 8.4,
+      "description": "Mit Suppe oder Dessert"
+     },
+     {
+      "name": "Huhn süß-sauer in fruchtig-pikanter Sauce, auf Basmatireis, in der Bowl serviert",
+      "price": 9.9,
+      "description": "Mit Suppe oder Dessert"
+     }
+    ],
+    "2026-12-08": [
+     {
+      "name": "Wir wünschen Ihnen einen erholsamen Feiertag!",
+      "price": null,
+      "priceLabel": " "
+     }
+    ],
+    "2026-12-09": [
+     {
+      "name": "Pasta in cremiger Rahmsauce mit frischem Blattspinat, dazu gehobelter Parmesan",
+      "price": 8.4,
+      "description": "Mit Suppe oder Dessert"
+     },
+     {
+      "name": "Gebackene Hühnerkeule mit Erbsenreis",
+      "price": 9.9,
+      "description": "Mit Suppe oder Dessert · Gericht kann je Filiale abweichen"
+     }
+    ],
+    "2026-12-10": [
+     {
+      "name": "Gemüsestrudel mit Salatbouquet & Kräuter-Knoblauch Dip",
+      "price": 8.4,
+      "description": "Mit Suppe oder Dessert"
+     },
+     {
+      "name": "Matrosenfleisch vom österreichischen Schwein, mit Wurzelgemüse & Bandnudeln",
+      "price": 9.9,
+      "description": "Mit Suppe oder Dessert · Gericht kann je Filiale abweichen"
+     }
+    ],
+    "2026-12-11": [
+     {
+      "name": "Holzhacker Schupfnudeln mit würzigem Speck & Krautsalat",
+      "price": 8.4,
+      "description": "Mit Suppe oder Dessert"
+     },
+     {
+      "name": "Gebratenes Fischfilet mit Petersilerdäpfeln & Kräutersauce",
+      "price": 9.9,
+      "description": "Mit Suppe oder Dessert · Gericht kann je Filiale abweichen"
+     }
+    ]
    },
    "import": {
-    "state": "error",
-    "message": "ValueError: BILLA: Zeile 1 hat nicht genau zwei Menüs"
+    "state": "ok",
+    "message": ""
    }
   },
   {
@@ -121,15 +171,20 @@
    "brandColor": "#7a5a3a",
    "days": {
     "2026-12-07": [],
-    "2026-12-08": [],
+    "2026-12-08": [
+     {
+      "name": "Heute geschlossen",
+      "price": null,
+      "priceLabel": " "
+     }
+    ],
     "2026-12-09": [],
     "2026-12-10": [],
     "2026-12-11": []
    },
    "import": {
-    "state": "error",
-    "message": "ValueError: keine Gerichte erkannt",
-    "ai_tried": "9d8b1759f93bea95"
+    "state": "ok",
+    "message": ""
    }
   },
   {
@@ -670,7 +725,8 @@
     "2026-12-08": [
      {
       "name": "Feiertag- a la carte",
-      "price": 14.9
+      "price": null,
+      "priceLabel": " "
      },
      {
       "name": "Sellerieschnitzel mit Kartoffeln",
@@ -905,5 +961,5 @@
    }
   }
  ],
- "updatedAt": "2026-12-06T21:01:58+01:00"
+ "updatedAt": "2026-12-06T22:32:26+01:00"
 }
