@@ -803,12 +803,12 @@ function mensaStations(raw){
       baschly:{address:'Welthandelsplatz 1, Gebäude D4, 1020 Wien',building:'D4',lat:48.21445,lon:16.40743,letter:'B',color:'#8a55a6'},
       glashaus:{address:'Am Grünen Prater 11, 1020 Wien',building:'Am Grünen Prater 11',lat:48.2118847,lon:16.4120651,letter:'G',color:'#6f9e39'},
       losteria:{address:'Freudplatz 2, 1020 Wien',building:'D5/Freudplatz',lat:48.21468,lon:16.4052,letter:'L',color:'#bc7837'},
-      omakueche:{address:'Vorgartenstraße 206B/1, 1020 Wien',building:'Vorgartenstraße 206B',letter:'O',color:'#b82c31'},
-      topfdeckel:{address:'Vorgartenstraße 206B, 1020 Wien',building:'BIZ ZWEI',letter:'T',color:'#d48d29'},
+      omakueche:{address:'Vorgartenstraße 206B/1, 1020 Wien',building:'Vorgartenstraße 206B',lat:48.2130071,lon:16.4155067,letter:'O',color:'#b82c31'},
+      topfdeckel:{address:'Vorgartenstraße 206B, 1020 Wien',building:'BIZ ZWEI',lat:48.2128709,lon:16.4156227,letter:'T',color:'#d48d29'},
       gruenehuette:{address:'Prater 196, 1020 Wien',building:'Prater 196',lat:48.21758,lon:16.40406,letter:'H',color:'#448b54'},
-      lia:{address:'Welthandelsplatz 1, LC, 1020 Wien',building:'Library & Learning Center',letter:'L',color:'#8558a7'},
-      karmafood:{address:'Ausstellungsstraße 63, 1020 Wien',building:'Messe/Prater',letter:'K',color:'#c65b40'},
-      finn:{address:'Welthandelsplatz 1, Gebäude EA, 1020 Wien',building:'EA',letter:'F',color:'#49654e'}
+      lia:{address:'Welthandelsplatz 1, LC, 1020 Wien',building:'Library & Learning Center',lat:48.2138325,lon:16.4082722,letter:'L',color:'#8558a7'},
+      karmafood:{address:'Ausstellungsstraße 63, 1020 Wien',building:'Messe/Prater',lat:48.218283,lon:16.4078761,letter:'K',color:'#c65b40'},
+      finn:{address:'Welthandelsplatz 1, Gebäude EA, 1020 Wien',building:'EA',lat:48.2156809,lon:16.4062952,letter:'F',color:'#49654e'}
     };
     DATA.restaurants.forEach(restaurant=>{
       const info=locationInfo[restaurant.id];if(!info)return;
@@ -824,7 +824,6 @@ function mensaStations(raw){
         encodeURIComponent(restaurant.name+', '+info.address+', Wien, Österreich');
     }
 
-    let mapGeoStarted=false;
     function addRestaurantPin(restaurant,info){
       const icon=L.divIcon({
         className:'leaflet-div-icon',
@@ -841,32 +840,6 @@ function mensaStations(raw){
       directions.target='_blank';directions.rel='noopener noreferrer';
       content.append(title,address,directions);
       marker.bindPopup(content);
-    }
-    async function loadMissingMapPins(){
-      if(mapGeoStarted)return;
-      mapGeoStarted=true;
-      // Adressen dynamisch statt erfundener Koordinaten; begrenzte Abrufe.
-      for(const restaurant of DATA.restaurants){
-        const info=locationInfo[restaurant.id];
-        if(!info||info.lat)continue;
-        try{
-          const address=info.address.replace(/\/1(?=,)/,'');
-          const url='https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=at&q='+
-             encodeURIComponent(address);
-          const response=await fetch(url,{headers:{Accept:'application/json'}});
-          if(response.ok){
-            const hits=await response.json();
-            if(hits.length){
-              const lat=Number(hits[0].lat),lon=Number(hits[0].lon);
-              if(lat>48.17&&lat<48.27&&lon>16.32&&lon<16.49){
-                info.lat=lat;info.lon=lon;
-                addRestaurantPin(restaurant,info);
-              }
-            }
-          }
-        }catch(error){console.warn('Standort noch nicht geocodiert:',restaurant.name);}
-        await new Promise(done=>setTimeout(done,1150));
-      }
     }
     function loadRealMap(){
       if(!window.L){
@@ -889,7 +862,6 @@ function mensaStations(raw){
         });
         if(bounds.length)realMap.fitBounds(bounds,{padding:[40,40],maxZoom:16});
       }
-      loadMissingMapPins();
       requestAnimationFrame(()=>realMap.invalidateSize({pan:false}));
       setTimeout(()=>realMap.invalidateSize({pan:false}),250);
     }
@@ -917,7 +889,8 @@ function mensaStations(raw){
 
     // Render all menus first. Load Leaflet and map tiles only after the whole
     // page, fonts and images have loaded; do not block the initial restaurant
-    // list with third-party map code or HTTP requests.
+    // list with map code or tile requests. Leaflet comes from our own server (vendor/);
+    // only the map tiles come from tile.openstreetmap.org (see Impressum, Datenschutz).
     let mapRequested = false;
     function requestMapAfterPageLoad(){
       if(mapRequested)return;
@@ -926,12 +899,12 @@ function mensaStations(raw){
         if(window.L){ loadRealMap(); return; }
         const css=document.createElement('link');
         css.rel='stylesheet';
-        css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+        css.href='vendor/leaflet-1.9.4/leaflet.css';
         css.integrity='sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
         css.crossOrigin='anonymous';
         document.head.append(css);
         const js=document.createElement('script');
-        js.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+        js.src='vendor/leaflet-1.9.4/leaflet.js';
         js.integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
         js.crossOrigin='anonymous';
         js.async=true;
