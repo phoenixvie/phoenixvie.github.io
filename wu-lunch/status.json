@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-06T21:00:44+01:00",
+  "checked_at": "2026-12-06T21:36:33+01:00",
   "week_start": "2026-12-07",
   "week_end": "2026-12-11",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "withheld",
-      "last_success": "2026-12-06T21:00:49+01:00",
-      "checked_at": "2026-12-06T21:00:49+01:00",
+      "last_success": "2026-12-06T21:36:37+01:00",
+      "checked_at": "2026-12-06T21:36:37+01:00",
       "consecutive_failures": 0,
       "content_sha256": null,
       "source_image": null,
@@ -19,14 +19,14 @@
     "finn": {
       "state": "error",
       "last_success": "2026-11-29T13:00:52+01:00",
-      "checked_at": "2026-12-06T21:00:49+01:00",
-      "consecutive_failures": 1,
+      "checked_at": "2026-12-06T21:36:37+01:00",
+      "consecutive_failures": 2,
       "content_sha256": "2c2ddcb2315cff961741e18646b248562540fbba8917ecb9b56011e67fb7372e",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
       "review_version": "image-v2-year-warning",
       "review_week_start": "2026-11-30",
       "source_pdf": null,
-      "note": "OpenAI API HTTP 401: {\n  \"error\": {\n    \"message\": \"Your API key has expired. Create a new API key to continue.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"expired_secret_key\",\n    \"param\": null\n  },\n  \"status\": ",
+      "note": "Finn: diese Bildversion letzter KI-Versuch vor 35 Minuten; nächster Versuch frühestens nach 60 Minuten",
       "attempts": {
         "identity": "2026-12-07|image-v2-year-warning|8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
         "day": "2026-12-06",
@@ -40,7 +40,7 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-06T21:00:44+01:00",
+      "last_success": "2026-12-06T21:36:33+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
@@ -54,7 +54,7 @@
     },
     "glashaus": {
       "state": "ok",
-      "last_success": "2026-12-06T21:00:44+01:00",
+      "last_success": "2026-12-06T21:36:33+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
       "content_sha256": "d1f90a9d30ccd524b565299e002161410c3061d48753a0944e76543c242d4c34"
@@ -67,7 +67,7 @@
     },
     "baschly": {
       "state": "withheld",
-      "last_success": "2026-12-06T21:00:44+01:00",
+      "last_success": "2026-12-06T21:36:33+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
       "content_sha256": null,
@@ -96,7 +96,7 @@
     },
     "lia": {
       "state": "withheld",
-      "last_success": "2026-12-06T21:00:44+01:00",
+      "last_success": "2026-12-06T21:36:33+01:00",
       "consecutive_failures": 0,
       "parser_version": 4,
       "content_sha256": null,
@@ -104,7 +104,7 @@
     }
   },
   "problems": [
-    "finn: ValueError: OpenAI API HTTP 401: {\n  \"error\": {\n    \"message\": \"Your API key has expired. Create a new API key to continue.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"expired_secret_key\",\n    \"param\": null\n  },\n  \"status\": ",
+    "finn: ValueError: Finn: diese Bildversion letzter KI-Versuch vor 35 Minuten; nächster Versuch frühestens nach 60 Minuten",
     "baschly: Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Luna-Plausibilitätsprüfung HTTP 401",
     "lia: Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Luna-Plausibilitätsprüfung HTTP 401",
     "karmafood: Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Luna-Plausibilitätsprüfung HTTP 401"
