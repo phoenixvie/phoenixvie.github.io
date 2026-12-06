@@ -111,15 +111,15 @@ jobs:
           result=$?
           echo "exit_code=$result" >> "$GITHUB_OUTPUT"
           exit 0
-      - name: Neues oder geändertes Mensa-PDF vollständig mit Luna prüfen
+      - name: Neues oder geändertes Mensa-PDF vollständig mit Claude prüfen
         if: steps.guard.outputs.skip == 'false'
         continue-on-error: true
         shell: bash
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           set -euo pipefail
-          python wu-lunch/scripts/run_step.py mensa_ai python wu-lunch/scripts/update_mensa_ai.py --model gpt-6-luna
+          python wu-lunch/scripts/run_step.py mensa_ai python wu-lunch/scripts/update_mensa_ai.py
       - name: Mensa-Original und KI-Kandidat zur Prüfung sichern
         if: always() && steps.guard.outputs.skip == 'false'
         uses: actions/upload-artifact@v4
@@ -132,19 +132,19 @@ jobs:
         if: steps.guard.outputs.skip == 'false'
         continue-on-error: true
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           set -euo pipefail
           # On first merge also import Finn's current menu once.
           # A verified unchanged image is cached; a failed reading of the same
           # image is retried once more that day (after 60 minutes), then capped.
           python wu-lunch/scripts/run_step.py finn_karma python wu-lunch/scripts/update_new_restaurants.py
-      - name: Topf Wochenkarte – Browser plus Luna-Kontrolle aller Tabs
+      - name: Topf Wochenkarte – Browser plus KI-Kontrolle (Claude) aller Tabs
         if: steps.guard.outputs.skip == 'false'
         continue-on-error: true
         shell: bash
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           set -euo pipefail
           # Nach Bedarf statt nach Uhrzeit: läuft, solange die Wochenkarte nicht
@@ -158,23 +158,23 @@ jobs:
           pip install 'playwright>=1.50,<2'
           python -m playwright install --with-deps chromium
           python wu-lunch/scripts/run_step.py topf_browser python wu-lunch/scripts/update_topf_browser.py
-      - name: Luna prüft jede neue/geänderte Mittagsspeisekarte
+      - name: Claude prüft jede neue/geänderte Mittagsspeisekarte
         if: steps.guard.outputs.skip == 'false'
         continue-on-error: true
         shell: bash
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           set -euo pipefail
           # On every source scan, changed/new source fingerprints trigger a
-          # complete Luna audit; unchanged successful audits are cached.
+          # complete AI audit; unchanged successful audits are cached.
           # Dedicated Finn image, Mensa PDF and Topf browser workflows stay
           # separate. No artificial two-restaurants-per-day bottleneck.
           python wu-lunch/scripts/run_step.py html_ai python wu-lunch/scripts/repair_menus_ai.py --max-calls 7
-      - name: Finale Menüfreigabe (Redundanzen und unabhängiger Luna-Sanity-Check)
+      - name: Finale Menüfreigabe (Redundanzen und unabhängiger KI-Plausibilitätsprüfung (Claude))
         if: steps.guard.outputs.skip == 'false'
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python wu-lunch/scripts/run_step.py menu_sanity python wu-lunch/scripts/menu_sanity.py
       - name: Sanity-Bericht bei blockierter Freigabe sichern
         if: failure() && steps.guard.outputs.skip == 'false'
@@ -188,6 +188,10 @@ jobs:
         if: steps.guard.outputs.skip == 'false'
         with:
           node-version: '24'
+      - name: Claude-SDK für die Übersetzung installieren
+        if: steps.guard.outputs.skip == 'false'
+        continue-on-error: true
+        run: npm install --no-save --no-package-lock --silent --prefix wu-lunch/scripts @anthropic-ai/sdk@1.10.0
       - name: Neue Gerichte sofort ins Englische übersetzen (vor der Veröffentlichung)
         # Vorgabe des Betreibers: Englisch soll bei Gerichten sofort da sein. Die
         # freigegebenen Texte werden deshalb übersetzt, BEVOR die deutsche Karte
@@ -198,7 +202,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 8
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           SUPABASE_URL: https://vswnqdqnohbuzbwmsdvv.supabase.co
         run: node wu-lunch/scripts/translate_menus.mjs
@@ -239,7 +243,7 @@ jobs:
         if: steps.guard.outputs.skip == 'false'
         shell: bash
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           set -euo pipefail
           git config user.name "wu-lunch-bot"
@@ -267,7 +271,7 @@ jobs:
             cp wu-lunch/.source-capture/update-status-retry.json wu-lunch/data/update-status.json
             python wu-lunch/scripts/run_step.py parser_retry python wu-lunch/scripts/update_menus.py
             python wu-lunch/scripts/run_step.py finn_karma_retry python wu-lunch/scripts/update_new_restaurants.py
-            python wu-lunch/scripts/run_step.py mensa_ai_retry python wu-lunch/scripts/update_mensa_ai.py --model gpt-6-luna
+            python wu-lunch/scripts/run_step.py mensa_ai_retry python wu-lunch/scripts/update_mensa_ai.py
             python wu-lunch/scripts/run_step.py html_ai_retry python wu-lunch/scripts/repair_menus_ai.py --max-calls 7
             python wu-lunch/scripts/run_step.py menu_sanity_retry python wu-lunch/scripts/menu_sanity.py
             python wu-lunch/scripts/run_step.py observe python wu-lunch/scripts/observe_publication.py --import-scan

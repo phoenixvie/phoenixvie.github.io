@@ -40,7 +40,7 @@ def extract(answers):
          patch.object(mensa, 'RESULTS', Path(tmp) / 'results'), \
          patch.object(mensa.ai, 'call_model', side_effect=model):
         try:
-            days, _, _ = mensa.extract_for_week(MON, 'test-key', 'gpt-6-luna', (RAW, text, SOURCE))
+            days, _, _ = mensa.extract_for_week(MON, 'test-key', 'claude-sonnet-5-5', (RAW, text, SOURCE))
             outcome = days
         except ValueError as error:
             outcome = error
@@ -59,7 +59,7 @@ class MensaSelfCorrectionTests(unittest.TestCase):
         self.assertIn('Smart Menü', feedback)
         self.assertIn('nichts erfinden', feedback)
         # Die Originalquelle wird erneut mitgeschickt, nicht nur die alte Antwort.
-        self.assertTrue(any(part.get('type') == 'input_file' for part in calls[1][0]['content']))
+        self.assertTrue(any(part.get('type') == 'document' for part in calls[1][0]['content']))
         self.assertEqual(record['validated_by'], mensa.REVIEW_VERSION)
         self.assertEqual(record['corrections'], 1)
         for rows in days.values():
@@ -116,10 +116,10 @@ class MensaRetryBudgetTests(unittest.TestCase):
             paths[0].write_text(json.dumps(data), encoding='utf-8')
             paths[1].write_text(json.dumps(status), encoding='utf-8')
             with patch.multiple(mensa, DATA=paths[0], STATUS=paths[1], JS=paths[2]), \
-                 patch.object(mensa, 'datetime', Clock), patch.dict('os.environ', {'OPENAI_API_KEY': 'test'}), \
+                 patch.object(mensa, 'datetime', Clock), patch.dict('os.environ', {'ANTHROPIC_API_KEY': 'test'}), \
                  patch.object(mensa, 'acquire_pdf', return_value=(b'pdf', 'text', {'url': SOURCE['url'], 'sha256': 'new'})), \
                  patch.object(mensa, 'extract_for_week', side_effect=ValueError('blocked')) as reader:
-                mensa.run(MON, 'gpt-6-luna')
+                mensa.run(MON, 'claude-sonnet-5-5')
             return reader.call_count, json.loads(paths[1].read_text(encoding='utf-8'))['mensa_luna_audit']
 
     def test_failed_reading_is_retried_the_same_morning_but_not_endlessly(self):

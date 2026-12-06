@@ -2,7 +2,7 @@ name: Wels – Mittagsmenüs aktualisieren
 
 # Zwischenprojekt: Zweit-Ausgabe der App für Wels (wu-lunch-app/preview/wels/).
 # Bewusst getrennt vom WU-Import: eigene Datei. KI nur als letzte Rückfallebene, wenn
-# ein Leser an einer Karte scheitert (Secret OPENAI_API_KEY; je Kartentext ein Aufruf).
+# ein Leser an einer Karte scheitert (Secret ANTHROPIC_API_KEY; je Kartentext ein Aufruf).
 # Ein Fehler hier kann WU Food nicht stören.
 #
 # Zeitpunkte: GitHubs eigener Zeitplan startet in diesem Repository nur wenige
@@ -65,11 +65,11 @@ jobs:
       - name: KI-Leser ausprobieren (nur auf Wunsch)
         if: github.event_name == 'workflow_dispatch' && inputs.ki_probe
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python wu-lunch/scripts/update_wels.py --ai-probe
       - name: Mittagsmenüs der Welser Restaurants lesen
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python wu-lunch/scripts/update_wels.py
       - name: Nur bei Änderung veröffentlichen
         shell: bash

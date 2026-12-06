@@ -48,9 +48,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Neue finale Texte mit Luna übersetzen und unabhängig prüfen
+      - name: Claude-SDK für die Übersetzung installieren
+        run: npm install --no-save --no-package-lock --silent --prefix wu-lunch/scripts @anthropic-ai/sdk@1.10.0
+      - name: Neue finale Texte mit Claude übersetzen und unabhängig prüfen
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           SUPABASE_URL: https://vswnqdqnohbuzbwmsdvv.supabase.co
         run: node wu-lunch/scripts/translate_menus.mjs
