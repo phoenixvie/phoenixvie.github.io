@@ -87,6 +87,32 @@ class ParserTests(unittest.TestCase):
         with self.assertRaises(wels.NotThisWeek):
             wels.parse_billa(pages, date(2026, 11, 30))
 
+    def test_billa_holiday_notice_across_the_row_is_shown_without_price(self):
+        # KW 50/2026: Am 8.12. (Feiertag) stand quer über die Zeile nur ein Hinweis statt zweier Menüs.
+        monday = date(2026, 12, 7)
+        pages = json.loads(read('billa-kw50-51.json'))
+        days = wels.check(wels.parse_billa(pages, monday), monday)
+        self.assertEqual(len(days), 5)
+        holiday = days['2026-12-08']
+        self.assertEqual(len(holiday), 1)
+        self.assertEqual(holiday[0]['name'], 'Wir wünschen Ihnen einen erholsamen Feiertag!')
+        self.assertIsNone(holiday[0]['price'])
+        self.assertEqual([(row['name'], row['price']) for row in days['2026-12-07']], [
+            ('Gebackener Emmentaler mit Preiselbeeren & Salatbouquet', 8.4),
+            ('Huhn süß-sauer in fruchtig-pikanter Sauce, auf Basmatireis, in der Bowl serviert', 9.9)])
+        self.assertEqual(names(days['2026-12-11']), ['Holzhacker Schupfnudeln mit würzigem Speck & Krautsalat',
+                                                     'Gebratenes Fischfilet mit Petersilerdäpfeln & Kräutersauce'])
+        following = wels.check(wels.parse_billa(pages, date(2026, 12, 14)), date(2026, 12, 14))
+        self.assertEqual(all(len(rows) == 2 for rows in following.values()), True)
+
+    def test_billa_row_with_a_single_dish_is_still_an_error(self):
+        monday = date(2026, 12, 7)
+        page = json.loads(read('billa-kw50-51.json'))[0]
+        page['blocks'] = [block for block in page['blocks'] if 'Feiertag' not in block[4] and 'Matrosen' not in block[4]
+                          and not block[4].startswith('vom österreichischen')]
+        with self.assertRaisesRegex(ValueError, 'nicht genau zwei'):
+            wels.parse_billa_page(page, monday)
+
     def test_menu_links_are_found_on_the_real_pages(self):
         links = read('links.html').encode('utf-8')
         self.assertTrue(wels.find_dokkhun_pdf(links, 'https://dok-khun.metro.biz/').endswith('/Menu-KW-47.pdf'))
@@ -493,6 +519,12 @@ class SecondListTests(unittest.TestCase):
         self.assertEqual([(row['name'], row['price']) for row in days['2026-12-01']], [
             ('Surschnitzel gebacken mit Kartoffeln und gem.Salat', 14.9),
             ('Spaghetti Bolognese mit Parmesan und Blattsalat', 12.7)])
+
+    def test_huber_closed_day_is_a_notice_not_an_import_error(self):
+        # 08.12.2026 (Feiertag): Die Tageskarte enthielt nur "Heute geschlossen".
+        monday = date(2026, 12, 7)
+        days = wels.check(wels.parse_huber(read('huber-2026-12-08.txt'), monday), monday)
+        self.assertEqual([(row['name'], row['price']) for row in days['2026-12-08']], [('Heute geschlossen', None)])
 
     def test_hayashi_standing_card_is_bound_to_the_exact_image(self):
         import hashlib

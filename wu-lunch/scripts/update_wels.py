@@ -267,6 +267,10 @@ def dish(name, price=None, **extra):
     return {"name": clean(name), "price": price, **{key: value for key, value in extra.items() if value}}
 
 
+# Hinweise statt Gerichten: geschlossen, Ruhetag, Urlaub, Feiertag ("erholsamen Feiertag!")
+CLOSED = re.compile(r"\b(geschlossen|ruhetag|betriebsurlaub|urlaub|kein mittagsmenü|feiertag(?:e|s)?)\b", re.I)
+
+
 # ---------------------------------------------------------------------------
 # Ersatzleser: liest eine Wochenkarte ohne Wissen über die Seite
 # ---------------------------------------------------------------------------
@@ -891,6 +895,9 @@ def parse_billa_page(page, monday):
     if sorted(labels, key=labels.get) != ["MO", "DI", "MI", "DO", "FR"]:
         raise ValueError("BILLA: Tageszeilen MO–FR nicht vollständig erkannt")
     centers = [labels[key] for key in ("MO", "DI", "MI", "DO", "FR")]
+    # Rechter Rand der Tageskürzel: Alles rechts davon gehört zu den Gerichten. KW 50/2026 begannen die
+    # Gerichte schon bei x=97 – eine feste Grenze bei 100 hat das Montagsgericht verschluckt.
+    label_right = max(x1 for x0, y0, x1, y1, text in words if text in labels and x0 < 110)
     step = (centers[-1] - centers[0]) / 4
     if step <= 0 or any(abs((b - a) - step) > step * 0.35 for a, b in zip(centers, centers[1:])):
         raise ValueError("BILLA: Raster der Tageszeilen unregelmäßig")
@@ -917,7 +924,7 @@ def parse_billa_page(page, monday):
     cells = {}
     for x0, y0, x1, y1, text in sorted(page["blocks"], key=lambda block: (block[1], block[0])):
         middle = (y0 + y1) / 2
-        if x0 < 100 or clean(text).lower() == "veggie" or not centers[0] - step / 2 <= middle < centers[-1] + step / 2:
+        if x0 < label_right or clean(text).lower() == "veggie" or not centers[0] - step / 2 <= middle < centers[-1] + step / 2:
             continue
         row = min(range(5), key=lambda index: abs(centers[index] - middle))
         cells.setdefault((row, 0 if x0 < dish_split else 1), []).append(text)
@@ -933,7 +940,11 @@ def parse_billa_page(page, monday):
             starred = "*" in name
             entries.append(dish(name.replace("*", ""), price,
                                 description=" · ".join(part for part in (included, footnote if starred else "") if part)))
-        if len(entries) != 2:
+        # KW 50/2026: Am Feiertag (8.12.) stand statt zweier Menüs ein einziger Hinweis quer über die Zeile
+        # ("Wir wünschen Ihnen einen erholsamen Feiertag!"). Ein solcher Hinweis wird ohne Preis gezeigt.
+        if len(entries) == 1 and CLOSED.search(entries[0]["name"]):
+            entries = [dish(entries[0]["name"])]
+        elif len(entries) != 2:
             raise ValueError(f"BILLA: Zeile {row + 1} hat nicht genau zwei Menüs")
         days[(monday + timedelta(days=row)).isoformat()] = entries
     return days
@@ -1241,6 +1252,12 @@ def parse_huber(text, monday):
             soup = "Tagessuppe"
         elif not re.match(r"Tagesmenü", line):
             buffer.append(line)
+    if not entries:
+        # 08.12.2026 (Feiertag): Die Tageskarte bestand nur aus "Heute geschlossen". Ein solcher Tag
+        # wird als Hinweis ohne Preis gezeigt, statt als Störung "keine Gerichte erkannt".
+        notice = next((line for line in rows[1:] if CLOSED.search(line)), "")
+        if notice:
+            return {day.isoformat(): [dish(notice)]}
     return {day.isoformat(): entries} if entries else {}
 
 
@@ -1454,7 +1471,6 @@ def fetch(identifier, url, monday, get=http_get):
     raise ValueError("Unbekannte Quelle: " + identifier)
 
 
-CLOSED = re.compile(r"\b(geschlossen|ruhetag|betriebsurlaub|urlaub|kein mittagsmenü)\b", re.I)
 
 
 def check(days, monday):
