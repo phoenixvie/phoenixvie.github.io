@@ -1,25 +1,24 @@
 {
-  "checked_at": "2026-12-07T10:17:30+01:00",
+  "checked_at": "2026-12-07T10:18:54+01:00",
   "week_start": "2026-12-07",
   "week_end": "2026-12-11",
   "health": "degraded",
   "sources": {
     "karmafood": {
-      "state": "cached",
-      "last_success": "2026-12-06T22:51:15+01:00",
-      "checked_at": "2026-12-06T22:51:15+01:00",
+      "state": "ok",
+      "last_success": "2026-12-07T10:18:58+01:00",
+      "checked_at": "2026-12-07T10:18:58+01:00",
       "consecutive_failures": 0,
-      "content_sha256": "54269feecc20ce149b5f27af5f399d22e36921bda73af06fce552d9616776abb",
+      "content_sha256": "b96d252a9650b15c82ac8dd03574b3805f8ca1513c0ffd986a6bb295da4c35dc",
       "source_image": null,
       "review_version": null,
       "review_week_start": "2026-12-07",
-      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796576244",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796625952"
     },
     "finn": {
       "state": "cached",
       "last_success": "2026-12-07T05:30:59+01:00",
-      "checked_at": "2026-12-07T10:17:33+01:00",
+      "checked_at": "2026-12-07T10:18:58+01:00",
       "consecutive_failures": 0,
       "content_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
@@ -29,25 +28,23 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-07T10:17:30+01:00",
+      "last_success": "2026-12-07T10:18:54+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
     "mensa": {
       "state": "cached",
-      "last_success": "2026-12-06T22:51:07+01:00",
+      "last_success": "2026-12-07T10:18:54+01:00",
       "consecutive_failures": 0,
       "parser_version": "ai-pdf-9-notice-wording",
-      "content_sha256": "cfcf912d15a31d32d6d78139a82630c60478ff945335df35493ccd5a5971fc3a",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "content_sha256": "cfcf912d15a31d32d6d78139a82630c60478ff945335df35493ccd5a5971fc3a"
     },
     "glashaus": {
-      "state": "withheld",
-      "last_success": "2026-12-07T10:17:30+01:00",
+      "state": "ok",
+      "last_success": "2026-12-07T10:18:54+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": null,
-      "note": "Freigabe zurückgehalten: glashaus 2026-12-11 [1]: Beschreibung nennt 'Mit Suppe oder Salat', aber included_choices enthält nur 'Suppe' – widersprüchliche Inklusivleistung gegenüber den anderen Gerichten."
+      "content_sha256": "baadac145ebb5ade7d55cf453f96a557070ff67e0d9c5cc24b92c996e9b383a2"
     },
     "campus": {
       "state": "not_published",
@@ -71,11 +68,16 @@
       "content_sha256": null
     },
     "topfdeckel": {
-      "state": "ok",
-      "last_success": "2026-12-07T10:17:30+01:00",
+      "state": "ok_browser",
+      "last_success": "2026-12-07T10:19:44+01:00",
       "consecutive_failures": 0,
-      "parser_version": null,
-      "content_sha256": null
+      "day_sha256": {
+        "2026-12-07": "a4d07c7ffbb8e98f43995372d786b4a96cf8113e1fe88b8a57d4ca95dc98b799",
+        "2026-12-08": "ac2e99a84dc09a4ed3572a7b46b07e3ba8865dfaa884135ac627569c2803325b",
+        "2026-12-09": "1735ff0c38839ab008e850beed8579c5213c797c8b8a082b1bf8d9912b4c640a",
+        "2026-12-10": "e9579a271b78b69375fe0cf00515476ca0db143267a316bbfb4d6e1055a16d52",
+        "2026-12-11": "6633121cf71e90ccdaf5e53a74911ee7e930e7734b281f76bf0362faa8a95167"
+      }
     },
     "gruenehuette": {
       "state": "not_published",
@@ -84,26 +86,25 @@
       "note": "Grüne Hütte: Plan ist nicht von aktueller Woche: 2026-11-30"
     },
     "lia": {
-      "state": "cached",
+      "state": "error",
+      "error": "ValueError: Lia WU: Menüabschnitt fehlt auf der Startseite",
       "last_success": "2026-12-06T22:51:07+01:00",
-      "consecutive_failures": 0,
-      "parser_version": 4,
-      "content_sha256": null,
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "consecutive_failures": 1,
+      "content_sha256": null
     }
   },
   "problems": [
-    "glashaus: Freigabe zurückgehalten: glashaus 2026-12-11 [1]: Beschreibung nennt 'Mit Suppe oder Salat', aber included_choices enthält nur 'Suppe' – widersprüchliche Inklusivleistung gegenüber den anderen Gerichten."
+    "lia: ValueError: Lia WU: Menüabschnitt fehlt auf der Startseite"
   ],
   "schedule_url": "update-policy.json",
   "format_version": 1,
   "ai_repair": {
     "lia": {
-      "last_checked": "2026-12-06T09:01:14+01:00",
+      "last_checked": "2026-12-07T10:20:25+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-07",
       "source_fingerprint": null,
-      "model": "gpt-6-luna",
+      "model": "claude-sonnet-5-5",
       "action": "review_only",
       "repairs": 0,
       "error": null
@@ -159,50 +160,40 @@
       "error": null
     },
     "karmafood": {
-      "last_checked": "2026-12-06T22:33:20+01:00",
+      "last_checked": "2026-12-07T10:20:25+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-07",
-      "source_fingerprint": "365a80fc3c125594c7dd4757eb69de8940012eb87b819fba8ac6c81d3c3af216",
-      "model": "gpt-6-luna",
-      "action": "failed_no_changes",
+      "source_fingerprint": "b96d252a9650b15c82ac8dd03574b3805f8ca1513c0ffd986a6bb295da4c35dc",
+      "model": "claude-sonnet-5-5",
+      "action": "review_only",
       "repairs": 0,
-      "error": "OpenAI API HTTP 401: {\n  \"error\": {\n    \"message\": \"Your API key has expired. Create a new API key to continue.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"expired_secret_key\",\n    \"param\": null\n  },\n  \"status\": 401\n}"
+      "error": null
     }
   },
   "topf_luna_audit": {
     "state": "review_needed",
-    "model": "gpt-6-luna",
-    "fingerprint": "78ec89b4e19513e84796f4b2947eca530306d155e607e14b592fd1175aa5279f",
-    "checked_at": "2026-12-04T12:56:48+01:00",
-    "validation_issues": [
-      "Über 55 Gerichte: Ausgabe gekürzt/verdächtig"
-    ],
+    "model": "claude-sonnet-5-5",
+    "fingerprint": "3e02689045deaea4c51f4acaa9b1d8e165db3525d8e02174521614f80f3e809c",
+    "checked_at": "2026-12-07T10:20:24+01:00",
+    "validation_issues": [],
     "ai_only_examples": {},
     "warnings": [
-      "Am Dienstag weicht die Beilagenangabe beim Chicken Fajita-Gericht vom Namen ab (Safranreis im Namen, Langkornreis und Salat als Beilagen).",
-      "Am Dienstag weicht beim Pilzgeschnetzelten die Beilagenangabe vom Namen ab (Kräuterreis im Namen, Langkornreis als Beilage).",
-      "Die Seite zeigt einen Newsletter-Hinweis «Dein erstes Dessert geht auf uns»; dies ist keine ausgewiesene Tages-Menükombination und wurde nicht als Gratisleistung erfasst.",
-      "Für einzelne Gerichte sind im Tab keine Allergene angegeben; diese wurden nicht ergänzt."
+      "Dienstag 2026-12-08: Feiertag, geschlossen, keine Gerichte.",
+      "Haussalat: kein Einzelpreis ausgewiesen (price_eur=null); Preisbereich Vorspeisen (3,90/5,90) gilt laut Seite für den Vorspeisen-Block, Zuordnung zum Haussalat nicht eindeutig.",
+      "Dessert des Tages: Gericht nicht benannt, keine Allergene.",
+      "Mittwoch Marokanische Karfiol-Pfanne: keine Allergene angegeben.",
+      "Keine Menükombinationen oder Gratis-Suppen belegt."
     ],
     "usage": {
-      "input_tokens": 49998,
-      "input_tokens_details": {
-        "cache_write_tokens": 49995,
-        "cache_write_tokens_details": {
-          "ttl_12h_tokens": 0,
-          "ttl_30m_tokens": 49995
-        },
-        "cached_tokens": 0
-      },
-      "output_tokens": 8912,
-      "output_tokens_details": {
-        "reasoning_tokens": 1034
-      },
-      "total_tokens": 58910
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 56938,
+      "output_tokens": 8399,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 2443
     }
   },
   "mensa_luna_audit": {
-    "checked_at": "2026-12-06T22:51:14+01:00",
+    "checked_at": "2026-12-07T10:18:57+01:00",
     "source_sha256": "cfcf912d15a31d32d6d78139a82630c60478ff945335df35493ccd5a5971fc3a",
     "source_url": "https://www.wumensa.at/menuplan-deutsch/",
     "week_start": "2026-12-07",
@@ -219,32 +210,23 @@
       "last_at": "2026-12-05T00:10:54+01:00"
     }
   },
-  "topf_browser_attempt": {
-    "at": "2026-12-07T09:54:35+01:00",
-    "error": "Topf&Deckel: Menübereich fehlt: {'suppen & vorspeisen', 'starters', 'vorspeisen'}",
-    "failures": 19
-  },
   "topf_week_mains": {
-    "week": "2026-11-30",
+    "week": "2026-12-07",
     "mains": [
-      "backhendl streifen mit erdäpfel vogerlsalat gerösteten kürbiskernen",
-      "chicken fajita pfanne mit safranreis zitronen joghurt",
-      "cremiges pilzgeschnetzeltes mit kräuterreis",
-      "faschierter braten mit bratensaft kartoffelpüree bratensaft",
-      "gnocchi pomodoro mit burrata stückchen",
-      "halloumi pfanne mit mediterranem schmorgemüse joghurt kräuter dip",
-      "hamshuka hummus plate mit gelbem bulgur kichererbsen ragout",
+      "balsamico linsen",
+      "chicken stroganoff in senf rahmsauce mit waldpilzen",
+      "cremige gnocchi in kürbis feta sauce mit jungem spinat",
       "indisches butter chicken in cremiger cashewsauce mit joghurt dip",
-      "mediterrane hühnerpfanne mit ofengemüse getrockneten tomaten joghurt zitronen dip",
-      "mozzarella spätzle auflauf mit getrockneten tomaten",
-      "ofenfrische burritos chili con carne mit geschmolzenem käse guacamole dip",
-      "paprikahühnchen in cremiger rahmsauce",
-      "quesadillas mit faschiertem geschmolzenem cheddar sour cream dip",
-      "red thai curry in cremiger kokos sauce wokgemüse vegan",
-      "smashed sweet potato mit saftigem faschierten feta crumble",
-      "süsskartoffel cashew tikka masala in cremiger kokossauce vegan",
-      "zartes kalbsrahmgulasch in paprika oberssauce mit sauerrahm dip",
-      "zitronen zucchini risotto mit parmesan"
+      "indisches cashew beef in cremiger kormasauce",
+      "karfiolcurry in aromatischer mandel kokossauce mit süsskartoffeln",
+      "köfte braten mit orientalischem bulgur tahini paprika sauce",
+      "kürbis miso pasta mit sesamcrunch",
+      "marokanische karfiol pfanne mit couscous joghurt knoblauch sauce",
+      "ofenfrische lasagne bolognese mit herzhaftem fleischragout mozzarella",
+      "rindsgeschnetzeltes in cremiger pilzrahmsauce",
+      "tan tan faschiertes mit asian slaw basmatireis limetten sesam mayo nori crunch",
+      "tomaten mozzarella lasagne mit spinat und frischem salat",
+      "zartes kalbsrahmgulasch in paprika oberssauce mit sauerrahm dip"
     ]
   },
   "quality_warnings": [
