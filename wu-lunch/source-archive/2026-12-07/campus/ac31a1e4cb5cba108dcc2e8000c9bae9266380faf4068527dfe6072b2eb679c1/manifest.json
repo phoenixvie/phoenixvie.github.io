@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "restaurant_id": "campus",
+  "week_start": "2026-12-07",
+  "menu_sha256": "ac31a1e4cb5cba108dcc2e8000c9bae9266380faf4068527dfe6072b2eb679c1",
+  "captured_at": "2026-12-07T10:28:49+00:00",
+  "run_id": "47800132432",
+  "code_commit": "92308f754231d82a662f683fc25cbcb974c96fe6",
+  "menu_status": "verified",
+  "publication_time_confirmed": false,
+  "training_review_required": true,
+  "source_state": {
+    "state": "ok",
+    "last_success": "2026-12-07T11:27:25+01:00",
+    "consecutive_failures": 0,
+    "parser_version": null,
+    "content_sha256": "1c53393f070d017a8b07b3ea613dfb1ec9b2ed4961a0741d5bdb25f5226e4bef"
+  },
+  "ai_audit": {
+    "last_checked": "2026-12-07T11:28:08+01:00",
+    "review_version": "complete-v4-row-evidence",
+    "review_week_start": "2026-12-07",
+    "source_fingerprint": "1c53393f070d017a8b07b3ea613dfb1ec9b2ed4961a0741d5bdb25f5226e4bef",
+    "model": "claude-sonnet-5-5",
+    "action": "review_only",
+    "repairs": 0,
+    "error": null
+  },
+  "sources": [
+    {
+      "restaurant_id": "campus",
+      "url": "https://www.dascampus.at/dc-mittagsmenues",
+      "at": "2026-12-07T10:27:28+00:00",
+      "sha256": "e930fbe3477feb7be7fdcc50bc38be5eb9af6661733d71635f248f1d109d201d",
+      "bytes": 651086,
+      "format": "html",
+      "blob": "e930fbe3477feb7be7fdcc50bc38be5eb9af6661733d71635f248f1d109d201d.html",
+      "stage": "parser",
+      "context": null,
+      "used_for_extraction": true
+    },
+    {
+      "restaurant_id": "campus",
+      "url": "https://www.dascampus.at/dc-mittagsmenues",
+      "at": "2026-12-07T10:28:08+00:00",
+      "sha256": "8867438e69c9b1376dd3bcf4c59661e7da3bf69796917886fae603df99b5ef8c",
+      "bytes": 655462,
+      "format": "html",
+      "blob": "8867438e69c9b1376dd3bcf4c59661e7da3bf69796917886fae603df99b5ef8c.html",
+      "stage": "html_ai",
+      "context": null,
+      "used_for_extraction": true
+    }
+  ],
+  "menu": {
+    "days": {
+      "2026-12-07": [
+        {
+          "name": "Gegrillter Zander mit Gemüserisotto, Grana und Kräuterbutter",
+          "price": 13.9,
+          "category": "Menü mit Fleisch",
+          "diet": "meat",
+          "description": "",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Pilzgulasch mit Sauerrahm und Serviettenknödel",
+          "price": 12.9,
+          "category": "Vegetarisches Menü",
+          "diet": "veggie",
+          "description": "",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        }
+      ],
+      "2026-12-08": [],
+      "2026-12-09": [
+        {
+          "name": "Rinderragout mit Paprika und Butterkartoffeln",
+          "price": 13.9,
+          "category": "Menü mit Fleisch",
+          "diet": "meat",
+          "description": "",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Gebackener Käse mit Preiselbeeren",
+          "price": 12.9,
+          "category": "Vegetarisches Menü",
+          "diet": "veggie",
+          "description": "",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        }
+      ],
+      "2026-12-10": [
+        {
+          "name": "Rotes Chicken-Thaicurry mit Gemüse und Basmatireis",
+          "price": 13.9,
+          "category": "Menü mit Fleisch",
+          "diet": "meat",
+          "description": "",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Orientalische Rotkrautknödel mit Misumayonnaise",
+          "price": 12.9,
+          "category": "Vegetarisches Menü",
+          "diet": "veggie",
+          "description": "",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        }
+      ],
+      "2026-12-11": []
+    },
+    "seasonal": [],
+    "validFrom": "2026-12-07",
+    "validUntil": "2026-12-10"
+  }
+}

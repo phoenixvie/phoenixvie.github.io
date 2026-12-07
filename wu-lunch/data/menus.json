@@ -2,7 +2,7 @@
   "weekStart": "2026-12-07",
   "weekEnd": "2026-12-11",
   "timezone": "Europe/Vienna",
-  "checkedAt": "2026-12-07T11:09:44+01:00",
+  "checkedAt": "2026-12-07T11:27:25+01:00",
   "origin": "Originalquellen; Mensa KW45 direkt aus frisch heruntergeladener PDF geprüft (nicht durch bisherigen PDF-Parser)",
   "sources": [
     {
@@ -45,10 +45,10 @@
       "id": "campus",
       "name": "Das Campus",
       "url": "https://www.dascampus.at/dc-mittagsmenues",
-      "status": "empty",
+      "status": "verified",
       "note": "",
-      "validFrom": null,
-      "validUntil": null
+      "validFrom": "2026-12-07",
+      "validUntil": "2026-12-10"
     },
     {
       "id": "karmafood",
@@ -1452,15 +1452,84 @@
       "name": "Das Campus",
       "monogram": "DC",
       "url": "https://www.dascampus.at/dc-mittagsmenues",
-      "status": "empty",
+      "status": "verified",
       "note": "",
-      "validFrom": null,
-      "validUntil": null,
+      "validFrom": "2026-12-07",
+      "validUntil": "2026-12-10",
       "days": {
-        "2026-12-07": [],
+        "2026-12-07": [
+          {
+            "name": "Gegrillter Zander mit Gemüserisotto, Grana und Kräuterbutter",
+            "price": 13.9,
+            "category": "Menü mit Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_source": "admin_tariff"
+          },
+          {
+            "name": "Pilzgulasch mit Sauerrahm und Serviettenknödel",
+            "price": 12.9,
+            "category": "Vegetarisches Menü",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_source": "admin_tariff"
+          }
+        ],
         "2026-12-08": [],
-        "2026-12-09": [],
-        "2026-12-10": [],
+        "2026-12-09": [
+          {
+            "name": "Rinderragout mit Paprika und Butterkartoffeln",
+            "price": 13.9,
+            "category": "Menü mit Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_source": "admin_tariff"
+          },
+          {
+            "name": "Gebackener Käse mit Preiselbeeren",
+            "price": 12.9,
+            "category": "Vegetarisches Menü",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_source": "admin_tariff"
+          }
+        ],
+        "2026-12-10": [
+          {
+            "name": "Rotes Chicken-Thaicurry mit Gemüse und Basmatireis",
+            "price": 13.9,
+            "category": "Menü mit Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_source": "admin_tariff"
+          },
+          {
+            "name": "Orientalische Rotkrautknödel mit Misumayonnaise",
+            "price": 12.9,
+            "category": "Vegetarisches Menü",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_source": "admin_tariff"
+          }
+        ],
         "2026-12-11": []
       }
     },
@@ -1484,7 +1553,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796625952",
-            "source_sha256": "a230dc46e2a5081600b7678b5641d2ca4a3b3e3c2f49da326a570b4ddfe0ddfa"
+            "source_sha256": "7cdd1055d032431775758e7bfeadac56c411ab8e76bba414b94934cb3db35a6a"
           },
           {
             "name": "Shahi Paneer Veggie Curry",
@@ -1497,7 +1566,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796625952",
-            "source_sha256": "a230dc46e2a5081600b7678b5641d2ca4a3b3e3c2f49da326a570b4ddfe0ddfa"
+            "source_sha256": "7cdd1055d032431775758e7bfeadac56c411ab8e76bba414b94934cb3db35a6a"
           },
           {
             "name": "Kurkuma Linsen Dal",
@@ -1510,7 +1579,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796625952",
-            "source_sha256": "a230dc46e2a5081600b7678b5641d2ca4a3b3e3c2f49da326a570b4ddfe0ddfa"
+            "source_sha256": "7cdd1055d032431775758e7bfeadac56c411ab8e76bba414b94934cb3db35a6a"
           }
         ],
         "2026-12-08": [],
@@ -1526,7 +1595,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796625952",
-            "source_sha256": "a230dc46e2a5081600b7678b5641d2ca4a3b3e3c2f49da326a570b4ddfe0ddfa"
+            "source_sha256": "7cdd1055d032431775758e7bfeadac56c411ab8e76bba414b94934cb3db35a6a"
           },
           {
             "name": "Baingan Bharta Style Curry",
@@ -1539,7 +1608,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796625952",
-            "source_sha256": "a230dc46e2a5081600b7678b5641d2ca4a3b3e3c2f49da326a570b4ddfe0ddfa"
+            "source_sha256": "7cdd1055d032431775758e7bfeadac56c411ab8e76bba414b94934cb3db35a6a"
           },
           {
             "name": "Protein PowerChili mit Quinoa",
@@ -1552,7 +1621,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796625952",
-            "source_sha256": "a230dc46e2a5081600b7678b5641d2ca4a3b3e3c2f49da326a570b4ddfe0ddfa"
+            "source_sha256": "7cdd1055d032431775758e7bfeadac56c411ab8e76bba414b94934cb3db35a6a"
           }
         ],
         "2026-12-10": [
@@ -1567,7 +1636,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796625952",
-            "source_sha256": "a230dc46e2a5081600b7678b5641d2ca4a3b3e3c2f49da326a570b4ddfe0ddfa"
+            "source_sha256": "7cdd1055d032431775758e7bfeadac56c411ab8e76bba414b94934cb3db35a6a"
           },
           {
             "name": "Schmorgemüse Quinoa Bowl mit Hummus Dip",
@@ -1580,7 +1649,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796625952",
-            "source_sha256": "a230dc46e2a5081600b7678b5641d2ca4a3b3e3c2f49da326a570b4ddfe0ddfa"
+            "source_sha256": "7cdd1055d032431775758e7bfeadac56c411ab8e76bba414b94934cb3db35a6a"
           },
           {
             "name": "Karotten Linsen Dal",
@@ -1593,7 +1662,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796625952",
-            "source_sha256": "a230dc46e2a5081600b7678b5641d2ca4a3b3e3c2f49da326a570b4ddfe0ddfa"
+            "source_sha256": "7cdd1055d032431775758e7bfeadac56c411ab8e76bba414b94934cb3db35a6a"
           }
         ],
         "2026-12-11": [
@@ -1608,7 +1677,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796625952",
-            "source_sha256": "a230dc46e2a5081600b7678b5641d2ca4a3b3e3c2f49da326a570b4ddfe0ddfa"
+            "source_sha256": "7cdd1055d032431775758e7bfeadac56c411ab8e76bba414b94934cb3db35a6a"
           },
           {
             "name": "Cremiges Korma Veggie Curry",
@@ -1621,7 +1690,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796625952",
-            "source_sha256": "a230dc46e2a5081600b7678b5641d2ca4a3b3e3c2f49da326a570b4ddfe0ddfa"
+            "source_sha256": "7cdd1055d032431775758e7bfeadac56c411ab8e76bba414b94934cb3db35a6a"
           },
           {
             "name": "Mama Masala Linsen Dal",
@@ -1634,7 +1703,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796625952",
-            "source_sha256": "a230dc46e2a5081600b7678b5641d2ca4a3b3e3c2f49da326a570b4ddfe0ddfa"
+            "source_sha256": "7cdd1055d032431775758e7bfeadac56c411ab8e76bba414b94934cb3db35a6a"
           }
         ]
       },
@@ -2148,7 +2217,7 @@
           }
         ]
       },
-      "browser_verified_at": "2026-12-07T11:10:20+01:00"
+      "browser_verified_at": "2026-12-07T11:28:07+01:00"
     },
     {
       "id": "omakueche",

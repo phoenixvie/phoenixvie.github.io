@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-07T11:09:44+01:00",
+  "checked_at": "2026-12-07T11:27:25+01:00",
   "week_start": "2026-12-07",
   "week_end": "2026-12-11",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "ok",
-      "last_success": "2026-12-07T11:09:51+01:00",
-      "checked_at": "2026-12-07T11:09:51+01:00",
+      "last_success": "2026-12-07T11:27:31+01:00",
+      "checked_at": "2026-12-07T11:27:31+01:00",
       "consecutive_failures": 0,
-      "content_sha256": "a230dc46e2a5081600b7678b5641d2ca4a3b3e3c2f49da326a570b4ddfe0ddfa",
+      "content_sha256": "7cdd1055d032431775758e7bfeadac56c411ab8e76bba414b94934cb3db35a6a",
       "source_image": null,
       "review_version": null,
       "review_week_start": "2026-12-07",
@@ -18,7 +18,7 @@
     "finn": {
       "state": "cached",
       "last_success": "2026-12-07T05:30:59+01:00",
-      "checked_at": "2026-12-07T11:09:51+01:00",
+      "checked_at": "2026-12-07T11:27:31+01:00",
       "consecutive_failures": 0,
       "content_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
@@ -28,7 +28,7 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-07T11:09:44+01:00",
+      "last_success": "2026-12-07T11:27:25+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
@@ -48,11 +48,11 @@
       "content_sha256": "baadac145ebb5ade7d55cf453f96a557070ff67e0d9c5cc24b92c996e9b383a2"
     },
     "campus": {
-      "state": "error",
-      "error": "ValueError: Campus: Plan nicht für KW 2026-12-07: (datetime.date(2026, 12, 14), datetime.date(2026, 12, 17))",
-      "last_success": "2026-11-30T17:30:49+01:00",
-      "consecutive_failures": 1,
-      "content_sha256": null
+      "state": "ok",
+      "last_success": "2026-12-07T11:27:25+01:00",
+      "consecutive_failures": 0,
+      "parser_version": null,
+      "content_sha256": "1c53393f070d017a8b07b3ea613dfb1ec9b2ed4961a0741d5bdb25f5226e4bef"
     },
     "baschly": {
       "state": "cached",
@@ -71,7 +71,7 @@
     },
     "topfdeckel": {
       "state": "ok_browser",
-      "last_success": "2026-12-07T11:10:20+01:00",
+      "last_success": "2026-12-07T11:28:07+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
         "2026-12-07": "e55f7d561f138a559c2a0aad08a2cdcd0730c6b3aaf31f27dccfd2298905a355",
@@ -91,12 +91,11 @@
       "state": "error",
       "error": "ValueError: Lia WU: Menüabschnitt fehlt auf der Startseite",
       "last_success": "2026-12-06T22:51:07+01:00",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "content_sha256": null
     }
   },
   "problems": [
-    "campus: ValueError: Campus: Plan nicht für KW 2026-12-07: (datetime.date(2026, 12, 14), datetime.date(2026, 12, 17))",
     "lia: ValueError: Lia WU: Menüabschnitt fehlt auf der Startseite"
   ],
   "schedule_url": "update-policy.json",
@@ -113,10 +112,10 @@
       "error": null
     },
     "campus": {
-      "last_checked": "2026-12-07T05:32:16+01:00",
+      "last_checked": "2026-12-07T11:28:08+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-07",
-      "source_fingerprint": null,
+      "source_fingerprint": "1c53393f070d017a8b07b3ea613dfb1ec9b2ed4961a0741d5bdb25f5226e4bef",
       "model": "claude-sonnet-5-5",
       "action": "review_only",
       "repairs": 0,
@@ -163,10 +162,10 @@
       "error": null
     },
     "karmafood": {
-      "last_checked": "2026-12-07T11:10:21+01:00",
+      "last_checked": "2026-12-07T11:28:08+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-07",
-      "source_fingerprint": "a230dc46e2a5081600b7678b5641d2ca4a3b3e3c2f49da326a570b4ddfe0ddfa",
+      "source_fingerprint": "7cdd1055d032431775758e7bfeadac56c411ab8e76bba414b94934cb3db35a6a",
       "model": "claude-sonnet-5-5",
       "action": "review_only",
       "repairs": 0,
@@ -236,9 +235,8 @@
     ]
   },
   "quality_warnings": [
-    "campus 2026-12-07: kein Menü vorhanden",
     "gruenehuette 2026-12-07: kein Menü vorhanden"
   ],
-  "quality_warning_count": 2,
+  "quality_warning_count": 1,
   "next_run": "Wachlauf Fr-Nacht bis Mo-Abend (Sa/So je 3x, Mo vormittags alle 15 Minuten, solange Menüs fehlen), sonst nach GitHub-Zeitplan (Europe/Vienna)"
 }
