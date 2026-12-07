@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-07T10:33:56+01:00",
+  "checked_at": "2026-12-07T10:51:12+01:00",
   "week_start": "2026-12-07",
   "week_end": "2026-12-11",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "ok",
-      "last_success": "2026-12-07T10:34:00+01:00",
-      "checked_at": "2026-12-07T10:34:00+01:00",
+      "last_success": "2026-12-07T10:51:15+01:00",
+      "checked_at": "2026-12-07T10:51:15+01:00",
       "consecutive_failures": 0,
-      "content_sha256": "f43b57e11654831e59923f423044195296617dc05184db736d2b19962aa98248",
+      "content_sha256": "34e4cb329f09ca2d95eb4f45bfe8cc43bdfee3fc0e14cadf2239a11cc51e4830",
       "source_image": null,
       "review_version": null,
       "review_week_start": "2026-12-07",
@@ -18,7 +18,7 @@
     "finn": {
       "state": "cached",
       "last_success": "2026-12-07T05:30:59+01:00",
-      "checked_at": "2026-12-07T10:34:00+01:00",
+      "checked_at": "2026-12-07T10:51:15+01:00",
       "consecutive_failures": 0,
       "content_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
@@ -28,7 +28,7 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-07T10:33:56+01:00",
+      "last_success": "2026-12-07T10:51:12+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
@@ -70,14 +70,14 @@
     },
     "topfdeckel": {
       "state": "ok_browser",
-      "last_success": "2026-12-07T10:34:29+01:00",
+      "last_success": "2026-12-07T10:51:59+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
-        "2026-12-07": "a4d07c7ffbb8e98f43995372d786b4a96cf8113e1fe88b8a57d4ca95dc98b799",
+        "2026-12-07": "e55f7d561f138a559c2a0aad08a2cdcd0730c6b3aaf31f27dccfd2298905a355",
         "2026-12-08": "ac2e99a84dc09a4ed3572a7b46b07e3ba8865dfaa884135ac627569c2803325b",
-        "2026-12-09": "1735ff0c38839ab008e850beed8579c5213c797c8b8a082b1bf8d9912b4c640a",
-        "2026-12-10": "e9579a271b78b69375fe0cf00515476ca0db143267a316bbfb4d6e1055a16d52",
-        "2026-12-11": "6633121cf71e90ccdaf5e53a74911ee7e930e7734b281f76bf0362faa8a95167"
+        "2026-12-09": "d571492d0cbc08213f79fd60e735d137f23fc88e97b3c779e2d44ce19d3bf826",
+        "2026-12-10": "a976361d90136d63663464af75b11f1a5b32d91f49176cd325789c23beb19f45",
+        "2026-12-11": "2a67d48577ea8fcc9f19075f64742bb85331f468b87b6f0b7b0f477f5860cac8"
       }
     },
     "gruenehuette": {
@@ -90,7 +90,7 @@
       "state": "error",
       "error": "ValueError: Lia WU: Menüabschnitt fehlt auf der Startseite",
       "last_success": "2026-12-06T22:51:07+01:00",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "content_sha256": null
     }
   },
@@ -161,10 +161,10 @@
       "error": null
     },
     "karmafood": {
-      "last_checked": "2026-12-07T10:34:30+01:00",
+      "last_checked": "2026-12-07T10:52:51+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-07",
-      "source_fingerprint": "f43b57e11654831e59923f423044195296617dc05184db736d2b19962aa98248",
+      "source_fingerprint": "34e4cb329f09ca2d95eb4f45bfe8cc43bdfee3fc0e14cadf2239a11cc51e4830",
       "model": "claude-sonnet-5-5",
       "action": "review_only",
       "repairs": 0,
@@ -174,21 +174,25 @@
   "topf_luna_audit": {
     "state": "review_needed",
     "model": "claude-sonnet-5-5",
-    "fingerprint": "3e02689045deaea4c51f4acaa9b1d8e165db3525d8e02174521614f80f3e809c",
-    "checked_at": "2026-12-07T10:20:24+01:00",
+    "fingerprint": "e8c7ea480bc7a40fcd34a538264b747f361b55bef61dfce320c9432f1f97eace",
+    "checked_at": "2026-12-07T10:52:50+01:00",
     "validation_issues": [],
-    "ai_only_examples": {},
+    "ai_only_examples": {
+      "2026-12-10": [
+        "balsamico linsen"
+      ]
+    },
     "warnings": [
       "Dienstag 2026-12-08: Feiertag, geschlossen, keine Gerichte.",
-      "Haussalat: kein Einzelpreis ausgewiesen (price_eur=null); Preisbereich Vorspeisen (3,90/5,90) gilt laut Seite für den Vorspeisen-Block, Zuordnung zum Haussalat nicht eindeutig.",
-      "Dessert des Tages: Gericht nicht benannt, keine Allergene.",
-      "Mittwoch Marokanische Karfiol-Pfanne: keine Allergene angegeben.",
-      "Keine Menükombinationen oder Gratis-Suppen belegt."
+      "Haussalat hat keinen eigenen Preis. Der Tarif der Rubrik Vorspeisen (klein 3,90 / groß 5,90) wurde übernommen; die Zuordnung zum Salat ist nicht ausdrücklich belegt.",
+      "Dessert des Tages ohne konkrete Bezeichnung und ohne Allergenangabe; Preis 2,90 laut Rubrikkopf.",
+      "Marokanische Karfiol-Pfanne (Mittwoch) ohne Allergenangabe.",
+      "Keine Menükombinationen oder Gratis-Suppen auf den Tabs belegt."
     ],
     "usage": {
       "model": "claude-sonnet-5-5",
-      "input_tokens": 56938,
-      "output_tokens": 8399,
+      "input_tokens": 56888,
+      "output_tokens": 9911,
       "cache_read_input_tokens": 0,
       "cache_creation_input_tokens": 2443
     }
@@ -214,7 +218,6 @@
   "topf_week_mains": {
     "week": "2026-12-07",
     "mains": [
-      "balsamico linsen",
       "chicken stroganoff in senf rahmsauce mit waldpilzen",
       "cremige gnocchi in kürbis feta sauce mit jungem spinat",
       "indisches butter chicken in cremiger cashewsauce mit joghurt dip",
