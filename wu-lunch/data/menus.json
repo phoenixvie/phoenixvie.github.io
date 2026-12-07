@@ -2,7 +2,7 @@
   "weekStart": "2026-12-07",
   "weekEnd": "2026-12-11",
   "timezone": "Europe/Vienna",
-  "checkedAt": "2026-12-06T22:51:07+01:00",
+  "checkedAt": "2026-12-07T05:30:55+01:00",
   "origin": "Originalquellen; Mensa KW45 direkt aus frisch heruntergeladener PDF geprüft (nicht durch bisherigen PDF-Parser)",
   "sources": [
     {
@@ -27,10 +27,10 @@
       "id": "finn",
       "name": "Finn",
       "url": "https://finn.wien/blogs/news/mittagsmenu",
-      "status": "empty",
+      "status": "ai_crosschecked",
       "note": "Original-Wochenkarte als Bild; automatischer Bildimport nur nach aktueller Wochenprüfung",
-      "validFrom": null,
-      "validUntil": null
+      "validFrom": "2026-12-07",
+      "validUntil": "2026-12-11"
     },
     {
       "id": "lia",
@@ -63,7 +63,7 @@
       "id": "topfdeckel",
       "name": "Topf & Deckel",
       "url": "https://topfdeckel.at/wochenmenu",
-      "status": "empty",
+      "status": "daily",
       "note": "",
       "validFrom": null,
       "validUntil": null
@@ -1215,17 +1215,125 @@
       "monogram": "FI",
       "url": "https://finn.wien/blogs/news/mittagsmenu",
       "note": "Wochenbild, Wochenkennzeichnung und zwei KI-Modellprüfungen",
-      "status": "empty",
+      "status": "ai_crosschecked",
       "days": {
-        "2026-12-07": [],
+        "2026-12-07": [
+          {
+            "name": "Süßkartoffel-Gemüse-Curry mit cremiger Kokosmilch, dazu Reis",
+            "price": 10.0,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
+            "evidence_excerpt": "VEGGIE Süßkartoffel-Gemüse-Curry mit cremiger Kokosmilch, dazu Reis",
+            "ai_confidence": "two-model-agreement"
+          },
+          {
+            "name": "Gegrillte Hühnerbrust auf Paprika-Pilz-Tomatensauce, dazu Reis",
+            "price": 10.0,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
+            "evidence_excerpt": "FLEISCH Gegrillte Hühnerbrust auf Paprika-Pilz-Tomatensauce, dazu Reis",
+            "ai_confidence": "two-model-agreement"
+          }
+        ],
         "2026-12-08": [],
-        "2026-12-09": [],
-        "2026-12-10": [],
-        "2026-12-11": []
+        "2026-12-09": [
+          {
+            "name": "Cremiges Spinat-Gemüse-Risotto mit Parmesan, dazu bunter Blattsalat",
+            "price": 10.0,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
+            "evidence_excerpt": "VEGGIE Cremiges Spinat-Gemüse-Risotto mit Parmesan, dazu bunter Blattsalat",
+            "ai_confidence": "two-model-agreement"
+          },
+          {
+            "name": "Rindergeschnetzeltes Stroganoff, klassisch und cremig, dazu Reis",
+            "price": 10.0,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
+            "evidence_excerpt": "FLEISCH Rindergeschnetzeltes Stroganoff, klassisch und cremig, dazu Reis",
+            "ai_confidence": "two-model-agreement"
+          }
+        ],
+        "2026-12-10": [
+          {
+            "name": "Cremige Gnocchi mit Champignons, Gemüse und Parmesan",
+            "price": 10.0,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
+            "evidence_excerpt": "VEGGIE Cremige Gnocchi mit Champignons, Gemüse und Parmesan",
+            "ai_confidence": "two-model-agreement"
+          },
+          {
+            "name": "Geschmortes Rindfleisch in kräftigem Bratensaft mit Gemüse und Kartoffelpüree",
+            "price": 10.0,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
+            "evidence_excerpt": "FLEISCH Geschmortes Rindfleisch in kräftigem Bratensaft mit Gemüse und Kartoffelpüree",
+            "ai_confidence": "two-model-agreement"
+          }
+        ],
+        "2026-12-11": [
+          {
+            "name": "Melanzani-Kartoffel-Gemüse al forno, überbacken, dazu Reis",
+            "price": 10.0,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
+            "evidence_excerpt": "VEGGIE Melanzani-Kartoffel-Gemüse al forno, überbacken, dazu Reis",
+            "ai_confidence": "two-model-agreement"
+          },
+          {
+            "name": "Melanzani al forno mit Rindfaschiertem, überbacken, mit Gemüse & Reis",
+            "price": 10.0,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
+            "evidence_excerpt": "FLEISCH Melanzani al forno mit Rindfaschiertem, überbacken, mit Gemüse & Reis",
+            "ai_confidence": "two-model-agreement"
+          }
+        ]
       },
       "seasonal": [],
-      "validFrom": null,
-      "validUntil": null
+      "validFrom": "2026-12-07",
+      "validUntil": "2026-12-11"
     },
     {
       "id": "lia",
@@ -1579,12 +1687,115 @@
       "name": "Topf & Deckel",
       "monogram": "T",
       "url": "https://topfdeckel.at/wochenmenu",
-      "status": "empty",
+      "status": "daily",
       "note": "Alle fünf Wochentage über echte Browser-Tabs der offiziellen Wochenmenü-Seite geprüft.",
       "validFrom": null,
       "validUntil": null,
       "days": {
-        "2026-12-07": [],
+        "2026-12-07": [
+          {
+            "name": "Karfiolsuppe",
+            "price": 3.9,
+            "category": "Suppe",
+            "diet": "unknown",
+            "description": "Vorspeise, separat erhältlich; klein / groß",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_small": 3.9,
+            "price_large": 5.9
+          },
+          {
+            "name": "Haussalat",
+            "price": 3.9,
+            "category": "Salat",
+            "diet": "veggie",
+            "description": "Vorspeise, separat erhältlich; klein / groß",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_small": 3.9,
+            "price_large": 5.9
+          },
+          {
+            "name": "Chicken-Stroganoff in Senf-Rahmsauce mit Waldpilzen",
+            "price": 7.5,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Preis klein / groß",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_small": 7.5,
+            "price_large": 11.9
+          },
+          {
+            "name": "Ofenfrische Lasagne Bolognese mit herzhaftem Fleischragout, Mozzarella",
+            "price": 7.5,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Preis klein / groß",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_small": 7.5,
+            "price_large": 11.9
+          },
+          {
+            "name": "Cremige Gnocchi in Kürbis-Feta-Sauce mit jungem Spinat",
+            "price": 7.5,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Preis klein / groß",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_small": 7.5,
+            "price_large": 11.9
+          },
+          {
+            "name": "Karfiolcurry in aromatischer Mandel-Kokossauce mit Süßkartoffeln",
+            "price": 7.5,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Preis klein / groß",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_small": 7.5,
+            "price_large": 11.9
+          },
+          {
+            "name": "Dessert des Tages",
+            "price": 2.9,
+            "category": "Nachspeise",
+            "diet": "unknown",
+            "description": "Separat erhältlich",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Light Lunch Kombi: kleines Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
+            "price": 9.5,
+            "category": "Menükombo",
+            "diet": "unknown",
+            "description": "Eine Option zum kleinen Hauptgericht wählbar",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Big Lunch Kombi: großes Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
+            "price": 13.9,
+            "category": "Menükombo",
+            "diet": "unknown",
+            "description": "Eine Option zum großen Hauptgericht wählbar",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
         "2026-12-08": [],
         "2026-12-09": [],
         "2026-12-10": [],

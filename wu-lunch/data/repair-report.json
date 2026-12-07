@@ -1,14 +1,149 @@
 {
-  "checked_at": "2026-12-06T22:51:43+01:00",
+  "checked_at": "2026-12-07T05:32:16+01:00",
   "week_start": "2026-12-07",
   "model": "claude-sonnet-5-5",
-  "api_calls": 0,
+  "api_calls": 5,
   "results": [
     {
-      "restaurant": "mensa",
+      "restaurant": "campus",
+      "issues": [
+        "missing_day",
+        "source_not_published"
+      ],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Quelle zeigt ältere Woche 30.11.26 – 03.12.26; nicht als aktuelle Woche übernommen.",
+        "Keine Preise in der Quelle erkennbar.",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://www.dascampus.at/dc-mittagsmenues": "8867438e69c9b1376dd3bcf4c59661e7da3bf69796917886fae603df99b5ef8c"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 1788,
+        "output_tokens": 182,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "restaurant": "glashaus",
       "issues": [],
-      "action": "dedicated_pdf_ai",
-      "repairs": []
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Jeder Wochentag trägt den Hinweis 'FEIERTAG' - Verfügbarkeit unklar",
+        "Dienstag: keine Gerichte angegeben",
+        "Suppe/Salat-Auswahl nicht konkret benannt"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://www.dasglashaus.at/menues": "b557d1931a5b48042e8c3ccb243a16686b6ef32b05f4c36ecd104788bedfe380"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 2264,
+        "output_tokens": 1730,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "restaurant": "gruenehuette",
+      "issues": [
+        "missing_day",
+        "source_not_published"
+      ],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Quelle zeigt ältere Woche (30. 11. 2026), nicht die angefragte Woche 2026-12-07 bis 2026-12-11.",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://www.zurgruenenhuette.com/mittags-menu": "27fab89b33daecb6c85b98078c954c16194946306928c858ddc657fdf782b8ec"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 1961,
+        "output_tokens": 197,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "restaurant": "baschly",
+      "issues": [],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Keine Gerichte, Preise oder Wochentage als Text lesbar; Bildinhalte nicht auswertbar.",
+        "Es gibt keine Angabe zur Gültigkeitswoche, daher keine Übernahme als aktuelle Woche.",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 8,
+      "ai_only_examples": [],
+      "parser_only_examples": [
+        "2026-12-07: chicken tikka masala mit basmatireis allergene glutenfrei laktosefrei",
+        "2026-12-07: knackiger gemüse wok mit jasminreis frühlingsrollen und sweet chili sauce",
+        "2026-12-09: crispy chicken burger mit pommes",
+        "2026-12-09: süsskartoffel gemüse curry mit basmatireis",
+        "2026-12-10: faschierte laibchen mit kartoffelpüree"
+      ],
+      "source_hashes": {
+        "https://shop.baschly.com/collections/lunch-special/products/lunch-special-veggie": "b8f7d9627a0f64f7e5bc7f43fe68b8b9b6069382961393dfd2459e505287c745",
+        "https://shop.baschly.com/collections/lunch-special/products/lunch-special-mit-fleisch": "6badd5939a487f42cf3d183e6a0527094d25945bd0afaeb83249b8f5bb99d82f"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 2919,
+        "output_tokens": 301,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "restaurant": "losteria",
+      "issues": [],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Keine Tagesmenüs oder Wochentage auf der Seite; Saisonkarte, nicht eindeutig an die Woche gebunden.",
+        "Allergene nicht auf der Seite angegeben; nur Verweis auf separate Allergenkarte-PDF."
+      ],
+      "ai_only_items": 4,
+      "parser_only_items": 0,
+      "ai_only_examples": [
+        "None: crema di patate con tartufo",
+        "None: pizza bianca tacchino e cipolletartufo di cielo",
+        "None: tagliatelle tartufo e funghi",
+        "None: tortina di mandorle"
+      ],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://losteria.net/at/menue/menu-della-casa/": "099d1323ee0ac40016e3de4d0f8850b1908bb5ab3ddaff7cbbcb10aa2cf43bb7"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 1596,
+        "output_tokens": 1047,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
     },
     {
       "restaurant": "topfdeckel",
@@ -18,9 +153,7 @@
     },
     {
       "restaurant": "finn",
-      "issues": [
-        "source_error"
-      ],
+      "issues": [],
       "action": "dedicated_image_ai",
       "repairs": []
     },
