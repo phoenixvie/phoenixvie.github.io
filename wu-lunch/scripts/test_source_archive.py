@@ -1,6 +1,7 @@
 import copy
 import json
 import os
+import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -23,13 +24,43 @@ class SourceArchiveTests(unittest.TestCase):
                 record=json.loads(first)
                 blob=root/'archive/blobs'/record['sources'][0]['blob']
                 self.assertEqual(blob.read_bytes(),raw)
-                self.assertTrue(record['training_review_required'])
+                self.assertNotIn('training_review_required',record)
                 self.assertFalse(record['publication_time_confirmed'])
                 self.assertEqual(archive.finalize(data,{}),[])
                 data['restaurants'][0]['days']['2026-11-16'][0]['price']=6.5
                 self.assertEqual(len(archive.finalize(data,{})),1)
                 self.assertEqual(path.read_bytes(),first)
                 self.assertEqual(len(list((root/'archive/blobs').iterdir())),1)
+
+    def test_old_weeks_and_unused_originals_are_deleted_after_keep_weeks(self):
+        with TemporaryDirectory() as folder:
+            root=Path(folder)
+            with patch.multiple(archive,STAGING=root/'staging',ARCHIVE=root/'archive'),patch.dict(os.environ,{'WU_SOURCE_CAPTURE':'1','WU_SOURCE_STAGE':'mensa_ai'}):
+                archive.capture('https://www.wumensa.at/menuplan-deutsch/',b'%PDF-alt')
+                old=archive.finalize(self.fixture(),{})
+                later=self.fixture();later['weekStart']='2027-01-04'
+                later['restaurants'][0]['days']={'2027-01-04':[{'name':'Neu','price':7.0}]}
+                shutil.rmtree(root/'staging')   # jeder Lauf beginnt mit leerer Zwischenablage
+                archive.capture('https://www.wumensa.at/menuplan-deutsch/',b'%PDF-neu')
+                archive.finalize(later,{})
+                index=json.loads((root/'archive/index.json').read_text(encoding='utf-8'))
+                self.assertEqual([row['week_start'] for row in index['entries']],['2027-01-04'])
+                self.assertFalse((root/'archive'/old[0]['manifest']).exists())
+                self.assertEqual(len(list((root/'archive/blobs').iterdir())),1)
+
+    def test_nothing_is_written_without_a_private_archive(self):
+        with TemporaryDirectory() as folder:
+            root=Path(folder)
+            with patch.dict(os.environ,{'SOURCE_ARCHIVE_DIR':''}):
+                self.assertIsNone(archive.archive_dir())
+            with patch.dict(os.environ,{'SOURCE_ARCHIVE_DIR':str(root/'repo/source-archive')}):
+                self.assertIsNone(archive.archive_dir())   # kein ausgechecktes Repository
+                (root/'repo/.git').mkdir(parents=True)
+                self.assertEqual(archive.archive_dir(),root/'repo/source-archive')
+            with patch.dict(os.environ,{'SOURCE_ARCHIVE_DIR':str(archive.ROOT/'source-archive')}):
+                self.assertIsNone(archive.archive_dir())   # nie im öffentlichen Repository
+            with patch.object(archive,'ARCHIVE',None):
+                self.assertEqual(archive.finalize(self.fixture(),{}),[])
 
     def test_observation_alone_is_not_extraction_evidence_and_capture_is_opt_in(self):
         with TemporaryDirectory() as folder:

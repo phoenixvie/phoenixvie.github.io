@@ -47,13 +47,16 @@ jobs:
           pip install requests PyMuPDF
           mkdir -p wu-lunch/ai-pilot/source
           python - <<'PY'
-          import requests, pymupdf, json, hashlib, re
+          import requests, pymupdf, json, hashlib, re, sys
+          sys.path.insert(0,"wu-lunch/scripts")
+          from robots_check import USER_AGENT, ensure_allowed
           from datetime import datetime
           from zoneinfo import ZoneInfo
           from pathlib import Path
           root=Path("wu-lunch/ai-pilot/source")
           url="https://www.wumensa.at/menuplan-deutsch/"
-          r=requests.get(url,timeout=35,headers={"Cache-Control":"no-cache","Pragma":"no-cache","User-Agent":"WU-Lunch-Mensa-PDF-Snapshot/1.0"})
+          ensure_allowed(url)   # robots.txt beachten (offene Kennung, nichts umgehen)
+          r=requests.get(url,timeout=35,headers={"Cache-Control":"no-cache","Pragma":"no-cache","User-Agent":USER_AGENT})
           r.raise_for_status()
           if not r.content.startswith(b"%PDF-"):raise RuntimeError("Keine PDF erhalten")
           if len(r.content)>5_000_000:raise RuntimeError("PDF zu groß")
@@ -62,7 +65,7 @@ jobs:
           full="\n".join(p.get_text() for p in doc)
           dates=re.findall(r"\b\d{1,2}\.\s*\d{1,2}\.\s*20\d{2}\b",full)
           now=datetime.now(ZoneInfo("Europe/Vienna"))
-          (root/"mensa-latest.pdf").write_bytes(r.content)
+          # Seit 6.12.2026 keine Kopie der PDF mehr im öffentlichen Repository: nur Text-Auszug und Prüfsumme.
           (root/"mensa-latest.txt").write_text(full,encoding="utf-8")
           monday=(now.date()-__import__("datetime").timedelta(days=now.weekday()))
           meta={"fetched_at":now.isoformat(),"source":r.url,"http_status":r.status_code,
@@ -73,20 +76,13 @@ jobs:
           (root/"mensa-latest.json").write_text(json.dumps(meta,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
           print(json.dumps(meta,ensure_ascii=False))
           PY
-      - name: Original-PDF als Testartefakt veröffentlichen
-        if: steps.guard.outputs.skip == 'false'
-        uses: actions/upload-artifact@v4
-        with:
-          name: mensa-original-pdf
-          path: wu-lunch/ai-pilot/source/
-          retention-days: 14
       - name: Snapshot getrennt von produktiven Menüs in GitHub sichern
         if: steps.guard.outputs.skip == 'false'
         run: |
           git config user.name "wu-lunch-pdf-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add wu-lunch/ai-pilot/source/mensa-latest.pdf wu-lunch/ai-pilot/source/mensa-latest.txt wu-lunch/ai-pilot/source/mensa-latest.json
+          git add wu-lunch/ai-pilot/source/mensa-latest.txt wu-lunch/ai-pilot/source/mensa-latest.json
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "WU Lunch: snapshot original Mensa PDF"
+          git commit -m "WU Lunch: Mensa-PDF Text-Auszug"
           git pull --rebase origin "${{ github.event.repository.default_branch }}"
           git push origin HEAD:"${{ github.event.repository.default_branch }}"

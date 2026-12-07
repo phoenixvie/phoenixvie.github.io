@@ -60,7 +60,7 @@ def finish():
     record['last_completed']=now
     record['run']['completed_at']=now
     record['week_start']=menu.get('weekStart')
-    record['archive_entries']=len(archive.read_json(ROOT/'source-archive/index.json',{}).get('entries',[]))
+    record['archive_entries']=len(archive.read_json(archive.ARCHIVE/'index.json',{}).get('entries',[])) if archive.ARCHIVE else None
     save(record)
 
 if __name__=='__main__':
