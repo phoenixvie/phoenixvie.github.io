@@ -25,6 +25,7 @@ from bs4 import BeautifulSoup, Comment
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from source_archive import capture, failure, owner
+from robots_check import ensure_allowed
 from menu_sanity import clean_item, row_issues
 import claude_ai
 OUTPUT = Path(__file__).resolve().parent / "results"
@@ -127,6 +128,7 @@ def safe_source_get(url, max_bytes=8_000_000):
         u=urlparse(url)
         if u.scheme!="https" or u.hostname not in ALLOWED_HOSTS or u.username or u.password or u.port not in (None,443):
             raise ValueError("Unzulässiger Quellen-URL/Redirect: "+url)
+        ensure_allowed(url)   # robots.txt beachten (RobotsBlocked ist ein ValueError)
         response=SESSION.get(url, timeout=(7,25), allow_redirects=False,stream=True)
         if response.status_code in (301,302,303,307,308):
             url=urljoin(url,response.headers.get("Location",""))

@@ -37,7 +37,8 @@ import claude_ai  # noqa: E402  (gemeinsamer Zugang zur Claude API)
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "wu-lunch-app/preview/wels/menus.json"
 TZ = ZoneInfo("Europe/Vienna")
-USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
+# Offene Kennung mit Kontakt-Link wie im Hauptimport; robots.txt wird vor jedem Abruf beachtet (robots_check.py).
+from robots_check import USER_AGENT, RobotsBlocked, ensure_allowed  # noqa: E402
 MONTHS = {name: number for number, name in enumerate(
     ("januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober",
      "november", "dezember"), start=1)}
@@ -1403,10 +1404,13 @@ def http_get(url, max_bytes=12_000_000):
     import requests
     if not public_web_url(url):
         raise ValueError("Unzulässiges Abrufziel: " + str(url)[:80])
+    ensure_allowed(url)   # verbietet die robots.txt den Abruf: RobotsBlocked, das Lokal gilt als nicht abrufbar
     with requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=40, stream=True) as response:
         response.raise_for_status()
         if not public_web_url(response.url):   # Weiterleitung auf ein unzulässiges Ziel: Inhalt nicht lesen
             raise ValueError("Unzulässiges Weiterleitungsziel")
+        if response.url != url:
+            ensure_allowed(response.url)   # Weiterleitung auf einen anderen Pfad oder Host: auch dort robots.txt
         body = bytearray()
         for chunk in response.iter_content(65536):
             body.extend(chunk)
@@ -1529,6 +1533,8 @@ def build(previous, monday, now, get=http_get, ai_key="", ai_send=None):
         except NotThisWeek as reason:
             state, message, days = "not_published", str(reason), old.get("days", {})
         except Outdated as reason:  # nachweislich überholt: nichts Altes weiter zeigen
+            state, message, days = "error", str(reason), {}
+        except RobotsBlocked as reason:  # robots.txt verbietet den Abruf: Lokal als nicht abrufbar führen
             state, message, days = "error", str(reason), {}
         except Exception as error:  # Abruf- oder Lesefehler: guten Stand derselben Woche behalten
             state, message, days = "error", f"{type(error).__name__}: {error}"[:240], old.get("days", {})

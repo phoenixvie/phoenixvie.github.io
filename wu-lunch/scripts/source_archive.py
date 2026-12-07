@@ -105,7 +105,9 @@ def supplemental_images(ident,evidence):
     before=len(requests())
     for url in sorted(urls)[:4]:
         try:
-            with http.get(url,timeout=(6,20),stream=True,allow_redirects=False) as response:
+            from robots_check import USER_AGENT, ensure_allowed
+            ensure_allowed(url)   # robots.txt beachten (RobotsBlocked ist ein ValueError)
+            with http.get(url,timeout=(6,20),stream=True,allow_redirects=False,headers={'User-Agent':USER_AGENT}) as response:
                 response.raise_for_status()
                 raw=bytearray()
                 for chunk in response.iter_content(65536):
