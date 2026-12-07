@@ -1,9 +1,74 @@
 {
-  "checked_at": "2026-12-07T10:17:34+01:00",
+  "checked_at": "2026-12-07T10:20:25+01:00",
   "week_start": "2026-12-07",
   "model": "claude-sonnet-5-5",
-  "api_calls": 0,
+  "api_calls": 2,
   "results": [
+    {
+      "restaurant": "lia",
+      "issues": [
+        "source_error"
+      ],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Keine datierten Mittagsgerichte in der Quelle",
+        "Die Unterseite /pages/lia-coffee-1020 (WU Wien) wurde nicht übergeben",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 9,
+      "ai_only_examples": [],
+      "parser_only_examples": [
+        "2026-12-07: gegrillte hühnerbrust auf paprika pilz tomatensauce dazu reis",
+        "2026-12-07: süsskartoffel gemüse curry mit cremiger kokosmilch dazu reis",
+        "2026-12-08: wir haben geschlossen",
+        "2026-12-09: cremiges spinat gemüse risotto mit parmesan dazu bunter blattsalat",
+        "2026-12-09: rindergeschnetzeltes stroganoff klassisch und cremig dazu reis"
+      ],
+      "source_hashes": {
+        "https://lia.coffee/": "0196b26ee7c12cc439efe08ae6885a7dcc46c47e34c872a43200eeef0da1e824"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 16732,
+        "output_tokens": 245,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "restaurant": "karmafood",
+      "issues": [],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Dienstag: Happy Feiertag, kein Menü",
+        "Lunch Combo €13,50 gilt als Kombi (Lassi & Lunch), nicht als Einzelpreis",
+        "Extras (Samosas, Sweets & Mango Lassi, Chili Crisp, Masala Chai) sind weder datiert noch bepreist und wurden nicht erfasst",
+        "Allergene nicht als Codes angegeben"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "0f7165e76c19370dbb6244f89f6672378bf12d029f9f1a8799ac4f7d47059073"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 2632,
+        "output_tokens": 2677,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "restaurant": "mensa",
+      "issues": [],
+      "action": "dedicated_pdf_ai",
+      "repairs": []
+    },
     {
       "restaurant": "topfdeckel",
       "issues": [],

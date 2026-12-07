@@ -1,0 +1,592 @@
+{
+  "version": 1,
+  "restaurant_id": "topfdeckel",
+  "week_start": "2026-12-07",
+  "menu_sha256": "b0e1cbbd9586613e401cc0129ec6546d876bfc5af9bb198ca72afcd29a97c2b0",
+  "captured_at": "2026-12-07T09:21:03+00:00",
+  "run_id": "47788522850",
+  "code_commit": "6a987c03637817041a63a621ee346f8ccff1df9b",
+  "menu_status": "verified",
+  "publication_time_confirmed": false,
+  "training_review_required": true,
+  "source_state": {
+    "state": "ok_browser",
+    "last_success": "2026-12-07T10:19:44+01:00",
+    "consecutive_failures": 0,
+    "day_sha256": {
+      "2026-12-07": "a4d07c7ffbb8e98f43995372d786b4a96cf8113e1fe88b8a57d4ca95dc98b799",
+      "2026-12-08": "ac2e99a84dc09a4ed3572a7b46b07e3ba8865dfaa884135ac627569c2803325b",
+      "2026-12-09": "1735ff0c38839ab008e850beed8579c5213c797c8b8a082b1bf8d9912b4c640a",
+      "2026-12-10": "e9579a271b78b69375fe0cf00515476ca0db143267a316bbfb4d6e1055a16d52",
+      "2026-12-11": "6633121cf71e90ccdaf5e53a74911ee7e930e7734b281f76bf0362faa8a95167"
+    }
+  },
+  "ai_audit": {
+    "state": "review_needed",
+    "model": "claude-sonnet-5-5",
+    "fingerprint": "3e02689045deaea4c51f4acaa9b1d8e165db3525d8e02174521614f80f3e809c",
+    "checked_at": "2026-12-07T10:20:24+01:00",
+    "validation_issues": [],
+    "ai_only_examples": {},
+    "warnings": [
+      "Dienstag 2026-12-08: Feiertag, geschlossen, keine Gerichte.",
+      "Haussalat: kein Einzelpreis ausgewiesen (price_eur=null); Preisbereich Vorspeisen (3,90/5,90) gilt laut Seite für den Vorspeisen-Block, Zuordnung zum Haussalat nicht eindeutig.",
+      "Dessert des Tages: Gericht nicht benannt, keine Allergene.",
+      "Mittwoch Marokanische Karfiol-Pfanne: keine Allergene angegeben.",
+      "Keine Menükombinationen oder Gratis-Suppen belegt."
+    ],
+    "usage": {
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 56938,
+      "output_tokens": 8399,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 2443
+    }
+  },
+  "sources": [
+    {
+      "restaurant_id": "topfdeckel",
+      "url": "https://topfdeckel.at/",
+      "at": "2026-12-07T09:18:56+00:00",
+      "sha256": "3728a13eb0ebdf1ecc724cbd1721d3ae01037fc26712532d537f09ed6030e844",
+      "bytes": 117881,
+      "format": "html",
+      "blob": "3728a13eb0ebdf1ecc724cbd1721d3ae01037fc26712532d537f09ed6030e844.html",
+      "stage": "parser",
+      "context": null,
+      "used_for_extraction": true
+    },
+    {
+      "restaurant_id": "topfdeckel",
+      "url": "https://topfdeckel.at/wochenmenu",
+      "at": "2026-12-07T09:19:41+00:00",
+      "sha256": "c165f6a9cd703a8ec116d189125d61545aa2c6e2fbd22d0324bac6cf18226236",
+      "bytes": 81133,
+      "format": "html",
+      "blob": "c165f6a9cd703a8ec116d189125d61545aa2c6e2fbd22d0324bac6cf18226236.html",
+      "stage": "topf_browser",
+      "context": "Montag",
+      "used_for_extraction": true
+    },
+    {
+      "restaurant_id": "topfdeckel",
+      "url": "https://topfdeckel.at/wochenmenu",
+      "at": "2026-12-07T09:19:42+00:00",
+      "sha256": "0b6d88bb291134faf23d216ac14364d366d509ab23cdb0d08d13087964381354",
+      "bytes": 1299266,
+      "format": "png",
+      "blob": "0b6d88bb291134faf23d216ac14364d366d509ab23cdb0d08d13087964381354.png",
+      "stage": "topf_browser",
+      "context": "Montag",
+      "used_for_extraction": true
+    },
+    {
+      "restaurant_id": "topfdeckel",
+      "url": "https://topfdeckel.at/wochenmenu",
+      "at": "2026-12-07T09:19:42+00:00",
+      "sha256": "b2a047fbe5e72830dcf279e0c769d1e6333113bf899877032b0769986137923e",
+      "bytes": 62604,
+      "format": "html",
+      "blob": "b2a047fbe5e72830dcf279e0c769d1e6333113bf899877032b0769986137923e.html",
+      "stage": "topf_browser",
+      "context": "Dienstag",
+      "used_for_extraction": true
+    },
+    {
+      "restaurant_id": "topfdeckel",
+      "url": "https://topfdeckel.at/wochenmenu",
+      "at": "2026-12-07T09:19:42+00:00",
+      "sha256": "5f8c657fbb8d7bf703afb8fba198933dfec00490a2571ea1074c4e0d708dcf11",
+      "bytes": 222031,
+      "format": "png",
+      "blob": "5f8c657fbb8d7bf703afb8fba198933dfec00490a2571ea1074c4e0d708dcf11.png",
+      "stage": "topf_browser",
+      "context": "Dienstag",
+      "used_for_extraction": true
+    },
+    {
+      "restaurant_id": "topfdeckel",
+      "url": "https://topfdeckel.at/wochenmenu",
+      "at": "2026-12-07T09:19:43+00:00",
+      "sha256": "70a9d529d0b1d25e0ab169ce488f916c8b31f93d59089d0adfb4614840ee4aab",
+      "bytes": 80937,
+      "format": "html",
+      "blob": "70a9d529d0b1d25e0ab169ce488f916c8b31f93d59089d0adfb4614840ee4aab.html",
+      "stage": "topf_browser",
+      "context": "Mittwoch",
+      "used_for_extraction": true
+    },
+    {
+      "restaurant_id": "topfdeckel",
+      "url": "https://topfdeckel.at/wochenmenu",
+      "at": "2026-12-07T09:19:43+00:00",
+      "sha256": "7b034b3636144204276ae1e9fa78e1e300f9b78facbd7029304e39428e28bd2e",
+      "bytes": 1252240,
+      "format": "png",
+      "blob": "7b034b3636144204276ae1e9fa78e1e300f9b78facbd7029304e39428e28bd2e.png",
+      "stage": "topf_browser",
+      "context": "Mittwoch",
+      "used_for_extraction": true
+    },
+    {
+      "restaurant_id": "topfdeckel",
+      "url": "https://topfdeckel.at/wochenmenu",
+      "at": "2026-12-07T09:19:43+00:00",
+      "sha256": "d9f56e292eed2979713d4cd5ef6f857f441b6dc680417e49eb048403e416982e",
+      "bytes": 79756,
+      "format": "html",
+      "blob": "d9f56e292eed2979713d4cd5ef6f857f441b6dc680417e49eb048403e416982e.html",
+      "stage": "topf_browser",
+      "context": "Donnerstag",
+      "used_for_extraction": true
+    },
+    {
+      "restaurant_id": "topfdeckel",
+      "url": "https://topfdeckel.at/wochenmenu",
+      "at": "2026-12-07T09:19:44+00:00",
+      "sha256": "0aa0b4740d89fb1b817a7b185e7403617d29104e2e720020ba96a6e82d589b7e",
+      "bytes": 1294025,
+      "format": "png",
+      "blob": "0aa0b4740d89fb1b817a7b185e7403617d29104e2e720020ba96a6e82d589b7e.png",
+      "stage": "topf_browser",
+      "context": "Donnerstag",
+      "used_for_extraction": true
+    },
+    {
+      "restaurant_id": "topfdeckel",
+      "url": "https://topfdeckel.at/wochenmenu",
+      "at": "2026-12-07T09:19:44+00:00",
+      "sha256": "22909576c691e9dd82b6695d4555ba85178a5832921b077c8d25d82b640608c3",
+      "bytes": 77709,
+      "format": "html",
+      "blob": "22909576c691e9dd82b6695d4555ba85178a5832921b077c8d25d82b640608c3.html",
+      "stage": "topf_browser",
+      "context": "Freitag",
+      "used_for_extraction": true
+    },
+    {
+      "restaurant_id": "topfdeckel",
+      "url": "https://topfdeckel.at/wochenmenu",
+      "at": "2026-12-07T09:19:44+00:00",
+      "sha256": "cb6054d3f1bf9d10d06affe4ef56375b479a5f2a41ff0e0c955fec6e3fad05e1",
+      "bytes": 1004883,
+      "format": "png",
+      "blob": "cb6054d3f1bf9d10d06affe4ef56375b479a5f2a41ff0e0c955fec6e3fad05e1.png",
+      "stage": "topf_browser",
+      "context": "Freitag",
+      "used_for_extraction": true
+    }
+  ],
+  "menu": {
+    "days": {
+      "2026-12-07": [
+        {
+          "name": "Karfiolsuppe",
+          "price": 3.9,
+          "category": "Suppe",
+          "diet": "unknown",
+          "description": "Vorspeise, separat erhältlich; klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 3.9,
+          "price_large": 5.9
+        },
+        {
+          "name": "Haussalat",
+          "price": 3.9,
+          "category": "Salat",
+          "diet": "veggie",
+          "description": "Vorspeise, separat erhältlich; klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 3.9,
+          "price_large": 5.9
+        },
+        {
+          "name": "Chicken-Stroganoff in Senf-Rahmsauce mit Waldpilzen",
+          "price": 7.5,
+          "category": "Hauptgericht",
+          "diet": "unknown",
+          "description": "Preis klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 7.5,
+          "price_large": 11.9
+        },
+        {
+          "name": "Ofenfrische Lasagne Bolognese mit herzhaftem Fleischragout, Mozzarella",
+          "price": 7.5,
+          "category": "Hauptgericht",
+          "diet": "unknown",
+          "description": "Preis klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 7.5,
+          "price_large": 11.9
+        },
+        {
+          "name": "Cremige Gnocchi in Kürbis-Feta-Sauce mit jungem Spinat",
+          "price": 7.5,
+          "category": "Hauptgericht",
+          "diet": "unknown",
+          "description": "Preis klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 7.5,
+          "price_large": 11.9
+        },
+        {
+          "name": "Karfiolcurry in aromatischer Mandel-Kokossauce mit Süßkartoffeln",
+          "price": 7.5,
+          "category": "Hauptgericht",
+          "diet": "unknown",
+          "description": "Preis klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 7.5,
+          "price_large": 11.9
+        },
+        {
+          "name": "Dessert des Tages",
+          "price": 2.9,
+          "category": "Nachspeise",
+          "diet": "unknown",
+          "description": "Separat erhältlich",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Light Lunch Kombi: kleines Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
+          "price": 9.5,
+          "category": "Menükombo",
+          "diet": "unknown",
+          "description": "Eine Option zum kleinen Hauptgericht wählbar",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Big Lunch Kombi: großes Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
+          "price": 13.9,
+          "category": "Menükombo",
+          "diet": "unknown",
+          "description": "Eine Option zum großen Hauptgericht wählbar",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        }
+      ],
+      "2026-12-08": [],
+      "2026-12-09": [
+        {
+          "name": "Erdäpfelcremsuppe",
+          "price": 3.9,
+          "category": "Suppe",
+          "diet": "unknown",
+          "description": "Vorspeise, separat erhältlich; klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 3.9,
+          "price_large": 5.9
+        },
+        {
+          "name": "Haussalat",
+          "price": 3.9,
+          "category": "Salat",
+          "diet": "veggie",
+          "description": "Vorspeise, separat erhältlich; klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 3.9,
+          "price_large": 5.9
+        },
+        {
+          "name": "Tan Tan Faschiertes mit Asian Slaw, Basmatireis, Limetten-Sesam-Mayo & Nori Crunch.",
+          "price": 7.5,
+          "category": "Hauptgericht",
+          "diet": "unknown",
+          "description": "Preis klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 7.5,
+          "price_large": 11.9
+        },
+        {
+          "name": "Rindsgeschnetzeltes in cremiger Pilzrahmsauce",
+          "price": 7.5,
+          "category": "Hauptgericht",
+          "diet": "unknown",
+          "description": "Preis klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 7.5,
+          "price_large": 11.9
+        },
+        {
+          "name": "Tomaten-Mozzarella Lasagne mit Spinat und frischem Salat",
+          "price": 7.5,
+          "category": "Hauptgericht",
+          "diet": "unknown",
+          "description": "Preis klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 7.5,
+          "price_large": 11.9
+        },
+        {
+          "name": "Marokanische Karfiol-Pfanne mit Couscous & Joghurt-Knoblauch Sauce",
+          "price": 7.5,
+          "category": "Hauptgericht",
+          "diet": "unknown",
+          "description": "Preis klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 7.5,
+          "price_large": 11.9
+        },
+        {
+          "name": "Dessert des Tages",
+          "price": 2.9,
+          "category": "Nachspeise",
+          "diet": "unknown",
+          "description": "Separat erhältlich",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Light Lunch Kombi: kleines Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
+          "price": 9.5,
+          "category": "Menükombo",
+          "diet": "unknown",
+          "description": "Eine Option zum kleinen Hauptgericht wählbar",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Big Lunch Kombi: großes Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
+          "price": 13.9,
+          "category": "Menükombo",
+          "diet": "unknown",
+          "description": "Eine Option zum großen Hauptgericht wählbar",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        }
+      ],
+      "2026-12-10": [
+        {
+          "name": "Süßkartoffel-Ingwercremesuppe",
+          "price": 3.9,
+          "category": "Suppe",
+          "diet": "unknown",
+          "description": "Vorspeise, separat erhältlich; klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 3.9,
+          "price_large": 5.9
+        },
+        {
+          "name": "Haussalat",
+          "price": 3.9,
+          "category": "Salat",
+          "diet": "veggie",
+          "description": "Vorspeise, separat erhältlich; klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 3.9,
+          "price_large": 5.9
+        },
+        {
+          "name": "Indisches Cashew Beef in cremiger Kormasauce",
+          "price": 7.5,
+          "category": "Hauptgericht",
+          "diet": "unknown",
+          "description": "Preis klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 7.5,
+          "price_large": 11.9
+        },
+        {
+          "name": "Köfte-Braten mit orientalischem Bulgur & Tahini-Paprika Sauce",
+          "price": 7.5,
+          "category": "Hauptgericht",
+          "diet": "unknown",
+          "description": "Preis klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 7.5,
+          "price_large": 11.9
+        },
+        {
+          "name": "Kürbis-Miso-Pasta mit Sesamcrunch",
+          "price": 7.5,
+          "category": "Hauptgericht",
+          "diet": "unknown",
+          "description": "Preis klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 7.5,
+          "price_large": 11.9
+        },
+        {
+          "name": "Balsamico Linsen",
+          "price": 7.5,
+          "category": "Hauptgericht",
+          "diet": "unknown",
+          "description": "Preis klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 7.5,
+          "price_large": 11.9
+        },
+        {
+          "name": "Dessert des Tages",
+          "price": 2.9,
+          "category": "Nachspeise",
+          "diet": "unknown",
+          "description": "Separat erhältlich",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Light Lunch Kombi: kleines Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
+          "price": 9.5,
+          "category": "Menükombo",
+          "diet": "unknown",
+          "description": "Eine Option zum kleinen Hauptgericht wählbar",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Big Lunch Kombi: großes Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
+          "price": 13.9,
+          "category": "Menükombo",
+          "diet": "unknown",
+          "description": "Eine Option zum großen Hauptgericht wählbar",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        }
+      ],
+      "2026-12-11": [
+        {
+          "name": "Kürbiscremesuppe",
+          "price": 3.9,
+          "category": "Suppe",
+          "diet": "unknown",
+          "description": "Vorspeise, separat erhältlich; klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 3.9,
+          "price_large": 5.9
+        },
+        {
+          "name": "Haussalat",
+          "price": 3.9,
+          "category": "Salat",
+          "diet": "veggie",
+          "description": "Vorspeise, separat erhältlich; klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 3.9,
+          "price_large": 5.9
+        },
+        {
+          "name": "Indisches Butter Chicken in cremiger Cashewsauce mit Joghurt-Dip",
+          "price": 7.5,
+          "category": "Hauptgericht",
+          "diet": "unknown",
+          "description": "Preis klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 7.5,
+          "price_large": 11.9
+        },
+        {
+          "name": "Zartes Kalbsrahmgulasch in Paprika-Oberssauce mit Sauerrahm Dip",
+          "price": 7.5,
+          "category": "Hauptgericht",
+          "diet": "unknown",
+          "description": "Preis klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 7.5,
+          "price_large": 11.9
+        },
+        {
+          "name": "Cremige Gnocchi in Kürbis-Feta-Sauce mit jungem Spinat",
+          "price": 7.5,
+          "category": "Hauptgericht",
+          "diet": "unknown",
+          "description": "Preis klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 7.5,
+          "price_large": 11.9
+        },
+        {
+          "name": "Dessert des Tages",
+          "price": 2.9,
+          "category": "Nachspeise",
+          "diet": "unknown",
+          "description": "Separat erhältlich",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Light Lunch Kombi: kleines Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
+          "price": 9.5,
+          "category": "Menükombo",
+          "diet": "unknown",
+          "description": "Eine Option zum kleinen Hauptgericht wählbar",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Big Lunch Kombi: großes Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
+          "price": 13.9,
+          "category": "Menükombo",
+          "diet": "unknown",
+          "description": "Eine Option zum großen Hauptgericht wählbar",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        }
+      ]
+    },
+    "seasonal": [],
+    "validFrom": "2026-12-07",
+    "validUntil": "2026-12-11"
+  }
+}
