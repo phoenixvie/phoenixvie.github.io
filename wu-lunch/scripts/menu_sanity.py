@@ -37,9 +37,21 @@ def normalized(value):
     return re.sub(r'[^\w]+', ' ', unicodedata.normalize('NFKC', str(value or '')).casefold()).strip()
 
 
+def compound_words(value):
+    """Wörter wie in normalized(), aber Bindestrich-Komposita bleiben ein Wort.
+
+    7.12.2026 (Glashaus): Bei „Gebackenes Seelachsfilet mit Erdäpfel-Mayo-Salat“ galt die
+    Wahl-Vorspeise „Salat“ als im Namen wiederholt und wurde gestrichen; übrig blieb „Suppe“,
+    obwohl die Karte „Suppe oder Salat“ anbietet. Die Schlusskontrolle hielt die Karte deshalb
+    zurück. Erdäpfel-Mayo-Salat ist so wenig „Salat“ wie Blattsalat.
+    """
+    text = unicodedata.normalize('NFKC', str(value or '')).casefold()
+    return [w.strip('-') for w in re.sub(r'[^\w-]+', ' ', text).split() if w.strip('-')]
+
+
 def contains(text, phrase):
-    words = normalized(text).split()
-    terms = normalized(phrase).split()
+    words = compound_words(text)
+    terms = compound_words(phrase)
     if not terms:
         return False
     def same_word(word, term):
