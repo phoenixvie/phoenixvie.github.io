@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-07T12:06:44+01:00",
+  "checked_at": "2026-12-07T12:24:12+01:00",
   "week_start": "2026-12-07",
   "model": "claude-sonnet-5-5",
   "api_calls": 1,
@@ -10,22 +10,22 @@
       "action": "review_only",
       "repairs": [],
       "validation_issues": [
-        "Keine Allergen-Codes angegeben (nur Vegan/Vegetarisch/Glutenfrei-Hinweise).",
-        "Dienstag 08.12.: Feiertag, keine Gerichte.",
-        "Preise für Gerichte ohne Special-Kennzeichnung nicht belegt (null).",
-        "Extras (Samosas, Sweets & Mango Lassi, Kashmiri Chili Crisp, Masala Chai) ohne Preis/Datum nicht erfasst."
+        "Dienstag: Feiertag, keine Gerichte",
+        "Preise nur für Specials angegeben; übrige Gerichte price_eur=null",
+        "Lunch Combo €13,50 nicht eindeutig einzelnen Gerichten zugeordnet",
+        "Allergene nicht explizit angegeben"
       ],
       "ai_only_items": 0,
       "parser_only_items": 0,
       "ai_only_examples": [],
       "parser_only_examples": [],
       "source_hashes": {
-        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "971a4130640d3cb5f210d94198d86b8c369103ab1fc503dc41f846395b1e34ca"
+        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "313ecf4107f44b1f03d3841301cafc60a5b4adc786ce8ee6932149afc80b1968"
       },
       "usage": {
         "model": "claude-sonnet-5-5",
-        "input_tokens": 2631,
-        "output_tokens": 2670,
+        "input_tokens": 2632,
+        "output_tokens": 2258,
         "cache_read_input_tokens": 0,
         "cache_creation_input_tokens": 2443
       }
