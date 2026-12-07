@@ -26,16 +26,16 @@ class RobotsBlocked(ValueError):
 
 
 def _fetch_robots(robots_url, timeout):
-    import requests
-    with requests.get(robots_url, headers={"User-Agent": USER_AGENT}, timeout=timeout, stream=True) as response:
-        status = response.status_code
-        body = bytearray()
-        if 200 <= status < 300:
-            for chunk in response.iter_content(65536):
-                body.extend(chunk)
-                if len(body) >= MAX_ROBOTS_BYTES:
-                    break
-    return status, bytes(body[:MAX_ROBOTS_BYTES])
+    # Nur Standardbibliothek: der Baustein läuft auch in Workflows, die requests nicht installieren.
+    import urllib.error
+    import urllib.request
+    request = urllib.request.Request(robots_url, headers={"User-Agent": USER_AGENT})
+    seconds = sum(timeout) if isinstance(timeout, tuple) else timeout
+    try:
+        with urllib.request.urlopen(request, timeout=seconds) as response:   # folgt bis zu 5 Weiterleitungen
+            return response.status, response.read(MAX_ROBOTS_BYTES)
+    except urllib.error.HTTPError as error:
+        return error.code, b""
 
 
 def rules_for(url, fetch=None, timeout=(6, 15)):
