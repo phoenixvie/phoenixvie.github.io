@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-07T13:06:47+01:00",
+  "checked_at": "2026-12-07T13:14:25+01:00",
   "week_start": "2026-12-07",
   "model": "claude-sonnet-5-5",
   "api_calls": 1,
@@ -10,24 +10,23 @@
       "action": "review_only",
       "repairs": [],
       "validation_issues": [
-        "Preise für Gerichte ohne Special-Kennzeichnung nicht angegeben (null).",
-        "Dienstag: Happy Feiertag, kein Menü.",
-        "Lunch Combo €13,50 nicht eindeutig zuordenbar; Extras ohne Preis/Datum nicht erfasst.",
-        "Allergenkennzeichnung nur als Vegan/Glutenfrei/Vegetarisch, keine Allergencodes."
+        "Dienstag: Happy Feiertag, kein Menü",
+        "Lunch Combo €13,50 wird nicht einzelnen Gerichten als Einzelpreis zugeordnet",
+        "Keine Allergencodes angegeben"
       ],
       "ai_only_items": 0,
       "parser_only_items": 0,
       "ai_only_examples": [],
       "parser_only_examples": [],
       "source_hashes": {
-        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "569e8ab173b2c33fb3bdf8a6ce149881e2bd22412aca9e42b278f2f0b9e9f52e"
+        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "60355e2fa0d348087547a77eb325db8c15999c2cc09a78a5e52fca272eca7096"
       },
       "usage": {
         "model": "claude-sonnet-5-5",
-        "input_tokens": 2638,
-        "output_tokens": 2314,
-        "cache_read_input_tokens": 2443,
-        "cache_creation_input_tokens": 0
+        "input_tokens": 2630,
+        "output_tokens": 2569,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2443
       }
     },
     {
