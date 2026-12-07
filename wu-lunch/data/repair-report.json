@@ -1,33 +1,63 @@
 {
-  "checked_at": "2026-12-07T11:10:21+01:00",
+  "checked_at": "2026-12-07T11:28:08+01:00",
   "week_start": "2026-12-07",
   "model": "claude-sonnet-5-5",
-  "api_calls": 1,
+  "api_calls": 2,
   "results": [
+    {
+      "restaurant": "campus",
+      "issues": [],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Quelle zeigt ältere Woche (30.11.26 – 03.12.26), nicht die angefragte Woche.",
+        "Keine Preise in der Quelle erkennbar.",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 6,
+      "ai_only_examples": [],
+      "parser_only_examples": [
+        "2026-12-07: gegrillter zander mit gemüserisotto grana und kräuterbutter",
+        "2026-12-07: pilzgulasch mit sauerrahm und serviettenknödel",
+        "2026-12-09: gebackener käse mit preiselbeeren",
+        "2026-12-09: rinderragout mit paprika und butterkartoffeln",
+        "2026-12-10: orientalische rotkrautknödel mit misumayonnaise"
+      ],
+      "source_hashes": {
+        "https://www.dascampus.at/dc-mittagsmenues": "8867438e69c9b1376dd3bcf4c59661e7da3bf69796917886fae603df99b5ef8c"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 1788,
+        "output_tokens": 200,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2443
+      }
+    },
     {
       "restaurant": "karmafood",
       "issues": [],
       "action": "review_only",
       "repairs": [],
       "validation_issues": [
-        "Lunch Combo €13,50 ist Gesamtpreis, nicht Einzelpreis eines Gerichts",
-        "Dienstag 2026-12-08: Feiertag, kein Angebot",
-        "Keine Allergenangaben (Buchstabencodes) in der Quelle",
-        "Extras (Samosas, Sweets & Mango Lassi, Kashmiri Chili Crisp, Masala Chai) ohne Datum/Preis nicht erfasst"
+        "Dienstag 2026-12-08: Happy Feiertag, kein Menü",
+        "Lunch Combo €13,50 nicht eindeutig einzelnen Gerichten zugeordnet; nur als extra_costs bei Specials/Hauptgerichten vermerkt",
+        "Extras (Samosas, Sweets & Mango Lassi, Chili Crisp, Masala Chai) ohne Datum/Preis nicht erfasst"
       ],
       "ai_only_items": 0,
       "parser_only_items": 0,
       "ai_only_examples": [],
       "parser_only_examples": [],
       "source_hashes": {
-        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "f0624027a074dbf9cfa348bb92071e1936eb6ef82846a756ff69b26da43a1f2a"
+        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "e049c11f590a61616275577377ea93bf24071c7abf488cd876b21b68867fd2ca"
       },
       "usage": {
         "model": "claude-sonnet-5-5",
-        "input_tokens": 2632,
-        "output_tokens": 2659,
-        "cache_read_input_tokens": 0,
-        "cache_creation_input_tokens": 2443
+        "input_tokens": 2627,
+        "output_tokens": 2621,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
       }
     },
     {
