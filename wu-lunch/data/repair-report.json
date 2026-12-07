@@ -1,61 +1,30 @@
 {
-  "checked_at": "2026-12-07T11:28:08+01:00",
+  "checked_at": "2026-12-07T11:31:38+01:00",
   "week_start": "2026-12-07",
   "model": "claude-sonnet-5-5",
-  "api_calls": 2,
+  "api_calls": 1,
   "results": [
-    {
-      "restaurant": "campus",
-      "issues": [],
-      "action": "review_only",
-      "repairs": [],
-      "validation_issues": [
-        "Quelle zeigt ältere Woche (30.11.26 – 03.12.26), nicht die angefragte Woche.",
-        "Keine Preise in der Quelle erkennbar.",
-        "Keine eindeutig veröffentlichte aktuelle Karte"
-      ],
-      "ai_only_items": 0,
-      "parser_only_items": 6,
-      "ai_only_examples": [],
-      "parser_only_examples": [
-        "2026-12-07: gegrillter zander mit gemüserisotto grana und kräuterbutter",
-        "2026-12-07: pilzgulasch mit sauerrahm und serviettenknödel",
-        "2026-12-09: gebackener käse mit preiselbeeren",
-        "2026-12-09: rinderragout mit paprika und butterkartoffeln",
-        "2026-12-10: orientalische rotkrautknödel mit misumayonnaise"
-      ],
-      "source_hashes": {
-        "https://www.dascampus.at/dc-mittagsmenues": "8867438e69c9b1376dd3bcf4c59661e7da3bf69796917886fae603df99b5ef8c"
-      },
-      "usage": {
-        "model": "claude-sonnet-5-5",
-        "input_tokens": 1788,
-        "output_tokens": 200,
-        "cache_read_input_tokens": 0,
-        "cache_creation_input_tokens": 2443
-      }
-    },
     {
       "restaurant": "karmafood",
       "issues": [],
       "action": "review_only",
       "repairs": [],
       "validation_issues": [
-        "Dienstag 2026-12-08: Happy Feiertag, kein Menü",
-        "Lunch Combo €13,50 nicht eindeutig einzelnen Gerichten zugeordnet; nur als extra_costs bei Specials/Hauptgerichten vermerkt",
-        "Extras (Samosas, Sweets & Mango Lassi, Chili Crisp, Masala Chai) ohne Datum/Preis nicht erfasst"
+        "Dienstag 08.12. Feiertag: kein Menü",
+        "Lunch Combo €13,50 nicht einem konkreten Gericht zugeordnet",
+        "Keine Allergenkennzeichnung mit Buchstabencodes, nur Vegan/Vegetarisch/Glutenfrei-Hinweise"
       ],
       "ai_only_items": 0,
       "parser_only_items": 0,
       "ai_only_examples": [],
       "parser_only_examples": [],
       "source_hashes": {
-        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "e049c11f590a61616275577377ea93bf24071c7abf488cd876b21b68867fd2ca"
+        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "ece82a3e6657cdf7b1f4bbfb148767d82e20ac1bf3f10964dbbfd579ceea76d5"
       },
       "usage": {
         "model": "claude-sonnet-5-5",
-        "input_tokens": 2627,
-        "output_tokens": 2621,
+        "input_tokens": 2637,
+        "output_tokens": 2904,
         "cache_read_input_tokens": 2443,
         "cache_creation_input_tokens": 0
       }
