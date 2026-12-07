@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "restaurant_id": "finn",
+  "week_start": "2026-12-07",
+  "menu_sha256": "2c2f90a9a7e478947be121853d9b636c0ded834b0bdc3cd794458c240e1a98fd",
+  "captured_at": "2026-12-07T04:33:17+00:00",
+  "run_id": "47749698128",
+  "code_commit": "8de18c181f61009022d365409ab34fe59d91f64f",
+  "menu_status": "ai_crosschecked",
+  "publication_time_confirmed": false,
+  "training_review_required": true,
+  "source_state": {
+    "state": "ok",
+    "last_success": "2026-12-07T05:30:59+01:00",
+    "checked_at": "2026-12-07T05:30:59+01:00",
+    "consecutive_failures": 0,
+    "content_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
+    "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
+    "review_version": "image-v2-year-warning",
+    "review_week_start": "2026-12-07",
+    "source_pdf": null
+  },
+  "ai_audit": null,
+  "sources": [
+    {
+      "restaurant_id": "finn",
+      "url": "https://finn.wien/blogs/news/mittagsmenu",
+      "at": "2026-12-07T04:30:59+00:00",
+      "sha256": "5409f75e281f85aa293e66bfae87bf4e7ab52634610c543c674578dd65d9c8dd",
+      "bytes": 439703,
+      "format": "html",
+      "blob": "5409f75e281f85aa293e66bfae87bf4e7ab52634610c543c674578dd65d9c8dd.html",
+      "stage": "finn_karma",
+      "context": null,
+      "used_for_extraction": true
+    },
+    {
+      "restaurant_id": "finn",
+      "url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
+      "at": "2026-12-07T04:30:59+00:00",
+      "sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
+      "bytes": 252522,
+      "format": "jpg",
+      "blob": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf.jpg",
+      "stage": "finn_karma",
+      "context": null,
+      "used_for_extraction": true
+    }
+  ],
+  "menu": {
+    "days": {
+      "2026-12-07": [
+        {
+          "name": "Süßkartoffel-Gemüse-Curry mit cremiger Kokosmilch, dazu Reis",
+          "price": 10.0,
+          "category": "Veggie",
+          "diet": "veggie",
+          "description": "",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "evidence_excerpt": "VEGGIE Süßkartoffel-Gemüse-Curry mit cremiger Kokosmilch, dazu Reis"
+        },
+        {
+          "name": "Gegrillte Hühnerbrust auf Paprika-Pilz-Tomatensauce, dazu Reis",
+          "price": 10.0,
+          "category": "Fleisch",
+          "diet": "meat",
+          "description": "",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "evidence_excerpt": "FLEISCH Gegrillte Hühnerbrust auf Paprika-Pilz-Tomatensauce, dazu Reis"
+        }
+      ],
+      "2026-12-08": [],
+      "2026-12-09": [
+        {
+          "name": "Cremiges Spinat-Gemüse-Risotto mit Parmesan, dazu bunter Blattsalat",
+          "price": 10.0,
+          "category": "Veggie",
+          "diet": "veggie",
+          "description": "",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "evidence_excerpt": "VEGGIE Cremiges Spinat-Gemüse-Risotto mit Parmesan, dazu bunter Blattsalat"
+        },
+        {
+          "name": "Rindergeschnetzeltes Stroganoff, klassisch und cremig, dazu Reis",
+          "price": 10.0,
+          "category": "Fleisch",
+          "diet": "meat",
+          "description": "",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "evidence_excerpt": "FLEISCH Rindergeschnetzeltes Stroganoff, klassisch und cremig, dazu Reis"
+        }
+      ],
+      "2026-12-10": [
+        {
+          "name": "Cremige Gnocchi mit Champignons, Gemüse und Parmesan",
+          "price": 10.0,
+          "category": "Veggie",
+          "diet": "veggie",
+          "description": "",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "evidence_excerpt": "VEGGIE Cremige Gnocchi mit Champignons, Gemüse und Parmesan"
+        },
+        {
+          "name": "Geschmortes Rindfleisch in kräftigem Bratensaft mit Gemüse und Kartoffelpüree",
+          "price": 10.0,
+          "category": "Fleisch",
+          "diet": "meat",
+          "description": "",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "evidence_excerpt": "FLEISCH Geschmortes Rindfleisch in kräftigem Bratensaft mit Gemüse und Kartoffelpüree"
+        }
+      ],
+      "2026-12-11": [
+        {
+          "name": "Melanzani-Kartoffel-Gemüse al forno, überbacken, dazu Reis",
+          "price": 10.0,
+          "category": "Veggie",
+          "diet": "veggie",
+          "description": "",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "evidence_excerpt": "VEGGIE Melanzani-Kartoffel-Gemüse al forno, überbacken, dazu Reis"
+        },
+        {
+          "name": "Melanzani al forno mit Rindfaschiertem, überbacken, mit Gemüse & Reis",
+          "price": 10.0,
+          "category": "Fleisch",
+          "diet": "meat",
+          "description": "",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "evidence_excerpt": "FLEISCH Melanzani al forno mit Rindfaschiertem, überbacken, mit Gemüse & Reis"
+        }
+      ]
+    },
+    "seasonal": [],
+    "validFrom": "2026-12-07",
+    "validUntil": "2026-12-11"
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "restaurant_id": "topfdeckel",
+  "week_start": "2026-12-07",
+  "menu_sha256": "412dca0754b41de3cb27403334a6756121b74700edc6ec3045a61036d6b3e1ec",
+  "captured_at": "2026-12-07T04:33:17+00:00",
+  "run_id": "47749698128",
+  "code_commit": "8de18c181f61009022d365409ab34fe59d91f64f",
+  "menu_status": "daily",
+  "publication_time_confirmed": false,
+  "training_review_required": true,
+  "source_state": {
+    "state": "ok",
+    "last_success": "2026-12-07T05:30:55+01:00",
+    "consecutive_failures": 0,
+    "parser_version": null,
+    "content_sha256": null
+  },
+  "ai_audit": {
+    "state": "review_needed",
+    "model": "gpt-6-luna",
+    "fingerprint": "78ec89b4e19513e84796f4b2947eca530306d155e607e14b592fd1175aa5279f",
+    "checked_at": "2026-12-04T12:56:48+01:00",
+    "validation_issues": [
+      "Über 55 Gerichte: Ausgabe gekürzt/verdächtig"
+    ],
+    "ai_only_examples": {},
+    "warnings": [
+      "Am Dienstag weicht die Beilagenangabe beim Chicken Fajita-Gericht vom Namen ab (Safranreis im Namen, Langkornreis und Salat als Beilagen).",
+      "Am Dienstag weicht beim Pilzgeschnetzelten die Beilagenangabe vom Namen ab (Kräuterreis im Namen, Langkornreis als Beilage).",
+      "Die Seite zeigt einen Newsletter-Hinweis «Dein erstes Dessert geht auf uns»; dies ist keine ausgewiesene Tages-Menükombination und wurde nicht als Gratisleistung erfasst.",
+      "Für einzelne Gerichte sind im Tab keine Allergene angegeben; diese wurden nicht ergänzt."
+    ],
+    "usage": {
+      "input_tokens": 49998,
+      "input_tokens_details": {
+        "cache_write_tokens": 49995,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 49995
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 8912,
+      "output_tokens_details": {
+        "reasoning_tokens": 1034
+      },
+      "total_tokens": 58910
+    }
+  },
+  "sources": [
+    {
+      "restaurant_id": "topfdeckel",
+      "url": "https://topfdeckel.at/",
+      "at": "2026-12-07T04:30:58+00:00",
+      "sha256": "eee64cb54c6162e6080a2eccec43ebf218a087eca2ef8325a746d77f1b0c0f03",
+      "bytes": 117847,
+      "format": "html",
+      "blob": "eee64cb54c6162e6080a2eccec43ebf218a087eca2ef8325a746d77f1b0c0f03.html",
+      "stage": "parser",
+      "context": null,
+      "used_for_extraction": true
+    },
+    {
+      "restaurant_id": "topfdeckel",
+      "url": "https://topfdeckel.at/wochenmenu",
+      "at": "2026-12-07T04:32:15+00:00",
+      "sha256": "0fe1b12009d47d9002563f2b7bf01720b6557a7121b08ab6895eb73c16f03866",
+      "bytes": 80334,
+      "format": "html",
+      "blob": "0fe1b12009d47d9002563f2b7bf01720b6557a7121b08ab6895eb73c16f03866.html",
+      "stage": "topf_browser",
+      "context": "Montag",
+      "used_for_extraction": true
+    },
+    {
+      "restaurant_id": "topfdeckel",
+      "url": "https://topfdeckel.at/wochenmenu",
+      "at": "2026-12-07T04:32:16+00:00",
+      "sha256": "e377bad79e33d833959eeb805708963255ccfe908f8ced6a4f296c026e8ff252",
+      "bytes": 1296162,
+      "format": "png",
+      "blob": "e377bad79e33d833959eeb805708963255ccfe908f8ced6a4f296c026e8ff252.png",
+      "stage": "topf_browser",
+      "context": "Montag",
+      "used_for_extraction": true
+    },
+    {
+      "restaurant_id": "topfdeckel",
+      "url": "https://topfdeckel.at/wochenmenu",
+      "at": "2026-12-07T04:32:16+00:00",
+      "sha256": "124ff28719a6211eaa4b5c505443f346e6f432b6b36bd357aa4930c950871c5c",
+      "bytes": 61886,
+      "format": "html",
+      "blob": "124ff28719a6211eaa4b5c505443f346e6f432b6b36bd357aa4930c950871c5c.html",
+      "stage": "topf_browser",
+      "context": "Dienstag",
+      "used_for_extraction": true
+    },
+    {
+      "restaurant_id": "topfdeckel",
+      "url": "https://topfdeckel.at/wochenmenu",
+      "at": "2026-12-07T04:32:16+00:00",
+      "sha256": "5f8c657fbb8d7bf703afb8fba198933dfec00490a2571ea1074c4e0d708dcf11",
+      "bytes": 222031,
+      "format": "png",
+      "blob": "5f8c657fbb8d7bf703afb8fba198933dfec00490a2571ea1074c4e0d708dcf11.png",
+      "stage": "topf_browser",
+      "context": "Dienstag",
+      "used_for_extraction": true
+    }
+  ],
+  "menu": {
+    "days": {
+      "2026-12-07": [
+        {
+          "name": "Karfiolsuppe",
+          "price": 3.9,
+          "category": "Suppe",
+          "diet": "unknown",
+          "description": "Vorspeise, separat erhältlich; klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 3.9,
+          "price_large": 5.9
+        },
+        {
+          "name": "Haussalat",
+          "price": 3.9,
+          "category": "Salat",
+          "diet": "veggie",
+          "description": "Vorspeise, separat erhältlich; klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 3.9,
+          "price_large": 5.9
+        },
+        {
+          "name": "Chicken-Stroganoff in Senf-Rahmsauce mit Waldpilzen",
+          "price": 7.5,
+          "category": "Hauptgericht",
+          "diet": "unknown",
+          "description": "Preis klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 7.5,
+          "price_large": 11.9
+        },
+        {
+          "name": "Ofenfrische Lasagne Bolognese mit herzhaftem Fleischragout, Mozzarella",
+          "price": 7.5,
+          "category": "Hauptgericht",
+          "diet": "unknown",
+          "description": "Preis klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 7.5,
+          "price_large": 11.9
+        },
+        {
+          "name": "Cremige Gnocchi in Kürbis-Feta-Sauce mit jungem Spinat",
+          "price": 7.5,
+          "category": "Hauptgericht",
+          "diet": "unknown",
+          "description": "Preis klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 7.5,
+          "price_large": 11.9
+        },
+        {
+          "name": "Karfiolcurry in aromatischer Mandel-Kokossauce mit Süßkartoffeln",
+          "price": 7.5,
+          "category": "Hauptgericht",
+          "diet": "unknown",
+          "description": "Preis klein / groß",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": [],
+          "price_small": 7.5,
+          "price_large": 11.9
+        },
+        {
+          "name": "Dessert des Tages",
+          "price": 2.9,
+          "category": "Nachspeise",
+          "diet": "unknown",
+          "description": "Separat erhältlich",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Light Lunch Kombi: kleines Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
+          "price": 9.5,
+          "category": "Menükombo",
+          "diet": "unknown",
+          "description": "Eine Option zum kleinen Hauptgericht wählbar",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        },
+        {
+          "name": "Big Lunch Kombi: großes Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
+          "price": 13.9,
+          "category": "Menükombo",
+          "diet": "unknown",
+          "description": "Eine Option zum großen Hauptgericht wählbar",
+          "allergens": [],
+          "included_soup": null,
+          "included_choices": []
+        }
+      ],
+      "2026-12-08": [],
+      "2026-12-09": [],
+      "2026-12-10": [],
+      "2026-12-11": []
+    },
+    "seasonal": [],
+    "validFrom": null,
+    "validUntil": null
+  }
+}
