@@ -24,7 +24,7 @@ const html = template
   .replace(/<script defer src="\.\/meet-live\.js(?:\?[^"<>]*)?"><\/script>\s*/,'')
   .replace(/<script defer src="\.\.\/\.\.\/wu-lunch\/i18n\.js[^"]*"><\/script>/,'')
   .replace('<title>WU Food · App-Vorschau</title>', '<title>WU Food</title>')
-  .replace(/<link[^>]+(?:fonts.googleapis.com|fonts.gstatic.com)[^>]*>\s*/g, '')
+  .replace(/<link[^>]+(?:fonts.googleapis.com|fonts.gstatic.com|vendor\/material-symbols\.css)[^>]*>\s*/g, '')
   .replace(/<link rel="stylesheet" href="\.\/style\.css(?:\?[^"<>]*)?">/, `<style>${css}\n${nativeCSS}</style>`)
   .replace(/<script defer src="\.\/app\.js(?:\?[^"<>]*)?"><\/script>/, `<script>window.WU_FOOD_BUILD='${hash}';${i18n}document.addEventListener('DOMContentLoaded',()=>{\n${js.replace(/<\/script/gi, '<\\/script')}\n${meetNative.replace(/<\/script/gi, '<\\/script')}\n});</script>`);
 await writeFile(resolve(root, 'src/previewHtml.ts'), `// Generated from preview sources; run npm run bundle:preview.\nexport const designHash = ${JSON.stringify(hash)};\nexport const previewHtml = ${JSON.stringify(html)};\n`);
