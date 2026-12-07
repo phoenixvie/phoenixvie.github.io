@@ -4,14 +4,18 @@ import json
 import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+from robots_check import USER_AGENT, ensure_allowed  # noqa: E402
 
 OUT=Path("wu-lunch/ai-pilot/diagnostics/topf-tabs.json")
 DAYS=("Montag","Dienstag","Mittwoch","Donnerstag","Freitag")
 def main():
     result={"url":"https://topfdeckel.at/wochenmenu","days":{},"controls":[],"errors":[]}
     with sync_playwright() as p:
+        ensure_allowed(result["url"])   # robots.txt beachten
         browser=p.chromium.launch(headless=True)
-        page=browser.new_page(locale="de-AT",viewport={"width":1360,"height":900})
+        page=browser.new_page(locale="de-AT",viewport={"width":1360,"height":900},user_agent=USER_AGENT)   # offene Kennung
         page.goto(result["url"],wait_until="domcontentloaded",timeout=60000)
         page.wait_for_timeout(1600)
         result["title"]=page.title()
