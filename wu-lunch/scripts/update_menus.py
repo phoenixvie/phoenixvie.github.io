@@ -591,7 +591,11 @@ def topf_main_items(lines):
                 "image:","salat/suppe","mit ","nur in","€","kleine portion")
     for i,text in enumerate(section):
         label=tidy(text)
-        if not (18<=len(label)<=155) or label.casefold().startswith(stop_terms):
+        # 7.12.2026: "Balsamico Linsen" (16 Zeichen) fehlte am Donnerstag, weil Gerichte mindestens
+        # 18 Zeichen lang sein mussten. Im Wochenkarten-Layout belegt die folgende Beilagenzeile, dass
+        # davor ein Gericht steht – dann zählt auch ein kurzer Name.
+        dish_card=described and i+1<len(section) and side_line(section[i+1])
+        if not ((18 if not dish_card else 4)<=len(label)<=155) or label.casefold().startswith(stop_terms):
             continue
         if "€" in label or re.fullmatch(r"[ACDEFGHLMNOPR,\s]{1,40}",label,re.I):
             continue
