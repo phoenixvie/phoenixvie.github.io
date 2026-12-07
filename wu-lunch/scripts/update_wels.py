@@ -668,7 +668,9 @@ MEAT_OR_FISH = re.compile(
     r"ribs|wings|chicken|pork|fleisch(?!tomate)|kassler|geselcht|salami|prosciutto|cevapcici|kebap|döner|"
     r"saibling|karpfen|scholle|dorsch|seelachs|calamari|tintenfisch|shrimp|scampi|truthahn|backhuhn|"
     # Ergänzt am 3.12.2026: "Gebackenes Welsfilet" (In's Haas) blieb ohne Preis.
-    r"welsfilet|vom wels|barsch|hecht", re.I)
+    r"welsfilet|vom wels|barsch|hecht|"
+    # Ergänzt am 7.12.2026: "Hascheeknödel" (Hannibal) blieb ohne Preis; Haschee ist immer Faschiertes.
+    r"haschee", re.I)
 
 
 def parse_inshaas(text, monday):

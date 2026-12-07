@@ -17,7 +17,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from source_archive import capture
-from update_menus import ROOT, target_week_monday, topf_starters, topf_main_items, topf_desserts, topf_combo_items, html_lines, quality_warnings, validate_meal_components
+from update_menus import ROOT, target_week_monday, topf_starters, topf_main_items, topf_desserts, topf_combo_items, html_lines, quality_warnings, validate_meal_components, tidy
 
 URL="https://topfdeckel.at/wochenmenu"
 DAY_NAMES=("Montag","Dienstag","Mittwoch","Donnerstag","Freitag")
@@ -28,6 +28,22 @@ FRONTEND=ROOT/"data.js"
 STATUS=ROOT/"status.json"
 
 CLOSED_DAY=re.compile(r"\b(geschlossen|feiertag|betriebsurlaub|ruhetag)\b",re.I)
+
+
+MENU_HEADINGS={"starters","vorspeisen","suppen & vorspeisen","main dish","hauptspeisen","hauptgerichte"}
+
+
+def closed_tab(lines):
+    """Geschlossener Tag: Hinweis auf Feiertag/Schließung und kein Menübereich im Reiter.
+
+    7.12.2026: Der Dienstag-Reiter (Feiertag 8.12.) zeigte nur „Dieser Tag ist ein Feiertag — an
+    diesem Tag geschlossen.“ – ohne Vorspeisen und Hauptspeisen. Die Vorspeisen wurden aber vor der
+    Feiertagsprüfung gelesen; ihr Fehlen brach den Abruf der ganzen Woche ab (18 Fehlversuche), und
+    online stand nur die Tageskarte vom Montag. Erst prüfen, ob der Tag geschlossen ist, dann lesen.
+    """
+    if any(tidy(line).casefold() in MENU_HEADINGS for line in lines):
+        return False
+    return bool(CLOSED_DAY.search(" ".join(lines)))
 
 
 class LastWeekMenu(ValueError):
@@ -133,17 +149,17 @@ def collect_week(monday, *, with_snapshots=False):
                 capture(URL,page.screenshot(full_page=True),'topfdeckel',kind='png',context=day)
                 lines=html_lines(html.encode("utf-8"))
                 verify_week(" ".join(lines),monday)
-                starters=topf_starters(lines)
-                mains=topf_main_items(lines)
-                desserts=topf_desserts(lines)
                 day_key=(monday+timedelta(days=index)).isoformat()
-                if not mains and CLOSED_DAY.search(" ".join(lines)):
+                if closed_tab(lines):
                     # Geschlossener Tag (Feiertag): bleibt leer, sperrt aber nicht die Woche.
                     days[day_key]=[]
                     hashes[day_key]=hashlib.sha256(html.encode("utf-8")).hexdigest()
                     snapshots[day_key]=html
                     print(f"{day}: geschlossen",flush=True)
                     continue
+                starters=topf_starters(lines)
+                mains=topf_main_items(lines)
+                desserts=topf_desserts(lines)
                 # Pflicht sind zwei Hauptgerichte; Suppe und Nachspeise dürfen an einem Tag fehlen.
                 if len(mains)<2:
                     raise ValueError(f"Topf-Browser: {day}: Suppen/Salate/Nachspeisen/Hauptgerichte fehlen")
