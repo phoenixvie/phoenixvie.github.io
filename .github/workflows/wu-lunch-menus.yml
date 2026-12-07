@@ -75,11 +75,24 @@ jobs:
       # werden nicht erneut abgerufen. "1" bei Code-Änderungen (Integrationstest)
       # und wenn beim manuellen Start das Häkchen gesetzt wurde.
       WU_RECHECK_ALL: ${{ (github.event_name == 'push' || inputs.recheck_all == true) && '1' || '0' }}
+      # Quellen-Archiv nur im privaten Repository (seit 6.12.2026). Ohne das Secret SOURCE_ARCHIVE_TOKEN wird nichts
+      # gesichert – und nie etwas ins öffentliche Repository geschrieben (source_archive.py prüft das zusätzlich).
+      HAS_SOURCE_ARCHIVE: ${{ secrets.SOURCE_ARCHIVE_TOKEN != '' }}
+      SOURCE_ARCHIVE_DIR: ${{ github.workspace }}/.private-source-archive/source-archive
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: true
           fetch-depth: 0
+      - name: Privates Quellen-Archiv holen
+        if: env.HAS_SOURCE_ARCHIVE == 'true'
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: phoenixvie/wufood-quellen-archiv
+          token: ${{ secrets.SOURCE_ARCHIVE_TOKEN }}
+          path: .private-source-archive
+          fetch-depth: 1
       - id: guard
         name: Lokale Wiener Uhrzeit prüfen
         shell: bash
@@ -210,7 +223,7 @@ jobs:
         if: steps.guard.outputs.skip == 'false'
         continue-on-error: true
         run: python wu-lunch/scripts/run_step.py observe python wu-lunch/scripts/observe_publication.py --import-scan
-      - name: Verwendete Originalquellen bei Menüänderung dauerhaft sichern
+      - name: Verwendete Originalquellen bei Menüänderung im privaten Archiv sichern (Fehlersuche, begrenzte Aufbewahrung)
         if: always() && steps.guard.outputs.skip == 'false'
         run: python wu-lunch/scripts/run_step.py source_archive python wu-lunch/scripts/source_archive.py
       - name: Tatsächliche Abrufe und Datenänderungen protokollieren
@@ -280,6 +293,23 @@ jobs:
           done
           echo "::error::Menüimport konnte nach drei Konfliktversuchen nicht veröffentlicht werden."
           exit 1
+      - name: Privates Quellen-Archiv übertragen
+        if: always() && steps.guard.outputs.skip == 'false' && env.HAS_SOURCE_ARCHIVE == 'true'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd .private-source-archive
+          git config user.name "wu-lunch-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A source-archive
+          if git diff --cached --quiet; then echo "Quellen-Archiv: keine Änderung"; exit 0; fi
+          git commit -q -m "Quellen-Archiv $(TZ=Europe/Vienna date +%F-%H%M)"
+          for attempt in 1 2 3; do
+            if git push -q origin HEAD; then exit 0; fi
+            git pull -q --rebase origin HEAD
+          done
+          echo "::warning::Quellen-Archiv konnte nicht übertragen werden"
       - name: Importstatus prüfen
         if: steps.guard.outputs.skip == 'false'
         run: |

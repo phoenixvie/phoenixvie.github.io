@@ -1,19 +1,36 @@
-"""Exact public source bytes, staged per run; immutable snapshots on menu changes.
+"""Exact public source bytes, staged per run; snapshots on menu changes for debugging the import.
 
 No cookies, request headers or credentials are stored. Capturing is opt-in in
 the production job; tests and ad-hoc parser imports have no filesystem effects.
+
+Seit 6.12.2026: Das Archiv liegt nur noch im privaten Repository (Fehlersuche). Geschrieben wird nur, wenn
+SOURCE_ARCHIVE_DIR auf einen Ordner in einem ausgecheckten Archiv-Repository zeigt; sonst wird nichts gesichert
+und nichts ins öffentliche Repository geschrieben. Aufbewahrung: KEEP_WEEKS Wochen, danach werden Manifeste und
+nicht mehr benötigte Originale gelöscht.
 """
 import hashlib
 import json
 import os
 import shutil
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT=Path(__file__).resolve().parents[1]
 STAGING=ROOT/'.source-capture'
-ARCHIVE=ROOT/'source-archive'
+KEEP_WEEKS=5   # so viele Wochen bleiben Originale zur Fehlersuche; ältere werden gelöscht
+
+def archive_dir():
+    value=os.environ.get('SOURCE_ARCHIVE_DIR','').strip()
+    if not value:
+        return None
+    path=Path(value)
+    # Nur in einem ausgecheckten (privaten) Archiv-Repository schreiben, nie im öffentlichen Repository.
+    if not (path.parent/'.git').exists() or ROOT.resolve() in path.resolve().parents:
+        return None
+    return path
+
+ARCHIVE=archive_dir()
 HOSTS={'wumensa.at':'mensa','dascampus.at':'campus','dasglashaus.at':'glashaus',
        'shop.baschly.com':'baschly','baschly.com':'baschly','finn.wien':'finn',
        'lia.coffee':'lia','karmafood.at':'karmafood','topfdeckel.at':'topfdeckel',
@@ -121,7 +138,29 @@ def supplemental_images(ident,evidence):
                     'stage':'source_archive','context':'supplemental_image_not_model_input'})
     return requests()[before:]
 
+def prune(index,week):
+    """Aufbewahrung begrenzen: Wochen älter als KEEP_WEEKS (gemessen an der aktuellen Menüwoche) und nicht mehr
+    verwendete Originale löschen."""
+    cutoff=(datetime.strptime(week,'%Y-%m-%d').date()-timedelta(weeks=KEEP_WEEKS)).isoformat()
+    kept=[row for row in index['entries'] if row['week_start']>=cutoff]
+    for folder in ARCHIVE.iterdir() if ARCHIVE.exists() else []:
+        if folder.is_dir() and len(folder.name)==10 and folder.name[4]=='-' and folder.name<cutoff:
+            shutil.rmtree(folder)
+    used=set()
+    for row in kept:
+        manifest=read_json(ARCHIVE/row['manifest'],{})
+        used.update(source.get('blob') for source in manifest.get('sources',[]))
+    for blob in (ARCHIVE/'blobs').iterdir() if (ARCHIVE/'blobs').exists() else []:
+        if blob.name not in used:
+            blob.unlink()
+    removed=len(index['entries'])-len(kept)
+    index['entries']=kept
+    return removed
+
 def finalize(data=None,status=None):
+    if ARCHIVE is None:
+        print('Quellen-Archiv nicht verbunden (SOURCE_ARCHIVE_DIR fehlt): nichts gesichert')
+        return []
     data=data or read_json(ROOT/'data/menus.json',{})
     status=status or read_json(ROOT/'status.json',{})
     logs=requests()
@@ -159,7 +198,7 @@ def finalize(data=None,status=None):
         manifest={'version':1,'restaurant_id':ident,'week_start':week,'menu_sha256':digest,
                   'captured_at':stamp(),'run_id':os.environ.get('GITHUB_RUN_ID'),
                   'code_commit':os.environ.get('GITHUB_SHA'),'menu_status':restaurant.get('status'),
-                  'publication_time_confirmed':False,'training_review_required':True,
+                  'publication_time_confirmed':False,
                   'source_state':status.get('sources',{}).get(ident),'ai_audit':audit,
                   'sources':[{**row,'used_for_extraction':row['stage']!='observe' and row.get('context')!='supplemental_image_not_model_input'} for row in evidence],'menu':menu}
         (folder/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
@@ -169,6 +208,8 @@ def finalize(data=None,status=None):
         index['entries'].append(entry)
         added.append(entry)
     ARCHIVE.mkdir(parents=True,exist_ok=True)
+    if data.get('weekStart'):
+        prune(index,data['weekStart'])
     (ARCHIVE/'index.json').write_text(json.dumps(index,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     return added
 
