@@ -167,8 +167,10 @@ Weitere Regeln aus der Durchsicht vom 23.11.2026:
   passenden Kalenderwoche.
 - **Geschlossene Tage:** Ein Feiertag bleibt als leerer Tag stehen und sperrt nicht die Woche – bei Mensa und Finn
   nur, wenn Plan bzw. Bildlesung den Tag ausdrücklich als geschlossen nennen; überall gelten mindestens drei
-  gefüllte Tage. Wie Mensa und Topf & Deckel einen Feiertag tatsächlich drucken, war noch nicht zu sehen
-  (erster Fall: 8.12.2026) – der tägliche Selbst-Check prüft diese Woche mit.
+  gefüllte Tage. Erster echter Fall 8.12.2026: Topf & Deckel zeigt im Reiter nur „Dieser Tag ist ein Feiertag —
+  an diesem Tag geschlossen.“ (ohne Menübereiche; der Leser prüft das jetzt vor dem Lesen der Vorspeisen),
+  Karma Food schreibt „Happy Feiertag!“ in die Gerichtzeile (wird nicht als Gericht übernommen), die Mensa lässt
+  die Tagesspalte leer, druckt aber die Wochenangebote (Soup Deal, Bowls, Smart Menü) über alle Tage.
 - **Einzelne auffällige Gerichte** (`candidate_quality_gate`, Karma, Baschly): Ein unbrauchbarer Name wird
   weggelassen, ein unmöglicher Preis entfernt; erst mehrere solche Einträge sperren die Karte.
 - **Karte ohne Datum (Baschly):** gilt erst als Karte der neuen Woche, wenn sie sich gegenüber der zuletzt gezeigten

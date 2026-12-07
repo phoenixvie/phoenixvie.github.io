@@ -79,6 +79,9 @@ def karma_pdf_prices(pdf_bytes):
     return regular, special, text
 
 
+KARMA_CLOSED = re.compile(r"\b(?:feiertag|geschlossen|ruhetag|betriebsurlaub|closed|holiday)\b", re.I)
+
+
 def parse_karma_html(raw, monday):
     soup = period_karma(raw, monday)
     day_index = {name.casefold(): idx for idx, name in enumerate(DAYS)}
@@ -105,6 +108,10 @@ def parse_karma_html(raw, monday):
         name = legacy.tidy(name)
         if not 4 <= len(name) <= 160:
             continue  # ein einzelner unbrauchbarer Eintrag sperrt nicht die Woche
+        if KARMA_CLOSED.search(name):
+            # 7.12.2026: Statt eines Gerichts stand am Dienstag (Feiertag 8.12.) "Happy Feiertag!" in der
+            # Gerichtzeile. Der Leser hätte das als Gericht zu 10,50 € übernommen. Der Tag bleibt leer.
+            continue
         fragment = []
         for el in heading.next_elements:
             if getattr(el, "name", None) in ("h2", "h3"):
