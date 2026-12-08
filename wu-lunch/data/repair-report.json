@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-08T10:32:08+01:00",
+  "checked_at": "2026-12-08T17:45:08+01:00",
   "week_start": "2026-12-07",
   "model": "claude-sonnet-5-5",
   "api_calls": 1,
@@ -12,21 +12,21 @@
       "action": "review_only",
       "repairs": [],
       "validation_issues": [
-        "Dienstag 2026-12-08: Feiertag, kein Menü",
-        "Lunch Combo €13,50 (Lassi & Lunch) gilt laut Quelle allgemein, Gültigkeit pro Gericht nicht eindeutig belegt",
-        "Allergenangaben nicht als Buchstabencodes angegeben"
+        "Dienstag 2026-12-08: Happy Feiertag, keine Gerichte",
+        "Preise für Nicht-Special-Gerichte nicht angegeben",
+        "Extras ohne Datum und Preis nicht als Tagesgerichte erfasst"
       ],
       "ai_only_items": 0,
       "parser_only_items": 0,
       "ai_only_examples": [],
       "parser_only_examples": [],
       "source_hashes": {
-        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "fce89c4afbf89375a2c562c867a701b19af3f6a27c9e0619cae51307b8945031"
+        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "0779877e6a98a1b6dae01e5a6f748b7730ba92d402b88cd739670bd633cd685d"
       },
       "usage": {
         "model": "claude-sonnet-5-5",
-        "input_tokens": 2629,
-        "output_tokens": 2716,
+        "input_tokens": 2632,
+        "output_tokens": 2569,
         "cache_read_input_tokens": 2443,
         "cache_creation_input_tokens": 0
       }

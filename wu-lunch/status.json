@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-08T10:30:43+01:00",
+  "checked_at": "2026-12-08T17:43:40+01:00",
   "week_start": "2026-12-07",
   "week_end": "2026-12-11",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "ok",
-      "last_success": "2026-12-08T10:30:51+01:00",
-      "checked_at": "2026-12-08T10:30:51+01:00",
+      "last_success": "2026-12-08T17:43:49+01:00",
+      "checked_at": "2026-12-08T17:43:49+01:00",
       "consecutive_failures": 0,
-      "content_sha256": "a28547e8568454d986a0980d3f2d0a13aa368f9b6ee0609ece072e519c939f74",
+      "content_sha256": "1b56e351c2d7aabdccd49f59bd5d60c798ff765e102224063eb89b44ca6b55b3",
       "source_image": null,
       "review_version": null,
       "review_week_start": "2026-12-07",
@@ -18,7 +18,7 @@
     "finn": {
       "state": "cached",
       "last_success": "2026-12-07T05:30:59+01:00",
-      "checked_at": "2026-12-08T10:30:51+01:00",
+      "checked_at": "2026-12-08T17:43:49+01:00",
       "consecutive_failures": 0,
       "content_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
@@ -28,14 +28,14 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-08T10:30:43+01:00",
+      "last_success": "2026-12-08T17:43:40+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
     "mensa": {
       "state": "error",
       "last_success": "2026-12-07T10:18:54+01:00",
-      "consecutive_failures": 11,
+      "consecutive_failures": 12,
       "parser_version": "ai-pdf-9-notice-wording",
       "content_sha256": "cfcf912d15a31d32d6d78139a82630c60478ff945335df35493ccd5a5971fc3a",
       "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf",
@@ -72,14 +72,14 @@
     },
     "topfdeckel": {
       "state": "ok_browser",
-      "last_success": "2026-12-08T10:31:17+01:00",
+      "last_success": "2026-12-08T17:44:40+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
-        "2026-12-07": "cc6e1fe287b36acd61298f13176f7c16a87ce54fe42ee3ef6c03b6778eb3088a",
+        "2026-12-07": "9e9c51ec02c9c8799f5e676397c537f6001984b957161241e8634db25466f5ac",
         "2026-12-08": "ac2e99a84dc09a4ed3572a7b46b07e3ba8865dfaa884135ac627569c2803325b",
-        "2026-12-09": "8bc51f7441bf13a5b72646bdaa2e8520c25df639bb06bd8f4338d02cde3bc87a",
-        "2026-12-10": "fdf5915b484918c8791ce467d6ba1e0d62cf529ceb3ccc83fd44938cd5e4334a",
-        "2026-12-11": "6dcbc7d0f87a7bca123615fd78bd2c53db76359cb41f361d85636cee3c099b09"
+        "2026-12-09": "0ec2d94385503ee2e3a9930f466ebfb6fc82132b6317d2b27d08c2ed6bb06601",
+        "2026-12-10": "f7e50f137a6d4d99342e45a2e62ce1780233f91fd98903ece51c8f0e5b837984",
+        "2026-12-11": "5f77d1ec7d770ae6276e05b0332fc6b3b8af8e3fef50ba16fbec747eb3fc9d58"
       }
     },
     "gruenehuette": {
@@ -94,7 +94,7 @@
       "state": "error",
       "error": "ValueError: Lia WU: Menüabschnitt fehlt auf der Startseite",
       "last_success": "2026-12-06T22:51:07+01:00",
-      "consecutive_failures": 21,
+      "consecutive_failures": 22,
       "content_sha256": null
     }
   },
@@ -167,10 +167,10 @@
       "error": null
     },
     "karmafood": {
-      "last_checked": "2026-12-08T10:32:08+01:00",
+      "last_checked": "2026-12-08T17:45:08+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-07",
-      "source_fingerprint": "a28547e8568454d986a0980d3f2d0a13aa368f9b6ee0609ece072e519c939f74",
+      "source_fingerprint": "1b56e351c2d7aabdccd49f59bd5d60c798ff765e102224063eb89b44ca6b55b3",
       "model": "claude-sonnet-5-5",
       "action": "review_only",
       "repairs": 0,
@@ -180,8 +180,8 @@
   "topf_luna_audit": {
     "state": "review_needed",
     "model": "claude-sonnet-5-5",
-    "fingerprint": "f9f6624c4d59a78231f9349a754c3fffe3aec440ba824cf0133c62e6ea286cb7",
-    "checked_at": "2026-12-08T10:32:08+01:00",
+    "fingerprint": "5d388267e0cd16836751bb420dbe366895d617d3327e531a8cbeef2039639ed5",
+    "checked_at": "2026-12-08T17:45:07+01:00",
     "validation_issues": [],
     "ai_only_examples": {
       "2026-12-10": [
@@ -190,21 +190,21 @@
     },
     "warnings": [
       "Dienstag 2026-12-08: Feiertag, geschlossen, keine Gerichte.",
-      "Haussalat hat keinen eigenen Preis; die Preise 3,90/5,90 stammen vom Abschnittskopf Vorspeisen und sind daher nur mittel sicher.",
-      "Dessert des Tages hat keine konkrete Bezeichnung und keine Allergenangabe; Preis 2,90 laut Abschnittskopf.",
-      "Marokanische Karfiol-Pfanne (Mittwoch) und Haussalat haben keine Allergenangaben; leere Allergenliste bedeutet nicht Allergenfreiheit.",
-      "Keine Menükombinationen oder Aufpreise auf der Seite erkennbar; Suppen sind einzeln bestellbar und nicht gratis."
+      "Haussalat hat keine Allergenangabe, ebenso Dessert des Tages ohne Allergene und ohne genaue Beschreibung.",
+      "Allergen-Legende enthält keine Buchstaben I, J, K, Q; Zuordnung nur wie angegeben.",
+      "Tagesgericht-Preise stammen aus der Kategorieüberschrift (klein/groß) und gelten für alle Gerichte der Kategorie.",
+      "Mittwoch Marokkanische Karfiol-Pfanne: keine Allergene angegeben."
     ],
     "usage": {
       "model": "claude-sonnet-5-5",
-      "input_tokens": 56787,
-      "output_tokens": 10090,
+      "input_tokens": 56789,
+      "output_tokens": 5230,
       "cache_read_input_tokens": 0,
       "cache_creation_input_tokens": 2443
     }
   },
   "mensa_luna_audit": {
-    "checked_at": "2026-12-08T10:30:48+01:00",
+    "checked_at": "2026-12-08T17:43:47+01:00",
     "source_sha256": "9d9c2a4674ca5d64e08300599b577f10c4d1adcdc57da8423cb6c46f1505f03a",
     "source_url": "https://www.wumensa.at/menuplan-deutsch/",
     "week_start": "2026-12-07",
@@ -231,7 +231,7 @@
       "karfiolcurry in aromatischer mandel kokossauce mit süsskartoffeln",
       "köfte braten mit orientalischem bulgur tahini paprika sauce",
       "kürbis miso pasta mit sesamcrunch",
-      "marokanische karfiol pfanne mit couscous joghurt knoblauch sauce",
+      "marokkanische karfiol pfanne mit couscous joghurt knoblauch sauce",
       "ofenfrische lasagne bolognese mit herzhaftem fleischragout mozzarella",
       "rindsgeschnetzeltes in cremiger pilzrahmsauce",
       "tan tan faschiertes mit asian slaw basmatireis limetten sesam mayo nori crunch",
