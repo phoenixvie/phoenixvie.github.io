@@ -1,32 +1,97 @@
 {
-  "checked_at": "2026-12-07T17:34:30+01:00",
+  "checked_at": "2026-12-08T05:29:05+01:00",
   "week_start": "2026-12-07",
   "model": "claude-sonnet-5-5",
-  "api_calls": 1,
+  "api_calls": 3,
   "results": [
     {
-      "restaurant": "karmafood",
+      "restaurant": "lia",
+      "issues": [
+        "missing_price",
+        "source_error"
+      ],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Keine Wochenkarte der Filiale AM WU-Campus in der Quelle enthalten.",
+        "Catering-/Buffetpreise nicht mit Tagesmenüs vermischt.",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 9,
+      "ai_only_examples": [],
+      "parser_only_examples": [
+        "2026-12-07: gegrillte hühnerbrust auf paprika pilz tomatensauce dazu reis",
+        "2026-12-07: süsskartoffel gemüse curry mit cremiger kokosmilch dazu reis",
+        "2026-12-08: wir haben geschlossen",
+        "2026-12-09: cremiges spinat gemüse risotto mit parmesan dazu bunter blattsalat",
+        "2026-12-09: rindergeschnetzeltes stroganoff klassisch und cremig dazu reis"
+      ],
+      "source_hashes": {
+        "https://lia.coffee/": "29b536499ebcb9a7b5109e1f98a9fb9f9e274f80301b84dde8007b887f5e04b2"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 16734,
+        "output_tokens": 307,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "restaurant": "losteria",
       "issues": [],
       "action": "review_only",
       "repairs": [],
       "validation_issues": [
-        "Preise für Gerichte ohne Special-Kennzeichnung nicht belegt (price_eur=null)",
-        "Dienstag: Happy Feiertag, keine Gerichte",
-        "Extras (Samosas, Sweets & Mango Lassi, Chili Crisp, Masala Chai) undatiert und ohne Preis, nicht aufgenommen"
+        "Keine Tagesdaten auf der Seite; Einträge sind Saisonkarte, kein Wochen-Tagesmenü.",
+        "Allergene nicht auf der Seite angegeben (nur Verweis auf Allergenkarte-PDF)."
+      ],
+      "ai_only_items": 4,
+      "parser_only_items": 0,
+      "ai_only_examples": [
+        "None: crema di patate con tartufo",
+        "None: pizza bianca tacchino e cipolletartufo di cielo",
+        "None: tagliatelle tartufo e funghi",
+        "None: tortina di mandorle"
+      ],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://losteria.net/at/menue/menu-della-casa/": "099d1323ee0ac40016e3de4d0f8850b1908bb5ab3ddaff7cbbcb10aa2cf43bb7"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 1596,
+        "output_tokens": 1013,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "restaurant": "karmafood",
+      "issues": [
+        "missing_day"
+      ],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Dienstag 2026-12-08: Feiertag, keine Gerichte",
+        "Lunch Combo €13,50 nicht eindeutig zuordenbar; nur in extra_costs vermerkt",
+        "Extras (Samosas, Sweets & Mango Lassi, Chili Crisp, Masala Chai) undatiert ohne Preis, nicht erfasst"
       ],
       "ai_only_items": 0,
       "parser_only_items": 0,
       "ai_only_examples": [],
       "parser_only_examples": [],
       "source_hashes": {
-        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "1fb5d71b55a173f714f25bd9239f5b408e528f2fb95944a465e4d0e13d873395"
+        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "cbfa883e6220760a9794ba1deacc5744559cba29868d4fff6d51278f4209e69c"
       },
       "usage": {
         "model": "claude-sonnet-5-5",
-        "input_tokens": 2632,
-        "output_tokens": 2638,
-        "cache_read_input_tokens": 0,
-        "cache_creation_input_tokens": 2443
+        "input_tokens": 2629,
+        "output_tokens": 2602,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
       }
     },
     {
@@ -39,13 +104,17 @@
     },
     {
       "restaurant": "topfdeckel",
-      "issues": [],
+      "issues": [
+        "missing_day"
+      ],
       "action": "browser_import",
       "repairs": []
     },
     {
       "restaurant": "finn",
-      "issues": [],
+      "issues": [
+        "missing_day"
+      ],
       "action": "dedicated_image_ai",
       "repairs": []
     },
