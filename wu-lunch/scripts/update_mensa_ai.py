@@ -27,7 +27,7 @@ JS = ROOT / "data.js"
 STATUS = ROOT / "status.json"
 CANDIDATE = ROOT / "data" / "mensa-ai-candidate.json"
 TZ = ZoneInfo("Europe/Vienna")
-REVIEW_VERSION = "ai-pdf-9-notice-wording"
+REVIEW_VERSION = "ai-pdf-10-english-soup"
 EXTRACTION_VERSION = "pdf-layout-v3-merged-groups"
 # Selbstkorrektur: So oft darf das Modell eine von den Prüfungen abgelehnte
 # Antwort anhand der konkreten Befunde und derselben Originalquelle nachbessern.
