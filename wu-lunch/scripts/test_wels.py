@@ -521,6 +521,25 @@ class SecondListTests(unittest.TestCase):
         days = wels.check(wels.parse_huber(read('huber-2026-12-08.txt'), monday), monday)
         self.assertEqual([(row['name'], row['price']) for row in days['2026-12-08']], [('Heute geschlossen', None)])
 
+    def test_huber_daily_dishes_without_price_are_shown(self):
+        # 09.12.2026: Die zwei Tagesgerichte standen ohne Preis auf der Karte; der Leser verwarf sie
+        # ("keine Gerichte erkannt"), die ständigen Empfehlungen darunter dürfen weiter nicht hinein.
+        monday = date(2026, 12, 7)
+        days = wels.check(wels.parse_huber(read('huber-2026-12-09.txt'), monday), monday)
+        self.assertEqual([(row['name'], row['price']) for row in days['2026-12-09']], [
+            ('Cordon Bleu vom Schwein mit Kartoffeln und Reis und gem. Salat', None),
+            ('Riesenrösti mit Grillgemüse und Sauerrahmdip und Blattsalat', None)])
+
+    def test_huber_notice_about_another_day_is_not_a_closure_of_the_card_day(self):
+        # 09.12.2026 früh zeigte die App für Mittwoch "Wir haben am Montag 7. Dez 2026 geschlossen".
+        monday = date(2026, 12, 7)
+        text = read('huber-2026-12-09.txt').replace(
+            'Mittwoch, 09.12.2026\n', 'Mittwoch, 09.12.2026\nZur Info !!\nWir haben am Montag 14. Dez 2026 geschlossen\n')
+        days = wels.parse_huber(text, monday)
+        self.assertEqual([row['name'] for row in days['2026-12-09']][:1], ['Cordon Bleu vom Schwein mit Kartoffeln und Reis und gem. Salat'])
+        only_notice = 'Tagesmenü Mittwoch, 09.12.2026\nZur Info !!\nWir haben am Montag 14. Dez 2026 geschlossen\n'
+        self.assertEqual(wels.parse_huber(only_notice, monday), {})
+
     def test_hayashi_standing_card_is_bound_to_the_exact_image(self):
         import hashlib
         from unittest.mock import patch
