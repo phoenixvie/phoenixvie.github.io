@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-09T14:25:18+01:00",
+  "checked_at": "2026-12-09T17:44:27+01:00",
   "week_start": "2026-12-07",
   "week_end": "2026-12-11",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "ok",
-      "last_success": "2026-12-09T14:28:29+01:00",
-      "checked_at": "2026-12-09T14:28:29+01:00",
+      "last_success": "2026-12-09T17:47:44+01:00",
+      "checked_at": "2026-12-09T17:47:44+01:00",
       "consecutive_failures": 0,
-      "content_sha256": "26dd16fb47f1cd3eb70661ec35153b9508dd1b8fddbed59a187373188bd06b6d",
+      "content_sha256": "8ece9da0fedc776b533a8c55aa16ac184059c43d6a7df76be34a54061c5fd2b5",
       "source_image": null,
       "review_version": null,
       "review_week_start": "2026-12-07",
@@ -18,7 +18,7 @@
     "finn": {
       "state": "cached",
       "last_success": "2026-12-07T05:30:59+01:00",
-      "checked_at": "2026-12-09T14:28:29+01:00",
+      "checked_at": "2026-12-09T17:47:44+01:00",
       "consecutive_failures": 0,
       "content_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
@@ -28,18 +28,18 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-09T14:25:18+01:00",
+      "last_success": "2026-12-09T17:44:27+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
     "mensa": {
       "state": "error",
       "last_success": "2026-12-07T10:18:54+01:00",
-      "consecutive_failures": 13,
+      "consecutive_failures": 14,
       "parser_version": "ai-pdf-9-notice-wording",
       "content_sha256": "cfcf912d15a31d32d6d78139a82630c60478ff945335df35493ccd5a5971fc3a",
       "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf",
-      "error": "Mensa: Tagessuppe nicht plausibel [2026-12-10 · Tagessuppe · Creamy vegetable soup]; Mensa: unsichere Gerichtzuordnung (confidence=medium; übernommen wird nur 'high'. Steht die Zeile eindeutig so im PDF, mit wörtlichem Zitat als h"
+      "error": "Mensa: Tagessuppe nicht plausibel [2026-12-10 · Tagessuppe · Creamy vegetable soup]"
     },
     "glashaus": {
       "state": "cached",
@@ -72,7 +72,7 @@
     },
     "topfdeckel": {
       "state": "ok_browser",
-      "last_success": "2026-12-09T14:29:32+01:00",
+      "last_success": "2026-12-09T17:48:09+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
         "2026-12-07": "49a503c35ba9c3b878c9f1833653d98241a6c1a6b197c0196f654b82e5e3f92a",
@@ -94,13 +94,13 @@
       "state": "error",
       "error": "ValueError: Lia WU: Menüabschnitt fehlt auf der Startseite",
       "last_success": "2026-12-06T22:51:07+01:00",
-      "consecutive_failures": 23,
+      "consecutive_failures": 24,
       "content_sha256": null
     }
   },
   "problems": [
     "lia: ValueError: Lia WU: Menüabschnitt fehlt auf der Startseite",
-    "mensa: Mensa: Tagessuppe nicht plausibel [2026-12-10 · Tagessuppe · Creamy vegetable soup]; Mensa: unsichere Gerichtzuordnung (confidence=medium; übernommen wird nur 'high'. Steht die Zeile eindeutig so im PDF, mit wörtlichem Zitat als h"
+    "mensa: Mensa: Tagessuppe nicht plausibel [2026-12-10 · Tagessuppe · Creamy vegetable soup]"
   ],
   "schedule_url": "update-policy.json",
   "format_version": 1,
@@ -166,10 +166,10 @@
       "error": null
     },
     "karmafood": {
-      "last_checked": "2026-12-09T14:30:26+01:00",
+      "last_checked": "2026-12-09T17:48:10+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-07",
-      "source_fingerprint": "26dd16fb47f1cd3eb70661ec35153b9508dd1b8fddbed59a187373188bd06b6d",
+      "source_fingerprint": "8ece9da0fedc776b533a8c55aa16ac184059c43d6a7df76be34a54061c5fd2b5",
       "model": "claude-sonnet-5-5",
       "action": "review_only",
       "repairs": 0,
@@ -199,21 +199,21 @@
     }
   },
   "mensa_luna_audit": {
-    "checked_at": "2026-12-09T14:25:22+01:00",
+    "checked_at": "2026-12-09T17:44:31+01:00",
     "source_sha256": "9d9c2a4674ca5d64e08300599b577f10c4d1adcdc57da8423cb6c46f1505f03a",
     "source_url": "https://www.wumensa.at/menuplan-deutsch/",
     "week_start": "2026-12-07",
     "version": "ai-pdf-9-notice-wording",
-    "last_attempt_at": "2026-12-09T14:25:22+01:00",
+    "last_attempt_at": "2026-12-09T17:44:31+01:00",
     "state": "error",
-    "error": "Mensa: Tagessuppe nicht plausibel [2026-12-10 · Tagessuppe · Creamy vegetable soup]; Mensa: unsichere Gerichtzuordnung (confidence=medium; übernommen wird nur 'high'. Steht die Zeile eindeutig so im PDF, mit wörtlichem Zitat als h",
+    "error": "Mensa: Tagessuppe nicht plausibel [2026-12-10 · Tagessuppe · Creamy vegetable soup]",
     "last_success": "2026-12-05T00:10:53+01:00",
     "published_days_sha256": "9c50fa7efaff2e46f04f3a8b52b398badd72ff26166e7b419ca5962ce7f554d2",
     "attempts": {
       "identity": "2026-12-07|ai-pdf-9-notice-wording|9d9c2a4674ca5d64e08300599b577f10c4d1adcdc57da8423cb6c46f1505f03a",
       "day": "2026-12-09",
-      "count": 1,
-      "last_at": "2026-12-09T14:25:24+01:00"
+      "count": 2,
+      "last_at": "2026-12-09T17:44:33+01:00"
     }
   },
   "topf_week_mains": {
