@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-08T17:43:40+01:00",
+  "checked_at": "2026-12-09T14:25:18+01:00",
   "week_start": "2026-12-07",
   "week_end": "2026-12-11",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "ok",
-      "last_success": "2026-12-08T17:43:49+01:00",
-      "checked_at": "2026-12-08T17:43:49+01:00",
+      "last_success": "2026-12-09T14:28:29+01:00",
+      "checked_at": "2026-12-09T14:28:29+01:00",
       "consecutive_failures": 0,
-      "content_sha256": "1b56e351c2d7aabdccd49f59bd5d60c798ff765e102224063eb89b44ca6b55b3",
+      "content_sha256": "26dd16fb47f1cd3eb70661ec35153b9508dd1b8fddbed59a187373188bd06b6d",
       "source_image": null,
       "review_version": null,
       "review_week_start": "2026-12-07",
@@ -18,7 +18,7 @@
     "finn": {
       "state": "cached",
       "last_success": "2026-12-07T05:30:59+01:00",
-      "checked_at": "2026-12-08T17:43:49+01:00",
+      "checked_at": "2026-12-09T14:28:29+01:00",
       "consecutive_failures": 0,
       "content_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
@@ -28,18 +28,18 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-08T17:43:40+01:00",
+      "last_success": "2026-12-09T14:25:18+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
     "mensa": {
       "state": "error",
       "last_success": "2026-12-07T10:18:54+01:00",
-      "consecutive_failures": 12,
+      "consecutive_failures": 13,
       "parser_version": "ai-pdf-9-notice-wording",
       "content_sha256": "cfcf912d15a31d32d6d78139a82630c60478ff945335df35493ccd5a5971fc3a",
       "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf",
-      "error": "Mensa: diese PDF-Version heute bereits 2-mal mit KI geprüft; neuer Versuch erst bei geänderter Quelle oder morgen"
+      "error": "Mensa: Tagessuppe nicht plausibel [2026-12-10 · Tagessuppe · Creamy vegetable soup]; Mensa: unsichere Gerichtzuordnung (confidence=medium; übernommen wird nur 'high'. Steht die Zeile eindeutig so im PDF, mit wörtlichem Zitat als h"
     },
     "glashaus": {
       "state": "cached",
@@ -72,14 +72,14 @@
     },
     "topfdeckel": {
       "state": "ok_browser",
-      "last_success": "2026-12-08T17:44:40+01:00",
+      "last_success": "2026-12-09T14:29:32+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
-        "2026-12-07": "9e9c51ec02c9c8799f5e676397c537f6001984b957161241e8634db25466f5ac",
+        "2026-12-07": "49a503c35ba9c3b878c9f1833653d98241a6c1a6b197c0196f654b82e5e3f92a",
         "2026-12-08": "ac2e99a84dc09a4ed3572a7b46b07e3ba8865dfaa884135ac627569c2803325b",
-        "2026-12-09": "0ec2d94385503ee2e3a9930f466ebfb6fc82132b6317d2b27d08c2ed6bb06601",
-        "2026-12-10": "f7e50f137a6d4d99342e45a2e62ce1780233f91fd98903ece51c8f0e5b837984",
-        "2026-12-11": "5f77d1ec7d770ae6276e05b0332fc6b3b8af8e3fef50ba16fbec747eb3fc9d58"
+        "2026-12-09": "0fc863da0c0e6f945f1c2dd54b3a9662bec6d5a65413613ad089645978f238d2",
+        "2026-12-10": "34faf33b3a20847591c111839486d2b694de71a67233b395e82547a0ca8515cf",
+        "2026-12-11": "edc9a7374b0aa9235c5299bd45735507062c1b9741d80f9be1e85e2b8270afac"
       }
     },
     "gruenehuette": {
@@ -94,20 +94,19 @@
       "state": "error",
       "error": "ValueError: Lia WU: Menüabschnitt fehlt auf der Startseite",
       "last_success": "2026-12-06T22:51:07+01:00",
-      "consecutive_failures": 22,
+      "consecutive_failures": 23,
       "content_sha256": null
     }
   },
   "problems": [
-    "topfdeckel: ValueError: Topf&Deckel: Menübereich fehlt: {'suppen & vorspeisen', 'starters', 'vorspeisen'}",
     "lia: ValueError: Lia WU: Menüabschnitt fehlt auf der Startseite",
-    "mensa: Mensa: diese PDF-Version heute bereits 2-mal mit KI geprüft; neuer Versuch erst bei geänderter Quelle oder morgen"
+    "mensa: Mensa: Tagessuppe nicht plausibel [2026-12-10 · Tagessuppe · Creamy vegetable soup]; Mensa: unsichere Gerichtzuordnung (confidence=medium; übernommen wird nur 'high'. Steht die Zeile eindeutig so im PDF, mit wörtlichem Zitat als h"
   ],
   "schedule_url": "update-policy.json",
   "format_version": 1,
   "ai_repair": {
     "lia": {
-      "last_checked": "2026-12-08T05:29:05+01:00",
+      "last_checked": "2026-12-09T14:30:26+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-07",
       "source_fingerprint": null,
@@ -157,7 +156,7 @@
       "error": null
     },
     "losteria": {
-      "last_checked": "2026-12-08T05:29:05+01:00",
+      "last_checked": "2026-12-09T14:30:26+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-07",
       "source_fingerprint": null,
@@ -167,10 +166,10 @@
       "error": null
     },
     "karmafood": {
-      "last_checked": "2026-12-08T17:45:08+01:00",
+      "last_checked": "2026-12-09T14:30:26+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-07",
-      "source_fingerprint": "1b56e351c2d7aabdccd49f59bd5d60c798ff765e102224063eb89b44ca6b55b3",
+      "source_fingerprint": "26dd16fb47f1cd3eb70661ec35153b9508dd1b8fddbed59a187373188bd06b6d",
       "model": "claude-sonnet-5-5",
       "action": "review_only",
       "repairs": 0,
@@ -180,61 +179,58 @@
   "topf_luna_audit": {
     "state": "review_needed",
     "model": "claude-sonnet-5-5",
-    "fingerprint": "5d388267e0cd16836751bb420dbe366895d617d3327e531a8cbeef2039639ed5",
-    "checked_at": "2026-12-08T17:45:07+01:00",
+    "fingerprint": "6b95b72f401b22d8de62a96f689ab5ba0b212a77b5a644b563e582660eaec4d7",
+    "checked_at": "2026-12-09T14:30:25+01:00",
     "validation_issues": [],
-    "ai_only_examples": {
-      "2026-12-10": [
-        "balsamico linsen"
-      ]
-    },
+    "ai_only_examples": {},
     "warnings": [
-      "Dienstag 2026-12-08: Feiertag, geschlossen, keine Gerichte.",
-      "Haussalat hat keine Allergenangabe, ebenso Dessert des Tages ohne Allergene und ohne genaue Beschreibung.",
-      "Allergen-Legende enthält keine Buchstaben I, J, K, Q; Zuordnung nur wie angegeben.",
-      "Tagesgericht-Preise stammen aus der Kategorieüberschrift (klein/groß) und gelten für alle Gerichte der Kategorie.",
-      "Mittwoch Marokkanische Karfiol-Pfanne: keine Allergene angegeben."
+      "Dienstag 2026-12-08: 'Dieser Tag ist ein Feiertag — an diesem Tag geschlossen.' Keine Gerichte.",
+      "Haussalat hat keinen eigenen Preis. Es wurde der Tarif des Abschnitts Vorspeisen (klein 3,90 / groß 5,90) übernommen, das ist nicht direkt am Gericht belegt.",
+      "Dessert des Tages ist nicht näher benannt. Der Preis 2,90 steht im Abschnittskopf.",
+      "Die Allergencodes stehen in der Zeile 'Beilage: ...' und gelten möglicherweise nur für die Beilage und nicht für das ganze Gericht.",
+      "Mittwoch: Bei der Marokanischen Karfiol-Pfanne ist kein Allergencode angegeben."
     ],
     "usage": {
       "model": "claude-sonnet-5-5",
-      "input_tokens": 56789,
-      "output_tokens": 5230,
-      "cache_read_input_tokens": 0,
-      "cache_creation_input_tokens": 2443
+      "input_tokens": 55145,
+      "output_tokens": 10247,
+      "cache_read_input_tokens": 2443,
+      "cache_creation_input_tokens": 0
     }
   },
   "mensa_luna_audit": {
-    "checked_at": "2026-12-08T17:43:47+01:00",
+    "checked_at": "2026-12-09T14:25:22+01:00",
     "source_sha256": "9d9c2a4674ca5d64e08300599b577f10c4d1adcdc57da8423cb6c46f1505f03a",
     "source_url": "https://www.wumensa.at/menuplan-deutsch/",
     "week_start": "2026-12-07",
     "version": "ai-pdf-9-notice-wording",
-    "last_attempt_at": "2026-12-08T07:00:54+01:00",
+    "last_attempt_at": "2026-12-09T14:25:22+01:00",
     "state": "error",
-    "error": "Mensa: diese PDF-Version heute bereits 2-mal mit KI geprüft; neuer Versuch erst bei geänderter Quelle oder morgen",
+    "error": "Mensa: Tagessuppe nicht plausibel [2026-12-10 · Tagessuppe · Creamy vegetable soup]; Mensa: unsichere Gerichtzuordnung (confidence=medium; übernommen wird nur 'high'. Steht die Zeile eindeutig so im PDF, mit wörtlichem Zitat als h",
     "last_success": "2026-12-05T00:10:53+01:00",
     "published_days_sha256": "9c50fa7efaff2e46f04f3a8b52b398badd72ff26166e7b419ca5962ce7f554d2",
     "attempts": {
       "identity": "2026-12-07|ai-pdf-9-notice-wording|9d9c2a4674ca5d64e08300599b577f10c4d1adcdc57da8423cb6c46f1505f03a",
-      "day": "2026-12-08",
-      "count": 2,
-      "last_at": "2026-12-08T07:00:56+01:00"
+      "day": "2026-12-09",
+      "count": 1,
+      "last_at": "2026-12-09T14:25:24+01:00"
     }
   },
   "topf_week_mains": {
     "week": "2026-12-07",
     "mains": [
+      "balsamico linsen",
       "chicken stroganoff in senf rahmsauce mit waldpilzen",
       "cremige gnocchi in kürbis feta sauce mit jungem spinat",
       "indisches butter chicken in cremiger cashewsauce mit joghurt dip",
       "indisches cashew beef in cremiger kormasauce",
       "karfiolcurry in aromatischer mandel kokossauce mit süsskartoffeln",
-      "köfte braten mit orientalischem bulgur tahini paprika sauce",
       "kürbis miso pasta mit sesamcrunch",
-      "marokkanische karfiol pfanne mit couscous joghurt knoblauch sauce",
+      "marokanische karfiol pfanne mit couscous joghurt knoblauch sauce",
       "ofenfrische lasagne bolognese mit herzhaftem fleischragout mozzarella",
+      "orientalisches faschierte mit safran bulgur tahini paprika sauce",
       "rindsgeschnetzeltes in cremiger pilzrahmsauce",
-      "tan tan faschiertes mit asian slaw basmatireis limetten sesam mayo nori crunch",
+      "tan tan faschiertes mit basmatireis limetten sesam mayo erdnuss wasabi crunch mit nori",
       "tomaten mozzarella lasagne mit spinat und frischem salat",
       "zartes kalbsrahmgulasch in paprika oberssauce mit sauerrahm dip"
     ]
