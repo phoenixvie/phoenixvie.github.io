@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-10T07:55:48+01:00",
+  "checked_at": "2026-12-10T21:10:02+01:00",
   "week_start": "2026-12-07",
   "model": "claude-sonnet-5-5",
   "api_calls": 1,
@@ -12,22 +12,22 @@
       "action": "review_only",
       "repairs": [],
       "validation_issues": [
-        "Preise für übrige Gerichte nicht angegeben, daher null.",
-        "Dienstag: Feiertag, keine Gerichte.",
-        "Allergene nicht als Buchstabencodes angegeben.",
-        "Lunch Combo 13,50 € nicht einzelnen Gerichten zugeordnet."
+        "Dienstag 2026-12-08: Feiertag, keine Gerichte",
+        "Preis nur für Specials belegt; Lunch Combo 13,50 € als Kombination nicht pro Gericht zugeordnet",
+        "Extras ohne Datum und Preis nicht erfasst",
+        "Allergene nicht als Buchstaben-Codes angegeben"
       ],
       "ai_only_items": 0,
       "parser_only_items": 0,
       "ai_only_examples": [],
       "parser_only_examples": [],
       "source_hashes": {
-        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "4741ec8949b41d71d23be79e8ce501cca54d34b8d00c190a52c5061e19d781a3"
+        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "13d70e4acdaecd122707e743fdc1a055f203e45d4d867146d12d76127b5193e6"
       },
       "usage": {
         "model": "claude-sonnet-5-5",
-        "input_tokens": 2632,
-        "output_tokens": 2568,
+        "input_tokens": 2630,
+        "output_tokens": 2561,
         "cache_read_input_tokens": 2443,
         "cache_creation_input_tokens": 0
       }

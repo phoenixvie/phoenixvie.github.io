@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-10T07:54:13+01:00",
+  "checked_at": "2026-12-10T21:05:19+01:00",
   "week_start": "2026-12-07",
   "week_end": "2026-12-11",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "ok",
-      "last_success": "2026-12-10T07:54:23+01:00",
-      "checked_at": "2026-12-10T07:54:23+01:00",
+      "last_success": "2026-12-10T21:08:34+01:00",
+      "checked_at": "2026-12-10T21:08:34+01:00",
       "consecutive_failures": 0,
-      "content_sha256": "00cf505466ee9e6b63dd84dc135de628ef1564b38c9d554bfef8bfc674265adc",
+      "content_sha256": "b6caf2ce205de9307395dec839a054f8fceef1b429d7719495d2829260a91e8d",
       "source_image": null,
       "review_version": null,
       "review_week_start": "2026-12-07",
@@ -18,7 +18,7 @@
     "finn": {
       "state": "cached",
       "last_success": "2026-12-07T05:30:59+01:00",
-      "checked_at": "2026-12-10T07:54:23+01:00",
+      "checked_at": "2026-12-10T21:08:34+01:00",
       "consecutive_failures": 0,
       "content_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
@@ -28,18 +28,18 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-10T07:54:13+01:00",
+      "last_success": "2026-12-10T21:05:19+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
     "mensa": {
       "state": "error",
       "last_success": "2026-12-07T10:18:54+01:00",
-      "consecutive_failures": 16,
+      "consecutive_failures": 17,
       "parser_version": "ai-pdf-9-notice-wording",
       "content_sha256": "cfcf912d15a31d32d6d78139a82630c60478ff945335df35493ccd5a5971fc3a",
       "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf",
-      "error": "Mensa: diese PDF-Version letzter KI-Versuch vor 53 Minuten; nächster Versuch frühestens nach 60 Minuten"
+      "error": "Mensa: Tagessuppe nicht plausibel [2026-12-10 · Tagessuppe · Creamy vegetable soup]; Mensa: unbekannte Speisenkategorie [2026-12-07 · Salat · Salad Deal]; Mensa: unbekannte Speisenkategorie [2026-12-08 · Salat · Salad Deal]; Mensa"
     },
     "glashaus": {
       "state": "cached",
@@ -72,14 +72,14 @@
     },
     "topfdeckel": {
       "state": "ok_browser",
-      "last_success": "2026-12-10T07:54:54+01:00",
+      "last_success": "2026-12-10T21:09:09+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
-        "2026-12-07": "e1d05a1d99aa3c17d237850f2ce8298c8339862b0ce3da4e854b94a69e95bd50",
+        "2026-12-07": "3dd9f17cccf7f7e1444083db6a4284255d55927535cb1107fe267434a84dc31b",
         "2026-12-08": "ac2e99a84dc09a4ed3572a7b46b07e3ba8865dfaa884135ac627569c2803325b",
-        "2026-12-09": "abdc6c07c3f3571cedc32a2ab1420bb015f209d46b4604e1d4c6980daf90819f",
-        "2026-12-10": "0d96b699bb77255cb15615ebe656d1ae49fbd175ff6da5366a316d256c635f70",
-        "2026-12-11": "9a7275c725a5ad61c84e3135ba34892ee8403fa09c57ef462b4c67f66f28e7ca"
+        "2026-12-09": "94747e62bca4abc780c366c1f3c3e9fe513ad2b6b718ed07cbb1fd950243a16a",
+        "2026-12-10": "b8f1b1a0b55c9141fae2ea1d4ec0d8ddc2239ae85b802c8e3d76f6324a7c77ce",
+        "2026-12-11": "2108e45ecb1c02802fb9c7d62cd54fd185554882aa80e8d6c61919b9b914a998"
       }
     },
     "gruenehuette": {
@@ -94,13 +94,13 @@
       "state": "error",
       "error": "ValueError: Lia WU: Menüabschnitt fehlt auf der Startseite",
       "last_success": "2026-12-06T22:51:07+01:00",
-      "consecutive_failures": 26,
+      "consecutive_failures": 27,
       "content_sha256": null
     }
   },
   "problems": [
     "lia: ValueError: Lia WU: Menüabschnitt fehlt auf der Startseite",
-    "mensa: Mensa: diese PDF-Version letzter KI-Versuch vor 53 Minuten; nächster Versuch frühestens nach 60 Minuten"
+    "mensa: Mensa: Tagessuppe nicht plausibel [2026-12-10 · Tagessuppe · Creamy vegetable soup]; Mensa: unbekannte Speisenkategorie [2026-12-07 · Salat · Salad Deal]; Mensa: unbekannte Speisenkategorie [2026-12-08 · Salat · Salad Deal]; Mensa"
   ],
   "schedule_url": "update-policy.json",
   "format_version": 1,
@@ -166,10 +166,10 @@
       "error": null
     },
     "karmafood": {
-      "last_checked": "2026-12-10T07:55:48+01:00",
+      "last_checked": "2026-12-10T21:10:02+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-07",
-      "source_fingerprint": "00cf505466ee9e6b63dd84dc135de628ef1564b38c9d554bfef8bfc674265adc",
+      "source_fingerprint": "b6caf2ce205de9307395dec839a054f8fceef1b429d7719495d2829260a91e8d",
       "model": "claude-sonnet-5-5",
       "action": "review_only",
       "repairs": 0,
@@ -179,47 +179,50 @@
   "topf_luna_audit": {
     "state": "review_needed",
     "model": "claude-sonnet-5-5",
-    "fingerprint": "ba8a8700680342e6f153125078f9e5fedfa3e03e967b74cb699da89d55b31f1d",
-    "checked_at": "2026-12-10T07:55:47+01:00",
+    "fingerprint": "f19020b5c96d7403986db173fa64da01e59ed2e3a0618563986575c92656ca24",
+    "checked_at": "2026-12-10T21:10:01+01:00",
     "validation_issues": [],
-    "ai_only_examples": {},
+    "ai_only_examples": {
+      "2026-12-10": [
+        "balsamico linsen"
+      ]
+    },
     "warnings": [
-      "2026-12-08 (Dienstag): 'Dieser Tag ist ein Feiertag — an diesem Tag geschlossen.' Es gibt keine Gerichte.",
-      "Es sind keine Menükombinationen mit Gesamtpreis sichtbar. Es wurden keine erfunden.",
-      "Der Haussalat hat keinen eigenen Preis. Es wurde der Tarif der Rubrik 'Vorspeisen' (klein 3,90 / groß 5,90) angesetzt, das ist nicht ausdrücklich dem Salat zugeordnet.",
-      "Der Preis der Rubrik 'Vorspeisen' wird auch auf die Suppen angewandt. Er steht im Rubrikkopf und nicht beim einzelnen Gericht.",
-      "Das 'Dessert des Tages' hat keine genannte Zutat und keine Allergene."
+      "Dienstag 2026-12-08: Feiertag, an diesem Tag geschlossen, kein Menü.",
+      "Haussalat: Preis nur aus dem Abschnittskopf Vorspeisen (klein 3,90 / groß 5,90) abgeleitet, nicht direkt am Gericht angegeben.",
+      "Dessert des Tages: konkretes Dessert nicht benannt, keine Allergene angegeben.",
+      "Montag: im Vorspeisen-Raster ist ein leeres Feld ohne Inhalt.",
+      "Keine Menükombinationen mit Gesamtpreis auf der Seite gefunden; Suppen sind nicht als gratis inklusive ausgewiesen."
     ],
     "usage": {
       "model": "claude-sonnet-5-5",
-      "input_tokens": 56863,
-      "output_tokens": 10659,
-      "cache_read_input_tokens": 0,
-      "cache_creation_input_tokens": 2443
+      "input_tokens": 56714,
+      "output_tokens": 10161,
+      "cache_read_input_tokens": 2443,
+      "cache_creation_input_tokens": 0
     }
   },
   "mensa_luna_audit": {
-    "checked_at": "2026-12-10T07:54:21+01:00",
+    "checked_at": "2026-12-10T21:05:26+01:00",
     "source_sha256": "9d9c2a4674ca5d64e08300599b577f10c4d1adcdc57da8423cb6c46f1505f03a",
     "source_url": "https://www.wumensa.at/menuplan-deutsch/",
     "week_start": "2026-12-07",
     "version": "ai-pdf-9-notice-wording",
-    "last_attempt_at": "2026-12-10T07:01:10+01:00",
+    "last_attempt_at": "2026-12-10T21:05:26+01:00",
     "state": "error",
-    "error": "Mensa: diese PDF-Version letzter KI-Versuch vor 53 Minuten; nächster Versuch frühestens nach 60 Minuten",
+    "error": "Mensa: Tagessuppe nicht plausibel [2026-12-10 · Tagessuppe · Creamy vegetable soup]; Mensa: unbekannte Speisenkategorie [2026-12-07 · Salat · Salad Deal]; Mensa: unbekannte Speisenkategorie [2026-12-08 · Salat · Salad Deal]; Mensa",
     "last_success": "2026-12-05T00:10:53+01:00",
     "published_days_sha256": "9c50fa7efaff2e46f04f3a8b52b398badd72ff26166e7b419ca5962ce7f554d2",
     "attempts": {
       "identity": "2026-12-07|ai-pdf-9-notice-wording|9d9c2a4674ca5d64e08300599b577f10c4d1adcdc57da8423cb6c46f1505f03a",
       "day": "2026-12-10",
-      "count": 1,
-      "last_at": "2026-12-10T07:01:12+01:00"
+      "count": 2,
+      "last_at": "2026-12-10T21:05:28+01:00"
     }
   },
   "topf_week_mains": {
     "week": "2026-12-07",
     "mains": [
-      "balsamico linsen",
       "chicken stroganoff in senf rahmsauce mit waldpilzen",
       "cremige gnocchi in kürbis feta sauce mit jungem spinat",
       "indisches butter chicken in cremiger cashewsauce mit joghurt dip",
