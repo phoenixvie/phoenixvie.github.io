@@ -1,9 +1,73 @@
 {
-  "checked_at": "2026-12-09T17:48:10+01:00",
+  "checked_at": "2026-12-10T07:05:50+01:00",
   "week_start": "2026-12-07",
   "model": "claude-sonnet-5-5",
-  "api_calls": 1,
+  "api_calls": 3,
   "results": [
+    {
+      "restaurant": "lia",
+      "issues": [
+        "missing_price",
+        "source_error"
+      ],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Keine datierten Mittagsspeisen in der Quelle vorhanden.",
+        "Catering-, Kaffee- und Sponsionsprodukte sind keine Tagesmenüs und wurden nicht mit Mittagsmenüs vermischt.",
+        "Die Unterseite der Filiale WU-Campus wurde nicht geladen.",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 9,
+      "ai_only_examples": [],
+      "parser_only_examples": [
+        "2026-12-07: gegrillte hühnerbrust auf paprika pilz tomatensauce dazu reis",
+        "2026-12-07: süsskartoffel gemüse curry mit cremiger kokosmilch dazu reis",
+        "2026-12-08: wir haben geschlossen",
+        "2026-12-09: cremiges spinat gemüse risotto mit parmesan dazu bunter blattsalat",
+        "2026-12-09: rindergeschnetzeltes stroganoff klassisch und cremig dazu reis"
+      ],
+      "source_hashes": {
+        "https://lia.coffee/": "7b7752e402dcbf96f35ab301cff56d022b16db78255b9c251686bd6db701dcfc"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 16104,
+        "output_tokens": 338,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "restaurant": "losteria",
+      "issues": [],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Saisonkarte, kein datiertes Tagesmenü für 2026-12-07 bis 2026-12-11",
+        "Allergenkarte-PDF nicht Teil der Quelle, Allergene nicht zugeordnet"
+      ],
+      "ai_only_items": 4,
+      "parser_only_items": 0,
+      "ai_only_examples": [
+        "None: crema di patate con tartufo",
+        "None: pizza bianca tacchino e cipolletartufo di cielo",
+        "None: tagliatelle tartufo e funghi",
+        "None: tortina di mandorle"
+      ],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://losteria.net/at/menue/menu-della-casa/": "729baed77da5ae54988bbfca09e49f95055e4b05c6a6d895125948e2f42ee262"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 1586,
+        "output_tokens": 956,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
+    },
     {
       "restaurant": "karmafood",
       "issues": [
@@ -12,22 +76,22 @@
       "action": "review_only",
       "repairs": [],
       "validation_issues": [
-        "Dienstag 08.12.: Feiertag, kein Menü",
-        "Allergenkennzeichnung nur als Glutenfrei/Vegan/Vegetarisch, keine Allergencodes",
-        "Preise für Gerichte ohne Preisangabe nicht bestätigt (null)",
-        "Gültigkeit des Lunch Combo für alle Gerichte nicht eindeutig belegt"
+        "Dienstag Feiertag, kein Angebot",
+        "Preise für Nicht-Special-Gerichte nicht angegeben",
+        "Lunch Combo €13,50 nicht einem bestimmten Gericht zugeordnet",
+        "Allergene nicht angegeben (nur Vegan/Glutenfrei-Hinweise)"
       ],
       "ai_only_items": 0,
       "parser_only_items": 0,
       "ai_only_examples": [],
       "parser_only_examples": [],
       "source_hashes": {
-        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "d9db4138f450fae34a3771f416eabefb47eb556e1366a2e6d147731ecf5a2ee8"
+        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "0a51ae452562e8f70f313690c86cfaec0f6e90732cd878f1d0b3dac416d1196c"
       },
       "usage": {
         "model": "claude-sonnet-5-5",
-        "input_tokens": 2632,
-        "output_tokens": 2634,
+        "input_tokens": 2633,
+        "output_tokens": 2577,
         "cache_read_input_tokens": 2443,
         "cache_creation_input_tokens": 0
       }
