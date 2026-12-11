@@ -1,72 +1,9 @@
 {
-  "checked_at": "2026-12-11T07:04:57+01:00",
+  "checked_at": "2026-12-11T10:35:29+01:00",
   "week_start": "2026-12-07",
   "model": "claude-sonnet-5-5",
-  "api_calls": 3,
+  "api_calls": 1,
   "results": [
-    {
-      "restaurant": "lia",
-      "issues": [
-        "missing_price",
-        "source_error"
-      ],
-      "action": "review_only",
-      "repairs": [],
-      "validation_issues": [
-        "Keine datierten Mittagsspeisen in der übergebenen Quelle.",
-        "Die Unterseite der Filiale WU Wien (/pages/lia-coffee-1020) lag nicht vor.",
-        "Keine eindeutig veröffentlichte aktuelle Karte"
-      ],
-      "ai_only_items": 0,
-      "parser_only_items": 9,
-      "ai_only_examples": [],
-      "parser_only_examples": [
-        "2026-12-07: gegrillte hühnerbrust auf paprika pilz tomatensauce dazu reis",
-        "2026-12-07: süsskartoffel gemüse curry mit cremiger kokosmilch dazu reis",
-        "2026-12-08: wir haben geschlossen",
-        "2026-12-09: cremiges spinat gemüse risotto mit parmesan dazu bunter blattsalat",
-        "2026-12-09: rindergeschnetzeltes stroganoff klassisch und cremig dazu reis"
-      ],
-      "source_hashes": {
-        "https://lia.coffee/": "ec68127ed2a51ba2b970f4664594141c9427a7cc8a41e4904729c5153217c0c4"
-      },
-      "usage": {
-        "model": "claude-sonnet-5-5",
-        "input_tokens": 16104,
-        "output_tokens": 282,
-        "cache_read_input_tokens": 2443,
-        "cache_creation_input_tokens": 0
-      }
-    },
-    {
-      "restaurant": "losteria",
-      "issues": [],
-      "action": "review_only",
-      "repairs": [],
-      "validation_issues": [
-        "Keine datierten Tagesmenüs vorhanden; es handelt sich um eine Saisonkarte.",
-        "Allergene nicht aus der Quelle ableitbar (nur Verweis auf Allergenkarte-PDF)."
-      ],
-      "ai_only_items": 4,
-      "parser_only_items": 0,
-      "ai_only_examples": [
-        "None: crema di patate con tartufo",
-        "None: pizza bianca tacchino e cipolle tartufo di cielo",
-        "None: tagliatelle tartufo e funghi",
-        "None: tortina di mandorle"
-      ],
-      "parser_only_examples": [],
-      "source_hashes": {
-        "https://losteria.net/at/menue/menu-della-casa/": "729baed77da5ae54988bbfca09e49f95055e4b05c6a6d895125948e2f42ee262"
-      },
-      "usage": {
-        "model": "claude-sonnet-5-5",
-        "input_tokens": 1586,
-        "output_tokens": 991,
-        "cache_read_input_tokens": 2443,
-        "cache_creation_input_tokens": 0
-      }
-    },
     {
       "restaurant": "karmafood",
       "issues": [
@@ -75,22 +12,22 @@
       "action": "review_only",
       "repairs": [],
       "validation_issues": [
-        "Preise für Gerichte ohne Special-Kennzeichnung nicht belegt (price_eur=null).",
-        "Dienstag: Feiertag, keine Gerichte.",
-        "Lunch Combo €13,50 (Lassi & Lunch) nicht einem bestimmten Gericht zugeordnet.",
-        "Allergene und Nährwerte nicht angegeben."
+        "Preise für Gerichte ohne Special-Kennzeichnung nicht angegeben (null).",
+        "Lunch Combo €13,50 (Lassi & Lunch) nicht als Einzelpreis zugeordnet.",
+        "Dienstag 2026-12-08: Feiertag, kein Menü.",
+        "Allergenkennzeichnung nur als Diät-Hinweise (vegan/glutenfrei), keine Allergencodes."
       ],
       "ai_only_items": 0,
       "parser_only_items": 0,
       "ai_only_examples": [],
       "parser_only_examples": [],
       "source_hashes": {
-        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "80a0682604542cc786cf3946955ff49ece6f3893ad5a5484da0f8eb1de9c7ec2"
+        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "2bf49940b8014ce17bf22dd63261e3d43bdedc515f224729d8c96b7c06dbfa28"
       },
       "usage": {
         "model": "claude-sonnet-5-5",
         "input_tokens": 2634,
-        "output_tokens": 2689,
+        "output_tokens": 2600,
         "cache_read_input_tokens": 2443,
         "cache_creation_input_tokens": 0
       }

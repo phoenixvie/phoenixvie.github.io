@@ -12,17 +12,16 @@
   "result": {
     "status": "found",
     "period": "2026-12-07 bis 2026-12-11",
-    "notes": "KW 50 Mensa-Wochenplan. Dienstag 2026-12-08 ist Feiertag, in den Tageszeilen wird nichts angeboten. XXX-Zellen wurden nicht erfasst. Wochenzeilen (Soup Deal, Smart Menü, Bowls & Co) gelten laut Messung an allen fünf Tagen. Toppings und Bolognese-Aufpreis stehen nur als extra_costs.",
+    "notes": "KW 50 der Mensa. Dienstag 08.12. ist Feiertag (nur bei der Tagessuppe vermerkt). Ganzwöchige Zeilen (Soup Deal, Smart Menü, Bowls & Co inkl. Salad Deal) gelten laut Layout-Messung an allen fünf Tagen. Pizza- und Pasta-Preise stammen aus der linken Tarifspalte. Der Salad Deal wird als Extra zu Bowls & Co geführt, nicht als eigene Kategorie.",
     "warnings": [
-      "Dienstag 2026-12-08 ist Feiertag: keine Tagesgerichte erfasst. Die Wochenzeilen (Soup Deal, Smart Menü, Bowls & Co) sind laut Layout-Messung als whole_week trotzdem aufgeführt.",
-      "Soup Deal: Die Suppe steht laut Tagesaushang und ist nicht lesbar. Der Preis 4,25 steht in der Tarifspalte.",
-      "Pizza & Co: Preise stammen aus der linken Tarifspalte und sind nach Zeilenreihenfolge zugeordnet (7,90 Margherita; 8,20 Speciale, Kebap, Pinsa). Die Zuordnung ist nicht ausdrücklich pro Gericht gedruckt, aber durch die Zeilenposition erkennbar.",
-      "Pasta & Co: Preise aus der linken Tarifspalte (7,90 Pasta, 8,20 Gnocchi, 1,50 Aufpreis Rinder Bolognese) nach Zeilenposition zugeordnet. Spezialpasta hat keinen Preis (null).",
-      "Allergene und Nährwerte sind im PDF nicht angegeben.",
-      "Tomatensauce oder Pesto: kein separater Preis.",
-      "Food Waste Day am Freitag: kein Gericht und kein Preis.",
-      "Mittwoch Hühnerschnitzel 5,80 trägt das Deal-des-Tages-Symbol. Das Smart Menü bezieht sich bedingt auf den Deal des Tages und ist keinem Gericht fest zugeordnet.",
-      "Salad Deal 4,25 und Toppings sind in der Bowls-&-Co-Zeile gemeinsam angeboten."
+      "Dienstag 08.12. Feiertag: nur die Tagessuppe-Zelle ist mit Feiertag vermerkt, es gibt keine Tagesgerichte. Ganzwöchige Zeilen werden laut Layout-Messung dennoch an allen fünf Tagen erfasst.",
+      "Soup Deal: Der Preis 4,25 steht in der Tarifspalte, die Suppe selbst ist laut Tagesaushang und daher nicht lesbar.",
+      "Pizza-Preise: Die vier Preise (7,90/8,20/8,20/8,20) sind den vier Pizzazeilen nach der Reihenfolge der linken Tarifspalte zugeordnet.",
+      "Pasta & Co: Pasta 7,90, Gnocchi 8,20 und Aufpreis Rinder Bolognese 1,50 stammen aus der linken Spalte. Spezialpasta laut Tagesangebot hat keinen Preis.",
+      "Montag und Mittwoch Pizza & Co sowie Montag Global & Grill sind XXX (kein Angebot) und nicht erfasst.",
+      "Allergene und Nährwerte sind im Dokument nicht ausgewiesen.",
+      "Freitag Global & Grill (Food Waste Day) hat keinen Preis.",
+      "Smart Menü ist ein separates bedingtes Wochenangebot und wird keinem Hauptgericht zugeordnet."
     ],
     "items": [
       {
@@ -64,7 +63,7 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Tagesuppe ... DONNERSTAG Creamy vegetable soup",
+        "evidence_excerpt": "DONNERSTAG Tagesuppe Creamy vegetable soup",
         "confidence": "high"
       },
       {
@@ -153,7 +152,7 @@
       },
       {
         "date": "2026-12-07",
-        "name": "Planted Paprikageschnetzeltes Spätzle",
+        "name": "Planted Paprikageschnetzeltes, Spätzle",
         "category": "Powered by plants / Veggie",
         "portion": null,
         "price_eur": 5.8,
@@ -167,7 +166,7 @@
       },
       {
         "date": "2026-12-09",
-        "name": "Mediterrane Balsamico Gemüse-Linsen Gebäck",
+        "name": "Mediterrane Balsamico Gemüse-Linsen, Gebäck",
         "category": "Powered by plants / Veggie",
         "portion": null,
         "price_eur": 6.3,
@@ -181,7 +180,7 @@
       },
       {
         "date": "2026-12-10",
-        "name": "Spinat-Feta-Strudel Erdäpfel Knoblauchrahm (veggie)",
+        "name": "Spinat-Feta-Strudel, Erdäpfel, Knoblauchrahm (veggie)",
         "category": "Powered by plants / Veggie",
         "portion": null,
         "price_eur": 5.8,
@@ -195,7 +194,7 @@
       },
       {
         "date": "2026-12-11",
-        "name": "Kichererbsen-Gemüse Curry Bulgur",
+        "name": "Kichererbsen-Gemüse Curry, Bulgur",
         "category": "Powered by plants / Veggie",
         "portion": null,
         "price_eur": 5.8,
@@ -209,7 +208,7 @@
       },
       {
         "date": "2026-12-07",
-        "name": "Berliner Currywurst hausgemachte Currysauce Steakfries",
+        "name": "Berliner Currywurst, hausgemachte Currysauce, Steakfries",
         "category": "Meaty",
         "portion": null,
         "price_eur": 6.4,
@@ -218,12 +217,12 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Meaty Berliner Currywurst | hausgemachte Currysauce | Steakfries € 6,40",
+        "evidence_excerpt": "Berliner Currywurst | hausgemachte Currysauce | Steakfries € 6,40",
         "confidence": "high"
       },
       {
         "date": "2026-12-09",
-        "name": "Gebackenes Hühnerschnitzel Petersilkartoffel",
+        "name": "Gebackenes Hühnerschnitzel, Petersilkartoffel",
         "category": "Meaty",
         "portion": null,
         "price_eur": 5.8,
@@ -237,7 +236,7 @@
       },
       {
         "date": "2026-12-10",
-        "name": "Mango Chicken Duftreis",
+        "name": "Mango Chicken, Duftreis",
         "category": "Meaty",
         "portion": null,
         "price_eur": 6.4,
@@ -251,7 +250,7 @@
       },
       {
         "date": "2026-12-11",
-        "name": "Gebackener Seelachs Petersil-Erdäpfel Sc. Tartare",
+        "name": "Gebackener Seelachs, Petersil-Erdäpfel, Sc. Tartare",
         "category": "Meaty",
         "portion": null,
         "price_eur": 6.4,
@@ -269,11 +268,7 @@
         "category": "Menüoption",
         "portion": null,
         "price_eur": 7.6,
-        "included_items": [
-          "Deal des Tages",
-          "Suppe",
-          "Beilagensalat"
-        ],
+        "included_items": [],
         "extra_costs": [],
         "allergens": [],
         "energy_kcal": null,
@@ -287,11 +282,7 @@
         "category": "Menüoption",
         "portion": null,
         "price_eur": 7.6,
-        "included_items": [
-          "Deal des Tages",
-          "Suppe",
-          "Beilagensalat"
-        ],
+        "included_items": [],
         "extra_costs": [],
         "allergens": [],
         "energy_kcal": null,
@@ -305,11 +296,7 @@
         "category": "Menüoption",
         "portion": null,
         "price_eur": 7.6,
-        "included_items": [
-          "Deal des Tages",
-          "Suppe",
-          "Beilagensalat"
-        ],
+        "included_items": [],
         "extra_costs": [],
         "allergens": [],
         "energy_kcal": null,
@@ -323,11 +310,7 @@
         "category": "Menüoption",
         "portion": null,
         "price_eur": 7.6,
-        "included_items": [
-          "Deal des Tages",
-          "Suppe",
-          "Beilagensalat"
-        ],
+        "included_items": [],
         "extra_costs": [],
         "allergens": [],
         "energy_kcal": null,
@@ -341,11 +324,7 @@
         "category": "Menüoption",
         "portion": null,
         "price_eur": 7.6,
-        "included_items": [
-          "Deal des Tages",
-          "Suppe",
-          "Beilagensalat"
-        ],
+        "included_items": [],
         "extra_costs": [],
         "allergens": [],
         "energy_kcal": null,
@@ -364,7 +343,7 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Pizza & Co € 7,90 ... Pizza Margherita (Donnerstag)",
+        "evidence_excerpt": "Pizza & Co € 7,90 ... Pizza Margherita",
         "confidence": "high"
       },
       {
@@ -420,7 +399,7 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Pizza & Co € 7,90 ... Pizza Margherita (Freitag)",
+        "evidence_excerpt": "Pizza & Co € 7,90 ... Pizza Margherita",
         "confidence": "high"
       },
       {
@@ -474,12 +453,13 @@
         "included_items": [],
         "extra_costs": [
           "Special Topping € 2,00",
-          "Fleisch Topping € 2,50"
+          "Fleisch Topping € 2,50",
+          "Salad Deal € 4,25"
         ],
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Bowls & Co Create your own...Bowl | Wrap | Salad € 7,90 Special Topping € 2,00 | Fleisch Topping € 2,50",
+        "evidence_excerpt": "Bowls & Co Create your own...Bowl | Wrap | Salad € 7,90 Special Topping € 2,00 | Fleisch Topping € 2,50 Salad Deal € 4,25",
         "confidence": "high"
       },
       {
@@ -491,12 +471,13 @@
         "included_items": [],
         "extra_costs": [
           "Special Topping € 2,00",
-          "Fleisch Topping € 2,50"
+          "Fleisch Topping € 2,50",
+          "Salad Deal € 4,25"
         ],
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Bowls & Co Create your own...Bowl | Wrap | Salad € 7,90 Special Topping € 2,00 | Fleisch Topping € 2,50",
+        "evidence_excerpt": "Bowls & Co Create your own...Bowl | Wrap | Salad € 7,90 Special Topping € 2,00 | Fleisch Topping € 2,50 Salad Deal € 4,25",
         "confidence": "high"
       },
       {
@@ -508,12 +489,13 @@
         "included_items": [],
         "extra_costs": [
           "Special Topping € 2,00",
-          "Fleisch Topping € 2,50"
+          "Fleisch Topping € 2,50",
+          "Salad Deal € 4,25"
         ],
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Bowls & Co Create your own...Bowl | Wrap | Salad € 7,90 Special Topping € 2,00 | Fleisch Topping € 2,50",
+        "evidence_excerpt": "Bowls & Co Create your own...Bowl | Wrap | Salad € 7,90 Special Topping € 2,00 | Fleisch Topping € 2,50 Salad Deal € 4,25",
         "confidence": "high"
       },
       {
@@ -525,12 +507,13 @@
         "included_items": [],
         "extra_costs": [
           "Special Topping € 2,00",
-          "Fleisch Topping € 2,50"
+          "Fleisch Topping € 2,50",
+          "Salad Deal € 4,25"
         ],
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Bowls & Co Create your own...Bowl | Wrap | Salad € 7,90 Special Topping € 2,00 | Fleisch Topping € 2,50",
+        "evidence_excerpt": "Bowls & Co Create your own...Bowl | Wrap | Salad € 7,90 Special Topping € 2,00 | Fleisch Topping € 2,50 Salad Deal € 4,25",
         "confidence": "high"
       },
       {
@@ -542,87 +525,18 @@
         "included_items": [],
         "extra_costs": [
           "Special Topping € 2,00",
-          "Fleisch Topping € 2,50"
+          "Fleisch Topping € 2,50",
+          "Salad Deal € 4,25"
         ],
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Bowls & Co Create your own...Bowl | Wrap | Salad € 7,90 Special Topping € 2,00 | Fleisch Topping € 2,50",
+        "evidence_excerpt": "Bowls & Co Create your own...Bowl | Wrap | Salad € 7,90 Special Topping € 2,00 | Fleisch Topping € 2,50 Salad Deal € 4,25",
         "confidence": "high"
       },
       {
         "date": "2026-12-07",
-        "name": "Salad Deal",
-        "category": "Bowls & Co",
-        "portion": null,
-        "price_eur": 4.25,
-        "included_items": [],
-        "extra_costs": [],
-        "allergens": [],
-        "energy_kcal": null,
-        "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Bowls & Co Salad Deal € 4,25",
-        "confidence": "high"
-      },
-      {
-        "date": "2026-12-08",
-        "name": "Salad Deal",
-        "category": "Bowls & Co",
-        "portion": null,
-        "price_eur": 4.25,
-        "included_items": [],
-        "extra_costs": [],
-        "allergens": [],
-        "energy_kcal": null,
-        "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Bowls & Co Salad Deal € 4,25",
-        "confidence": "high"
-      },
-      {
-        "date": "2026-12-09",
-        "name": "Salad Deal",
-        "category": "Bowls & Co",
-        "portion": null,
-        "price_eur": 4.25,
-        "included_items": [],
-        "extra_costs": [],
-        "allergens": [],
-        "energy_kcal": null,
-        "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Bowls & Co Salad Deal € 4,25",
-        "confidence": "high"
-      },
-      {
-        "date": "2026-12-10",
-        "name": "Salad Deal",
-        "category": "Bowls & Co",
-        "portion": null,
-        "price_eur": 4.25,
-        "included_items": [],
-        "extra_costs": [],
-        "allergens": [],
-        "energy_kcal": null,
-        "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Bowls & Co Salad Deal € 4,25",
-        "confidence": "high"
-      },
-      {
-        "date": "2026-12-11",
-        "name": "Salad Deal",
-        "category": "Bowls & Co",
-        "portion": null,
-        "price_eur": 4.25,
-        "included_items": [],
-        "extra_costs": [],
-        "allergens": [],
-        "energy_kcal": null,
-        "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Bowls & Co Salad Deal € 4,25",
-        "confidence": "high"
-      },
-      {
-        "date": "2026-12-07",
-        "name": "Hausgemachte Pasta wahlweise Tomatensauce oder Pesto",
+        "name": "Hausgemachte Pasta, wahlweise Tomatensauce oder Pesto",
         "category": "Pasta & Co",
         "portion": null,
         "price_eur": 7.9,
@@ -633,12 +547,12 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Pasta & Co € 7,90 Hausgemachte Pasta; wahlweise Tomatensauce oder Pesto",
+        "evidence_excerpt": "€ 7,90 Hausgemachte Pasta wahlweise Tomatensauce oder Pesto",
         "confidence": "high"
       },
       {
         "date": "2026-12-07",
-        "name": "Hausgemachte Gnocchi wahlweise Tomatensauce oder Pesto",
+        "name": "Hausgemachte Gnocchi, wahlweise Tomatensauce oder Pesto",
         "category": "Pasta & Co",
         "portion": null,
         "price_eur": 8.2,
@@ -649,7 +563,7 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "€ 8,20 Hausgemachte Gnocchi",
+        "evidence_excerpt": "€ 8,20 Hausgemachte Gnocchi wahlweise Tomatensauce oder Pesto",
         "confidence": "high"
       },
       {
@@ -668,7 +582,7 @@
       },
       {
         "date": "2026-12-09",
-        "name": "Hausgemachte Pasta wahlweise Tomatensauce oder Pesto",
+        "name": "Hausgemachte Pasta, wahlweise Tomatensauce oder Pesto",
         "category": "Pasta & Co",
         "portion": null,
         "price_eur": 7.9,
@@ -679,12 +593,12 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Pasta & Co € 7,90 Hausgemachte Pasta; wahlweise Tomatensauce oder Pesto",
+        "evidence_excerpt": "€ 7,90 Hausgemachte Pasta wahlweise Tomatensauce oder Pesto",
         "confidence": "high"
       },
       {
         "date": "2026-12-09",
-        "name": "Hausgemachte Gnocchi wahlweise Tomatensauce oder Pesto",
+        "name": "Hausgemachte Gnocchi, wahlweise Tomatensauce oder Pesto",
         "category": "Pasta & Co",
         "portion": null,
         "price_eur": 8.2,
@@ -695,7 +609,7 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "€ 8,20 Hausgemachte Gnocchi",
+        "evidence_excerpt": "€ 8,20 Hausgemachte Gnocchi wahlweise Tomatensauce oder Pesto",
         "confidence": "high"
       },
       {
@@ -714,7 +628,7 @@
       },
       {
         "date": "2026-12-10",
-        "name": "Hausgemachte Pasta wahlweise Tomatensauce oder Pesto",
+        "name": "Hausgemachte Pasta, wahlweise Tomatensauce oder Pesto",
         "category": "Pasta & Co",
         "portion": null,
         "price_eur": 7.9,
@@ -725,12 +639,12 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Pasta & Co € 7,90 Hausgemachte Pasta; wahlweise Tomatensauce oder Pesto",
+        "evidence_excerpt": "€ 7,90 Hausgemachte Pasta wahlweise Tomatensauce oder Pesto",
         "confidence": "high"
       },
       {
         "date": "2026-12-10",
-        "name": "Hausgemachte Gnocchi wahlweise Tomatensauce oder Pesto",
+        "name": "Hausgemachte Gnocchi, wahlweise Tomatensauce oder Pesto",
         "category": "Pasta & Co",
         "portion": null,
         "price_eur": 8.2,
@@ -741,7 +655,7 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "€ 8,20 Hausgemachte Gnocchi",
+        "evidence_excerpt": "€ 8,20 Hausgemachte Gnocchi wahlweise Tomatensauce oder Pesto",
         "confidence": "high"
       },
       {
@@ -760,7 +674,7 @@
       },
       {
         "date": "2026-12-11",
-        "name": "Hausgemachte Pasta wahlweise Tomatensauce oder Pesto",
+        "name": "Hausgemachte Pasta, wahlweise Tomatensauce oder Pesto",
         "category": "Pasta & Co",
         "portion": null,
         "price_eur": 7.9,
@@ -771,12 +685,12 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Pasta & Co € 7,90 Hausgemachte Pasta; wahlweise Tomatensauce oder Pesto",
+        "evidence_excerpt": "€ 7,90 Hausgemachte Pasta wahlweise Tomatensauce oder Pesto",
         "confidence": "high"
       },
       {
         "date": "2026-12-11",
-        "name": "Hausgemachte Gnocchi wahlweise Tomatensauce oder Pesto",
+        "name": "Hausgemachte Gnocchi, wahlweise Tomatensauce oder Pesto",
         "category": "Pasta & Co",
         "portion": null,
         "price_eur": 8.2,
@@ -787,7 +701,7 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "€ 8,20 Hausgemachte Gnocchi",
+        "evidence_excerpt": "€ 8,20 Hausgemachte Gnocchi wahlweise Tomatensauce oder Pesto",
         "confidence": "high"
       },
       {
@@ -820,7 +734,7 @@
       },
       {
         "date": "2026-12-10",
-        "name": "Mensa Burger Pommes Beef oder Planted 'Crispy Chicken style'",
+        "name": "Mensa Burger Pommes, Beef oder Planted 'Crispy Chicken style'",
         "category": "Global & Grill",
         "portion": null,
         "price_eur": 9.8,
@@ -850,14 +764,14 @@
   },
   "usage": {
     "model": "claude-sonnet-5-5",
-    "input_tokens": 11488,
-    "output_tokens": 10705,
+    "input_tokens": 10779,
+    "output_tokens": 9951,
     "cache_read_input_tokens": 8997,
     "cache_creation_input_tokens": 0
   },
-  "origin_run_id": "48724857289",
+  "origin_run_id": "48754641736",
   "extraction_version": "pdf-layout-v3-merged-groups",
   "attempted_validator_version": "ai-pdf-9-notice-wording",
   "corrections": 3,
-  "last_rejection": "Mensa: Tagessuppe nicht plausibel [2026-12-10 · Tagessuppe · Creamy vegetable soup]; Mensa: unsichere Gerichtzuordnung (confidence=medium; übernommen wird nur 'high'. Steht die Zeile eindeutig so im PDF, mit wörtlichem Zitat als high angeben; sonst aus items entfernen und unter warnings nennen) [2026-12-10 · Pizza & Co · Pizza Margherita]; Mensa: unsichere Gerichtzuordnung (confidence=medium; übernommen wird nur 'high'. Steht die Zeile eindeutig so im PDF, mit wörtlichem Zitat als high angeben; "
+  "last_rejection": "Mensa: unsichere Gerichtzuordnung (confidence=medium; übernommen wird nur 'high'. Steht die Zeile eindeutig so im PDF, mit wörtlichem Zitat als high angeben; sonst aus items entfernen und unter warnings nennen) [2026-12-10 · Tagessuppe · Creamy vegetable soup]"
 }

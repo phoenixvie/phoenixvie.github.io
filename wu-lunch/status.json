@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-11T07:00:57+01:00",
+  "checked_at": "2026-12-11T10:30:53+01:00",
   "week_start": "2026-12-07",
   "week_end": "2026-12-11",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "ok",
-      "last_success": "2026-12-11T07:04:16+01:00",
-      "checked_at": "2026-12-11T07:04:16+01:00",
+      "last_success": "2026-12-11T10:34:10+01:00",
+      "checked_at": "2026-12-11T10:34:10+01:00",
       "consecutive_failures": 0,
-      "content_sha256": "2b1432336b64affc16b6fa25963d38c4ac9489c94ee669f9a612e7015c1e85c9",
+      "content_sha256": "6400d8ea321904c3a1c034d52950730338ba524a3cac3a8568e332f708978fd0",
       "source_image": null,
       "review_version": null,
       "review_week_start": "2026-12-07",
@@ -18,7 +18,7 @@
     "finn": {
       "state": "cached",
       "last_success": "2026-12-07T05:30:59+01:00",
-      "checked_at": "2026-12-11T07:04:16+01:00",
+      "checked_at": "2026-12-11T10:34:10+01:00",
       "consecutive_failures": 0,
       "content_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
@@ -28,14 +28,14 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-11T07:00:57+01:00",
+      "last_success": "2026-12-11T10:30:53+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
     "mensa": {
       "state": "error",
       "last_success": "2026-12-07T10:18:54+01:00",
-      "consecutive_failures": 18,
+      "consecutive_failures": 19,
       "parser_version": "ai-pdf-9-notice-wording",
       "content_sha256": "cfcf912d15a31d32d6d78139a82630c60478ff945335df35493ccd5a5971fc3a",
       "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf",
@@ -72,14 +72,14 @@
     },
     "topfdeckel": {
       "state": "ok_browser",
-      "last_success": "2026-12-11T07:04:56+01:00",
+      "last_success": "2026-12-11T10:34:37+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
-        "2026-12-07": "3dd9f17cccf7f7e1444083db6a4284255d55927535cb1107fe267434a84dc31b",
+        "2026-12-07": "77f49a9409723913e38a6034ab2e1c836cbb606d36ec6119d03fcaa3f2f83855",
         "2026-12-08": "ac2e99a84dc09a4ed3572a7b46b07e3ba8865dfaa884135ac627569c2803325b",
-        "2026-12-09": "94747e62bca4abc780c366c1f3c3e9fe513ad2b6b718ed07cbb1fd950243a16a",
-        "2026-12-10": "b8f1b1a0b55c9141fae2ea1d4ec0d8ddc2239ae85b802c8e3d76f6324a7c77ce",
-        "2026-12-11": "2108e45ecb1c02802fb9c7d62cd54fd185554882aa80e8d6c61919b9b914a998"
+        "2026-12-09": "e1fa3059655c4b4de8a553b26906a74639595d5d00366e5d060606a1a8e7796f",
+        "2026-12-10": "f71c87ce5c134f4aea40346df6f8b6b381e8f15819a6adf3f0907e5ab707bdca",
+        "2026-12-11": "d78b5b5faf3ec3417b4643bef335c7287271bc1ab57a3f9cd8501cb1761c283f"
       }
     },
     "gruenehuette": {
@@ -94,7 +94,7 @@
       "state": "error",
       "error": "ValueError: Lia WU: Menüabschnitt fehlt auf der Startseite",
       "last_success": "2026-12-06T22:51:07+01:00",
-      "consecutive_failures": 28,
+      "consecutive_failures": 29,
       "content_sha256": null
     }
   },
@@ -166,10 +166,10 @@
       "error": null
     },
     "karmafood": {
-      "last_checked": "2026-12-11T07:04:57+01:00",
+      "last_checked": "2026-12-11T10:35:29+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-07",
-      "source_fingerprint": "2b1432336b64affc16b6fa25963d38c4ac9489c94ee669f9a612e7015c1e85c9",
+      "source_fingerprint": "6400d8ea321904c3a1c034d52950730338ba524a3cac3a8568e332f708978fd0",
       "model": "claude-sonnet-5-5",
       "action": "review_only",
       "repairs": 0,
@@ -179,8 +179,8 @@
   "topf_luna_audit": {
     "state": "review_needed",
     "model": "claude-sonnet-5-5",
-    "fingerprint": "f19020b5c96d7403986db173fa64da01e59ed2e3a0618563986575c92656ca24",
-    "checked_at": "2026-12-10T21:10:01+01:00",
+    "fingerprint": "6b33c5e167a5f814f9f19b38ee5e3c80d6deadc523b58ac27a334453695f5937",
+    "checked_at": "2026-12-11T10:35:28+01:00",
     "validation_issues": [],
     "ai_only_examples": {
       "2026-12-10": [
@@ -188,27 +188,27 @@
       ]
     },
     "warnings": [
-      "Dienstag 2026-12-08: Feiertag, an diesem Tag geschlossen, kein Menü.",
-      "Haussalat: Preis nur aus dem Abschnittskopf Vorspeisen (klein 3,90 / groß 5,90) abgeleitet, nicht direkt am Gericht angegeben.",
-      "Dessert des Tages: konkretes Dessert nicht benannt, keine Allergene angegeben.",
-      "Montag: im Vorspeisen-Raster ist ein leeres Feld ohne Inhalt.",
-      "Keine Menükombinationen mit Gesamtpreis auf der Seite gefunden; Suppen sind nicht als gratis inklusive ausgewiesen."
+      "Dienstag 2026-12-08: Feiertag, geschlossen, keine Gerichte.",
+      "Haussalat hat keinen eigenen Preis. Es wurde der Tarif des Abschnitts Vorspeisen (klein 3,90 / groß 5,90) übernommen, Konfidenz daher medium.",
+      "Dessert des Tages ohne Beschreibung des konkreten Desserts, Preis 2,90 aus dem Abschnittskopf.",
+      "Keine Menükombinationen (z. B. Suppe + Hauptspeise) auf den Tabs ausgewiesen. Suppen sind nicht gratis, sondern einzeln mit Preis.",
+      "Allergenangaben nur dort übernommen, wo Codes beim Gericht stehen. Beim Haussalat und bei der Marokkanischen Karfiol-Pfanne stehen keine Codes. Der Hinweis 'Glutenfrei' bei einigen Suppen steht im Widerspruch zu manchen Codes und wurde nicht als Allergen gewertet."
     ],
     "usage": {
       "model": "claude-sonnet-5-5",
-      "input_tokens": 56714,
-      "output_tokens": 10161,
+      "input_tokens": 55309,
+      "output_tokens": 9998,
       "cache_read_input_tokens": 2443,
       "cache_creation_input_tokens": 0
     }
   },
   "mensa_luna_audit": {
-    "checked_at": "2026-12-11T07:01:04+01:00",
+    "checked_at": "2026-12-11T10:30:58+01:00",
     "source_sha256": "9d9c2a4674ca5d64e08300599b577f10c4d1adcdc57da8423cb6c46f1505f03a",
     "source_url": "https://www.wumensa.at/menuplan-deutsch/",
     "week_start": "2026-12-07",
     "version": "ai-pdf-9-notice-wording",
-    "last_attempt_at": "2026-12-11T07:01:04+01:00",
+    "last_attempt_at": "2026-12-11T10:30:58+01:00",
     "state": "error",
     "error": "Mensa: Tagessuppe nicht plausibel [2026-12-10 · Tagessuppe · Creamy vegetable soup]",
     "last_success": "2026-12-05T00:10:53+01:00",
@@ -216,8 +216,8 @@
     "attempts": {
       "identity": "2026-12-07|ai-pdf-9-notice-wording|9d9c2a4674ca5d64e08300599b577f10c4d1adcdc57da8423cb6c46f1505f03a",
       "day": "2026-12-11",
-      "count": 1,
-      "last_at": "2026-12-11T07:01:06+01:00"
+      "count": 2,
+      "last_at": "2026-12-11T10:31:00+01:00"
     }
   },
   "topf_week_mains": {
