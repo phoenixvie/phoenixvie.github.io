@@ -47,6 +47,17 @@ URLS = {
     "karmafood":"https://karmafood.at/pages/wochenmenu-karma-food-wien",
     "finn":"https://finn.wien/blogs/news/mittagsmenu",
 }
+# 07.12.2026: Lia zeigt das WU-Wochenmenü nicht mehr auf der Startseite, sondern auf der Filialseite
+# (und auf /pages/menu). Die Startseite bleibt erste Adresse; fehlt dort der WU-Abschnitt, gilt die Filialseite.
+LIA_WU_PAGE="https://lia.coffee/pages/lia-coffee-1020"
+LIA_HEAD=re.compile(r"Tagesmenü\s+Lia\s+Coffee\s+am\s+WU\s+Campus",re.I)
+
+
+def get_lia(get=None):
+    get=get or safe_get
+    raw=get(URLS["lia"])
+    text=raw.decode("utf-8","replace") if isinstance(raw,bytes) else str(raw)
+    return raw if LIA_HEAD.search(text) else get(LIA_WU_PAGE)
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 
 def tidy(text):
@@ -585,7 +596,11 @@ def topf_main_items(lines):
     small,large=topf_portion_prices(section)
     items=[]
     seen=set()
-    side_line=lambda value:bool(re.match(r"(?:[\wäöüÄÖÜ]+\s+){0,2}beilagen?\s*:",tidy(value),re.I)) or tidy(value).casefold().startswith("allergene")
+    # 8.12.2026: Die Beilagenzeile lautet jetzt "mit Bulgur. Allergene: ..." statt "Beilage: Bulgur. ...";
+    # auch ohne Allergene ("mit Couscous."). Ein Gericht beginnt nie mit "mit".
+    side_line=lambda value:(bool(re.match(r"(?:[\wäöüÄÖÜ]+\s+){0,2}beilagen?\s*:",tidy(value),re.I))
+                            or tidy(value).casefold().startswith("allergene")
+                            or bool(re.fullmatch(r"mit\s+[^.€]{2,80}\.(?:\s*Allergene\s*:.*)?",tidy(value),re.I)))
     # Wochenkarten-Layout (seit November 2026): Jede Karte lautet "[Veggie] Name /
     # Beilage: ... Allergene: ...", das Veggie-Zeichen steht also VOR dem Gericht.
     # Im älteren Layout ohne Beilagenzeilen steht es NACH dem Gericht. Nie beides
@@ -707,6 +722,20 @@ def parse_gruenehuette(raw,monday):
         # Nur vollwertige Gerichtsnamen übernehmen.
         if current is not None and len(content)>=9 and not re.fullmatch(r"[ACDEFGHLMNOPR,\s]+",content,re.I):
             day=(monday+timedelta(days=current)).isoformat()
+            # Feiertag: "GROSSE SPEISEKARTE" statt Tagesteller (8.12.2026) ist ein Hinweis,
+            # kein Gericht; er bekommt weder den Tagestellerpreis noch die Suppe dazu.
+            if re.fullmatch(r"(?:(?:gro(?:ss|ß)e\s+)?speisekarte|[àa]\s*la\s*carte|geschlossen|ruhetag|feiertag)\W*",content,re.I):
+                if not out[day]:
+                    notice=make_item("Große Speisekarte (kein Tagesteller)" if "speisekarte" in content.casefold()
+                                     else content.capitalize() if content.isupper() else content,
+                                     None,"Hinweis","unknown","")
+                    notice["priceLabel"]=" "  # kein "X €" für einen Hinweis
+                    out[day].append(notice)
+                pending=None
+                continue
+            if any(x["category"]=="Hinweis" for x in out[day]):
+                pending=None
+                continue
             if len(out[day])<2 and content not in [x["name"] for x in out[day]]:
                 out[day].append(make_item(content,14.50 if current==4 else 13.50,
                     "Vegetarisch" if pending=="veggie" else "Tagesteller",
@@ -714,7 +743,8 @@ def parse_gruenehuette(raw,monday):
                     "Suppe optional +2,00 €"))
         pending=None
     # Mindestens drei gefüllte Tage: Eine Woche mit Feiertag und Zwickeltag bleibt sichtbar.
-    if sum(len(v) for v in out.values())<3 or sum(bool(v) for v in out.values())<3:
+    dishes={day:[x for x in v if x["category"]!="Hinweis"] for day,v in out.items()}
+    if sum(len(v) for v in dishes.values())<3 or sum(bool(v) for v in dishes.values())<3:
         raise ValueError("Grüne Hütte: unvollständiger Wochenplan; keine leeren Gerichte veröffentlichen")
     # Die vier Suppenarten stehen oberhalb der Wochentage. Sie sind gegen
     # Aufpreis wählbar, NICHT automatisch im Hauptgericht enthalten.
@@ -734,10 +764,73 @@ def parse_gruenehuette(raw,monday):
     soup_options=list(dict.fromkeys(soup_options))
     soup_label="Suppen zur Auswahl: "+", ".join(soup_options) if soup_options else "Suppe nach Wahl zum Tagesteller"
     for day,items in out.items():
-        if items:
+        if dishes[day]:
             items.append(make_item(soup_label,2.0,"Suppe (Aufpreis)","unknown",
                 "Optional zum Tagesteller; +2,00 €, kein eigener Hauptgerichtpreis"))
     return out,(monday,monday+timedelta(days=4))
+
+def parse_lia_table(raw,monday):
+    """Lia-Wochenkarte im Tabellenbaustein (seit 07.12.2026: "lia-table-menu" auf der Filialseite,
+    "lia-menu"/"lia-day"/"lia-item" auf /pages/menu).
+
+    Je Tag ein <article class="lia-table-day"> mit Überschrift "Mittwoch, 9.12." und je Gericht ein
+    <li class="lia-table-item"> mit deutschem Namen (__first), englischer Übersetzung (__second),
+    Allergenen (__bracket), MEAT/VEGGIE (__badge) und Preis (__price, z. B. "10.0"). Nur der Abschnitt
+    "Tagesmenü Lia Coffee am WU Campus" zählt. Gibt None zurück, wenn die Seite diesen Baustein nicht hat.
+    """
+    soup=BeautifulSoup(raw,"html.parser")
+    section=next((sec for sec in soup.select("section.lia-table-menu, section.lia-menu")
+                  if (title:=sec.select_one(".lia-table-menu__title, .lia-menu__title")) and LIA_HEAD.search(tidy(title.get_text(" ")))),None)
+    if section is None:
+        return None
+    result=blank_days(monday)
+    found_dates=[]
+    pattern=re.compile(r"^(Montag|Dienstag|Mittwoch|Donnerstag|Freitag)\s*,?\s*(\d{1,2})\s*\.\s*(\d{1,2})\s*\.?",re.I)
+    for article in section.select("article.lia-table-day, article.lia-day"):
+        heading=article.select_one(".lia-table-day__title, .lia-day__title")
+        match=pattern.search(tidy(heading.get_text(" "))) if heading else None
+        if not match:continue
+        weekday=next(i for i,w in enumerate(WEEKDAYS) if w.lower()==match.group(1).lower())
+        try:
+            actual=date(monday.year,int(match.group(3)),int(match.group(2)))
+        except ValueError:
+            continue
+        found_dates.append(actual.isoformat())
+        expected=monday+timedelta(days=weekday)
+        # Der Beleg für die Woche bleibt streng: Datum und Wochentag müssen zur gesuchten Woche passen.
+        if actual!=expected:continue
+        items=[]
+        for row in article.select("li.lia-table-item, li.lia-item"):
+            first=row.select_one(".lia-table-item__first, .lia-item__first")
+            name=tidy(first.get_text(" ")) if first else ""
+            if not name:continue
+            if CLOSED_CELL.match(name):
+                # "FEIERTAG / HOLIDAY" (8.12.2026) ist ein Hinweis ohne Preis, kein Gericht.
+                if not items:
+                    notice=make_item(name.capitalize() if name.isupper() else name,None,"Hinweis","unknown","")
+                    notice["priceLabel"]=" "
+                    items.append(notice)
+                break
+            cost=row.select_one(".lia-table-item__price, .lia-item__price")
+            amount=re.fullmatch(r"€?\s*(\d{1,2})(?:[.,](\d{1,2}))?\s*€?",tidy(cost.get_text(" "))) if cost else None
+            price=float(amount.group(1)+"."+(amount.group(2) or "0")) if amount else None
+            if price is not None and not 2<=price<=45:price=None
+            badge=row.select_one(".lia-table-item__badge, .lia-item__badge")
+            kind=(badge.get("data-food-type") or tidy(badge.get_text(" "))).casefold() if badge else ""
+            diet="veggie" if kind in ("veggie","vegan","vegetarian") else "meat" if kind in ("meat","fish") else "unknown"
+            bracket=row.select_one(".lia-table-item__bracket, .lia-item__bracket")
+            allergens=re.sub(r"[^A-Z]","",tidy(bracket.get_text(" ")).upper()) if bracket else ""
+            if not any(x["name"].casefold()==name.casefold() for x in items):
+                items.append(make_item(name,price,"Hauptgericht",diet,
+                    "Suppe oder Salat auf Wunsch; "+("Preis bestätigt" if price is not None else "Preis nicht bestätigt")+"; AG-Sticker -1,00 €",
+                    allergens=list(allergens)))
+        if items:
+            result[expected.isoformat()]=items[:4]
+    if sum(len(v) for v in result.values())<1:
+        raise ValueError("Lia WU: kein gültiger Wochenplan für "+monday.isoformat()+
+                         " (veröffentlichte Daten: "+", ".join(found_dates[:5])+")")
+    return result,(monday,monday+timedelta(days=4))
+
 
 def parse_lia_week(raw,monday):
     """Lia WU speichert eine ganze Woche auf der Homepage, nicht auf der Filial-Unterseite.
@@ -745,7 +838,16 @@ def parse_lia_week(raw,monday):
     Nur der WU-Abschnitt ist zulässig: ein datierter Eintrag für einen anderen
     Lia-Standort ist kein WU-Menü.
     """
+    table=parse_lia_table(raw,monday)
+    if table is not None:
+        return table
     lines=html_lines(raw)
+    if not any(LIA_HEAD.search(t) for t in lines):
+        # Seit 07.12.2026 stehen Abschnittskopf und Tagesüberschriften in <header>-Elementen
+        # ("lia-table-menu__header", "lia-table-day__header"), die html_lines als Seitenkopf verwirft.
+        page=BeautifulSoup(raw,"html.parser")
+        for el in page(["script","style","noscript","svg","footer","nav","template"]): el.decompose()
+        lines=[t for v in page.stripped_strings if (t:=tidy(v))]
     # Keep the source element boundaries as a second, stricter price signal.
     # Lia renders German text, an English translation and the price in one
     # ``li``.  ``stripped_strings`` deliberately flattens that structure and
@@ -759,11 +861,18 @@ def parse_lia_week(raw,monday):
         amount=euros(text)
         if amount is not None:
             li_prices.append((lia_key(text),amount))
-    head=next((i for i,t in enumerate(lines) if "Tagesmenü Lia Coffee am WU Campus" in t),None)
-    if head is None:
+    # Seit 07.12.2026 steht der Kopf in Großbuchstaben ("TAGESMENÜ LIA COFFEE AM WU CAMPUS"), und auf
+    # /pages/menu steht er zuerst in einer Liste aller Standorte. Zählt nur der Kopf, unter dem bis zum
+    # nächsten Lia-Abschnitt datierte Tage folgen.
+    day_head=re.compile(r"^(Montag|Dienstag|Mittwoch|Donnerstag|Freitag)\s*,?\s*\d{1,2}\s*\.\s*\d{1,2}",re.I)
+    def section_end(start):
+        return next((i for i in range(start+1,len(lines))
+                     if re.search(r"Tagesmenü\s+Lia\b",lines[i],re.I)),len(lines))
+    candidates=[i for i,t in enumerate(lines) if LIA_HEAD.search(t)]
+    if not candidates:
         raise ValueError("Lia WU: Menüabschnitt fehlt auf der Startseite")
-    tail=next((i for i in range(head+1,len(lines))
-               if re.search(r"Tagesmenü Lia (Bistro|Cafeteria|Canteen)\b",lines[i],re.I)),len(lines))
+    head=next((i for i in candidates if any(day_head.search(t) for t in lines[i+1:section_end(i)])),candidates[0])
+    tail=section_end(head)
     region=lines[head:tail]
     headings=[]
     pattern=re.compile(r"^(Montag|Dienstag|Mittwoch|Donnerstag|Freitag)\s*,?\s*(\d{1,2})\s*\.\s*(\d{1,2})\s*\.?",re.I)
@@ -915,7 +1024,8 @@ def undated_card_is_stale(meta,digest,monday):
 
 # Zelle eines geschlossenen Tages im Mensa-Plan; Suppen heißen nicht immer "…suppe".
 CLOSED_CELL=re.compile(r"\s*(feiertag|geschlossen|kein betrieb|betriebsurlaub|ruhetag)\b",re.I)
-SOUP_WORD=re.compile(r"suppe|bouillon|brühe|eintopf|minestrone|consomm|fond\b|creme",re.I)
+# Die deutsche Mensa-Karte druckt die Tagessuppe teils englisch (8.12.2026: "Creamy vegetable soup").
+SOUP_WORD=re.compile(r"suppe|soup|bouillon|broth|brühe|eintopf|minestrone|consomm|fond\b|creme|cream|chowder",re.I)
 
 def candidate_quality_gate(identifier,old_days,new_days):
     previous=sum(len(x) for x in old_days.values())
@@ -1033,7 +1143,7 @@ def quality_warnings(data, today):
                 warnings.append(f"{ident} {day}: kein Menü vorhanden")
             for item in items:
                 cat=(item.get("category") or "").casefold()
-                if item.get("price") is None and cat not in ("tagessuppe",):
+                if item.get("price") is None and cat not in ("tagessuppe","hinweis"):  # Hinweis: kein Gericht
                     warnings.append(f"{ident} {day}: Preis fehlt: {item.get('name','')[:80]}")
                 if ident=="topfdeckel" and cat in ("hauptgericht","suppe"):
                     if item.get("price_small") is None or item.get("price_large") is None:
@@ -1117,7 +1227,7 @@ def run(today):
                 should_check=False
             else:
                 try:
-                    prefetched_raw=safe_get(URLS[ident])
+                    prefetched_raw=get_lia() if ident=="lia" else safe_get(URLS[ident])
                     observed_digest=menu_fingerprint(prefetched_raw)
                     should_check=(observed_digest!=meta.get("content_sha256"))
                 except Exception as exc:
@@ -1217,7 +1327,7 @@ def run(today):
                 apply_result(data,ident,days,"verified",validity)
                 observed_digest=menu_fingerprint(prefetched_raw if prefetched_raw is not None else safe_get(URLS[ident]))
             elif ident=="lia":
-                days,validity=parse_lia_week(prefetched_raw if prefetched_raw is not None else safe_get(URLS["lia"]),monday)
+                days,validity=parse_lia_week(prefetched_raw if prefetched_raw is not None else get_lia(),monday)
                 preserve_verified_prices(restaurant(data,ident).get("days",{}),days)
                 apply_result(data,ident,days,"verified",validity)
             else:

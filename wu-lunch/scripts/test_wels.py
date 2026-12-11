@@ -279,6 +279,23 @@ class SecondListTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             wels.generic_week(read('huber-2026-11-17.txt'), week47)
 
+    def test_fallback_reader_puts_dish_before_heading_to_the_day_behind_it_only_when_unambiguous(self):
+        # Leseübung 7.12.2026: Gericht, MONTAG, Gericht, DIENSTAG, … – drei Wochen lang um einen Tag verschoben gelesen.
+        week = date(2026, 12, 7)
+        before = ("Wochenmenü (07.12-11.12.26)\nAlle Menüs inkl. Salat\nPenne mit Tomaten und Speck\nMONTAG\n"
+                  "Schweinesteak mit Polenta\nDIENSTAG\nRUHETAG\nMITTWOCH\nGnocchi mit Gorgonzola\nDONNERSTAG\n"
+                  "Lachs mit Reis und Gemüse\nFREITAG\nZUR SPEISEKARTE\n")
+        days = wels.generic_week(before, week)
+        self.assertEqual(names(days['2026-12-07']), ['Penne mit Tomaten und Speck'])
+        self.assertEqual(names(days['2026-12-08']), ['Schweinesteak mit Polenta'])
+        self.assertNotIn('2026-12-09', days)   # Ruhetag
+        self.assertEqual(names(days['2026-12-11']), ['Lachs mit Reis und Gemüse'])
+        # Steht auch hinter dem letzten Tag ein Gericht, ist es die übliche Form: Gericht unter der Überschrift.
+        after = before.replace("ZUR SPEISEKARTE", "Fischfilet mit Erdäpfeln")
+        days = wels.generic_week(after, week)
+        self.assertEqual(names(days['2026-12-07']), ['Schweinesteak mit Polenta'])
+        self.assertEqual(names(days['2026-12-11']), ['Fischfilet mit Erdäpfeln'])
+
     def test_fallback_steps_in_when_the_own_reader_fails_and_never_replaces_a_good_state(self):
         now = datetime(2026, 11, 23, 9, 0, tzinfo=wels.TZ)
         page = ('<html><body><h1>Mittagsmenü</h1><p>23. November – 27. November 2026</p>'
@@ -520,6 +537,25 @@ class SecondListTests(unittest.TestCase):
         monday = date(2026, 12, 7)
         days = wels.check(wels.parse_huber(read('huber-2026-12-08.txt'), monday), monday)
         self.assertEqual([(row['name'], row['price']) for row in days['2026-12-08']], [('Heute geschlossen', None)])
+
+    def test_huber_daily_dishes_without_price_are_shown(self):
+        # 09.12.2026: Die zwei Tagesgerichte standen ohne Preis auf der Karte; der Leser verwarf sie
+        # ("keine Gerichte erkannt"), die ständigen Empfehlungen darunter dürfen weiter nicht hinein.
+        monday = date(2026, 12, 7)
+        days = wels.check(wels.parse_huber(read('huber-2026-12-09.txt'), monday), monday)
+        self.assertEqual([(row['name'], row['price']) for row in days['2026-12-09']], [
+            ('Cordon Bleu vom Schwein mit Kartoffeln und Reis und gem. Salat', None),
+            ('Riesenrösti mit Grillgemüse und Sauerrahmdip und Blattsalat', None)])
+
+    def test_huber_notice_about_another_day_is_not_a_closure_of_the_card_day(self):
+        # 09.12.2026 früh zeigte die App für Mittwoch "Wir haben am Montag 7. Dez 2026 geschlossen".
+        monday = date(2026, 12, 7)
+        text = read('huber-2026-12-09.txt').replace(
+            'Mittwoch, 09.12.2026\n', 'Mittwoch, 09.12.2026\nZur Info !!\nWir haben am Montag 14. Dez 2026 geschlossen\n')
+        days = wels.parse_huber(text, monday)
+        self.assertEqual([row['name'] for row in days['2026-12-09']][:1], ['Cordon Bleu vom Schwein mit Kartoffeln und Reis und gem. Salat'])
+        only_notice = 'Tagesmenü Mittwoch, 09.12.2026\nZur Info !!\nWir haben am Montag 14. Dez 2026 geschlossen\n'
+        self.assertEqual(wels.parse_huber(only_notice, monday), {})
 
     def test_hayashi_standing_card_is_bound_to_the_exact_image(self):
         import hashlib

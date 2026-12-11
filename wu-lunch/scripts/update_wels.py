@@ -341,7 +341,48 @@ def _month_date(text, monday):
         return None
 
 
-def generic_week(text, monday):
+def _single_item(line):
+    """Zeile, die für sich ein Tagesinhalt ist: ein Gericht oder ein Hinweis wie "Ruhetag" (für _dish_before_heading)."""
+    if len(line) <= 40 and CLOSED.search(line):
+        return True
+    return bool(8 <= len(line) <= 220 and re.search(r"[A-Za-zÄÖÜäöü]{4}", line) and not NOT_A_DISH.search(line)
+                and (" " in line or ONE_WORD_DISH.search(line)) and not line[0].islower()
+                and not PRICE_ONLY.search(line) and not LABEL.fullmatch(line) and not PERIOD.search(line)
+                and not SHORT_PERIOD.search(line) and not re.search(r"\bKW\b", line))
+
+
+def _dish_before_heading(rows, run):
+    """Zeilen neu geordnet, wenn jedes Gericht VOR seiner Tagesüberschrift steht – sonst None.
+
+    Leseübung 7.12.2026 (drei Wochen in Folge falsche Tage): Gericht, MONTAG, Gericht, DIENSTAG, … FREITAG, Seitentext.
+    Erkennbar nur, wenn die Form eindeutig ist: direkt vor dem ersten Tag steht ein Gericht, zwischen zwei Tagen steht
+    genau ein Tagesinhalt (Gericht oder Ruhetag), keine Überschrift hat Text in derselben Zeile, und hinter dem letzten
+    Tag folgt kein Tagesinhalt mehr. Dann gehört jeder Inhalt zum Tag DAHINTER."""
+    if len(run) < 3 or run[0][0] == 0 or any(rest for _, _, rest in run):
+        return None
+    if CLOSED.search(rows[run[0][0] - 1]) or not _single_item(rows[run[0][0] - 1]):
+        return None
+    items = [run[0][0] - 1]
+    for (index, _, _), (following, _, _) in zip(run, run[1:]):
+        inside = [row for row in range(index + 1, following) if _single_item(rows[row])]
+        if len(inside) != 1:
+            return None
+        items.append(inside[0])
+    after = run[-1][0] + 1
+    if after < len(rows) and _single_item(rows[after]):
+        return None
+    # Neu aufbauen: jede Überschrift, direkt dahinter ihr Inhalt; alles andere bleibt an seinem Platz.
+    out, by_heading = [], {index: rows[item] for (index, _, _), item in zip(run, items)}
+    for index, line in enumerate(rows):
+        if index in items:
+            continue
+        out.append(line)
+        if index in by_heading:
+            out.append(by_heading[index])
+    return out
+
+
+def generic_week(text, monday, _reordered=False):
     """Wochenkarte aus beliebigem Seitentext: {ISO-Datum: [Gericht, …]} – nur mit Beleg für die gesuchte Woche."""
     rows = lines_of(text)
     marks = [(index, *heading) for index, line in enumerate(rows) if (heading := _day_heading(line))]
@@ -356,6 +397,13 @@ def generic_week(text, monday):
     run = next((candidate for candidate in runs if len(candidate) >= 3), None)
     if not run:
         raise ValueError("Ersatzleser: keine Folge von Wochentagen gefunden")
+    # Gericht vor der Tagesüberschrift (nur bei einem einzigen Block; mehrere Menülinien werden normal gelesen).
+    following = runs[runs.index(run) + 1:]
+    if not _reordered and not (following and following[0][0][0] - run[-1][0] <= 30
+                                and {m[1] for m in following[0]} == {m[1] for m in run}):
+        reordered = _dish_before_heading(rows, run)
+        if reordered:
+            return generic_week("\n".join(reordered), monday, _reordered=True)
     week, proof = week_dates(monday), None
     head = " ".join(rows[max(0, run[0][0] - 12):run[0][0]])
     period = period_of(head, monday)
@@ -777,15 +825,18 @@ def parse_linde(text, monday):
 def find_dokkhun_pdf(raw, base):
     from bs4 import BeautifulSoup
     for link in BeautifulSoup(raw, "html.parser").find_all("a", href=True):
+        # 8.12.2026: Link "Menü 50" auf "Menu-50.pdf" – die Kalenderwoche steht auch ohne "KW" da.
         if link["href"].lower().endswith(".pdf") and (
-                re.search(r"men[üu]\s*kw", link.get_text(" "), re.I) or re.search(r"menu-kw", link["href"], re.I)):
+                re.search(r"men[üu]\s*(?:kw\s*)?\d{1,2}\s*$", link.get_text(" ").strip(), re.I)
+                or re.search(r"men[üu]\s*kw", link.get_text(" "), re.I)
+                or re.search(r"menu-(?:kw-?)?\d{1,2}\.pdf$", link["href"], re.I)):
             return urljoin(base, link["href"])
     raise NotThisWeek("Dok Khun: kein Wochenmenü-PDF verlinkt")
 
 
 def dokkhun_week(link):
     """Kalenderwoche aus dem Dateinamen ('Menu-KW-48.pdf'); None, wenn keine dasteht."""
-    found = re.search(r"kw[-_ ]?(\d{1,2})", str(link).rsplit("/", 1)[-1], re.I)
+    found = re.search(r"(?:kw|^menu)[-_ ]?(\d{1,2})(?!\d)", str(link).rsplit("/", 1)[-1], re.I)
     return int(found.group(1)) if found else None
 
 
@@ -1077,7 +1128,8 @@ def parse_lalina(text, monday):
         if line in upper and index + 1 < len(block):
             name = re.sub(r"\s*/\s*Vegetarisches Wochengericht", "", block[index + 1])
             entries = [dish(name, price)]
-            if veggie:
+            # 8.12.2026: "Feiertag- a la carte" – an einem Feiertag gibt es kein Wochengericht.
+            if veggie and not CLOSED.search(name):
                 entries.append(dish(veggie, price, description="Vegetarisches Wochengericht"))
             days[(monday + timedelta(days=upper[line])).isoformat()] = entries
     return days
@@ -1231,8 +1283,27 @@ def parse_huber(text, monday):
     if day not in week_dates(monday):
         raise NotThisWeek(f"Huber zeigt die Tageskarte vom {day.isoformat()}")
     entries, buffer, soup, dessert = [], [], "", False
+
+    def unpriced(lines):
+        # 09.12.2026: Die beiden Tagesgerichte standen ohne Preis auf der Karte (nur die ständigen
+        # Empfehlungen darunter hatten Preise). Sie wurden verworfen, die App zeigte nichts bzw. einen
+        # alten Hinweis. Gerichte ohne Preis werden gezeigt; ein neues Gericht beginnt mit einem Wort
+        # in Großbuchstaben ("CORDON BLEU vom Schwein" / "mit Kartoffeln …").
+        # Zeilen ohne solche Überschrift ("wir danken für Ihr Verständnis") sind kein Gericht.
+        groups = []
+        for line in lines:
+            first = line.split()[0] if line.split() else ""
+            if first.isupper() and len(re.sub(r"[^A-ZÄÖÜ]", "", first)) >= 4:
+                groups.append([line])
+            elif groups:
+                groups[-1].append(line)
+        return [dish(tidy_caps(" ".join(group)), included_soup="" if dessert else soup,
+                     category="Nachspeise" if dessert else "") for group in groups]
+
     for line in rows[1:]:
         if re.match(r"WIR EMPFEHLEN|Gasthof Huber", line):
+            entries += unpriced(buffer)
+            buffer = []
             break
         if line == "DESSERT":
             dessert, buffer = True, []
@@ -1254,7 +1325,10 @@ def parse_huber(text, monday):
     if not entries:
         # 08.12.2026 (Feiertag): Die Tageskarte bestand nur aus "Heute geschlossen". Ein solcher Tag
         # wird als Hinweis ohne Preis gezeigt, statt als Störung "keine Gerichte erkannt".
-        notice = next((line for line in rows[1:] if CLOSED.search(line)), "")
+        # Ein Hinweis auf einen anderen Tag ("Wir haben am Montag 7. Dez 2026 geschlossen", 09.12.2026)
+        # ist keine Schließung des Kartentags.
+        other_day = re.compile(r"\b(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\b|\d{1,2}\.\s*(?:\d{1,2}\.|[a-zä]{3})", re.I)
+        notice = next((line for line in rows[1:] if CLOSED.search(line) and not other_day.search(line)), "")
         if notice:
             return {day.isoformat(): [dish(notice)]}
     return {day.isoformat(): entries} if entries else {}
@@ -1339,7 +1413,9 @@ def parse_sorrymama(text, monday):
             if entries:
                 break
             continue
-        name = clean(re.sub(r"\s*[\]\[|]\s*", " | ", match.group(1)).replace(" - ", " – "))
+        # Ein Trennstrich mit Leerzeichen auf mindestens einer Seite trennt Gericht und Beilage ("Filet- Baby…",
+        # 08.12.2026); ohne Leerzeichen ist er Teil des Wortes ("Kartoffel-Lauch-Cremesuppe").
+        name = clean(re.sub(r"\s+-\s*|\s*-\s+", " – ", re.sub(r"\s*[\]\[|]\s*", " | ", match.group(1))))
         # Ein Fleck vor dem ersten Buchstaben wird manchmal als Anführungszeichen gelesen ("‚Gefüllte Ravioli",
         # 01.12.2026): Nur eine der beiden Lesungen hatte ihn, und die Karte galt als uneinig.
         name = re.sub(r"^[^\w(]+", "", name)
@@ -1352,9 +1428,23 @@ def parse_sorrymama(text, monday):
 
 def read_sorrymama(image, monday, read=ocr):
     first, second = parse_sorrymama(read(image, 1), monday), parse_sorrymama(read(image, 2), monday)
-    if first != second:
+    if first == second:
+        return first
+    # 08.12.2026: Die Lesungen unterschieden sich nur in Leerzeichen ("mit Ei" / "mitEi"). Preise, Reihenfolge und
+    # Buchstaben müssen gleich sein; vom Namen gilt die Lesung mit den Wortabständen.
+    letters = lambda name: re.sub(r"\s+", "", name).casefold()
+    merged = {}
+    for day, rows in first.items():
+        others = second.get(day) or []
+        if len(rows) != len(others) or any(
+                a["price"] != b["price"] or a.get("category") != b.get("category") or letters(a["name"]) != letters(b["name"])
+                for a, b in zip(rows, others)):
+            raise ValueError("Sorry Mama: zwei Lesungen des Bildes stimmen nicht überein")
+        merged[day] = [dict(a, name=max((a["name"], b["name"]), key=lambda n: n.count(" ")))
+                       for a, b in zip(rows, others)]
+    if set(merged) != set(second):
         raise ValueError("Sorry Mama: zwei Lesungen des Bildes stimmen nicht überein")
-    return first
+    return merged
 
 
 # ---------------------------------------------------------------------------
