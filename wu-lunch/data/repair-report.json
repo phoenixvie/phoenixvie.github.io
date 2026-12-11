@@ -1,13 +1,152 @@
 {
-  "checked_at": "2026-12-11T20:35:28+01:00",
-  "week_start": "2026-12-07",
+  "checked_at": "2026-12-12T00:15:04+01:00",
+  "week_start": "2026-12-14",
   "model": "claude-sonnet-5-5",
-  "api_calls": 0,
+  "api_calls": 5,
   "results": [
+    {
+      "restaurant": "lia",
+      "issues": [
+        "source_error"
+      ],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Catering-/Shop-Produkte sind keine Mittagsmenüs und wurden nicht übernommen.",
+        "Die Unterseite der Filiale LIA Coffee WU Wien (/pages/lia-coffee-1020) wurde nicht übergeben.",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://lia.coffee/": "d22033fa77d861cb7d86319148b0370f0cadc5ed2c31e86803d8cb5c95e02769"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 16105,
+        "output_tokens": 266,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "restaurant": "campus",
+      "issues": [
+        "source_not_published"
+      ],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Quelle zeigt ältere Woche (07.12.26 – 10.12.26), nicht die zu prüfende Woche",
+        "Keine Preise in der Quelle sichtbar",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://www.dascampus.at/dc-mittagsmenues": "9057d7c7e8017d94e2341b05c9ff39d76af5cea278888f9cf1617ef45527420a"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 1721,
+        "output_tokens": 197,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "restaurant": "gruenehuette",
+      "issues": [
+        "source_not_published"
+      ],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Quelle zeigt ältere Woche (7.12.2026), nicht die gesuchte Woche 14.-18.12.2026",
+        "Keine Gerichte für die gesuchte Woche extrahiert",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://www.zurgruenenhuette.com/mittags-menu": "154843403b802e5c328476c3e8e34662f0f194fe622ed12771203d49a4091844"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 1873,
+        "output_tokens": 205,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "restaurant": "baschly",
+      "issues": [
+        "source_not_published"
+      ],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Keine lesbaren Gerichte, Preise oder Daten im HTML",
+        "Menüinhalt eventuell nur in Bildern (47.png, 48.png, 46.png, 45.png) enthalten, nicht auswertbar",
+        "Keine Zuordnung zur Woche 2026-12-14 bis 2026-12-18 belegbar",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://shop.baschly.com/collections/lunch-special/products/lunch-special-veggie": "ada3f085084fced02ba2f925ed71e8057b25bff6b239fec048354541f49afd04",
+        "https://shop.baschly.com/collections/lunch-special/products/lunch-special-mit-fleisch": "3508afb010e54695814bafc80c1629605cd0c9bde25edd7d6a34ba6943bbab09"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 2911,
+        "output_tokens": 324,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "restaurant": "losteria",
+      "issues": [],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Keine Tagesmenüs oder wochenbezogenen Angebote in der Quelle.",
+        "Allergene und Nährwerte nicht belegt.",
+        "Gültigkeitszeitraum der Saisonkarte nicht angegeben."
+      ],
+      "ai_only_items": 4,
+      "parser_only_items": 0,
+      "ai_only_examples": [
+        "None: crema di patate con tartufo",
+        "None: pizza bianca tacchino e cipolletartufo di cielo",
+        "None: tagliatelle tartufo e funghi",
+        "None: tortina di mandorle"
+      ],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://losteria.net/at/menue/menu-della-casa/": "d6d6f4df22f06256bb9150138ae77a9576ea1282091e3fef2d33765d002f863e"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 1586,
+        "output_tokens": 1024,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
+    },
     {
       "restaurant": "mensa",
       "issues": [
-        "missing_price",
         "source_error"
       ],
       "action": "dedicated_pdf_ai",
@@ -15,16 +154,14 @@
     },
     {
       "restaurant": "topfdeckel",
-      "issues": [
-        "missing_day"
-      ],
+      "issues": [],
       "action": "browser_import",
       "repairs": []
     },
     {
       "restaurant": "finn",
       "issues": [
-        "missing_day"
+        "source_not_published"
       ],
       "action": "dedicated_image_ai",
       "repairs": []

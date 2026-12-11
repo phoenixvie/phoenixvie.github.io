@@ -1,66 +1,64 @@
 {
-  "checked_at": "2026-12-11T20:33:50+01:00",
-  "week_start": "2026-12-07",
-  "week_end": "2026-12-11",
+  "checked_at": "2026-12-12T00:10:49+01:00",
+  "week_start": "2026-12-14",
+  "week_end": "2026-12-18",
   "health": "degraded",
   "sources": {
     "karmafood": {
-      "state": "not_published",
-      "last_success": "2026-12-11T10:34:10+01:00",
-      "checked_at": "2026-12-11T20:34:03+01:00",
+      "state": "ok",
+      "last_success": "2026-12-12T00:14:37+01:00",
+      "checked_at": "2026-12-12T00:14:37+01:00",
       "consecutive_failures": 0,
-      "content_sha256": "6400d8ea321904c3a1c034d52950730338ba524a3cac3a8568e332f708978fd0",
+      "content_sha256": "06ea73dd81043bddbadce006897a1adb78403fe1be97c1398085f7c1e280c483",
       "source_image": null,
       "review_version": null,
-      "review_week_start": "2026-12-07",
-      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796625952",
-      "note": "Karma Food: nur ein Plan für eine andere Woche veröffentlicht"
+      "review_week_start": "2026-12-14",
+      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987"
     },
     "finn": {
-      "state": "cached",
+      "state": "not_published",
       "last_success": "2026-12-07T05:30:59+01:00",
-      "checked_at": "2026-12-11T20:34:03+01:00",
+      "checked_at": "2026-12-12T00:14:37+01:00",
       "consecutive_failures": 0,
       "content_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
       "review_version": "image-v2-year-warning",
       "review_week_start": "2026-12-07",
-      "source_pdf": null
+      "source_pdf": null,
+      "note": "Finn: aktuelle deutschsprachige Wochenkarte noch nicht veröffentlicht"
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-11T20:33:50+01:00",
+      "last_success": "2026-12-12T00:10:49+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
     "mensa": {
       "state": "error",
-      "last_success": "2026-12-07T10:18:54+01:00",
-      "consecutive_failures": 20,
+      "last_success": "2026-12-12T00:10:49+01:00",
+      "consecutive_failures": 1,
       "parser_version": "ai-pdf-9-notice-wording",
       "content_sha256": "cfcf912d15a31d32d6d78139a82630c60478ff945335df35493ccd5a5971fc3a",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf",
-      "error": "Mensa: kein verifiziertes aktuelles Original-PDF: Mensa: PDF-Woche nicht unabhängig verifiziert | Mensa: PDF-Woche nicht unabhängig verifiziert"
+      "error": "Mensa: unsichere Gerichtzuordnung (confidence=medium; übernommen wird nur 'high'. Steht die Zeile eindeutig so im PDF, mit wörtlichem Zitat als high angeben; sonst aus items entfernen und unter warnings nennen) [2026-12-18 · Globa"
     },
     "glashaus": {
-      "state": "error",
-      "error": "ValueError: Glashaus: Plan nicht für KW 2026-12-07: (datetime.date(2026, 12, 14), datetime.date(2026, 12, 18)); Textanfang: 'Mittagsmenüs | DAS GLASHAUS\\ntop of page\\nScroll\\nJeweils mit Suppe oder Salat\\nVegetarisch € 14,90 / Fisch",
-      "last_success": "2026-12-07T10:18:54+01:00",
-      "consecutive_failures": 1,
+      "state": "ok",
+      "last_success": "2026-12-12T00:10:49+01:00",
+      "consecutive_failures": 0,
+      "parser_version": null,
       "content_sha256": "baadac145ebb5ade7d55cf453f96a557070ff67e0d9c5cc24b92c996e9b383a2"
     },
     "campus": {
-      "state": "cached",
+      "state": "not_published",
       "last_success": "2026-12-07T11:27:25+01:00",
       "consecutive_failures": 0,
-      "parser_version": null,
-      "content_sha256": "1c53393f070d017a8b07b3ea613dfb1ec9b2ed4961a0741d5bdb25f5226e4bef"
+      "note": "Campus: Plan nicht von aktueller Woche (zeigt 2026-12-07 bis 2026-12-10)"
     },
     "baschly": {
-      "state": "cached",
+      "state": "not_published",
       "last_success": "2026-12-06T22:35:48+01:00",
       "consecutive_failures": 0,
-      "parser_version": null,
+      "note": "Baschly: Karte seit der Vorwoche unverändert; kein gültiger Wochenplan",
       "content_sha256": "84c01cd98be39d78a31dcdfbe8f6cf57e9e01633a43c8177f412089113471576",
       "shown_week": "2026-12-07"
     },
@@ -72,45 +70,37 @@
       "content_sha256": null
     },
     "topfdeckel": {
-      "state": "ok_browser",
+      "state": "cached",
       "last_success": "2026-12-11T20:34:38+01:00",
       "consecutive_failures": 0,
-      "day_sha256": {
-        "2026-12-07": "355f36ba9291f2992220da2b60b6cfc5d1cc8c59180a0bbe4ba4f128749e449a",
-        "2026-12-08": "ac2e99a84dc09a4ed3572a7b46b07e3ba8865dfaa884135ac627569c2803325b",
-        "2026-12-09": "64a9387aa974b241914bebe3e5b6439f067fdcccba84c355ac85a48e541e761d",
-        "2026-12-10": "4ee2cef344cef7fe376a8f184e732cc96864b89032e6c074329b865322da69f7",
-        "2026-12-11": "facb81dcb2bc16e7be3a4c5829a782acf4deb134f207f0d25f35925813a04af4"
-      }
+      "parser_version": null,
+      "content_sha256": null
     },
     "gruenehuette": {
-      "state": "cached",
+      "state": "not_published",
       "last_success": "2026-12-07T14:36:17+01:00",
       "consecutive_failures": 0,
-      "parser_version": null,
-      "content_sha256": "d172c4343874eed1da50a8201953f45589883aec0dc503561f5c42fe63f5affc",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "note": "Grüne Hütte: Plan ist nicht von aktueller Woche: 2026-12-07"
     },
     "lia": {
       "state": "error",
       "error": "ValueError: Lia WU: Menüabschnitt fehlt auf der Startseite",
       "last_success": "2026-12-06T22:51:07+01:00",
-      "consecutive_failures": 30,
+      "consecutive_failures": 31,
       "content_sha256": null
     }
   },
   "problems": [
-    "glashaus: ValueError: Glashaus: Plan nicht für KW 2026-12-07: (datetime.date(2026, 12, 14), datetime.date(2026, 12, 18)); Textanfang: 'Mittagsmenüs | DAS GLASHAUS\\ntop of page\\nScroll\\nJeweils mit Suppe oder Salat\\nVegetarisch € 14,90 / Fisch",
     "lia: ValueError: Lia WU: Menüabschnitt fehlt auf der Startseite",
-    "mensa: Mensa: kein verifiziertes aktuelles Original-PDF: Mensa: PDF-Woche nicht unabhängig verifiziert | Mensa: PDF-Woche nicht unabhängig verifiziert"
+    "mensa: Mensa: unsichere Gerichtzuordnung (confidence=medium; übernommen wird nur 'high'. Steht die Zeile eindeutig so im PDF, mit wörtlichem Zitat als high angeben; sonst aus items entfernen und unter warnings nennen) [2026-12-18 · Globa"
   ],
   "schedule_url": "update-policy.json",
   "format_version": 1,
   "ai_repair": {
     "lia": {
-      "last_checked": "2026-12-11T07:04:57+01:00",
+      "last_checked": "2026-12-12T00:15:04+01:00",
       "review_version": "complete-v4-row-evidence",
-      "review_week_start": "2026-12-07",
+      "review_week_start": "2026-12-14",
       "source_fingerprint": null,
       "model": "claude-sonnet-5-5",
       "action": "review_only",
@@ -118,10 +108,10 @@
       "error": null
     },
     "campus": {
-      "last_checked": "2026-12-07T11:28:08+01:00",
+      "last_checked": "2026-12-12T00:15:04+01:00",
       "review_version": "complete-v4-row-evidence",
-      "review_week_start": "2026-12-07",
-      "source_fingerprint": "1c53393f070d017a8b07b3ea613dfb1ec9b2ed4961a0741d5bdb25f5226e4bef",
+      "review_week_start": "2026-12-14",
+      "source_fingerprint": null,
       "model": "claude-sonnet-5-5",
       "action": "review_only",
       "repairs": 0,
@@ -138,9 +128,9 @@
       "error": null
     },
     "gruenehuette": {
-      "last_checked": "2026-12-07T05:32:16+01:00",
+      "last_checked": "2026-12-12T00:15:04+01:00",
       "review_version": "complete-v4-row-evidence",
-      "review_week_start": "2026-12-07",
+      "review_week_start": "2026-12-14",
       "source_fingerprint": null,
       "model": "claude-sonnet-5-5",
       "action": "review_only",
@@ -148,9 +138,9 @@
       "error": null
     },
     "baschly": {
-      "last_checked": "2026-12-07T05:32:16+01:00",
+      "last_checked": "2026-12-12T00:15:04+01:00",
       "review_version": "complete-v4-row-evidence",
-      "review_week_start": "2026-12-07",
+      "review_week_start": "2026-12-14",
       "source_fingerprint": "84c01cd98be39d78a31dcdfbe8f6cf57e9e01633a43c8177f412089113471576",
       "model": "claude-sonnet-5-5",
       "action": "review_only",
@@ -158,9 +148,9 @@
       "error": null
     },
     "losteria": {
-      "last_checked": "2026-12-11T07:04:57+01:00",
+      "last_checked": "2026-12-12T00:15:04+01:00",
       "review_version": "complete-v4-row-evidence",
-      "review_week_start": "2026-12-07",
+      "review_week_start": "2026-12-14",
       "source_fingerprint": null,
       "model": "claude-sonnet-5-5",
       "action": "review_only",
@@ -201,21 +191,21 @@
     }
   },
   "mensa_luna_audit": {
-    "checked_at": "2026-12-11T20:34:01+01:00",
-    "source_sha256": "9d9c2a4674ca5d64e08300599b577f10c4d1adcdc57da8423cb6c46f1505f03a",
+    "checked_at": "2026-12-12T00:10:56+01:00",
+    "source_sha256": "2949555ab3c3de0af7c635a2bdb5f6e42791dd2d2dcdc4a5b3bf268569a299bd",
     "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-    "week_start": "2026-12-07",
+    "week_start": "2026-12-14",
     "version": "ai-pdf-9-notice-wording",
-    "last_attempt_at": "2026-12-11T10:30:58+01:00",
+    "last_attempt_at": "2026-12-12T00:10:56+01:00",
     "state": "error",
-    "error": "Mensa: kein verifiziertes aktuelles Original-PDF: Mensa: PDF-Woche nicht unabhängig verifiziert | Mensa: PDF-Woche nicht unabhängig verifiziert",
+    "error": "Mensa: unsichere Gerichtzuordnung (confidence=medium; übernommen wird nur 'high'. Steht die Zeile eindeutig so im PDF, mit wörtlichem Zitat als high angeben; sonst aus items entfernen und unter warnings nennen) [2026-12-18 · Globa",
     "last_success": "2026-12-05T00:10:53+01:00",
     "published_days_sha256": "9c50fa7efaff2e46f04f3a8b52b398badd72ff26166e7b419ca5962ce7f554d2",
     "attempts": {
-      "identity": "2026-12-07|ai-pdf-9-notice-wording|9d9c2a4674ca5d64e08300599b577f10c4d1adcdc57da8423cb6c46f1505f03a",
-      "day": "2026-12-11",
-      "count": 2,
-      "last_at": "2026-12-11T10:31:00+01:00"
+      "identity": "2026-12-14|ai-pdf-9-notice-wording|2949555ab3c3de0af7c635a2bdb5f6e42791dd2d2dcdc4a5b3bf268569a299bd",
+      "day": "2026-12-12",
+      "count": 1,
+      "last_at": "2026-12-12T00:10:57+01:00"
     }
   },
   "topf_week_mains": {
@@ -237,17 +227,12 @@
       "zartes kalbsrahmgulasch in paprika oberssauce mit sauerrahm dip"
     ]
   },
-  "quality_warnings": [
-    "mensa 2026-12-11: Preis fehlt: Food Waste Day",
-    "baschly 2026-12-08: kein Menü vorhanden",
-    "finn 2026-12-08: kein Menü vorhanden",
-    "lia 2026-12-08: Preis fehlt: Wir haben geschlossen",
-    "campus 2026-12-08: kein Menü vorhanden",
-    "campus 2026-12-11: kein Menü vorhanden",
-    "karmafood 2026-12-08: kein Menü vorhanden",
-    "topfdeckel 2026-12-08: kein Menü vorhanden",
-    "glashaus 2026-12-08: kein Menü vorhanden"
-  ],
-  "quality_warning_count": 9,
-  "next_run": "Wachlauf Fr-Nacht bis Mo-Abend (Sa/So je 3x, Mo vormittags alle 15 Minuten, solange Menüs fehlen), sonst nach GitHub-Zeitplan (Europe/Vienna)"
+  "quality_warnings": [],
+  "quality_warning_count": 0,
+  "next_run": "Wachlauf Fr-Nacht bis Mo-Abend (Sa/So je 3x, Mo vormittags alle 15 Minuten, solange Menüs fehlen), sonst nach GitHub-Zeitplan (Europe/Vienna)",
+  "topf_browser_attempt": {
+    "at": "2026-12-12T00:15:04+01:00",
+    "error": "Topf-Browser: Wochenquelle 2026-12-07 bis 2026-12-11 ist nicht aktuelle Woche 2026-12-14",
+    "failures": 1
+  }
 }
