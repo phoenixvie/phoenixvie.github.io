@@ -1,37 +1,9 @@
 {
-  "checked_at": "2026-12-11T10:35:29+01:00",
+  "checked_at": "2026-12-11T20:35:28+01:00",
   "week_start": "2026-12-07",
   "model": "claude-sonnet-5-5",
-  "api_calls": 1,
+  "api_calls": 0,
   "results": [
-    {
-      "restaurant": "karmafood",
-      "issues": [
-        "missing_day"
-      ],
-      "action": "review_only",
-      "repairs": [],
-      "validation_issues": [
-        "Preise für Gerichte ohne Special-Kennzeichnung nicht angegeben (null).",
-        "Lunch Combo €13,50 (Lassi & Lunch) nicht als Einzelpreis zugeordnet.",
-        "Dienstag 2026-12-08: Feiertag, kein Menü.",
-        "Allergenkennzeichnung nur als Diät-Hinweise (vegan/glutenfrei), keine Allergencodes."
-      ],
-      "ai_only_items": 0,
-      "parser_only_items": 0,
-      "ai_only_examples": [],
-      "parser_only_examples": [],
-      "source_hashes": {
-        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "2bf49940b8014ce17bf22dd63261e3d43bdedc515f224729d8c96b7c06dbfa28"
-      },
-      "usage": {
-        "model": "claude-sonnet-5-5",
-        "input_tokens": 2634,
-        "output_tokens": 2600,
-        "cache_read_input_tokens": 2443,
-        "cache_creation_input_tokens": 0
-      }
-    },
     {
       "restaurant": "mensa",
       "issues": [

@@ -1,24 +1,25 @@
 {
-  "checked_at": "2026-12-11T10:30:53+01:00",
+  "checked_at": "2026-12-11T20:33:50+01:00",
   "week_start": "2026-12-07",
   "week_end": "2026-12-11",
   "health": "degraded",
   "sources": {
     "karmafood": {
-      "state": "ok",
+      "state": "not_published",
       "last_success": "2026-12-11T10:34:10+01:00",
-      "checked_at": "2026-12-11T10:34:10+01:00",
+      "checked_at": "2026-12-11T20:34:03+01:00",
       "consecutive_failures": 0,
       "content_sha256": "6400d8ea321904c3a1c034d52950730338ba524a3cac3a8568e332f708978fd0",
       "source_image": null,
       "review_version": null,
       "review_week_start": "2026-12-07",
-      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796625952"
+      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Veganes-Mittagsmenu-Karma-Food-KW50.pdf?v=1796625952",
+      "note": "Karma Food: nur ein Plan für eine andere Woche veröffentlicht"
     },
     "finn": {
       "state": "cached",
       "last_success": "2026-12-07T05:30:59+01:00",
-      "checked_at": "2026-12-11T10:34:10+01:00",
+      "checked_at": "2026-12-11T20:34:03+01:00",
       "consecutive_failures": 0,
       "content_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
@@ -28,24 +29,24 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-11T10:30:53+01:00",
+      "last_success": "2026-12-11T20:33:50+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
     "mensa": {
       "state": "error",
       "last_success": "2026-12-07T10:18:54+01:00",
-      "consecutive_failures": 19,
+      "consecutive_failures": 20,
       "parser_version": "ai-pdf-9-notice-wording",
       "content_sha256": "cfcf912d15a31d32d6d78139a82630c60478ff945335df35493ccd5a5971fc3a",
       "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf",
-      "error": "Mensa: Tagessuppe nicht plausibel [2026-12-10 · Tagessuppe · Creamy vegetable soup]"
+      "error": "Mensa: kein verifiziertes aktuelles Original-PDF: Mensa: PDF-Woche nicht unabhängig verifiziert | Mensa: PDF-Woche nicht unabhängig verifiziert"
     },
     "glashaus": {
-      "state": "cached",
+      "state": "error",
+      "error": "ValueError: Glashaus: Plan nicht für KW 2026-12-07: (datetime.date(2026, 12, 14), datetime.date(2026, 12, 18)); Textanfang: 'Mittagsmenüs | DAS GLASHAUS\\ntop of page\\nScroll\\nJeweils mit Suppe oder Salat\\nVegetarisch € 14,90 / Fisch",
       "last_success": "2026-12-07T10:18:54+01:00",
-      "consecutive_failures": 0,
-      "parser_version": null,
+      "consecutive_failures": 1,
       "content_sha256": "baadac145ebb5ade7d55cf453f96a557070ff67e0d9c5cc24b92c996e9b383a2"
     },
     "campus": {
@@ -72,14 +73,14 @@
     },
     "topfdeckel": {
       "state": "ok_browser",
-      "last_success": "2026-12-11T10:34:37+01:00",
+      "last_success": "2026-12-11T20:34:38+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
-        "2026-12-07": "77f49a9409723913e38a6034ab2e1c836cbb606d36ec6119d03fcaa3f2f83855",
+        "2026-12-07": "355f36ba9291f2992220da2b60b6cfc5d1cc8c59180a0bbe4ba4f128749e449a",
         "2026-12-08": "ac2e99a84dc09a4ed3572a7b46b07e3ba8865dfaa884135ac627569c2803325b",
-        "2026-12-09": "e1fa3059655c4b4de8a553b26906a74639595d5d00366e5d060606a1a8e7796f",
-        "2026-12-10": "f71c87ce5c134f4aea40346df6f8b6b381e8f15819a6adf3f0907e5ab707bdca",
-        "2026-12-11": "d78b5b5faf3ec3417b4643bef335c7287271bc1ab57a3f9cd8501cb1761c283f"
+        "2026-12-09": "64a9387aa974b241914bebe3e5b6439f067fdcccba84c355ac85a48e541e761d",
+        "2026-12-10": "4ee2cef344cef7fe376a8f184e732cc96864b89032e6c074329b865322da69f7",
+        "2026-12-11": "facb81dcb2bc16e7be3a4c5829a782acf4deb134f207f0d25f35925813a04af4"
       }
     },
     "gruenehuette": {
@@ -94,13 +95,14 @@
       "state": "error",
       "error": "ValueError: Lia WU: Menüabschnitt fehlt auf der Startseite",
       "last_success": "2026-12-06T22:51:07+01:00",
-      "consecutive_failures": 29,
+      "consecutive_failures": 30,
       "content_sha256": null
     }
   },
   "problems": [
+    "glashaus: ValueError: Glashaus: Plan nicht für KW 2026-12-07: (datetime.date(2026, 12, 14), datetime.date(2026, 12, 18)); Textanfang: 'Mittagsmenüs | DAS GLASHAUS\\ntop of page\\nScroll\\nJeweils mit Suppe oder Salat\\nVegetarisch € 14,90 / Fisch",
     "lia: ValueError: Lia WU: Menüabschnitt fehlt auf der Startseite",
-    "mensa: Mensa: Tagessuppe nicht plausibel [2026-12-10 · Tagessuppe · Creamy vegetable soup]"
+    "mensa: Mensa: kein verifiziertes aktuelles Original-PDF: Mensa: PDF-Woche nicht unabhängig verifiziert | Mensa: PDF-Woche nicht unabhängig verifiziert"
   ],
   "schedule_url": "update-policy.json",
   "format_version": 1,
@@ -179,38 +181,34 @@
   "topf_luna_audit": {
     "state": "review_needed",
     "model": "claude-sonnet-5-5",
-    "fingerprint": "6b33c5e167a5f814f9f19b38ee5e3c80d6deadc523b58ac27a334453695f5937",
-    "checked_at": "2026-12-11T10:35:28+01:00",
+    "fingerprint": "82f659b6781591111e8aac0fc2da71c23cef63b04a8ce8e95a50d61833ad93c4",
+    "checked_at": "2026-12-11T20:35:27+01:00",
     "validation_issues": [],
-    "ai_only_examples": {
-      "2026-12-10": [
-        "balsamico linsen"
-      ]
-    },
+    "ai_only_examples": {},
     "warnings": [
-      "Dienstag 2026-12-08: Feiertag, geschlossen, keine Gerichte.",
-      "Haussalat hat keinen eigenen Preis. Es wurde der Tarif des Abschnitts Vorspeisen (klein 3,90 / groß 5,90) übernommen, Konfidenz daher medium.",
-      "Dessert des Tages ohne Beschreibung des konkreten Desserts, Preis 2,90 aus dem Abschnittskopf.",
-      "Keine Menükombinationen (z. B. Suppe + Hauptspeise) auf den Tabs ausgewiesen. Suppen sind nicht gratis, sondern einzeln mit Preis.",
-      "Allergenangaben nur dort übernommen, wo Codes beim Gericht stehen. Beim Haussalat und bei der Marokkanischen Karfiol-Pfanne stehen keine Codes. Der Hinweis 'Glutenfrei' bei einigen Suppen steht im Widerspruch zu manchen Codes und wurde nicht als Allergen gewertet."
+      "Dienstag 2026-12-08: 'Dieser Tag ist ein Feiertag — an diesem Tag geschlossen.' Keine Speisen.",
+      "Haussalat hat keinen eigenen Preis; der Vorspeisen-Tarif (klein/groß) steht nur im Abschnittskopf, daher price_eur=null.",
+      "Keine Menükombination (z.B. Suppe + Hauptspeise) auf den Tabs ausgewiesen.",
+      "Dessert des Tages ohne konkrete Bezeichnung und ohne Allergenangabe.",
+      "Marokanische Karfiol-Pfanne: Beilage Couscous ohne Allergenangabe auf der Seite."
     ],
     "usage": {
       "model": "claude-sonnet-5-5",
-      "input_tokens": 55309,
-      "output_tokens": 9998,
-      "cache_read_input_tokens": 2443,
-      "cache_creation_input_tokens": 0
+      "input_tokens": 56863,
+      "output_tokens": 9403,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 2443
     }
   },
   "mensa_luna_audit": {
-    "checked_at": "2026-12-11T10:30:58+01:00",
+    "checked_at": "2026-12-11T20:34:01+01:00",
     "source_sha256": "9d9c2a4674ca5d64e08300599b577f10c4d1adcdc57da8423cb6c46f1505f03a",
     "source_url": "https://www.wumensa.at/menuplan-deutsch/",
     "week_start": "2026-12-07",
     "version": "ai-pdf-9-notice-wording",
     "last_attempt_at": "2026-12-11T10:30:58+01:00",
     "state": "error",
-    "error": "Mensa: Tagessuppe nicht plausibel [2026-12-10 · Tagessuppe · Creamy vegetable soup]",
+    "error": "Mensa: kein verifiziertes aktuelles Original-PDF: Mensa: PDF-Woche nicht unabhängig verifiziert | Mensa: PDF-Woche nicht unabhängig verifiziert",
     "last_success": "2026-12-05T00:10:53+01:00",
     "published_days_sha256": "9c50fa7efaff2e46f04f3a8b52b398badd72ff26166e7b419ca5962ce7f554d2",
     "attempts": {
@@ -223,6 +221,7 @@
   "topf_week_mains": {
     "week": "2026-12-07",
     "mains": [
+      "balsamico linsen",
       "chicken stroganoff in senf rahmsauce mit waldpilzen",
       "cremige gnocchi in kürbis feta sauce mit jungem spinat",
       "indisches butter chicken in cremiger cashewsauce mit joghurt dip",
