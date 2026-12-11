@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-10T21:05:19+01:00",
+  "checked_at": "2026-12-11T07:00:57+01:00",
   "week_start": "2026-12-07",
   "week_end": "2026-12-11",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "ok",
-      "last_success": "2026-12-10T21:08:34+01:00",
-      "checked_at": "2026-12-10T21:08:34+01:00",
+      "last_success": "2026-12-11T07:04:16+01:00",
+      "checked_at": "2026-12-11T07:04:16+01:00",
       "consecutive_failures": 0,
-      "content_sha256": "b6caf2ce205de9307395dec839a054f8fceef1b429d7719495d2829260a91e8d",
+      "content_sha256": "2b1432336b64affc16b6fa25963d38c4ac9489c94ee669f9a612e7015c1e85c9",
       "source_image": null,
       "review_version": null,
       "review_week_start": "2026-12-07",
@@ -18,7 +18,7 @@
     "finn": {
       "state": "cached",
       "last_success": "2026-12-07T05:30:59+01:00",
-      "checked_at": "2026-12-10T21:08:34+01:00",
+      "checked_at": "2026-12-11T07:04:16+01:00",
       "consecutive_failures": 0,
       "content_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
@@ -28,18 +28,18 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-10T21:05:19+01:00",
+      "last_success": "2026-12-11T07:00:57+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
     "mensa": {
       "state": "error",
       "last_success": "2026-12-07T10:18:54+01:00",
-      "consecutive_failures": 17,
+      "consecutive_failures": 18,
       "parser_version": "ai-pdf-9-notice-wording",
       "content_sha256": "cfcf912d15a31d32d6d78139a82630c60478ff945335df35493ccd5a5971fc3a",
       "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf",
-      "error": "Mensa: Tagessuppe nicht plausibel [2026-12-10 · Tagessuppe · Creamy vegetable soup]; Mensa: unbekannte Speisenkategorie [2026-12-07 · Salat · Salad Deal]; Mensa: unbekannte Speisenkategorie [2026-12-08 · Salat · Salad Deal]; Mensa"
+      "error": "Mensa: Tagessuppe nicht plausibel [2026-12-10 · Tagessuppe · Creamy vegetable soup]"
     },
     "glashaus": {
       "state": "cached",
@@ -72,7 +72,7 @@
     },
     "topfdeckel": {
       "state": "ok_browser",
-      "last_success": "2026-12-10T21:09:09+01:00",
+      "last_success": "2026-12-11T07:04:56+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
         "2026-12-07": "3dd9f17cccf7f7e1444083db6a4284255d55927535cb1107fe267434a84dc31b",
@@ -94,19 +94,19 @@
       "state": "error",
       "error": "ValueError: Lia WU: Menüabschnitt fehlt auf der Startseite",
       "last_success": "2026-12-06T22:51:07+01:00",
-      "consecutive_failures": 27,
+      "consecutive_failures": 28,
       "content_sha256": null
     }
   },
   "problems": [
     "lia: ValueError: Lia WU: Menüabschnitt fehlt auf der Startseite",
-    "mensa: Mensa: Tagessuppe nicht plausibel [2026-12-10 · Tagessuppe · Creamy vegetable soup]; Mensa: unbekannte Speisenkategorie [2026-12-07 · Salat · Salad Deal]; Mensa: unbekannte Speisenkategorie [2026-12-08 · Salat · Salad Deal]; Mensa"
+    "mensa: Mensa: Tagessuppe nicht plausibel [2026-12-10 · Tagessuppe · Creamy vegetable soup]"
   ],
   "schedule_url": "update-policy.json",
   "format_version": 1,
   "ai_repair": {
     "lia": {
-      "last_checked": "2026-12-10T07:05:50+01:00",
+      "last_checked": "2026-12-11T07:04:57+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-07",
       "source_fingerprint": null,
@@ -156,7 +156,7 @@
       "error": null
     },
     "losteria": {
-      "last_checked": "2026-12-10T07:05:50+01:00",
+      "last_checked": "2026-12-11T07:04:57+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-07",
       "source_fingerprint": null,
@@ -166,10 +166,10 @@
       "error": null
     },
     "karmafood": {
-      "last_checked": "2026-12-10T21:10:02+01:00",
+      "last_checked": "2026-12-11T07:04:57+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-07",
-      "source_fingerprint": "b6caf2ce205de9307395dec839a054f8fceef1b429d7719495d2829260a91e8d",
+      "source_fingerprint": "2b1432336b64affc16b6fa25963d38c4ac9489c94ee669f9a612e7015c1e85c9",
       "model": "claude-sonnet-5-5",
       "action": "review_only",
       "repairs": 0,
@@ -203,21 +203,21 @@
     }
   },
   "mensa_luna_audit": {
-    "checked_at": "2026-12-10T21:05:26+01:00",
+    "checked_at": "2026-12-11T07:01:04+01:00",
     "source_sha256": "9d9c2a4674ca5d64e08300599b577f10c4d1adcdc57da8423cb6c46f1505f03a",
     "source_url": "https://www.wumensa.at/menuplan-deutsch/",
     "week_start": "2026-12-07",
     "version": "ai-pdf-9-notice-wording",
-    "last_attempt_at": "2026-12-10T21:05:26+01:00",
+    "last_attempt_at": "2026-12-11T07:01:04+01:00",
     "state": "error",
-    "error": "Mensa: Tagessuppe nicht plausibel [2026-12-10 · Tagessuppe · Creamy vegetable soup]; Mensa: unbekannte Speisenkategorie [2026-12-07 · Salat · Salad Deal]; Mensa: unbekannte Speisenkategorie [2026-12-08 · Salat · Salad Deal]; Mensa",
+    "error": "Mensa: Tagessuppe nicht plausibel [2026-12-10 · Tagessuppe · Creamy vegetable soup]",
     "last_success": "2026-12-05T00:10:53+01:00",
     "published_days_sha256": "9c50fa7efaff2e46f04f3a8b52b398badd72ff26166e7b419ca5962ce7f554d2",
     "attempts": {
       "identity": "2026-12-07|ai-pdf-9-notice-wording|9d9c2a4674ca5d64e08300599b577f10c4d1adcdc57da8423cb6c46f1505f03a",
-      "day": "2026-12-10",
-      "count": 2,
-      "last_at": "2026-12-10T21:05:28+01:00"
+      "day": "2026-12-11",
+      "count": 1,
+      "last_at": "2026-12-11T07:01:06+01:00"
     }
   },
   "topf_week_mains": {
@@ -239,14 +239,16 @@
     ]
   },
   "quality_warnings": [
+    "mensa 2026-12-11: Preis fehlt: Food Waste Day",
     "baschly 2026-12-08: kein Menü vorhanden",
     "finn 2026-12-08: kein Menü vorhanden",
     "lia 2026-12-08: Preis fehlt: Wir haben geschlossen",
     "campus 2026-12-08: kein Menü vorhanden",
+    "campus 2026-12-11: kein Menü vorhanden",
     "karmafood 2026-12-08: kein Menü vorhanden",
     "topfdeckel 2026-12-08: kein Menü vorhanden",
     "glashaus 2026-12-08: kein Menü vorhanden"
   ],
-  "quality_warning_count": 7,
+  "quality_warning_count": 9,
   "next_run": "Wachlauf Fr-Nacht bis Mo-Abend (Sa/So je 3x, Mo vormittags alle 15 Minuten, solange Menüs fehlen), sonst nach GitHub-Zeitplan (Europe/Vienna)"
 }
