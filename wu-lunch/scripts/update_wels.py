@@ -777,15 +777,18 @@ def parse_linde(text, monday):
 def find_dokkhun_pdf(raw, base):
     from bs4 import BeautifulSoup
     for link in BeautifulSoup(raw, "html.parser").find_all("a", href=True):
+        # 8.12.2026: Link "Menü 50" auf "Menu-50.pdf" – die Kalenderwoche steht auch ohne "KW" da.
         if link["href"].lower().endswith(".pdf") and (
-                re.search(r"men[üu]\s*kw", link.get_text(" "), re.I) or re.search(r"menu-kw", link["href"], re.I)):
+                re.search(r"men[üu]\s*(?:kw\s*)?\d{1,2}\s*$", link.get_text(" ").strip(), re.I)
+                or re.search(r"men[üu]\s*kw", link.get_text(" "), re.I)
+                or re.search(r"menu-(?:kw-?)?\d{1,2}\.pdf$", link["href"], re.I)):
             return urljoin(base, link["href"])
     raise NotThisWeek("Dok Khun: kein Wochenmenü-PDF verlinkt")
 
 
 def dokkhun_week(link):
     """Kalenderwoche aus dem Dateinamen ('Menu-KW-48.pdf'); None, wenn keine dasteht."""
-    found = re.search(r"kw[-_ ]?(\d{1,2})", str(link).rsplit("/", 1)[-1], re.I)
+    found = re.search(r"(?:kw|^menu)[-_ ]?(\d{1,2})(?!\d)", str(link).rsplit("/", 1)[-1], re.I)
     return int(found.group(1)) if found else None
 
 
@@ -1077,7 +1080,8 @@ def parse_lalina(text, monday):
         if line in upper and index + 1 < len(block):
             name = re.sub(r"\s*/\s*Vegetarisches Wochengericht", "", block[index + 1])
             entries = [dish(name, price)]
-            if veggie:
+            # 8.12.2026: "Feiertag- a la carte" – an einem Feiertag gibt es kein Wochengericht.
+            if veggie and not CLOSED.search(name):
                 entries.append(dish(veggie, price, description="Vegetarisches Wochengericht"))
             days[(monday + timedelta(days=upper[line])).isoformat()] = entries
     return days
@@ -1339,7 +1343,9 @@ def parse_sorrymama(text, monday):
             if entries:
                 break
             continue
-        name = clean(re.sub(r"\s*[\]\[|]\s*", " | ", match.group(1)).replace(" - ", " – "))
+        # Ein Trennstrich mit Leerzeichen auf mindestens einer Seite trennt Gericht und Beilage ("Filet- Baby…",
+        # 08.12.2026); ohne Leerzeichen ist er Teil des Wortes ("Kartoffel-Lauch-Cremesuppe").
+        name = clean(re.sub(r"\s+-\s*|\s*-\s+", " – ", re.sub(r"\s*[\]\[|]\s*", " | ", match.group(1))))
         # Ein Fleck vor dem ersten Buchstaben wird manchmal als Anführungszeichen gelesen ("‚Gefüllte Ravioli",
         # 01.12.2026): Nur eine der beiden Lesungen hatte ihn, und die Karte galt als uneinig.
         name = re.sub(r"^[^\w(]+", "", name)
@@ -1352,9 +1358,23 @@ def parse_sorrymama(text, monday):
 
 def read_sorrymama(image, monday, read=ocr):
     first, second = parse_sorrymama(read(image, 1), monday), parse_sorrymama(read(image, 2), monday)
-    if first != second:
+    if first == second:
+        return first
+    # 08.12.2026: Die Lesungen unterschieden sich nur in Leerzeichen ("mit Ei" / "mitEi"). Preise, Reihenfolge und
+    # Buchstaben müssen gleich sein; vom Namen gilt die Lesung mit den Wortabständen.
+    letters = lambda name: re.sub(r"\s+", "", name).casefold()
+    merged = {}
+    for day, rows in first.items():
+        others = second.get(day) or []
+        if len(rows) != len(others) or any(
+                a["price"] != b["price"] or a.get("category") != b.get("category") or letters(a["name"]) != letters(b["name"])
+                for a, b in zip(rows, others)):
+            raise ValueError("Sorry Mama: zwei Lesungen des Bildes stimmen nicht überein")
+        merged[day] = [dict(a, name=max((a["name"], b["name"]), key=lambda n: n.count(" ")))
+                       for a, b in zip(rows, others)]
+    if set(merged) != set(second):
         raise ValueError("Sorry Mama: zwei Lesungen des Bildes stimmen nicht überein")
-    return first
+    return merged
 
 
 # ---------------------------------------------------------------------------
