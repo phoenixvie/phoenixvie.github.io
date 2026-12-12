@@ -1235,8 +1235,27 @@ def parse_huber(text, monday):
     if day not in week_dates(monday):
         raise NotThisWeek(f"Huber zeigt die Tageskarte vom {day.isoformat()}")
     entries, buffer, soup, dessert = [], [], "", False
+
+    def unpriced(lines):
+        # 09.12.2026: Die beiden Tagesgerichte standen ohne Preis auf der Karte (nur die ständigen
+        # Empfehlungen darunter hatten Preise). Sie wurden verworfen, die App zeigte nichts bzw. einen
+        # alten Hinweis. Gerichte ohne Preis werden gezeigt; ein neues Gericht beginnt mit einem Wort
+        # in Großbuchstaben ("CORDON BLEU vom Schwein" / "mit Kartoffeln …").
+        # Zeilen ohne solche Überschrift ("wir danken für Ihr Verständnis") sind kein Gericht.
+        groups = []
+        for line in lines:
+            first = line.split()[0] if line.split() else ""
+            if first.isupper() and len(re.sub(r"[^A-ZÄÖÜ]", "", first)) >= 4:
+                groups.append([line])
+            elif groups:
+                groups[-1].append(line)
+        return [dish(tidy_caps(" ".join(group)), included_soup="" if dessert else soup,
+                     category="Nachspeise" if dessert else "") for group in groups]
+
     for line in rows[1:]:
         if re.match(r"WIR EMPFEHLEN|Gasthof Huber", line):
+            entries += unpriced(buffer)
+            buffer = []
             break
         if line == "DESSERT":
             dessert, buffer = True, []
@@ -1258,7 +1277,10 @@ def parse_huber(text, monday):
     if not entries:
         # 08.12.2026 (Feiertag): Die Tageskarte bestand nur aus "Heute geschlossen". Ein solcher Tag
         # wird als Hinweis ohne Preis gezeigt, statt als Störung "keine Gerichte erkannt".
-        notice = next((line for line in rows[1:] if CLOSED.search(line)), "")
+        # Ein Hinweis auf einen anderen Tag ("Wir haben am Montag 7. Dez 2026 geschlossen", 09.12.2026)
+        # ist keine Schließung des Kartentags.
+        other_day = re.compile(r"\b(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\b|\d{1,2}\.\s*(?:\d{1,2}\.|[a-zä]{3})", re.I)
+        notice = next((line for line in rows[1:] if CLOSED.search(line) and not other_day.search(line)), "")
         if notice:
             return {day.isoformat(): [dish(notice)]}
     return {day.isoformat(): entries} if entries else {}
