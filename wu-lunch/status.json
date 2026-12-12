@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-12T08:00:53+01:00",
+  "checked_at": "2026-12-12T11:32:58+01:00",
   "week_start": "2026-12-14",
   "week_end": "2026-12-18",
   "health": "degraded",
@@ -19,7 +19,7 @@
     "finn": {
       "state": "not_published",
       "last_success": "2026-12-07T05:30:59+01:00",
-      "checked_at": "2026-12-12T08:04:15+01:00",
+      "checked_at": "2026-12-12T11:33:04+01:00",
       "consecutive_failures": 0,
       "content_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
@@ -30,18 +30,18 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-12T08:00:53+01:00",
+      "last_success": "2026-12-12T11:32:58+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
     "mensa": {
       "state": "error",
       "last_success": "2026-12-12T00:10:49+01:00",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "parser_version": "ai-pdf-9-notice-wording",
       "content_sha256": "cfcf912d15a31d32d6d78139a82630c60478ff945335df35493ccd5a5971fc3a",
       "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf",
-      "error": "Mensa: unbekannte Speisenkategorie [2026-12-14 · Salat · Salad Deal]; Mensa: unbekannte Speisenkategorie [2026-12-15 · Salat · Salad Deal]; Mensa: unbekannte Speisenkategorie [2026-12-16 · Salat · Salad Deal]; Mensa: unbekannte Sp"
+      "error": "Mensa: diese PDF-Version heute bereits 2-mal mit KI geprüft; neuer Versuch erst bei geänderter Quelle oder morgen"
     },
     "glashaus": {
       "state": "cached",
@@ -89,13 +89,13 @@
       "state": "error",
       "error": "ValueError: Lia WU: Menüabschnitt fehlt auf der Startseite",
       "last_success": "2026-12-06T22:51:07+01:00",
-      "consecutive_failures": 32,
+      "consecutive_failures": 33,
       "content_sha256": null
     }
   },
   "problems": [
     "lia: ValueError: Lia WU: Menüabschnitt fehlt auf der Startseite",
-    "mensa: Mensa: unbekannte Speisenkategorie [2026-12-14 · Salat · Salad Deal]; Mensa: unbekannte Speisenkategorie [2026-12-15 · Salat · Salad Deal]; Mensa: unbekannte Speisenkategorie [2026-12-16 · Salat · Salad Deal]; Mensa: unbekannte Sp"
+    "mensa: Mensa: diese PDF-Version heute bereits 2-mal mit KI geprüft; neuer Versuch erst bei geänderter Quelle oder morgen"
   ],
   "schedule_url": "update-policy.json",
   "format_version": 1,
@@ -194,14 +194,14 @@
     }
   },
   "mensa_luna_audit": {
-    "checked_at": "2026-12-12T08:00:57+01:00",
+    "checked_at": "2026-12-12T11:33:02+01:00",
     "source_sha256": "2949555ab3c3de0af7c635a2bdb5f6e42791dd2d2dcdc4a5b3bf268569a299bd",
     "source_url": "https://www.wumensa.at/menuplan-deutsch/",
     "week_start": "2026-12-14",
     "version": "ai-pdf-9-notice-wording",
     "last_attempt_at": "2026-12-12T08:00:57+01:00",
     "state": "error",
-    "error": "Mensa: unbekannte Speisenkategorie [2026-12-14 · Salat · Salad Deal]; Mensa: unbekannte Speisenkategorie [2026-12-15 · Salat · Salad Deal]; Mensa: unbekannte Speisenkategorie [2026-12-16 · Salat · Salad Deal]; Mensa: unbekannte Sp",
+    "error": "Mensa: diese PDF-Version heute bereits 2-mal mit KI geprüft; neuer Versuch erst bei geänderter Quelle oder morgen",
     "last_success": "2026-12-05T00:10:53+01:00",
     "published_days_sha256": "9c50fa7efaff2e46f04f3a8b52b398badd72ff26166e7b419ca5962ce7f554d2",
     "attempts": {
@@ -212,9 +212,9 @@
     }
   },
   "topf_browser_attempt": {
-    "at": "2026-12-12T08:04:43+01:00",
+    "at": "2026-12-12T11:33:28+01:00",
     "error": "Topf-Browser: Wochenquelle 2026-12-07 bis 2026-12-11 ist nicht aktuelle Woche 2026-12-14",
-    "failures": 2
+    "failures": 3
   },
   "topf_week_mains": {
     "week": "2026-12-07",
