@@ -1,25 +1,24 @@
 {
-  "checked_at": "2026-12-12T18:01:00+01:00",
+  "checked_at": "2026-12-12T23:33:34+01:00",
   "week_start": "2026-12-14",
   "week_end": "2026-12-18",
   "health": "degraded",
   "sources": {
     "karmafood": {
-      "state": "cached",
-      "last_success": "2026-12-12T00:14:37+01:00",
-      "checked_at": "2026-12-12T00:14:37+01:00",
+      "state": "ok",
+      "last_success": "2026-12-12T23:36:26+01:00",
+      "checked_at": "2026-12-12T23:36:26+01:00",
       "consecutive_failures": 0,
-      "content_sha256": "06ea73dd81043bddbadce006897a1adb78403fe1be97c1398085f7c1e280c483",
+      "content_sha256": "b9f0fc16e74a34707f43c02977268301f2b6983a93793debe7cc1decfe2e689f",
       "source_image": null,
       "review_version": null,
       "review_week_start": "2026-12-14",
-      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987"
     },
     "finn": {
       "state": "not_published",
       "last_success": "2026-12-07T05:30:59+01:00",
-      "checked_at": "2026-12-12T18:01:05+01:00",
+      "checked_at": "2026-12-12T23:36:26+01:00",
       "consecutive_failures": 0,
       "content_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
@@ -30,26 +29,24 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-12T18:01:00+01:00",
+      "last_success": "2026-12-12T23:33:34+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
     "mensa": {
       "state": "error",
-      "last_success": "2026-12-12T00:10:49+01:00",
-      "consecutive_failures": 5,
+      "last_success": "2026-12-12T23:33:34+01:00",
+      "consecutive_failures": 1,
       "parser_version": "ai-pdf-9-notice-wording",
       "content_sha256": "cfcf912d15a31d32d6d78139a82630c60478ff945335df35493ccd5a5971fc3a",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf",
-      "error": "Mensa: diese PDF-Version heute bereits 2-mal mit KI geprüft; neuer Versuch erst bei geänderter Quelle oder morgen"
+      "error": "Mensa: Preis nicht in Tageszelle/Tarifspalte: 2026-12-18 Global & Grill"
     },
     "glashaus": {
-      "state": "cached",
-      "last_success": "2026-12-12T00:10:49+01:00",
+      "state": "ok",
+      "last_success": "2026-12-12T23:33:34+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": "baadac145ebb5ade7d55cf453f96a557070ff67e0d9c5cc24b92c996e9b383a2",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "content_sha256": "baadac145ebb5ade7d55cf453f96a557070ff67e0d9c5cc24b92c996e9b383a2"
     },
     "campus": {
       "state": "not_published",
@@ -80,22 +77,23 @@
       "content_sha256": null
     },
     "gruenehuette": {
-      "state": "not_published",
-      "last_success": "2026-12-07T14:36:17+01:00",
+      "state": "ok",
+      "last_success": "2026-12-12T23:33:34+01:00",
       "consecutive_failures": 0,
-      "note": "Grüne Hütte: Plan ist nicht von aktueller Woche: 2026-12-07"
+      "parser_version": null,
+      "content_sha256": "52147501741683cc4d90b18254d6bfc2217e86246fe53ba7bff68e33cdabedb9"
     },
     "lia": {
       "state": "error",
       "error": "ValueError: Lia WU: Menüabschnitt fehlt auf der Startseite",
       "last_success": "2026-12-06T22:51:07+01:00",
-      "consecutive_failures": 35,
+      "consecutive_failures": 36,
       "content_sha256": null
     }
   },
   "problems": [
     "lia: ValueError: Lia WU: Menüabschnitt fehlt auf der Startseite",
-    "mensa: Mensa: diese PDF-Version heute bereits 2-mal mit KI geprüft; neuer Versuch erst bei geänderter Quelle oder morgen"
+    "mensa: Mensa: Preis nicht in Tageszelle/Tarifspalte: 2026-12-18 Global & Grill"
   ],
   "schedule_url": "update-policy.json",
   "format_version": 1,
@@ -121,9 +119,9 @@
       "error": null
     },
     "glashaus": {
-      "last_checked": "2026-12-07T05:49:45+01:00",
+      "last_checked": "2026-12-12T23:36:56+01:00",
       "review_version": "complete-v4-row-evidence",
-      "review_week_start": "2026-12-07",
+      "review_week_start": "2026-12-14",
       "source_fingerprint": "baadac145ebb5ade7d55cf453f96a557070ff67e0d9c5cc24b92c996e9b383a2",
       "model": "claude-sonnet-5-5",
       "action": "review_only",
@@ -131,10 +129,10 @@
       "error": null
     },
     "gruenehuette": {
-      "last_checked": "2026-12-12T00:15:04+01:00",
+      "last_checked": "2026-12-12T23:36:56+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-14",
-      "source_fingerprint": null,
+      "source_fingerprint": "52147501741683cc4d90b18254d6bfc2217e86246fe53ba7bff68e33cdabedb9",
       "model": "claude-sonnet-5-5",
       "action": "review_only",
       "repairs": 0,
@@ -161,10 +159,10 @@
       "error": null
     },
     "karmafood": {
-      "last_checked": "2026-12-11T10:35:29+01:00",
+      "last_checked": "2026-12-12T23:36:56+01:00",
       "review_version": "complete-v4-row-evidence",
-      "review_week_start": "2026-12-07",
-      "source_fingerprint": "6400d8ea321904c3a1c034d52950730338ba524a3cac3a8568e332f708978fd0",
+      "review_week_start": "2026-12-14",
+      "source_fingerprint": "b9f0fc16e74a34707f43c02977268301f2b6983a93793debe7cc1decfe2e689f",
       "model": "claude-sonnet-5-5",
       "action": "review_only",
       "repairs": 0,
@@ -194,27 +192,27 @@
     }
   },
   "mensa_luna_audit": {
-    "checked_at": "2026-12-12T18:01:02+01:00",
+    "checked_at": "2026-12-12T23:33:46+01:00",
     "source_sha256": "2949555ab3c3de0af7c635a2bdb5f6e42791dd2d2dcdc4a5b3bf268569a299bd",
     "source_url": "https://www.wumensa.at/menuplan-deutsch/",
     "week_start": "2026-12-14",
-    "version": "ai-pdf-9-notice-wording",
-    "last_attempt_at": "2026-12-12T08:00:57+01:00",
+    "version": "ai-pdf-10-english-soup",
+    "last_attempt_at": "2026-12-12T23:33:46+01:00",
     "state": "error",
-    "error": "Mensa: diese PDF-Version heute bereits 2-mal mit KI geprüft; neuer Versuch erst bei geänderter Quelle oder morgen",
+    "error": "Mensa: Preis nicht in Tageszelle/Tarifspalte: 2026-12-18 Global & Grill",
     "last_success": "2026-12-05T00:10:53+01:00",
     "published_days_sha256": "9c50fa7efaff2e46f04f3a8b52b398badd72ff26166e7b419ca5962ce7f554d2",
     "attempts": {
-      "identity": "2026-12-14|ai-pdf-9-notice-wording|2949555ab3c3de0af7c635a2bdb5f6e42791dd2d2dcdc4a5b3bf268569a299bd",
+      "identity": "2026-12-14|ai-pdf-10-english-soup|2949555ab3c3de0af7c635a2bdb5f6e42791dd2d2dcdc4a5b3bf268569a299bd",
       "day": "2026-12-12",
-      "count": 2,
-      "last_at": "2026-12-12T08:00:59+01:00"
+      "count": 1,
+      "last_at": "2026-12-12T23:33:47+01:00"
     }
   },
   "topf_browser_attempt": {
-    "at": "2026-12-12T18:01:42+01:00",
+    "at": "2026-12-12T23:36:55+01:00",
     "error": "Topf-Browser: Wochenquelle 2026-12-07 bis 2026-12-11 ist nicht aktuelle Woche 2026-12-14",
-    "failures": 5
+    "failures": 6
   },
   "topf_week_mains": {
     "week": "2026-12-07",
