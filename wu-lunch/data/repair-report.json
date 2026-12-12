@@ -1,92 +1,31 @@
 {
-  "checked_at": "2026-12-12T23:36:56+01:00",
+  "checked_at": "2026-12-12T23:44:23+01:00",
   "week_start": "2026-12-14",
   "model": "claude-sonnet-5-5",
-  "api_calls": 3,
+  "api_calls": 1,
   "results": [
-    {
-      "restaurant": "glashaus",
-      "issues": [],
-      "action": "review_only",
-      "repairs": [],
-      "validation_issues": [
-        "Jeder Wochentag ist mit FEIERTAG markiert, gleichzeitig sind Gerichte aufgeführt. Verfügbarkeit ungeklärt.",
-        "Die Allergen-Spalte ist bei einigen vegetarischen Gerichten leer.",
-        "Separate Suppen/Salate/Nachspeisen sind nicht aufgeführt; Suppe oder Salat ist im Menü enthalten, ohne Gerichtsnamen."
-      ],
-      "ai_only_items": 0,
-      "parser_only_items": 0,
-      "ai_only_examples": [],
-      "parser_only_examples": [],
-      "source_hashes": {
-        "https://www.dasglashaus.at/menues": "791774462d2fd7caf74fb35495796c3a70743d99d77a64c9d4a319c1d91f1a4b"
-      },
-      "usage": {
-        "model": "claude-sonnet-5-5",
-        "input_tokens": 2282,
-        "output_tokens": 2217,
-        "cache_read_input_tokens": 2443,
-        "cache_creation_input_tokens": 0
-      }
-    },
-    {
-      "restaurant": "gruenehuette",
-      "issues": [],
-      "action": "review_only",
-      "repairs": [],
-      "validation_issues": [
-        "Veggie-Gerichte: Preiszuordnung nicht ausdrücklich bestätigt, price_eur=null",
-        "Suppen sind nur als Aufpreis +2,- zum Tagesteller belegt, kein Einzelpreis",
-        "Keine Allergene oder Nährwerte angegeben",
-        "Freitag hat kein Veggie-Gericht"
-      ],
-      "ai_only_items": 4,
-      "parser_only_items": 9,
-      "ai_only_examples": [
-        "2026-12-14: karfiol gebacken mit sc tartare petersilerdäpfel und salat veggie",
-        "2026-12-15: kürbis reisbällchen auf paradeisersosse basilikumpesto und blattsalat veggie",
-        "2026-12-16: eiernockerl mit bio ei gebraten frischem schnittlauch und bunter blattsalat veggie",
-        "2026-12-17: süsserdäpfel frittata aus dem ofen mit jungspinat und blattsalat veggie"
-      ],
-      "parser_only_examples": [
-        "2026-12-14: karfiol gebacken mit sc tartare petersilerdäpfel und salat",
-        "2026-12-14: suppen zur auswahl frittatensuppe griessnockerlsuppe leberknödelsuppe oder gemüsecremesuppe mit limette und ingwer",
-        "2026-12-15: kürbis reisbällchen auf paradeisersosse basilikumpesto und blattsalat",
-        "2026-12-15: suppen zur auswahl frittatensuppe griessnockerlsuppe leberknödelsuppe oder gemüsecremesuppe mit limette und ingwer",
-        "2026-12-16: eiernockerl mit bio ei gebraten frischem schnittlauch und bunter blattsalat"
-      ],
-      "source_hashes": {
-        "https://www.zurgruenenhuette.com/mittags-menu": "1db79ec865fed35605dd057728377ba550a56c48d6c3914e6fcd2f7f8b40b453"
-      },
-      "usage": {
-        "model": "claude-sonnet-5-5",
-        "input_tokens": 1962,
-        "output_tokens": 2402,
-        "cache_read_input_tokens": 2443,
-        "cache_creation_input_tokens": 0
-      }
-    },
     {
       "restaurant": "karmafood",
       "issues": [],
       "action": "review_only",
       "repairs": [],
       "validation_issues": [
-        "Für Gerichte ohne Special-Preis ist kein Einzelpreis belegt (price_eur=null).",
-        "Lunch Combo 13,50 € gilt als Kombitarif Lassi & Lunch; Zuordnung zu einzelnen Gerichten nicht eindeutig belegt.",
-        "Extras (Samosas, Sweets & Mango Lassi, Kashmiri Chili Crisp, Masala Chai) sind undatiert und ohne Preis, nicht aufgenommen."
+        "Für Gerichte ohne ausgewiesenen Preis ist price_eur=null.",
+        "Lunch Combo €13,50 (Lassi & Lunch) wird nicht mit Einzelpreisen vermischt.",
+        "Extras (Samosas, Sweets & Mango Lassi, Kashmiri Chili Crisp, Masala Chai) sind undatiert und ohne Preis, nicht als Items erfasst.",
+        "Allergene nicht angegeben."
       ],
       "ai_only_items": 0,
       "parser_only_items": 0,
       "ai_only_examples": [],
       "parser_only_examples": [],
       "source_hashes": {
-        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "d6d13bbf6291bc1dfe224e4be1b2021a18f1dc5fa7f1a6b8810b582768394dd6"
+        "https://karmafood.at/pages/wochenmenu-karma-food-wien": "47d7a67177d316cc15ec84537b99f45a15d5b48d58b951ac2f1f34ca54ecc93e"
       },
       "usage": {
         "model": "claude-sonnet-5-5",
-        "input_tokens": 2737,
-        "output_tokens": 3173,
+        "input_tokens": 2735,
+        "output_tokens": 3131,
         "cache_read_input_tokens": 2443,
         "cache_creation_input_tokens": 0
       }
