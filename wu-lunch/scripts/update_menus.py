@@ -585,7 +585,11 @@ def topf_main_items(lines):
     small,large=topf_portion_prices(section)
     items=[]
     seen=set()
-    side_line=lambda value:bool(re.match(r"(?:[\wäöüÄÖÜ]+\s+){0,2}beilagen?\s*:",tidy(value),re.I)) or tidy(value).casefold().startswith("allergene")
+    # 8.12.2026: Die Beilagenzeile lautet jetzt "mit Bulgur. Allergene: ..." statt "Beilage: Bulgur. ...";
+    # auch ohne Allergene ("mit Couscous."). Ein Gericht beginnt nie mit "mit".
+    side_line=lambda value:(bool(re.match(r"(?:[\wäöüÄÖÜ]+\s+){0,2}beilagen?\s*:",tidy(value),re.I))
+                            or tidy(value).casefold().startswith("allergene")
+                            or bool(re.fullmatch(r"mit\s+[^.€]{2,80}\.(?:\s*Allergene\s*:.*)?",tidy(value),re.I)))
     # Wochenkarten-Layout (seit November 2026): Jede Karte lautet "[Veggie] Name /
     # Beilage: ... Allergene: ...", das Veggie-Zeichen steht also VOR dem Gericht.
     # Im älteren Layout ohne Beilagenzeilen steht es NACH dem Gericht. Nie beides
@@ -707,6 +711,20 @@ def parse_gruenehuette(raw,monday):
         # Nur vollwertige Gerichtsnamen übernehmen.
         if current is not None and len(content)>=9 and not re.fullmatch(r"[ACDEFGHLMNOPR,\s]+",content,re.I):
             day=(monday+timedelta(days=current)).isoformat()
+            # Feiertag: "GROSSE SPEISEKARTE" statt Tagesteller (8.12.2026) ist ein Hinweis,
+            # kein Gericht; er bekommt weder den Tagestellerpreis noch die Suppe dazu.
+            if re.fullmatch(r"(?:(?:gro(?:ss|ß)e\s+)?speisekarte|[àa]\s*la\s*carte|geschlossen|ruhetag|feiertag)\W*",content,re.I):
+                if not out[day]:
+                    notice=make_item("Große Speisekarte (kein Tagesteller)" if "speisekarte" in content.casefold()
+                                     else content.capitalize() if content.isupper() else content,
+                                     None,"Hinweis","unknown","")
+                    notice["priceLabel"]=" "  # kein "X €" für einen Hinweis
+                    out[day].append(notice)
+                pending=None
+                continue
+            if any(x["category"]=="Hinweis" for x in out[day]):
+                pending=None
+                continue
             if len(out[day])<2 and content not in [x["name"] for x in out[day]]:
                 out[day].append(make_item(content,14.50 if current==4 else 13.50,
                     "Vegetarisch" if pending=="veggie" else "Tagesteller",
@@ -714,7 +732,8 @@ def parse_gruenehuette(raw,monday):
                     "Suppe optional +2,00 €"))
         pending=None
     # Mindestens drei gefüllte Tage: Eine Woche mit Feiertag und Zwickeltag bleibt sichtbar.
-    if sum(len(v) for v in out.values())<3 or sum(bool(v) for v in out.values())<3:
+    dishes={day:[x for x in v if x["category"]!="Hinweis"] for day,v in out.items()}
+    if sum(len(v) for v in dishes.values())<3 or sum(bool(v) for v in dishes.values())<3:
         raise ValueError("Grüne Hütte: unvollständiger Wochenplan; keine leeren Gerichte veröffentlichen")
     # Die vier Suppenarten stehen oberhalb der Wochentage. Sie sind gegen
     # Aufpreis wählbar, NICHT automatisch im Hauptgericht enthalten.
@@ -734,7 +753,7 @@ def parse_gruenehuette(raw,monday):
     soup_options=list(dict.fromkeys(soup_options))
     soup_label="Suppen zur Auswahl: "+", ".join(soup_options) if soup_options else "Suppe nach Wahl zum Tagesteller"
     for day,items in out.items():
-        if items:
+        if dishes[day]:
             items.append(make_item(soup_label,2.0,"Suppe (Aufpreis)","unknown",
                 "Optional zum Tagesteller; +2,00 €, kein eigener Hauptgerichtpreis"))
     return out,(monday,monday+timedelta(days=4))
@@ -915,7 +934,8 @@ def undated_card_is_stale(meta,digest,monday):
 
 # Zelle eines geschlossenen Tages im Mensa-Plan; Suppen heißen nicht immer "…suppe".
 CLOSED_CELL=re.compile(r"\s*(feiertag|geschlossen|kein betrieb|betriebsurlaub|ruhetag)\b",re.I)
-SOUP_WORD=re.compile(r"suppe|bouillon|brühe|eintopf|minestrone|consomm|fond\b|creme",re.I)
+# Die deutsche Mensa-Karte druckt die Tagessuppe teils englisch (8.12.2026: "Creamy vegetable soup").
+SOUP_WORD=re.compile(r"suppe|soup|bouillon|broth|brühe|eintopf|minestrone|consomm|fond\b|creme|cream|chowder",re.I)
 
 def candidate_quality_gate(identifier,old_days,new_days):
     previous=sum(len(x) for x in old_days.values())
@@ -1033,7 +1053,7 @@ def quality_warnings(data, today):
                 warnings.append(f"{ident} {day}: kein Menü vorhanden")
             for item in items:
                 cat=(item.get("category") or "").casefold()
-                if item.get("price") is None and cat not in ("tagessuppe",):
+                if item.get("price") is None and cat not in ("tagessuppe","hinweis"):  # Hinweis: kein Gericht
                     warnings.append(f"{ident} {day}: Preis fehlt: {item.get('name','')[:80]}")
                 if ident=="topfdeckel" and cat in ("hauptgericht","suppe"):
                     if item.get("price_small") is None or item.get("price_large") is None:
