@@ -231,3 +231,8 @@ sicher erkennen. Deshalb fragt der Wels-Import in der Rückfallebene jetzt **bei
 hat der Ersatzleser nur mehr gelesen), gilt der Ersatzleser; weichen sie ab, gilt die wörtlich geprüfte KI-Lesung;
 belegt die KI-Lesung eine andere Woche, wird nichts gezeigt. Je Kartentext bleibt es bei höchstens einem KI-Aufruf.
 
+Wöchentliche Auswertung 9.12.2026 (Woche 7.12.): Die Form „Gericht VOR der Tagesüberschrift“ liest der Ersatzleser
+jetzt, wenn sie eindeutig ist: direkt vor dem ersten Tag steht ein Gericht, zwischen zwei Tagen genau ein Inhalt
+(Gericht oder Ruhetag), und hinter dem letzten Tag kein Gericht mehr. Steht auch hinter dem letzten Tag ein Gericht,
+gilt die übliche Form. Damit sind die beiden früheren Wochen dieser Karte einig; ein weiterer Fall ist fester Test.
+

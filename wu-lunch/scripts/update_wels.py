@@ -341,7 +341,48 @@ def _month_date(text, monday):
         return None
 
 
-def generic_week(text, monday):
+def _single_item(line):
+    """Zeile, die für sich ein Tagesinhalt ist: ein Gericht oder ein Hinweis wie "Ruhetag" (für _dish_before_heading)."""
+    if len(line) <= 40 and CLOSED.search(line):
+        return True
+    return bool(8 <= len(line) <= 220 and re.search(r"[A-Za-zÄÖÜäöü]{4}", line) and not NOT_A_DISH.search(line)
+                and (" " in line or ONE_WORD_DISH.search(line)) and not line[0].islower()
+                and not PRICE_ONLY.search(line) and not LABEL.fullmatch(line) and not PERIOD.search(line)
+                and not SHORT_PERIOD.search(line) and not re.search(r"\bKW\b", line))
+
+
+def _dish_before_heading(rows, run):
+    """Zeilen neu geordnet, wenn jedes Gericht VOR seiner Tagesüberschrift steht – sonst None.
+
+    Leseübung 7.12.2026 (drei Wochen in Folge falsche Tage): Gericht, MONTAG, Gericht, DIENSTAG, … FREITAG, Seitentext.
+    Erkennbar nur, wenn die Form eindeutig ist: direkt vor dem ersten Tag steht ein Gericht, zwischen zwei Tagen steht
+    genau ein Tagesinhalt (Gericht oder Ruhetag), keine Überschrift hat Text in derselben Zeile, und hinter dem letzten
+    Tag folgt kein Tagesinhalt mehr. Dann gehört jeder Inhalt zum Tag DAHINTER."""
+    if len(run) < 3 or run[0][0] == 0 or any(rest for _, _, rest in run):
+        return None
+    if CLOSED.search(rows[run[0][0] - 1]) or not _single_item(rows[run[0][0] - 1]):
+        return None
+    items = [run[0][0] - 1]
+    for (index, _, _), (following, _, _) in zip(run, run[1:]):
+        inside = [row for row in range(index + 1, following) if _single_item(rows[row])]
+        if len(inside) != 1:
+            return None
+        items.append(inside[0])
+    after = run[-1][0] + 1
+    if after < len(rows) and _single_item(rows[after]):
+        return None
+    # Neu aufbauen: jede Überschrift, direkt dahinter ihr Inhalt; alles andere bleibt an seinem Platz.
+    out, by_heading = [], {index: rows[item] for (index, _, _), item in zip(run, items)}
+    for index, line in enumerate(rows):
+        if index in items:
+            continue
+        out.append(line)
+        if index in by_heading:
+            out.append(by_heading[index])
+    return out
+
+
+def generic_week(text, monday, _reordered=False):
     """Wochenkarte aus beliebigem Seitentext: {ISO-Datum: [Gericht, …]} – nur mit Beleg für die gesuchte Woche."""
     rows = lines_of(text)
     marks = [(index, *heading) for index, line in enumerate(rows) if (heading := _day_heading(line))]
@@ -356,6 +397,13 @@ def generic_week(text, monday):
     run = next((candidate for candidate in runs if len(candidate) >= 3), None)
     if not run:
         raise ValueError("Ersatzleser: keine Folge von Wochentagen gefunden")
+    # Gericht vor der Tagesüberschrift (nur bei einem einzigen Block; mehrere Menülinien werden normal gelesen).
+    following = runs[runs.index(run) + 1:]
+    if not _reordered and not (following and following[0][0][0] - run[-1][0] <= 30
+                                and {m[1] for m in following[0]} == {m[1] for m in run}):
+        reordered = _dish_before_heading(rows, run)
+        if reordered:
+            return generic_week("\n".join(reordered), monday, _reordered=True)
     week, proof = week_dates(monday), None
     head = " ".join(rows[max(0, run[0][0] - 12):run[0][0]])
     period = period_of(head, monday)
