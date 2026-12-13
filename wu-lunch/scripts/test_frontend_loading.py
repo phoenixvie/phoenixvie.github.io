@@ -30,6 +30,7 @@ class FrontendLoadingTests(unittest.TestCase):
         self.assertTrue((ROOT/"vendor/leaflet-1.9.4/leaflet.js").is_file())
         imprint=(ROOT/"impressum.html").read_text(encoding="utf-8")
         self.assertIn("Offenlegung nach § 25 Mediengesetz",imprint)
+        self.assertIn("Grundlegende Richtung:",imprint)
         self.assertIn("tile.openstreetmap.org",imprint)
         self.assertIn("EU-US-Datenschutzrahmens",imprint)
         app_dir=ROOT.parent/"wu-lunch-app"
