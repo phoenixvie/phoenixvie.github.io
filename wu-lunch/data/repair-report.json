@@ -1,91 +1,9 @@
 {
-  "checked_at": "2026-12-13T09:04:29+01:00",
+  "checked_at": "2026-12-13T15:01:50+01:00",
   "week_start": "2026-12-14",
   "model": "claude-sonnet-5-5",
-  "api_calls": 3,
+  "api_calls": 0,
   "results": [
-    {
-      "restaurant": "lia",
-      "issues": [
-        "source_not_published"
-      ],
-      "action": "review_only",
-      "repairs": [],
-      "validation_issues": [
-        "Die Unterseite der WU-Filiale (/pages/lia-coffee-1020) wurde nicht übergeben und konnte nicht geprüft werden.",
-        "Keine eindeutig veröffentlichte aktuelle Karte"
-      ],
-      "ai_only_items": 0,
-      "parser_only_items": 0,
-      "ai_only_examples": [],
-      "parser_only_examples": [],
-      "source_hashes": {
-        "https://lia.coffee/": "fbd95c4800d9a5da8bb69fcb2c21d3816b3942f2e0c319c135cc2d4765944fb1"
-      },
-      "usage": {
-        "model": "claude-sonnet-5-5",
-        "input_tokens": 16109,
-        "output_tokens": 248,
-        "cache_read_input_tokens": 2443,
-        "cache_creation_input_tokens": 0
-      }
-    },
-    {
-      "restaurant": "campus",
-      "issues": [
-        "source_not_published"
-      ],
-      "action": "review_only",
-      "repairs": [],
-      "validation_issues": [
-        "Quelle zeigt ältere Woche (07.12.26 – 10.12.26), nicht übernommen.",
-        "Keine Preise in der Quelle.",
-        "Keine eindeutig veröffentlichte aktuelle Karte"
-      ],
-      "ai_only_items": 0,
-      "parser_only_items": 0,
-      "ai_only_examples": [],
-      "parser_only_examples": [],
-      "source_hashes": {
-        "https://www.dascampus.at/dc-mittagsmenues": "dc3abcb19a8ecabaff0e6bacbb83b9669b7ccbf8e05dbd70eb8aa5f45ef4a01b"
-      },
-      "usage": {
-        "model": "claude-sonnet-5-5",
-        "input_tokens": 1731,
-        "output_tokens": 172,
-        "cache_read_input_tokens": 2443,
-        "cache_creation_input_tokens": 0
-      }
-    },
-    {
-      "restaurant": "losteria",
-      "issues": [],
-      "action": "review_only",
-      "repairs": [],
-      "validation_issues": [
-        "Saisonkarte ohne Datumsbezug zur Woche 2026-12-14 bis 2026-12-18",
-        "Allergene nicht pro Gericht auf der Seite angegeben"
-      ],
-      "ai_only_items": 4,
-      "parser_only_items": 0,
-      "ai_only_examples": [
-        "None: crema di patate con tartufo",
-        "None: pizza bianca tacchino e cipolletartufo di cielo",
-        "None: tagliatelle tartufo e funghi",
-        "None: tortina di mandorle"
-      ],
-      "parser_only_examples": [],
-      "source_hashes": {
-        "https://losteria.net/at/menue/menu-della-casa/": "d6d6f4df22f06256bb9150138ae77a9576ea1282091e3fef2d33765d002f863e"
-      },
-      "usage": {
-        "model": "claude-sonnet-5-5",
-        "input_tokens": 1586,
-        "output_tokens": 1021,
-        "cache_read_input_tokens": 2443,
-        "cache_creation_input_tokens": 0
-      }
-    },
     {
       "restaurant": "topfdeckel",
       "issues": [],
