@@ -12,16 +12,14 @@
   "result": {
     "status": "found",
     "period": "2026-12-14 bis 2026-12-18",
-    "notes": "Speiseplan KW 51 der Mensa. Wochenzeilen (Soup Deal, Smart Menü, Bowls & Co) gelten an allen fünf Tagen. Der Soup Deal steht nur als Wochenzeile 'laut Tagesaushang'; ein Tagesinhalt ist nicht belegt. Pizza & Co entfällt am Mittwoch (XXX, nicht erfasst). Pizza- und Pasta-Preise stammen aus der linken Tarifspalte. Der Salad Deal (€ 4,25) gehört zur Bowls & Co Wochenzeile. Am Freitag steht in Global & Grill nur 'Food Waste Day' mit der Zeilenpreisangabe € 9,80 in derselben Zeile.",
+    "notes": "Speiseplan KW 51 der Mensa (PDF-Tabelle). Pizza entfällt am Mittwoch (XXX, nicht erfasst). Pizza- und Pasta-Preise stammen aus der linken Tarifspalte. Wochenweite Angebote (Smart Menü, Bowls & Co, Salad Deal, Soup Deal) sind pro Tag erfasst. Allergene und Energiewerte sind im PDF nicht ausgewiesen.",
     "warnings": [
-      "Soup Deal: Inhalt laut Tagesaushang, in der Quelle nicht angegeben; Preis 4,25 aus der Tarifspalte.",
-      "Pizza-/Pasta-Preise aus der linken Tarifspalte zugeordnet: Margherita/Hausgemachte Pasta 7,90, Speciale/Pinsa/Spinacci/Gnocchi je 8,20.",
-      "Bowls & Co: 7,90 gilt für Bowl, Wrap oder Salad; Toppings sind Aufpreise; Salad Deal 4,25 als eigener Eintrag.",
-      "Smart Menü ist ein bedingtes Wochenangebot und keinem Hauptgericht zugeordnet.",
-      "Tagessuppen haben keinen eigenen ausgewiesenen Preis (null).",
-      "Allergene und Nährwerte sind im Dokument nicht ausgewiesen.",
-      "Soup Deal, Smart Menü, Bowls & Co und Salad Deal sind Wochenzeilen und je Tag aufgeführt.",
-      "Food Waste Day (Freitag): kein konkretes Gericht genannt, nur die Bezeichnung; Preis 9,80 steht in der Zeile."
+      "Soup Deal: konkrete Suppe laut Tagesaushang, nicht im PDF; Preis 4,25 laut Tarifspalte",
+      "Pizza-Preise nach Zeilenposition in der linken Tarifspalte zugeordnet (Margherita 7,90; Speciale, Pinsa, Spinacci je 8,20)",
+      "Pasta 7,90, Gnocchi 8,20 nach linker Tarifspalte zugeordnet",
+      "Global & Grill Freitag: Food Waste Day, kein Gericht und kein Preis angegeben (null)",
+      "Gleichpreisige Varianten (Eiernudeln, Bao Buns, Mensa Burger) in einem Eintrag zusammengefasst",
+      "Smart Menü ist ein bedingtes Wochenangebot, keinem bestimmten Hauptgericht zugeordnet"
     ],
     "items": [
       {
@@ -35,7 +33,7 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Tagesuppe MONTAG: Klare Gemüsesuppe | Einlage",
+        "evidence_excerpt": "Tagesuppe Klare Gemüsesuppe | Einlage (Montag)",
         "confidence": "high"
       },
       {
@@ -49,7 +47,7 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Tagesuppe DIENSTAG: Knoblauchcremesuppe",
+        "evidence_excerpt": "Tagesuppe Knoblauchcremesuppe (Dienstag)",
         "confidence": "high"
       },
       {
@@ -63,7 +61,7 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Tagesuppe MITTWOCH: Klare Gemüsesuppe | Einlage",
+        "evidence_excerpt": "Tagesuppe Klare Gemüsesuppe | Einlage (Mittwoch)",
         "confidence": "high"
       },
       {
@@ -77,7 +75,7 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Tagesuppe DONNERSTAG: Kartoffelcremesuppe",
+        "evidence_excerpt": "Tagesuppe Kartoffelcremesuppe (Donnerstag)",
         "confidence": "high"
       },
       {
@@ -91,7 +89,7 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Tagesuppe FREITAG: Klare Gemüsesuppe | Einlage",
+        "evidence_excerpt": "Tagesuppe Klare Gemüsesuppe | Einlage (Freitag)",
         "confidence": "high"
       },
       {
@@ -166,58 +164,68 @@
       },
       {
         "date": "2026-12-14",
-        "name": "Gratinierte Käsespätzle Schnittlauch Röstzwiebel",
+        "name": "Gratinierte Käsespätzle",
         "category": "Powered by plants / Veggie",
         "portion": null,
         "price_eur": 5.8,
-        "included_items": [],
+        "included_items": [
+          "Schnittlauch",
+          "Röstzwiebel"
+        ],
         "extra_costs": [],
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Gratinierte Käsespätzle | Schnittlauch | Röstzwiebel € 5,80",
+        "evidence_excerpt": "Gratinierte Käsespätzle | Schnittlauch | Röstzwiebel € 5,80 (Montag)",
         "confidence": "high"
       },
       {
         "date": "2026-12-15",
-        "name": "Tortilla mit Gemüsefülle Chilireis",
+        "name": "Tortilla mit Gemüsefülle",
         "category": "Powered by plants / Veggie",
         "portion": null,
         "price_eur": 6.3,
-        "included_items": [],
+        "included_items": [
+          "Chilireis"
+        ],
         "extra_costs": [],
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Tortilla mit Gemüsefülle | Chilireis € 6,30",
+        "evidence_excerpt": "Tortilla mit Gemüsefülle | Chilireis € 6,30 (Dienstag)",
         "confidence": "high"
       },
       {
         "date": "2026-12-16",
-        "name": "Indisches Gemüse Masala Limonen-Reis",
+        "name": "Indisches Gemüse Masala",
         "category": "Powered by plants / Veggie",
         "portion": null,
         "price_eur": 6.3,
-        "included_items": [],
+        "included_items": [
+          "Limonen-Reis"
+        ],
         "extra_costs": [],
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Indisches Gemüse Masala | Limonen-Reis € 6,30",
+        "evidence_excerpt": "Indisches Gemüse Masala | Limonen-Reis € 6,30 (Mittwoch)",
         "confidence": "high"
       },
       {
         "date": "2026-12-17",
-        "name": "Frühlingsrolle asiatischer Gemüsereis Teriyakisauce",
+        "name": "Frühlingsrolle",
         "category": "Powered by plants / Veggie",
         "portion": null,
         "price_eur": 5.8,
-        "included_items": [],
+        "included_items": [
+          "asiatischer Gemüsereis",
+          "Teriyakisauce"
+        ],
         "extra_costs": [],
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Frühlingsrolle | asiatischer Gemüsereis | Teriyakisauce € 5,80",
+        "evidence_excerpt": "Frühlingsrolle | asiatischer Gemüsereis | Teriyakisauce € 5,80 (Donnerstag)",
         "confidence": "high"
       },
       {
@@ -231,77 +239,90 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Spaghetti | Tomatensauce | NO MEAT balls € 5,80",
+        "evidence_excerpt": "Spaghetti | Tomatensauce | NO MEAT balls € 5,80 (Freitag)",
         "confidence": "high"
       },
       {
         "date": "2026-12-14",
-        "name": "Chicken Tikka Masala Basmatireis",
+        "name": "Chicken Tikka Masala",
         "category": "Meaty",
         "portion": null,
         "price_eur": 6.4,
-        "included_items": [],
+        "included_items": [
+          "Basmatireis"
+        ],
         "extra_costs": [],
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Chicken Tikka Masala | Basmatireis € 6,40",
+        "evidence_excerpt": "Chicken Tikka Masala | Basmatireis € 6,40 (Montag)",
         "confidence": "high"
       },
       {
         "date": "2026-12-15",
-        "name": "Käsekrainer Pommes Zwiebelsenf",
+        "name": "Käsekrainer",
         "category": "Meaty",
         "portion": null,
         "price_eur": 5.8,
-        "included_items": [],
+        "included_items": [
+          "Pommes",
+          "Zwiebelsenf"
+        ],
         "extra_costs": [],
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Käsekrainer | Pommes | Zwiebelsenf € 5,80",
+        "evidence_excerpt": "Käsekrainer | Pommes | Zwiebelsenf € 5,80 (Dienstag)",
         "confidence": "high"
       },
       {
         "date": "2026-12-16",
-        "name": "Gebackenes Hühnerschnitzel Petersilkartoffel",
+        "name": "Gebackenes Hühnerschnitzel",
         "category": "Meaty",
         "portion": null,
         "price_eur": 5.8,
-        "included_items": [],
+        "included_items": [
+          "Petersilkartoffel"
+        ],
         "extra_costs": [],
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Gebackenes Hühnerschnitzel | Petersilkartoffel € 5,80",
+        "evidence_excerpt": "Gebackenes Hühnerschnitzel | Petersilkartoffel € 5,80 (Mittwoch)",
         "confidence": "high"
       },
       {
         "date": "2026-12-17",
-        "name": "Schweinsgulasch Teigwaren Sauerrahm",
+        "name": "Schweinsgulasch",
         "category": "Meaty",
         "portion": null,
         "price_eur": 6.4,
-        "included_items": [],
+        "included_items": [
+          "Teigwaren",
+          "Sauerrahm"
+        ],
         "extra_costs": [],
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Schweinsgulasch | Teigwaren| Sauerrahm € 6,40",
+        "evidence_excerpt": "Schweinsgulasch | Teigwaren| Sauerrahm € 6,40 (Donnerstag)",
         "confidence": "high"
       },
       {
         "date": "2026-12-18",
-        "name": "Gebackener Seelachs Petersil-Erdäpfel Sc. Tartare",
+        "name": "Gebackener Seelachs",
         "category": "Meaty",
         "portion": null,
         "price_eur": 6.4,
-        "included_items": [],
+        "included_items": [
+          "Petersil-Erdäpfel",
+          "Sc. Tartare"
+        ],
         "extra_costs": [],
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Gebackener Seelachs | Petersil-Erdäpfel | Sc. Tartare € 6,40",
+        "evidence_excerpt": "Gebackener Seelachs | Petersil-Erdäpfel | Sc. Tartare € 6,40 (Freitag)",
         "confidence": "high"
       },
       {
@@ -405,7 +426,7 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Pizza & Co € 7,90 Pizza Margherita",
+        "evidence_excerpt": "Pizza & Co € 7,90 Pizza Margherita (Montag)",
         "confidence": "high"
       },
       {
@@ -461,7 +482,7 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Pizza & Co € 7,90 Pizza Margherita",
+        "evidence_excerpt": "Pizza & Co € 7,90 Pizza Margherita (Dienstag)",
         "confidence": "high"
       },
       {
@@ -517,7 +538,7 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Pizza & Co € 7,90 Pizza Margherita",
+        "evidence_excerpt": "Pizza & Co € 7,90 Pizza Margherita (Donnerstag)",
         "confidence": "high"
       },
       {
@@ -573,7 +594,7 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Pizza & Co € 7,90 Pizza Margherita",
+        "evidence_excerpt": "Pizza & Co € 7,90 Pizza Margherita (Freitag)",
         "confidence": "high"
       },
       {
@@ -620,7 +641,7 @@
       },
       {
         "date": "2026-12-14",
-        "name": "Create your own... Bowl, Wrap oder Salad",
+        "name": "Create your own... Bowl | Wrap | Salad",
         "category": "Bowls & Co",
         "portion": null,
         "price_eur": 7.9,
@@ -637,7 +658,7 @@
       },
       {
         "date": "2026-12-15",
-        "name": "Create your own... Bowl, Wrap oder Salad",
+        "name": "Create your own... Bowl | Wrap | Salad",
         "category": "Bowls & Co",
         "portion": null,
         "price_eur": 7.9,
@@ -654,7 +675,7 @@
       },
       {
         "date": "2026-12-16",
-        "name": "Create your own... Bowl, Wrap oder Salad",
+        "name": "Create your own... Bowl | Wrap | Salad",
         "category": "Bowls & Co",
         "portion": null,
         "price_eur": 7.9,
@@ -671,7 +692,7 @@
       },
       {
         "date": "2026-12-17",
-        "name": "Create your own... Bowl, Wrap oder Salad",
+        "name": "Create your own... Bowl | Wrap | Salad",
         "category": "Bowls & Co",
         "portion": null,
         "price_eur": 7.9,
@@ -688,7 +709,7 @@
       },
       {
         "date": "2026-12-18",
-        "name": "Create your own... Bowl, Wrap oder Salad",
+        "name": "Create your own... Bowl | Wrap | Salad",
         "category": "Bowls & Co",
         "portion": null,
         "price_eur": 7.9,
@@ -775,87 +796,162 @@
       },
       {
         "date": "2026-12-14",
-        "name": "Hausgemachte Pasta oder Hausgemachte Gnocchi, wahlweise Tomatensauce oder Pesto",
+        "name": "Hausgemachte Pasta wahlweise Tomatensauce oder Pesto",
         "category": "Pasta & Co",
         "portion": null,
         "price_eur": 7.9,
         "included_items": [],
         "extra_costs": [
-          "Rinder Bolognese Aufpreis € 1,50",
-          "Hausgemachte Gnocchi € 8,20"
+          "Rinder Bolognese Aufpreis € 1,50"
         ],
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "€ 7,90 Hausgemachte Pasta; € 8,20 Hausgemachte Gnocchi; wahlweise Tomatensauce oder Pesto; Rinder Bolognese Aufpreis € 1,50",
+        "evidence_excerpt": "€ 7,90 Hausgemachte Pasta; wahlweise Tomatensauce oder Pesto; Rinder Bolognese Aufpreis € 1,50 (Montag)",
         "confidence": "high"
       },
       {
         "date": "2026-12-15",
-        "name": "Hausgemachte Pasta oder Hausgemachte Gnocchi, wahlweise Tomatensauce oder Pesto",
+        "name": "Hausgemachte Pasta wahlweise Tomatensauce oder Pesto",
         "category": "Pasta & Co",
         "portion": null,
         "price_eur": 7.9,
         "included_items": [],
         "extra_costs": [
-          "Rinder Bolognese Aufpreis € 1,50",
-          "Hausgemachte Gnocchi € 8,20"
+          "Rinder Bolognese Aufpreis € 1,50"
         ],
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "€ 7,90 Hausgemachte Pasta; € 8,20 Hausgemachte Gnocchi; wahlweise Tomatensauce oder Pesto; Rinder Bolognese Aufpreis € 1,50",
+        "evidence_excerpt": "€ 7,90 Hausgemachte Pasta; wahlweise Tomatensauce oder Pesto; Rinder Bolognese Aufpreis € 1,50 (Dienstag)",
         "confidence": "high"
       },
       {
         "date": "2026-12-16",
-        "name": "Hausgemachte Pasta oder Hausgemachte Gnocchi, wahlweise Tomatensauce oder Pesto",
+        "name": "Hausgemachte Pasta wahlweise Tomatensauce oder Pesto",
         "category": "Pasta & Co",
         "portion": null,
         "price_eur": 7.9,
         "included_items": [],
         "extra_costs": [
-          "Rinder Bolognese Aufpreis € 1,50",
-          "Hausgemachte Gnocchi € 8,20"
+          "Rinder Bolognese Aufpreis € 1,50"
         ],
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "€ 7,90 Hausgemachte Pasta; € 8,20 Hausgemachte Gnocchi; wahlweise Tomatensauce oder Pesto; Rinder Bolognese Aufpreis € 1,50",
+        "evidence_excerpt": "€ 7,90 Hausgemachte Pasta; wahlweise Tomatensauce oder Pesto; Rinder Bolognese Aufpreis € 1,50 (Mittwoch)",
         "confidence": "high"
       },
       {
         "date": "2026-12-17",
-        "name": "Hausgemachte Pasta oder Hausgemachte Gnocchi, wahlweise Tomatensauce oder Pesto",
+        "name": "Hausgemachte Pasta wahlweise Tomatensauce oder Pesto",
         "category": "Pasta & Co",
         "portion": null,
         "price_eur": 7.9,
         "included_items": [],
         "extra_costs": [
-          "Rinder Bolognese Aufpreis € 1,50",
-          "Hausgemachte Gnocchi € 8,20"
+          "Rinder Bolognese Aufpreis € 1,50"
         ],
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "€ 7,90 Hausgemachte Pasta; € 8,20 Hausgemachte Gnocchi; wahlweise Tomatensauce oder Pesto; Rinder Bolognese Aufpreis € 1,50",
+        "evidence_excerpt": "€ 7,90 Hausgemachte Pasta; wahlweise Tomatensauce oder Pesto; Rinder Bolognese Aufpreis € 1,50 (Donnerstag)",
         "confidence": "high"
       },
       {
         "date": "2026-12-18",
-        "name": "Hausgemachte Pasta oder Hausgemachte Gnocchi, wahlweise Tomatensauce oder Pesto",
+        "name": "Hausgemachte Pasta wahlweise Tomatensauce oder Pesto",
         "category": "Pasta & Co",
         "portion": null,
         "price_eur": 7.9,
         "included_items": [],
         "extra_costs": [
-          "Rinder Bolognese Aufpreis € 1,50",
-          "Hausgemachte Gnocchi € 8,20"
+          "Rinder Bolognese Aufpreis € 1,50"
         ],
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "€ 7,90 Hausgemachte Pasta; € 8,20 Hausgemachte Gnocchi; wahlweise Tomatensauce oder Pesto; Rinder Bolognese Aufpreis € 1,50",
+        "evidence_excerpt": "€ 7,90 Hausgemachte Pasta; wahlweise Tomatensauce oder Pesto; Rinder Bolognese Aufpreis € 1,50 (Freitag)",
+        "confidence": "high"
+      },
+      {
+        "date": "2026-12-14",
+        "name": "Hausgemachte Gnocchi wahlweise Tomatensauce oder Pesto",
+        "category": "Pasta & Co",
+        "portion": null,
+        "price_eur": 8.2,
+        "included_items": [],
+        "extra_costs": [
+          "Rinder Bolognese Aufpreis € 1,50"
+        ],
+        "allergens": [],
+        "energy_kcal": null,
+        "source_url": "https://www.wumensa.at/menuplan-deutsch/",
+        "evidence_excerpt": "€ 8,20 Hausgemachte Gnocchi; wahlweise Tomatensauce oder Pesto; Rinder Bolognese Aufpreis € 1,50 (Montag)",
+        "confidence": "high"
+      },
+      {
+        "date": "2026-12-15",
+        "name": "Hausgemachte Gnocchi wahlweise Tomatensauce oder Pesto",
+        "category": "Pasta & Co",
+        "portion": null,
+        "price_eur": 8.2,
+        "included_items": [],
+        "extra_costs": [
+          "Rinder Bolognese Aufpreis € 1,50"
+        ],
+        "allergens": [],
+        "energy_kcal": null,
+        "source_url": "https://www.wumensa.at/menuplan-deutsch/",
+        "evidence_excerpt": "€ 8,20 Hausgemachte Gnocchi; wahlweise Tomatensauce oder Pesto; Rinder Bolognese Aufpreis € 1,50 (Dienstag)",
+        "confidence": "high"
+      },
+      {
+        "date": "2026-12-16",
+        "name": "Hausgemachte Gnocchi wahlweise Tomatensauce oder Pesto",
+        "category": "Pasta & Co",
+        "portion": null,
+        "price_eur": 8.2,
+        "included_items": [],
+        "extra_costs": [
+          "Rinder Bolognese Aufpreis € 1,50"
+        ],
+        "allergens": [],
+        "energy_kcal": null,
+        "source_url": "https://www.wumensa.at/menuplan-deutsch/",
+        "evidence_excerpt": "€ 8,20 Hausgemachte Gnocchi; wahlweise Tomatensauce oder Pesto; Rinder Bolognese Aufpreis € 1,50 (Mittwoch)",
+        "confidence": "high"
+      },
+      {
+        "date": "2026-12-17",
+        "name": "Hausgemachte Gnocchi wahlweise Tomatensauce oder Pesto",
+        "category": "Pasta & Co",
+        "portion": null,
+        "price_eur": 8.2,
+        "included_items": [],
+        "extra_costs": [
+          "Rinder Bolognese Aufpreis € 1,50"
+        ],
+        "allergens": [],
+        "energy_kcal": null,
+        "source_url": "https://www.wumensa.at/menuplan-deutsch/",
+        "evidence_excerpt": "€ 8,20 Hausgemachte Gnocchi; wahlweise Tomatensauce oder Pesto; Rinder Bolognese Aufpreis € 1,50 (Donnerstag)",
+        "confidence": "high"
+      },
+      {
+        "date": "2026-12-18",
+        "name": "Hausgemachte Gnocchi wahlweise Tomatensauce oder Pesto",
+        "category": "Pasta & Co",
+        "portion": null,
+        "price_eur": 8.2,
+        "included_items": [],
+        "extra_costs": [
+          "Rinder Bolognese Aufpreis € 1,50"
+        ],
+        "allergens": [],
+        "energy_kcal": null,
+        "source_url": "https://www.wumensa.at/menuplan-deutsch/",
+        "evidence_excerpt": "€ 8,20 Hausgemachte Gnocchi; wahlweise Tomatensauce oder Pesto; Rinder Bolognese Aufpreis € 1,50 (Freitag)",
         "confidence": "high"
       },
       {
@@ -869,12 +965,12 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Riesen Bosna | Bratwurst im Brötchen | Senf, Ketchup, Zwiebel, Bosna-Gewürz | Dukatenchips € 9,80",
+        "evidence_excerpt": "Riesen Bosna | Bratwurst im Brötchen ... € 9,80 (Montag)",
         "confidence": "high"
       },
       {
         "date": "2026-12-15",
-        "name": "Gebratene Eiernudeln mit Gemüse Tofu oder Hühnerfleisch Teriyaki oder Currysauce",
+        "name": "Gebratene Eiernudeln mit Gemüse, Tofu oder Hühnerfleisch, Teriyaki oder Currysauce",
         "category": "Global & Grill",
         "portion": null,
         "price_eur": 9.8,
@@ -883,7 +979,7 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Gebratene Eiernudeln mit Gemüse | Tofu oder Hühnerfleisch | Teriyaki oder Currysauce € 9,80",
+        "evidence_excerpt": "Gebratene Eiernudeln mit Gemüse | Tofu oder Hühnerfleisch | Teriyaki oder Currysauce € 9,80 (Dienstag)",
         "confidence": "high"
       },
       {
@@ -897,7 +993,7 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Bao Buns Pulled Pork oder Planted Pulled BBQ € 9,80",
+        "evidence_excerpt": "Bao Buns Pulled Pork oder Planted Pulled BBQ € 9,80 (Mittwoch)",
         "confidence": "high"
       },
       {
@@ -911,7 +1007,7 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Mensa Burger | Pommes Beef oder Planted 'Crispy Chicken style' € 9,80",
+        "evidence_excerpt": "Mensa Burger | Pommes Beef oder Planted 'Crispy Chicken style' € 9,80 (Donnerstag)",
         "confidence": "high"
       },
       {
@@ -919,27 +1015,28 @@
         "name": "Food Waste Day",
         "category": "Global & Grill",
         "portion": null,
-        "price_eur": 9.8,
+        "price_eur": null,
         "included_items": [],
         "extra_costs": [],
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "€ 9,80 Food Waste Day",
+        "evidence_excerpt": "Global & Grill Food Waste Day",
         "confidence": "high"
       }
     ]
   },
   "usage": {
     "model": "claude-sonnet-5-5",
-    "input_tokens": 12749,
-    "output_tokens": 12035,
+    "input_tokens": 13960,
+    "output_tokens": 12890,
     "cache_read_input_tokens": 9716,
     "cache_creation_input_tokens": 0
   },
-  "origin_run_id": "48944546971",
+  "origin_run_id": "49084688221",
   "extraction_version": "pdf-layout-v3-merged-groups",
   "attempted_validator_version": "ai-pdf-10-english-soup",
-  "corrections": 3,
-  "last_rejection": "Mensa: unsichere Gerichtzuordnung (confidence=medium; übernommen wird nur 'high'. Steht die Zeile eindeutig so im PDF, mit wörtlichem Zitat als high angeben; sonst aus items entfernen und unter warnings nennen) [2026-12-18 · Global & Grill · Food Waste Day]"
+  "corrections": 2,
+  "last_rejection": "Mensa: unsichere Gerichtzuordnung (confidence=medium; übernommen wird nur 'high'. Steht die Zeile eindeutig so im PDF, mit wörtlichem Zitat als high angeben; sonst aus items entfernen und unter warnings nennen) [2026-12-14 · Menüoption · Smart Menü: Deal des Tages + Suppe + Beilagensalat]; Mensa: unsichere Gerichtzuordnung (confidence=medium; übernommen wird nur 'high'. Steht die Zeile eindeutig so im PDF, mit wörtlichem Zitat als high angeben; sonst aus items entfernen und unter warnings nennen",
+  "validated_by": "ai-pdf-10-english-soup"
 }
