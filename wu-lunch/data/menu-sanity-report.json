@@ -2,10 +2,13 @@
   "version": "menu-sanity-v2-word-forms-and-courses",
   "model": "claude-sonnet-5-5",
   "week_start": "2026-12-14",
-  "checked_at": "2026-12-13T20:01:39.914979+00:00",
+  "checked_at": "2026-12-13T22:25:10.854447+00:00",
   "cleanup": [],
-  "issues": [],
-  "state": "passed",
+  "issues": [
+    "Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 400: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChzWWWG6phwTdivgWVmmv, path: /v1/m",
+    "Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 400: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChzWWWG6phwTdivgWVmmv, path: /v1/m"
+  ],
+  "state": "partial",
   "reviewed": {
     "mensa": "1a756b739b8023ab7d9e2b0e9fdb61d3b7bd5faae8b08ec0206e6c8c0024a1c5",
     "baschly": "eee3b14239c01f5a38244e12e70b75bd9ecca46cb37c40be05eb0b7412b46016",
@@ -18,5 +21,23 @@
     "gruenehuette": "6f9425b82480fa74119915e251515ab2f1c7f02d9e67c7e7da9092d8da5a6aee",
     "losteria": "d71adb36b3a84dbae094ead5372e49c79009950f387b9c2b32d316014b8f6e28",
     "glashaus": "43a9775ae8c7cfb10d9a4a4b071333078e17c421d14e8e645a1b1b4d5c5eb2de"
+  },
+  "withheld": {
+    "baschly": {
+      "candidate_digest": "36eafacd9367895139a3e15fd18e4c2b6928f3f668e3e54f93f2851672cf444c",
+      "issues": [
+        "Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 400: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChzWWWG6phwTdivgWVmmv, path: /v1/m"
+      ],
+      "source": "outage",
+      "since": "2026-12-13T22:25:10.858471+00:00"
+    },
+    "karmafood": {
+      "candidate_digest": "0dcfa4d9487eca196e2830ba83ebde39461862bc0d8ba3c61149791a7baef0b1",
+      "issues": [
+        "Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 400: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChzWWWG6phwTdivgWVmmv, path: /v1/m"
+      ],
+      "source": "outage",
+      "since": "2026-12-13T22:25:10.858471+00:00"
+    }
   }
 }

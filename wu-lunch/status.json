@@ -1,32 +1,32 @@
 {
-  "checked_at": "2026-12-13T21:00:57+01:00",
+  "checked_at": "2026-12-13T23:24:19+01:00",
   "week_start": "2026-12-14",
   "week_end": "2026-12-18",
   "health": "degraded",
   "sources": {
     "karmafood": {
-      "state": "cached",
-      "last_success": "2026-12-12T23:44:19+01:00",
-      "checked_at": "2026-12-12T23:44:19+01:00",
+      "state": "withheld",
+      "last_success": "2026-12-13T23:24:31+01:00",
+      "checked_at": "2026-12-13T23:24:31+01:00",
       "consecutive_failures": 0,
-      "content_sha256": "f2732fc79212c1491e36cba13c496153d3cb5431c046614d2f948c830ba0becf",
+      "content_sha256": null,
       "source_image": null,
       "review_version": null,
       "review_week_start": "2026-12-14",
       "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "note": "Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 400: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChzWWWG6phwTdivgWVmmv, path: /v1/m"
     },
     "finn": {
       "state": "error",
       "last_success": "2026-12-07T05:30:59+01:00",
-      "checked_at": "2026-12-13T21:01:01+01:00",
-      "consecutive_failures": 2,
+      "checked_at": "2026-12-13T23:24:31+01:00",
+      "consecutive_failures": 3,
       "content_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
       "review_version": "image-v2-year-warning",
       "review_week_start": "2026-12-07",
       "source_pdf": null,
-      "note": "Finn: drei Bildanalysen widersprechen sich; keine Veröffentlichung",
+      "note": "Finn: diese Bildversion heute bereits 2-mal mit KI geprüft; neuer Versuch erst bei geänderter Quelle oder morgen",
       "attempts": {
         "identity": "2026-12-14|image-v2-year-warning|aa84af92d943568fef6be51e0217009b141b106d4ec80456fec504a87f605903",
         "day": "2026-12-13",
@@ -40,33 +40,23 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-13T21:00:57+01:00",
+      "last_success": "2026-12-13T23:24:19+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
     "mensa": {
       "state": "cached",
-      "last_success": "2026-12-13T09:03:49+01:00",
+      "last_success": "2026-12-13T23:24:19+01:00",
       "consecutive_failures": 0,
       "parser_version": "ai-pdf-10-english-soup",
-      "content_sha256": "2949555ab3c3de0af7c635a2bdb5f6e42791dd2d2dcdc4a5b3bf268569a299bd",
-      "model": "claude-sonnet-5-5",
-      "usage": {
-        "model": "claude-sonnet-5-5",
-        "input_tokens": 13960,
-        "output_tokens": 12890,
-        "cache_read_input_tokens": 9716,
-        "cache_creation_input_tokens": 0
-      },
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "content_sha256": "2949555ab3c3de0af7c635a2bdb5f6e42791dd2d2dcdc4a5b3bf268569a299bd"
     },
     "glashaus": {
-      "state": "cached",
-      "last_success": "2026-12-12T23:44:13+01:00",
+      "state": "ok",
+      "last_success": "2026-12-13T23:24:19+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": "baadac145ebb5ade7d55cf453f96a557070ff67e0d9c5cc24b92c996e9b383a2",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "content_sha256": "baadac145ebb5ade7d55cf453f96a557070ff67e0d9c5cc24b92c996e9b383a2"
     },
     "campus": {
       "state": "not_published",
@@ -75,12 +65,13 @@
       "note": "Campus: Plan nicht von aktueller Woche (zeigt 2026-12-07 bis 2026-12-10)"
     },
     "baschly": {
-      "state": "not_published",
-      "last_success": "2026-12-06T22:35:48+01:00",
+      "state": "withheld",
+      "last_success": "2026-12-13T23:24:19+01:00",
       "consecutive_failures": 0,
-      "note": "Baschly: Karte seit der Vorwoche unverändert; kein gültiger Wochenplan",
-      "content_sha256": "84c01cd98be39d78a31dcdfbe8f6cf57e9e01633a43c8177f412089113471576",
-      "shown_week": "2026-12-07"
+      "parser_version": null,
+      "content_sha256": null,
+      "shown_week": "2026-12-14",
+      "note": "Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 400: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChzWWWG6phwTdivgWVmmv, path: /v1/m"
     },
     "losteria": {
       "state": "cached",
@@ -90,8 +81,8 @@
       "content_sha256": null
     },
     "topfdeckel": {
-      "state": "cached",
-      "last_success": "2026-12-13T18:43:38+01:00",
+      "state": "ok_browser",
+      "last_success": "2026-12-13T23:25:04+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
         "2026-12-14": "7b5319bd260c282491a37304847724b7ff257eaaf07962c2a43a3f94de49d666",
@@ -99,16 +90,14 @@
         "2026-12-16": "e8b10c0c6691c11c7b42af142eb91389a521c8c12f2b2f957bb68e138564a916",
         "2026-12-17": "911c1b110bdd604f053b58697ce5dbd4ac46edf516f585340d56a2b80e983d7f",
         "2026-12-18": "c25aeba226ec8ae2c07df2dd9a1f07ea1692124eca989420f5c64caed8b701ab"
-      },
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      }
     },
     "gruenehuette": {
-      "state": "cached",
-      "last_success": "2026-12-12T23:44:13+01:00",
+      "state": "ok",
+      "last_success": "2026-12-13T23:24:19+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": "52147501741683cc4d90b18254d6bfc2217e86246fe53ba7bff68e33cdabedb9",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "content_sha256": "52147501741683cc4d90b18254d6bfc2217e86246fe53ba7bff68e33cdabedb9"
     },
     "lia": {
       "state": "not_published",
@@ -118,7 +107,9 @@
     }
   },
   "problems": [
-    "finn: ValueError: Finn: drei Bildanalysen widersprechen sich; keine Veröffentlichung"
+    "finn: ValueError: Finn: diese Bildversion heute bereits 2-mal mit KI geprüft; neuer Versuch erst bei geänderter Quelle oder morgen",
+    "baschly: Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 400: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChzWWWG6phwTdiv",
+    "karmafood: Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 400: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChzWWWG6phwTdiv"
   ],
   "schedule_url": "update-policy.json",
   "format_version": 1,
@@ -164,14 +155,14 @@
       "error": null
     },
     "baschly": {
-      "last_checked": "2026-12-12T00:15:04+01:00",
+      "last_checked": "2026-12-13T23:25:05+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-14",
-      "source_fingerprint": "84c01cd98be39d78a31dcdfbe8f6cf57e9e01633a43c8177f412089113471576",
+      "source_fingerprint": "b85f60c68be2ceef958a6cf2f421c70563c5cc56cf1941989b543dfdf09aca20",
       "model": "claude-sonnet-5-5",
-      "action": "review_only",
+      "action": "failed_no_changes",
       "repairs": 0,
-      "error": null
+      "error": "Claude API HTTP 400: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChzWWJHXFf7UacCZihG2p, path: /v1/messages, type: invalid_request_error)"
     },
     "losteria": {
       "last_checked": "2026-12-13T09:04:29+01:00",
@@ -184,14 +175,14 @@
       "error": null
     },
     "karmafood": {
-      "last_checked": "2026-12-12T23:44:23+01:00",
+      "last_checked": "2026-12-13T23:25:05+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-14",
-      "source_fingerprint": "f2732fc79212c1491e36cba13c496153d3cb5431c046614d2f948c830ba0becf",
+      "source_fingerprint": "eebe668b8c9f668ac2e4c4264e0befe26f440ae2a37005df10ddd896e46f9839",
       "model": "claude-sonnet-5-5",
-      "action": "review_only",
+      "action": "failed_no_changes",
       "repairs": 0,
-      "error": null
+      "error": "Claude API HTTP 400: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChzWWNW2aMALV21pvyQGC, path: /v1/messages, type: invalid_request_error)"
     }
   },
   "topf_luna_audit": {
@@ -219,13 +210,13 @@
     }
   },
   "mensa_luna_audit": {
-    "checked_at": "2026-12-13T09:01:06+01:00",
+    "checked_at": "2026-12-13T23:24:28+01:00",
     "source_sha256": "2949555ab3c3de0af7c635a2bdb5f6e42791dd2d2dcdc4a5b3bf268569a299bd",
     "source_url": "https://www.wumensa.at/menuplan-deutsch/",
     "week_start": "2026-12-14",
     "version": "ai-pdf-10-english-soup",
     "last_attempt_at": "2026-12-13T09:01:06+01:00",
-    "state": "ok",
+    "state": "cached",
     "error": null,
     "last_success": "2026-12-13T09:01:06+01:00",
     "published_days_sha256": "07aab0cdeb4cde1f6b1bb6bee613a337740aeb241326f55fd89b15fc4678d166",
