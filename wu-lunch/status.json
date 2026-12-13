@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-13T15:01:15+01:00",
+  "checked_at": "2026-12-13T18:42:29+01:00",
   "week_start": "2026-12-14",
   "week_end": "2026-12-18",
-  "health": "healthy",
+  "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "cached",
@@ -17,20 +17,30 @@
       "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "finn": {
-      "state": "not_published",
+      "state": "error",
       "last_success": "2026-12-07T05:30:59+01:00",
-      "checked_at": "2026-12-13T15:01:18+01:00",
-      "consecutive_failures": 0,
+      "checked_at": "2026-12-13T18:42:33+01:00",
+      "consecutive_failures": 1,
       "content_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
-      "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw50.jpg?v=1796570135",
+      "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
       "review_version": "image-v2-year-warning",
       "review_week_start": "2026-12-07",
       "source_pdf": null,
-      "note": "Finn: aktuelle deutschsprachige Wochenkarte noch nicht veröffentlicht"
+      "note": "Finn: drei Bildanalysen widersprechen sich; keine Veröffentlichung",
+      "attempts": {
+        "identity": "2026-12-14|image-v2-year-warning|aa84af92d943568fef6be51e0217009b141b106d4ec80456fec504a87f605903",
+        "day": "2026-12-13",
+        "count": 1,
+        "last_at": "2026-12-13T18:42:34+01:00"
+      },
+      "last_attempt_sha256": "aa84af92d943568fef6be51e0217009b141b106d4ec80456fec504a87f605903",
+      "last_attempt_at": "2026-12-13T18:42:34+01:00",
+      "last_attempt_version": "image-v2-year-warning",
+      "last_attempt_week_start": "2026-12-14"
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-13T15:01:15+01:00",
+      "last_success": "2026-12-13T18:42:29+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
@@ -80,11 +90,16 @@
       "content_sha256": null
     },
     "topfdeckel": {
-      "state": "cached",
-      "last_success": "2026-12-11T20:34:38+01:00",
+      "state": "ok_browser",
+      "last_success": "2026-12-13T18:43:38+01:00",
       "consecutive_failures": 0,
-      "parser_version": null,
-      "content_sha256": null
+      "day_sha256": {
+        "2026-12-14": "7b5319bd260c282491a37304847724b7ff257eaaf07962c2a43a3f94de49d666",
+        "2026-12-15": "e10fa0e17371eca3518b35149c06f3f6b1329165df831aad46f16052368a2440",
+        "2026-12-16": "e8b10c0c6691c11c7b42af142eb91389a521c8c12f2b2f957bb68e138564a916",
+        "2026-12-17": "911c1b110bdd604f053b58697ce5dbd4ac46edf516f585340d56a2b80e983d7f",
+        "2026-12-18": "c25aeba226ec8ae2c07df2dd9a1f07ea1692124eca989420f5c64caed8b701ab"
+      }
     },
     "gruenehuette": {
       "state": "cached",
@@ -101,7 +116,9 @@
       "note": "Lia WU: kein gültiger Wochenplan für 2026-12-14 (veröffentlichte Daten: 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10, 2026-12-11)"
     }
   },
-  "problems": [],
+  "problems": [
+    "finn: ValueError: Finn: drei Bildanalysen widersprechen sich; keine Veröffentlichung"
+  ],
   "schedule_url": "update-policy.json",
   "format_version": 1,
   "ai_repair": {
@@ -179,23 +196,25 @@
   "topf_luna_audit": {
     "state": "review_needed",
     "model": "claude-sonnet-5-5",
-    "fingerprint": "82f659b6781591111e8aac0fc2da71c23cef63b04a8ce8e95a50d61833ad93c4",
-    "checked_at": "2026-12-11T20:35:27+01:00",
-    "validation_issues": [],
+    "fingerprint": "ab6613f29abe8176dd1218f726d01ea276d9bf8528632c2f8898380968e802a4",
+    "checked_at": "2026-12-13T18:44:40+01:00",
+    "validation_issues": [
+      "Über 55 Gerichte: Ausgabe gekürzt/verdächtig"
+    ],
     "ai_only_examples": {},
     "warnings": [
-      "Dienstag 2026-12-08: 'Dieser Tag ist ein Feiertag — an diesem Tag geschlossen.' Keine Speisen.",
-      "Haussalat hat keinen eigenen Preis; der Vorspeisen-Tarif (klein/groß) steht nur im Abschnittskopf, daher price_eur=null.",
-      "Keine Menükombination (z.B. Suppe + Hauptspeise) auf den Tabs ausgewiesen.",
-      "Dessert des Tages ohne konkrete Bezeichnung und ohne Allergenangabe.",
-      "Marokanische Karfiol-Pfanne: Beilage Couscous ohne Allergenangabe auf der Seite."
+      "Haussalat steht im Abschnitt Vorspeisen ohne eigenen Preis; die Abschnittspreise 3,90 / 5,90 wurden übernommen (mittlere Sicherheit).",
+      "Allergen-Codes stehen bei Gerichten mit Beilage hinter der Beilage und gelten möglicherweise für das ganze Gericht; sie wurden dem Gericht zugeordnet.",
+      "Backhendl Streifen (Dienstag): Die Zeile unter dem Namen enthält nur Allergene, keine Beilage.",
+      "Bei Chicken Fajita Pfanne (Mittwoch) und Hamshuka (Mittwoch, Donnerstag) sind keine Allergene angegeben.",
+      "Der Tab enthält keine Menükombinationen aus Suppe und Hauptspeise; es wurden keine erfunden. Suppen sind nicht gratis und haben einen eigenen Preis."
     ],
     "usage": {
       "model": "claude-sonnet-5-5",
-      "input_tokens": 56863,
-      "output_tokens": 9403,
-      "cache_read_input_tokens": 0,
-      "cache_creation_input_tokens": 2443
+      "input_tokens": 67973,
+      "output_tokens": 12285,
+      "cache_read_input_tokens": 2443,
+      "cache_creation_input_tokens": 0
     }
   },
   "mensa_luna_audit": {
@@ -216,27 +235,27 @@
       "last_at": "2026-12-13T09:01:09+01:00"
     }
   },
-  "topf_browser_attempt": {
-    "at": "2026-12-13T15:01:49+01:00",
-    "error": "Topf-Browser: Seite zeigt die Woche ab 2026-12-14, aber noch die Gerichte der Vorwoche – noch nicht veröffentlicht",
-    "failures": 6
-  },
   "topf_week_mains": {
-    "week": "2026-12-07",
+    "week": "2026-12-14",
     "mains": [
-      "balsamico linsen",
-      "chicken stroganoff in senf rahmsauce mit waldpilzen",
-      "cremige gnocchi in kürbis feta sauce mit jungem spinat",
-      "indisches butter chicken in cremiger cashewsauce mit joghurt dip",
+      "backhendl streifen mit erdäpfel vogerlsalat gerösteten kürbiskernen",
+      "chicken fajita pfanne mit safranreis zitronen joghurt",
+      "griechisches moussaka aus dem ofen mit fleischragout schmormelanzani",
+      "halloumi pfanne mit mediterranem schmorgemüse joghurt kräuter dip",
+      "hamshuka hummus plate mit gelbem bulgur kichererbsen ragout",
+      "hamshuka mit cremigem hummus salat",
       "indisches cashew beef in cremiger kormasauce",
       "karfiolcurry in aromatischer mandel kokossauce mit süsskartoffeln",
-      "kürbis miso pasta mit sesamcrunch",
-      "marokanische karfiol pfanne mit couscous joghurt knoblauch sauce",
-      "ofenfrische lasagne bolognese mit herzhaftem fleischragout mozzarella",
-      "orientalisches faschierte mit safran bulgur tahini paprika sauce",
+      "kürbis feta lasagne mit bechamelsauce",
+      "kürbis feta pfanne mit couscous",
+      "mediterrane hühnerpfanne mit ofengemüse getrockneten tomaten joghurt zitronen dip",
+      "mexikanisches süsskartoffel chili sin carne mit guacamole dip",
+      "mozzarella spätzle auflauf mit getrockneten tomaten",
+      "paprikahühnchen in cremiger rahmsauce",
+      "quesadillas mit faschiertem geschmolzenem cheddar sour cream dip",
       "rindsgeschnetzeltes in cremiger pilzrahmsauce",
-      "tan tan faschiertes mit basmatireis limetten sesam mayo erdnuss wasabi crunch mit nori",
-      "tomaten mozzarella lasagne mit spinat und frischem salat",
+      "süsskartoffel cashew tikka masala in cremiger kokossauce",
+      "waldpilzgulasch in rahmsauce",
       "zartes kalbsrahmgulasch in paprika oberssauce mit sauerrahm dip"
     ]
   },
