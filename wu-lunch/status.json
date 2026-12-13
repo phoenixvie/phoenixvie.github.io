@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-13T18:42:29+01:00",
+  "checked_at": "2026-12-13T21:00:57+01:00",
   "week_start": "2026-12-14",
   "week_end": "2026-12-18",
   "health": "degraded",
@@ -19,8 +19,8 @@
     "finn": {
       "state": "error",
       "last_success": "2026-12-07T05:30:59+01:00",
-      "checked_at": "2026-12-13T18:42:33+01:00",
-      "consecutive_failures": 1,
+      "checked_at": "2026-12-13T21:01:01+01:00",
+      "consecutive_failures": 2,
       "content_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
       "review_version": "image-v2-year-warning",
@@ -30,17 +30,17 @@
       "attempts": {
         "identity": "2026-12-14|image-v2-year-warning|aa84af92d943568fef6be51e0217009b141b106d4ec80456fec504a87f605903",
         "day": "2026-12-13",
-        "count": 1,
-        "last_at": "2026-12-13T18:42:34+01:00"
+        "count": 2,
+        "last_at": "2026-12-13T21:01:02+01:00"
       },
       "last_attempt_sha256": "aa84af92d943568fef6be51e0217009b141b106d4ec80456fec504a87f605903",
-      "last_attempt_at": "2026-12-13T18:42:34+01:00",
+      "last_attempt_at": "2026-12-13T21:01:02+01:00",
       "last_attempt_version": "image-v2-year-warning",
       "last_attempt_week_start": "2026-12-14"
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-13T18:42:29+01:00",
+      "last_success": "2026-12-13T21:00:57+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
@@ -90,7 +90,7 @@
       "content_sha256": null
     },
     "topfdeckel": {
-      "state": "ok_browser",
+      "state": "cached",
       "last_success": "2026-12-13T18:43:38+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
@@ -99,7 +99,8 @@
         "2026-12-16": "e8b10c0c6691c11c7b42af142eb91389a521c8c12f2b2f957bb68e138564a916",
         "2026-12-17": "911c1b110bdd604f053b58697ce5dbd4ac46edf516f585340d56a2b80e983d7f",
         "2026-12-18": "c25aeba226ec8ae2c07df2dd9a1f07ea1692124eca989420f5c64caed8b701ab"
-      }
+      },
+      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "gruenehuette": {
       "state": "cached",
