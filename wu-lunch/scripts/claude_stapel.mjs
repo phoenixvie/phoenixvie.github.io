@@ -84,11 +84,15 @@ export class Store{
       }
       const ended=batch.ended_at?new Date(batch.ended_at):this.clock();
       const minutes=Math.round((ended.getTime()-sent)/6e3)/10;
+      // Erst alle Ergebnisse laden, dann übernehmen: bricht der Abruf ab, bleibt der Stapel offen.
+      const items=[];
+      try{for await(const item of await this.client.messages.batches.results(id))items.push(item);}
+      catch(error){console.log(`::warning::Stapel ${id}: Ergebnisse nicht abrufbar (${error?.name||'Fehler'}); nächster Lauf versucht es erneut`);continue;}
       Object.assign(info,{status:'fertig',fertig_am:iso(ended),dauer_min:minutes});
       this.data.dauer.push({stapel:id,gesendet_am:info.gesendet_am,fertig_am:iso(ended),minuten:minutes,anfragen:info.anzahl});
       console.log(`::notice::Claude-Stapel ${id} fertig nach ${minutes} Minuten (${info.anzahl} Anfragen)`);
       const byCustom=new Map(Object.values(this.data.anfragen).filter(e=>e.stapel===id).map(e=>[e.custom_id,e]));
-      for await(const item of await this.client.messages.batches.results(id)){
+      for(const item of items){
         const entry=byCustom.get(item.custom_id);if(!entry)continue;byCustom.delete(item.custom_id);
         if(item.result?.type==='succeeded'){
           const message=item.result.message;

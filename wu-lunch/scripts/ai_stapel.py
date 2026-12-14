@@ -294,6 +294,14 @@ class Store:
                 continue
             ended = _parse(getattr(batch, "ended_at", None)) or self.clock()
             minutes = round((ended - sent).total_seconds() / 60, 1)
+            # Erst ALLE Ergebnisse herunterladen, dann übernehmen: Bricht der Abruf ab, bleibt der Stapel
+            # "offen" und der nächste Lauf lädt ihn vollständig neu (nichts halb übernommen, nichts doppelt gebucht).
+            try:
+                items = list(self.client().messages.batches.results(batch_id))
+            except Exception as exc:
+                print(f"::warning::Stapel {batch_id}: Ergebnisse nicht abrufbar ({type(exc).__name__}); "
+                      "nächster Lauf versucht es erneut", flush=True)
+                continue
             info.update(status="fertig", fertig_am=_iso(ended), dauer_min=minutes)
             self.data["dauer"].append({"stapel": batch_id, "gesendet_am": info.get("gesendet_am"),
                                        "fertig_am": _iso(ended), "minuten": minutes,
@@ -302,7 +310,7 @@ class Store:
                   f"({info.get('anzahl')} Anfragen)", flush=True)
             by_custom = {e.get("custom_id"): (d, e) for d, e in self.data["anfragen"].items()
                          if e.get("stapel") == batch_id}
-            for item in self.client().messages.batches.results(batch_id):
+            for item in items:
                 found = by_custom.pop(getattr(item, "custom_id", None), None)
                 if not found:
                     continue

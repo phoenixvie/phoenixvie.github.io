@@ -168,6 +168,30 @@ class StapelTest(StapelBasis, unittest.TestCase):
         ai_stapel.flush()
         self.assertEqual(len(self.batches.created), 2)
 
+    def test_interrupted_result_download_keeps_batch_collectable(self):
+        with self.assertRaises(claude_ai.StapelOffen):
+            self.ask()
+        ai_stapel.flush()
+        batch_id = self.batches.created[0][0]
+        self.batches.finish(batch_id, self.now + timedelta(minutes=20))
+        original = self.batches.results
+
+        def broken(batch):
+            yield from ()
+            raise ConnectionError("Abbruch beim Herunterladen")
+        self.batches.results = broken
+        self.new_run(60)
+        with self.assertRaises(claude_ai.StapelOffen):
+            self.ask()
+        ai_stapel.flush()
+        self.assertEqual(json.loads(self.state.read_text())["stapel"][batch_id]["status"], "offen")
+        self.assertFalse(self.ledger.exists())
+        self.batches.results = original
+        self.new_run(60)
+        self.assertEqual(self.ask()[0], {"ok": True})
+        self.assertEqual(len(self.ledger_rows()), 1)
+        self.assertEqual(len(self.batches.created), 1)
+
     def test_changed_input_and_variants_are_separate_requests(self):
         for text, variant in (("Karte A", "lesung-1"), ("Karte A", "lesung-2"), ("Karte B", "lesung-1")):
             with self.assertRaises(claude_ai.StapelOffen):
