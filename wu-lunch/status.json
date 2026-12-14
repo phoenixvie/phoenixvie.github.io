@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-14T05:30:58+01:00",
+  "checked_at": "2026-12-14T05:47:41+01:00",
   "week_start": "2026-12-14",
   "week_end": "2026-12-18",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "withheld",
-      "last_success": "2026-12-14T05:31:01+01:00",
-      "checked_at": "2026-12-14T05:31:01+01:00",
+      "last_success": "2026-12-14T05:47:46+01:00",
+      "checked_at": "2026-12-14T05:47:46+01:00",
       "consecutive_failures": 0,
       "content_sha256": null,
       "source_image": null,
@@ -19,14 +19,14 @@
     "finn": {
       "state": "error",
       "last_success": "2026-12-07T05:30:59+01:00",
-      "checked_at": "2026-12-14T05:31:01+01:00",
-      "consecutive_failures": 4,
+      "checked_at": "2026-12-14T05:47:46+01:00",
+      "consecutive_failures": 5,
       "content_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
       "review_version": "image-v2-year-warning",
       "review_week_start": "2026-12-07",
       "source_pdf": null,
-      "note": "Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen",
+      "note": "Finn: diese Bildversion letzter KI-Versuch vor 16 Minuten; nächster Versuch frühestens nach 60 Minuten",
       "attempts": {
         "identity": "2026-12-14|image-v2-year-warning|aa84af92d943568fef6be51e0217009b141b106d4ec80456fec504a87f605903",
         "day": "2026-12-14",
@@ -40,7 +40,7 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-14T05:30:58+01:00",
+      "last_success": "2026-12-14T05:47:41+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
@@ -68,7 +68,7 @@
     },
     "baschly": {
       "state": "withheld",
-      "last_success": "2026-12-14T05:30:58+01:00",
+      "last_success": "2026-12-14T05:47:41+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
       "content_sha256": null,
@@ -111,7 +111,7 @@
     }
   },
   "problems": [
-    "finn: ValueError: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen",
+    "finn: ValueError: Finn: diese Bildversion letzter KI-Versuch vor 16 Minuten; nächster Versuch frühestens nach 60 Minuten",
     "baschly: Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen",
     "karmafood: Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
   ],
