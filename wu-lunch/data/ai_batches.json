@@ -1,14 +1,63 @@
 {
  "anfragen": {
-  "4b052bc7cbf4d5710c92851f188ca1c1916ab83a06e68270a179b31d0769b05f": {
-   "custom_id": "h4b052bc7cbf4d5710c92851f188ca1c1916ab83a",
+  "263c9991e47f20f367b587c407a9ee69e96c4025ea3f1dac5de2927679d86156": {
+   "custom_id": "h263c9991e47f20f367b587c407a9ee69e96c4025",
    "fehler_vorher": null,
+   "gesendet_am": "2026-12-14T19:51:08+00:00",
+   "lokal": "glashaus",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "html_ai",
+   "stapel": "msgbatch_01PSwNJohHKah7a3Hgirrv5u",
+   "status": "offen",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
+  "4b052bc7cbf4d5710c92851f188ca1c1916ab83a06e68270a179b31d0769b05f": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"reviewed_restaurants\":[\"karmafood\"],\"issues\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci1wLiN1JrTtdahE4kD2p",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 1322,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 1322,
+     "cache_read_input_tokens": 0,
+     "inference_geo": "global",
+     "input_tokens": 4479,
+     "output_tokens": 28,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
+   "custom_id": "h4b052bc7cbf4d5710c92851f188ca1c1916ab83a",
+   "fehler": null,
+   "fehler_vorher": null,
+   "fertig_am": "2026-12-14T16:32:10+00:00",
    "gesendet_am": "2026-12-14T16:31:05+00:00",
    "lokal": "karmafood",
    "modell": "claude-sonnet-5-5",
    "schritt": "menu_sanity",
    "stapel": "msgbatch_011H1HVQDmCuBxACfVgFxUMm",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
@@ -110,6 +159,30 @@
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
+  "9dc7a6054070c1b78d1a05476a5048c8b4d2dd076e360caa53a6667964e7b03d": {
+   "custom_id": "h9dc7a6054070c1b78d1a05476a5048c8b4d2dd07",
+   "fehler_vorher": null,
+   "gesendet_am": "2026-12-14T19:51:10+00:00",
+   "lokal": "karmafood",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "menu_sanity",
+   "stapel": "msgbatch_018R6sap7qvYWrRfYrUpWGii",
+   "status": "offen",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
+  "ec143fe23813991cd0521c89536cd730759d8ac7cacb494b91c7cec590374de1": {
+   "custom_id": "hec143fe23813991cd0521c89536cd730759d8ac7",
+   "fehler_vorher": null,
+   "gesendet_am": "2026-12-14T19:51:08+00:00",
+   "lokal": "karmafood",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "html_ai",
+   "stapel": "msgbatch_01PSwNJohHKah7a3Hgirrv5u",
+   "status": "offen",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
   "edca68da5188feb5c981e6239d912d14626a5a04af65c9292de398523e04f74f": {
    "antwort": {
     "container": null,
@@ -181,13 +254,22 @@
    "gesendet_am": "2026-12-14T14:31:15+00:00",
    "minuten": 1.3,
    "stapel": "msgbatch_011jaJurkCuhHME1iRkMGZnR"
+  },
+  {
+   "anfragen": 1,
+   "fertig_am": "2026-12-14T16:32:10+00:00",
+   "gesendet_am": "2026-12-14T16:31:05+00:00",
+   "minuten": 1.1,
+   "stapel": "msgbatch_011H1HVQDmCuBxACfVgFxUMm"
   }
  ],
  "stapel": {
   "msgbatch_011H1HVQDmCuBxACfVgFxUMm": {
    "anzahl": 1,
+   "dauer_min": 1.1,
+   "fertig_am": "2026-12-14T16:32:10+00:00",
    "gesendet_am": "2026-12-14T16:31:05+00:00",
-   "status": "offen"
+   "status": "fertig"
   },
   "msgbatch_011jaJurkCuhHME1iRkMGZnR": {
    "anzahl": 1,
@@ -195,6 +277,11 @@
    "fertig_am": "2026-12-14T14:32:35+00:00",
    "gesendet_am": "2026-12-14T14:31:15+00:00",
    "status": "fertig"
+  },
+  "msgbatch_018R6sap7qvYWrRfYrUpWGii": {
+   "anzahl": 1,
+   "gesendet_am": "2026-12-14T19:51:10+00:00",
+   "status": "offen"
   },
   "msgbatch_01BKfdGxbRumLtpfPZgJ3j5p": {
    "anzahl": 1,
@@ -209,11 +296,28 @@
    "fertig_am": "2026-12-14T13:27:26+00:00",
    "gesendet_am": "2026-12-14T13:26:12+00:00",
    "status": "fertig"
+  },
+  "msgbatch_01PSwNJohHKah7a3Hgirrv5u": {
+   "anzahl": 2,
+   "gesendet_am": "2026-12-14T19:51:08+00:00",
+   "status": "offen"
   }
  },
  "version": 1,
  "versuche": {
+  "eingabe|263c9991e47f20f367b587c407a9ee69e96c4025ea3f1dac5de2927679d86156": {
+   "anzahl": 1,
+   "tag": "2026-12-14"
+  },
+  "eingabe|ec143fe23813991cd0521c89536cd730759d8ac7cacb494b91c7cec590374de1": {
+   "anzahl": 1,
+   "tag": "2026-12-14"
+  },
   "eingabe|edca68da5188feb5c981e6239d912d14626a5a04af65c9292de398523e04f74f": {
+   "anzahl": 1,
+   "tag": "2026-12-14"
+  },
+  "eingabe|menu_sanity|menu-sanity-v2-word-forms-and-courses|karmafood|2026-12-14|08d1ab57e5455238cd5d0a2fe49d4b2569bca98eca246d8b3c6ed16a0c361f66": {
    "anzahl": 1,
    "tag": "2026-12-14"
   },
@@ -229,12 +333,16 @@
    "anzahl": 1,
    "tag": "2026-12-14"
   },
-  "platz|html_ai/karmafood": {
+  "platz|html_ai/glashaus": {
    "anzahl": 1,
    "tag": "2026-12-14"
   },
+  "platz|html_ai/karmafood": {
+   "anzahl": 2,
+   "tag": "2026-12-14"
+  },
   "platz|menu_sanity/karmafood": {
-   "anzahl": 3,
+   "anzahl": 4,
    "tag": "2026-12-14"
   }
  }
