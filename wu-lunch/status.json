@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-14T13:49:46+01:00",
+  "checked_at": "2026-12-14T13:56:06+01:00",
   "week_start": "2026-12-14",
   "week_end": "2026-12-18",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "ok",
-      "last_success": "2026-12-14T13:49:50+01:00",
-      "checked_at": "2026-12-14T13:49:50+01:00",
+      "last_success": "2026-12-14T13:59:36+01:00",
+      "checked_at": "2026-12-14T13:59:36+01:00",
       "consecutive_failures": 0,
-      "content_sha256": "ef27f2b8378aa502595b24d680b0e76035c8067e9521eef83f13eb334546abb3",
+      "content_sha256": "730257a997974f3fc60229917a38ca6127f6a76c9314174411e757a92823fcaa",
       "source_image": null,
       "review_version": null,
       "review_week_start": "2026-12-14",
@@ -18,8 +18,8 @@
     "finn": {
       "state": "error",
       "last_success": "2026-12-07T05:30:59+01:00",
-      "checked_at": "2026-12-14T13:49:50+01:00",
-      "consecutive_failures": 37,
+      "checked_at": "2026-12-14T13:59:36+01:00",
+      "consecutive_failures": 38,
       "content_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
       "review_version": "image-v2-year-warning",
@@ -39,35 +39,41 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-14T13:49:46+01:00",
+      "last_success": "2026-12-14T13:56:06+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
     "mensa": {
-      "state": "cached",
-      "last_success": "2026-12-13T23:24:19+01:00",
+      "state": "ok",
+      "last_success": "2026-12-14T13:59:34+01:00",
       "consecutive_failures": 0,
       "parser_version": "ai-pdf-10-english-soup",
-      "content_sha256": "2949555ab3c3de0af7c635a2bdb5f6e42791dd2d2dcdc4a5b3bf268569a299bd",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "content_sha256": "de0e443eafe1602ad75147da2a5250e32837be4bfb04b3ebbfc895015e062dcf",
+      "model": "claude-sonnet-5-5",
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 10508,
+        "output_tokens": 10319,
+        "cache_read_input_tokens": 9097,
+        "cache_creation_input_tokens": 0
+      }
     },
     "glashaus": {
-      "state": "cached",
+      "state": "error",
+      "error": "ValueError: Glashaus: Plan nicht für KW 2026-12-14: None; Textanfang: ''",
       "last_success": "2026-12-13T23:24:19+01:00",
-      "consecutive_failures": 0,
-      "parser_version": null,
-      "content_sha256": "baadac145ebb5ade7d55cf453f96a557070ff67e0d9c5cc24b92c996e9b383a2",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "consecutive_failures": 1,
+      "content_sha256": "baadac145ebb5ade7d55cf453f96a557070ff67e0d9c5cc24b92c996e9b383a2"
     },
     "campus": {
-      "state": "ok",
+      "state": "error",
+      "error": "ValueError: Campus: Plan nicht für KW 2026-12-14: None",
       "last_success": "2026-12-14T13:49:46+01:00",
-      "consecutive_failures": 0,
-      "parser_version": null,
+      "consecutive_failures": 1,
       "content_sha256": "d59ac473e5e6d41284c03b8a6769aa2e8737ed448fdb074ff89ddc5771569acf"
     },
     "baschly": {
-      "state": "ok",
+      "state": "cached",
       "last_success": "2026-12-14T13:49:46+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
@@ -82,35 +88,35 @@
       "content_sha256": null
     },
     "topfdeckel": {
-      "state": "cached",
-      "last_success": "2026-12-13T23:25:04+01:00",
+      "state": "ok_browser",
+      "last_success": "2026-12-14T14:00:03+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
-        "2026-12-14": "7b5319bd260c282491a37304847724b7ff257eaaf07962c2a43a3f94de49d666",
-        "2026-12-15": "e10fa0e17371eca3518b35149c06f3f6b1329165df831aad46f16052368a2440",
-        "2026-12-16": "e8b10c0c6691c11c7b42af142eb91389a521c8c12f2b2f957bb68e138564a916",
-        "2026-12-17": "911c1b110bdd604f053b58697ce5dbd4ac46edf516f585340d56a2b80e983d7f",
-        "2026-12-18": "c25aeba226ec8ae2c07df2dd9a1f07ea1692124eca989420f5c64caed8b701ab"
-      },
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+        "2026-12-14": "0d170c493e18ee517edd2ef5f202c8c8578f4c6a3ee68d0b0b4d8e2e0005d28d",
+        "2026-12-15": "6e6c2cfb8684edfcdf74e0e7698f13a4d1a3fcfd8b6416e3cb1239df50193e28",
+        "2026-12-16": "46517a9614fa22859157935678aa17bf7d099bc437c745317c72f91ba4b384b6",
+        "2026-12-17": "828b1ac5d0f56394a3fad7513f5774b03933c550cbcdf3f1120f19422d81db8c",
+        "2026-12-18": "0287759afe7ad56a04b3b6f822dc7e4cd9d126d0c6a457d19d7c4f9dfbac1989"
+      }
     },
     "gruenehuette": {
-      "state": "cached",
-      "last_success": "2026-12-13T23:24:19+01:00",
+      "state": "ok",
+      "last_success": "2026-12-14T13:56:06+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": "52147501741683cc4d90b18254d6bfc2217e86246fe53ba7bff68e33cdabedb9",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "content_sha256": "52147501741683cc4d90b18254d6bfc2217e86246fe53ba7bff68e33cdabedb9"
     },
     "lia": {
       "state": "ok",
-      "last_success": "2026-12-14T13:49:46+01:00",
+      "last_success": "2026-12-14T13:56:06+01:00",
       "consecutive_failures": 0,
       "parser_version": 4,
-      "content_sha256": null
+      "content_sha256": "085320c143910bc6f10850498f3b262b262ed6771eb13b8adc337538923b34cf"
     }
   },
   "problems": [
+    "glashaus: ValueError: Glashaus: Plan nicht für KW 2026-12-14: None; Textanfang: ''",
+    "campus: ValueError: Campus: Plan nicht für KW 2026-12-14: None",
     "finn: ValueError: Finn: diese Bildversion heute bereits 2-mal mit KI geprüft; neuer Versuch erst bei geänderter Quelle oder morgen"
   ],
   "schedule_url": "update-policy.json",
@@ -177,56 +183,56 @@
       "error": "Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
     },
     "karmafood": {
-      "last_checked": "2026-12-13T23:25:05+01:00",
+      "last_checked": "2026-12-14T14:01:07+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-14",
-      "source_fingerprint": "eebe668b8c9f668ac2e4c4264e0befe26f440ae2a37005df10ddd896e46f9839",
+      "source_fingerprint": "730257a997974f3fc60229917a38ca6127f6a76c9314174411e757a92823fcaa",
       "model": "claude-sonnet-5-5",
-      "action": "failed_no_changes",
+      "action": "review_only",
       "repairs": 0,
-      "error": "Claude API HTTP 400: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChzWWNW2aMALV21pvyQGC, path: /v1/messages, type: invalid_request_error)"
+      "error": null
     }
   },
   "topf_luna_audit": {
     "state": "review_needed",
     "model": "claude-sonnet-5-5",
-    "fingerprint": "ab6613f29abe8176dd1218f726d01ea276d9bf8528632c2f8898380968e802a4",
-    "checked_at": "2026-12-13T18:44:40+01:00",
+    "fingerprint": "5ee28db3c06ca3e3fca5eb4e3e03eec54cf6ce01c0e7cd610bf4c7bb64f83b81",
+    "checked_at": "2026-12-14T14:01:06+01:00",
     "validation_issues": [
       "Über 55 Gerichte: Ausgabe gekürzt/verdächtig"
     ],
     "ai_only_examples": {},
     "warnings": [
-      "Haussalat steht im Abschnitt Vorspeisen ohne eigenen Preis; die Abschnittspreise 3,90 / 5,90 wurden übernommen (mittlere Sicherheit).",
-      "Allergen-Codes stehen bei Gerichten mit Beilage hinter der Beilage und gelten möglicherweise für das ganze Gericht; sie wurden dem Gericht zugeordnet.",
-      "Backhendl Streifen (Dienstag): Die Zeile unter dem Namen enthält nur Allergene, keine Beilage.",
-      "Bei Chicken Fajita Pfanne (Mittwoch) und Hamshuka (Mittwoch, Donnerstag) sind keine Allergene angegeben.",
-      "Der Tab enthält keine Menükombinationen aus Suppe und Hauptspeise; es wurden keine erfunden. Suppen sind nicht gratis und haben einen eigenen Preis."
+      "Keine Menükombinationen oder Kombipreise auf den Tabs sichtbar.",
+      "Haussalat hat keinen eigenen Preis; der Vorspeisen-Tarif (klein 3,90 / groß 5,90) steht nur im Abschnittskopf und wurde als Abschnittstarif übernommen.",
+      "Dessert des Tages ohne konkrete Bezeichnung; der Preis 2,90 steht im Abschnittskopf.",
+      "Beilagen ohne Allergenangabe (Bulgur, Langkornreis & Blattsalat bei Chicken Fajita) bleiben ohne Allergene; bei Backhendl Streifen ist keine Beilage angegeben (Salat steht im Namen).",
+      "Allergenangaben in Klammern beziehen sich auf das Gericht inkl. Beilage; bei Suppen sind 'Veggie'/'Glutenfrei'-Labels sichtbar, Allergen G (Milch) wird aber trotzdem genannt."
     ],
     "usage": {
       "model": "claude-sonnet-5-5",
-      "input_tokens": 67973,
-      "output_tokens": 12285,
+      "input_tokens": 67935,
+      "output_tokens": 12479,
       "cache_read_input_tokens": 2443,
       "cache_creation_input_tokens": 0
     }
   },
   "mensa_luna_audit": {
-    "checked_at": "2026-12-13T23:24:28+01:00",
-    "source_sha256": "2949555ab3c3de0af7c635a2bdb5f6e42791dd2d2dcdc4a5b3bf268569a299bd",
+    "checked_at": "2026-12-14T13:56:21+01:00",
+    "source_sha256": "de0e443eafe1602ad75147da2a5250e32837be4bfb04b3ebbfc895015e062dcf",
     "source_url": "https://www.wumensa.at/menuplan-deutsch/",
     "week_start": "2026-12-14",
     "version": "ai-pdf-10-english-soup",
-    "last_attempt_at": "2026-12-13T09:01:06+01:00",
-    "state": "cached",
+    "last_attempt_at": "2026-12-14T13:56:21+01:00",
+    "state": "ok",
     "error": null,
-    "last_success": "2026-12-13T09:01:06+01:00",
-    "published_days_sha256": "07aab0cdeb4cde1f6b1bb6bee613a337740aeb241326f55fd89b15fc4678d166",
+    "last_success": "2026-12-14T13:56:21+01:00",
+    "published_days_sha256": "619a2be0e402750fe8dd9af7c0dcf918d967924e9b1b4cd71ef5d013179f4359",
     "attempts": {
-      "identity": "2026-12-14|ai-pdf-10-english-soup|2949555ab3c3de0af7c635a2bdb5f6e42791dd2d2dcdc4a5b3bf268569a299bd",
-      "day": "2026-12-13",
+      "identity": "2026-12-14|ai-pdf-10-english-soup|de0e443eafe1602ad75147da2a5250e32837be4bfb04b3ebbfc895015e062dcf",
+      "day": "2026-12-14",
       "count": 1,
-      "last_at": "2026-12-13T09:01:09+01:00"
+      "last_at": "2026-12-14T13:56:23+01:00"
     }
   },
   "topf_week_mains": {
@@ -236,10 +242,10 @@
       "chicken fajita pfanne mit safranreis zitronen joghurt",
       "griechisches moussaka aus dem ofen mit fleischragout schmormelanzani",
       "halloumi pfanne mit mediterranem schmorgemüse joghurt kräuter dip",
-      "hamshuka hummus plate mit gelbem bulgur kichererbsen ragout",
       "hamshuka mit cremigem hummus salat",
       "indisches cashew beef in cremiger kormasauce",
       "karfiolcurry in aromatischer mandel kokossauce mit süsskartoffeln",
+      "käsespätzle aus dem ofen mit geriebenem bergkäse",
       "kürbis feta lasagne mit bechamelsauce",
       "kürbis feta pfanne mit couscous",
       "mediterrane hühnerpfanne mit ofengemüse getrockneten tomaten joghurt zitronen dip",
@@ -248,7 +254,7 @@
       "paprikahühnchen in cremiger rahmsauce",
       "quesadillas mit faschiertem geschmolzenem cheddar sour cream dip",
       "rindsgeschnetzeltes in cremiger pilzrahmsauce",
-      "süsskartoffel cashew tikka masala in cremiger kokossauce",
+      "süsskartoffel cashew tikka masala in cremiger kokossauce vegan",
       "waldpilzgulasch in rahmsauce",
       "zartes kalbsrahmgulasch in paprika oberssauce mit sauerrahm dip"
     ]
