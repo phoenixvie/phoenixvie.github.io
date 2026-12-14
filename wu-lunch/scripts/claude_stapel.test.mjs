@@ -73,3 +73,19 @@ test('cost estimate uses list prices and the batch discount',()=>{
   assert.equal(estimateUsd('claude-sonnet-5-5',{input_tokens:1e6},false),2);
   assert.equal(estimateUsd('claude-sonnet-5-5',{input_tokens:1e6},true),1);
 });
+
+test('a batch sent late in the evening and collected after midnight is used, not paid twice',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'stapel-'));const path=join(dir,'state.json');
+  process.env.CLAUDE_KOSTENBUCH=join(dir,'kosten.csv');
+  let now=new Date('2026-12-14T21:15:00Z');const clock=()=>now;
+  const {state,client}=fakeClient();
+  let store=new Store({path,client,clock});
+  await assert.rejects(()=>store.answer(params('Käse'),{schritt:'uebersetzung'}),StapelOffen);
+  await store.flush();
+  state.status.msgbatch_1='ended';
+  now=new Date('2026-12-15T03:15:00Z');
+  store=new Store({path,client,clock});
+  assert.equal((await store.answer(params('Käse'),{schritt:'uebersetzung'})).stop_reason,'end_turn');
+  assert.equal(state.created.length,1);
+  delete process.env.CLAUDE_KOSTENBUCH;
+});

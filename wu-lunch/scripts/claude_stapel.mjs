@@ -2,7 +2,7 @@
 //
 // Ein Lauf legt fehlende Antworten in einen Stapel und speichert Stapel-ID und Eingabe-Hash in der
 // Zustandsdatei (Standard wu-lunch/data/ai_batches_english.json, CLAUDE_STAPEL_DATEI). Der nächste Lauf holt
-// fertige Stapel ab; dieselbe Eingabe (gleicher Hash, gleicher Kalendertag in Wien) bekommt dann die
+// fertige Stapel ab; dieselbe Eingabe (gleicher Hash) bekommt dann die
 // gespeicherte Antwort und durchläuft dieselben Prüfungen wie früher eine Direktantwort. Jede abgeschlossene
 // Anfrage ergibt eine Zeile im Kostenbuch wu-lunch/data/metrics/api_kosten.csv.
 import {readFileSync,writeFileSync,mkdirSync,existsSync,appendFileSync,statSync} from 'node:fs';
@@ -51,7 +51,11 @@ export class Store{
     this.prune();
   }
   today(){return viennaDay(this.clock());}
-  digest(params,variante=''){return createHash('sha256').update(stable(params)+'|'+variante+'||'+this.today()).digest('hex');}
+  // Ohne Datum: ein abends abgeschickter, nach Mitternacht abgeholter Stapel wird nicht noch einmal bezahlt.
+  digest(params,variante=''){return createHash('sha256').update(stable(params)+'|'+variante+'||').digest('hex');}
+  // Fertige Antwort gilt am Tag ihrer ersten Nutzung; wurde sie an einem früheren Tag genutzt und wird erneut
+  // gefragt, hat sie eine Prüfung nicht bestanden → am neuen Tag ein neuer Versuch (im Tagesdeckel).
+  usable(entry){return !entry.genutzt_tag||entry.genutzt_tag===this.today();}
   save(){mkdirSync(dirname(this.path),{recursive:true});writeFileSync(this.path,JSON.stringify(sortDeep(this.data),null,1)+'\n');}
   prune(){
     const cutoff=this.clock().getTime()-KEEP_DAYS*864e5;
@@ -102,7 +106,7 @@ export class Store{
     await this.collect();
     const digest=this.digest(params,variante);const entry=this.data.anfragen[digest];
     const label=[schritt,lokal,variante].filter(Boolean).join('/');
-    if(entry?.status==='fertig'){entry.zuletzt_genutzt=iso(this.clock());this.dirty=true;return entry.antwort;}
+    if(entry?.status==='fertig'&&this.usable(entry)){entry.zuletzt_genutzt=iso(this.clock());entry.genutzt_tag??=this.today();this.dirty=true;return entry.antwort;}
     if(entry?.status==='offen'||this.queue.some(q=>q.digest===digest))throw new StapelOffen(`${label}: Claude-Stapel läuft`);
     const counter='eingabe|'+digest;
     if(this.count(counter)>=maxProTag)throw new Error(`${label}: heute bereits ${this.count(counter)}-mal an Claude geschickt (${entry?.fehler||'keine Antwort'}); neuer Versuch erst morgen`);

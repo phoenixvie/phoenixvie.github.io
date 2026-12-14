@@ -9,8 +9,9 @@ Ablauf (Eigentümer 14.12.2026, „via Batch immer“):
   Hash), bekommt er die gespeicherte Antwort und prüft sie mit denselben Prüfungen wie früher eine
   Direktantwort. Nichts wird gelockert, nur später geprüft.
 * Gleiche Eingabe = gleicher Hash = nie zweimal bezahlt. Eine geänderte Eingabe ist eine neue Anfrage.
-  Der Hash enthält den Kalendertag (Wien): Eine Antwort, die eine Prüfung nicht besteht, wird – wie bisher
-  bei den begrenzten Wiederholungen – frühestens am nächsten Tag neu gefragt.
+  Eine Antwort gilt an dem Tag (Wien), an dem sie zuerst genutzt wird; besteht sie eine Prüfung nicht, wird
+  sie – wie bisher bei den begrenzten Wiederholungen – frühestens am nächsten Tag neu gefragt. Ein Stapel, der
+  erst nach Mitternacht fertig wird, wird trotzdem genutzt (kein zweites Bezahlen).
 * Fehler oder nach 24 Stunden nicht fertig: Die Anfrage gilt als gescheitert (ValueError beim Schritt,
   also dieselbe Störungsmeldung wie bisher). Je Eingabe höchstens ``max_pro_tag`` Versuche am Tag
   (Standard 2), damit nichts endlos neu geschickt wird.
@@ -230,11 +231,18 @@ class Store:
 
     def digest(self, params, variante="", identitaet=None) -> str:
         """Eingabe-Hash: ganze Anfrage, oder – wenn der Schritt eine eigene Identität nennt (z. B. Inhalt der
-        Karte ohne wechselnden HTML-Rahmen) – nur diese. Dazu Variante und Kalendertag."""
+        Karte ohne wechselnden HTML-Rahmen) – nur diese. Dazu die Variante. Bewusst OHNE Datum: Ein abends
+        abgeschickter und erst nach Mitternacht abgeholter Stapel wird nicht noch einmal bezahlt."""
         if identitaet:
-            return canonical_hash({"identitaet": identitaet, "modell": params.get("model")},
-                                  f"{variante}|{self.today()}")
-        return canonical_hash(params, f"{variante}||{self.today()}")
+            return canonical_hash({"identitaet": identitaet, "modell": params.get("model")}, f"{variante}|")
+        return canonical_hash(params, f"{variante}||")
+
+    def usable(self, entry) -> bool:
+        """Fertige Antwort gilt an dem Tag, an dem sie zum ersten Mal genutzt wird. Wurde sie schon an einem
+        früheren Tag genutzt und fragt der Schritt erneut, hat sie eine Prüfung nicht bestanden: dann – wie
+        bisher – am neuen Tag ein neuer Versuch (im Rahmen des Tagesdeckels)."""
+        first = entry.get("genutzt_tag")
+        return first is None or first == self.today()
 
     def prune(self):
         cutoff = self.clock() - timedelta(days=KEEP_DAYS)
@@ -335,8 +343,9 @@ class Store:
         digest = self.digest(params, variante, ident)
         entry = self.data["anfragen"].get(digest)
         label = "/".join(x for x in (schritt, lokal, variante) if x)
-        if entry and entry.get("status") == "fertig":
+        if entry and entry.get("status") == "fertig" and self.usable(entry):
             entry["zuletzt_genutzt"] = _iso(self.clock())
+            entry.setdefault("genutzt_tag", self.today())
             self._dirty = True
             _register_flush()
             return entry["antwort"]

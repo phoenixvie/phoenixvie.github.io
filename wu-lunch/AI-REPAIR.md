@@ -202,8 +202,10 @@ Auftrag des Eigentümers: **alle** Claude-Aufrufe als Message Batch (halber Prei
   Mehrstufige Lesungen (Mensa-Korrekturrunde, dritte Finn-Lesung, Freigabeprüfung danach) brauchen je Stufe
   einen weiteren Lauf.
 - **Nie doppelt bezahlt:** Der Hash umfasst die ganze Anfrage (bzw. bei Topf & Deckel und der Freigabeprüfung
-  den Karteninhalt) und den Kalendertag. Gleiche Eingabe am selben Tag = keine neue Anfrage. Bewusst getrennte
-  Lesungen (Finn: zwei unabhängige Lesungen) tragen eine eigene „Variante“.
+  den Karteninhalt). Gleiche Eingabe = keine neue Anfrage, auch wenn ein abends abgeschickter Stapel erst nach
+  Mitternacht fertig wird. Eine Antwort gilt an dem Tag, an dem sie zuerst genutzt wird; besteht sie eine
+  Prüfung nicht, wird sie – wie bisher – frühestens am nächsten Tag neu gefragt. Bewusst getrennte Lesungen
+  (Finn: zwei unabhängige Lesungen) tragen eine eigene „Variante“.
 - **Prompt-Caching** bleibt: gleicher Anweisungsteil vorn, im Stapel mit 1 Stunde Lebensdauer.
 - **Störungen:** Liefert ein Stapel einen Fehler oder ist er nach 24 Stunden nicht fertig, gilt die Anfrage
   als gescheitert – wie früher ein Fehler der Direktabfrage (gleiche Meldung als Issue). Je Eingabe höchstens
