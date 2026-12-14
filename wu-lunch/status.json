@@ -1,25 +1,26 @@
 {
-  "checked_at": "2026-12-14T13:56:06+01:00",
+  "checked_at": "2026-12-14T14:25:22+01:00",
   "week_start": "2026-12-14",
   "week_end": "2026-12-18",
   "health": "degraded",
   "sources": {
     "karmafood": {
-      "state": "ok",
-      "last_success": "2026-12-14T13:59:36+01:00",
-      "checked_at": "2026-12-14T13:59:36+01:00",
+      "state": "review_pending",
+      "last_success": "2026-12-14T14:25:31+01:00",
+      "checked_at": "2026-12-14T14:25:31+01:00",
       "consecutive_failures": 0,
-      "content_sha256": "730257a997974f3fc60229917a38ca6127f6a76c9314174411e757a92823fcaa",
+      "content_sha256": null,
       "source_image": null,
       "review_version": null,
       "review_week_start": "2026-12-14",
-      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987"
+      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
+      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/karmafood: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
     },
     "finn": {
       "state": "error",
       "last_success": "2026-12-07T05:30:59+01:00",
-      "checked_at": "2026-12-14T13:59:36+01:00",
-      "consecutive_failures": 38,
+      "checked_at": "2026-12-14T14:25:31+01:00",
+      "consecutive_failures": 39,
       "content_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
       "review_version": "image-v2-year-warning",
@@ -39,37 +40,29 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-14T13:56:06+01:00",
+      "last_success": "2026-12-14T14:25:22+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
     "mensa": {
-      "state": "ok",
+      "state": "cached",
       "last_success": "2026-12-14T13:59:34+01:00",
       "consecutive_failures": 0,
       "parser_version": "ai-pdf-10-english-soup",
-      "content_sha256": "de0e443eafe1602ad75147da2a5250e32837be4bfb04b3ebbfc895015e062dcf",
-      "model": "claude-sonnet-5-5",
-      "usage": {
-        "model": "claude-sonnet-5-5",
-        "input_tokens": 10508,
-        "output_tokens": 10319,
-        "cache_read_input_tokens": 9097,
-        "cache_creation_input_tokens": 0
-      }
+      "content_sha256": "de0e443eafe1602ad75147da2a5250e32837be4bfb04b3ebbfc895015e062dcf"
     },
     "glashaus": {
-      "state": "error",
-      "error": "ValueError: Glashaus: Plan nicht für KW 2026-12-14: None; Textanfang: ''",
-      "last_success": "2026-12-13T23:24:19+01:00",
-      "consecutive_failures": 1,
+      "state": "ok",
+      "last_success": "2026-12-14T14:25:22+01:00",
+      "consecutive_failures": 0,
+      "parser_version": null,
       "content_sha256": "baadac145ebb5ade7d55cf453f96a557070ff67e0d9c5cc24b92c996e9b383a2"
     },
     "campus": {
-      "state": "error",
-      "error": "ValueError: Campus: Plan nicht für KW 2026-12-14: None",
+      "state": "cached",
       "last_success": "2026-12-14T13:49:46+01:00",
       "consecutive_failures": 1,
+      "parser_version": null,
       "content_sha256": "d59ac473e5e6d41284c03b8a6769aa2e8737ed448fdb074ff89ddc5771569acf"
     },
     "baschly": {
@@ -89,7 +82,7 @@
     },
     "topfdeckel": {
       "state": "ok_browser",
-      "last_success": "2026-12-14T14:00:03+01:00",
+      "last_success": "2026-12-14T14:26:06+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
         "2026-12-14": "0d170c493e18ee517edd2ef5f202c8c8578f4c6a3ee68d0b0b4d8e2e0005d28d",
@@ -100,14 +93,14 @@
       }
     },
     "gruenehuette": {
-      "state": "ok",
+      "state": "cached",
       "last_success": "2026-12-14T13:56:06+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
       "content_sha256": "52147501741683cc4d90b18254d6bfc2217e86246fe53ba7bff68e33cdabedb9"
     },
     "lia": {
-      "state": "ok",
+      "state": "cached",
       "last_success": "2026-12-14T13:56:06+01:00",
       "consecutive_failures": 0,
       "parser_version": 4,
@@ -115,8 +108,6 @@
     }
   },
   "problems": [
-    "glashaus: ValueError: Glashaus: Plan nicht für KW 2026-12-14: None; Textanfang: ''",
-    "campus: ValueError: Campus: Plan nicht für KW 2026-12-14: None",
     "finn: ValueError: Finn: diese Bildversion heute bereits 2-mal mit KI geprüft; neuer Versuch erst bei geänderter Quelle oder morgen"
   ],
   "schedule_url": "update-policy.json",
@@ -218,13 +209,13 @@
     }
   },
   "mensa_luna_audit": {
-    "checked_at": "2026-12-14T13:56:21+01:00",
+    "checked_at": "2026-12-14T14:25:28+01:00",
     "source_sha256": "de0e443eafe1602ad75147da2a5250e32837be4bfb04b3ebbfc895015e062dcf",
     "source_url": "https://www.wumensa.at/menuplan-deutsch/",
     "week_start": "2026-12-14",
     "version": "ai-pdf-10-english-soup",
     "last_attempt_at": "2026-12-14T13:56:21+01:00",
-    "state": "ok",
+    "state": "cached",
     "error": null,
     "last_success": "2026-12-14T13:56:21+01:00",
     "published_days_sha256": "619a2be0e402750fe8dd9af7c0dcf918d967924e9b1b4cd71ef5d013179f4359",
