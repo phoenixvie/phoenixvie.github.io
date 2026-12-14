@@ -299,6 +299,11 @@ def parse_baschly(raw,monday,meat=False):
             if line.lower().startswith(("tagessuppe:", "tagessuppe :")):
                 soup_name=tidy(line.split(":",1)[1])
                 continue
+            # 14.12.2026: Die Allergenangabe steht teils in derselben Zeile wie das Gericht
+            # ("… mit Basmatireis Allergene: Glutenfrei, Laktosefrei" bzw. "… Allergene:"). Sie gehört nie
+            # zum Gerichtsnamen; eine Zeile, die nur aus der Allergenangabe besteht, ist kein Gericht.
+            line=tidy(re.sub(r"\s*\bAllergene\s*:.*$","",line,flags=re.I))
+            if not line:continue
             if line.lower().startswith("hauptgericht:"):
                 line=tidy(line.split(":",1)[1])
                 if line:options.insert(0,line)
