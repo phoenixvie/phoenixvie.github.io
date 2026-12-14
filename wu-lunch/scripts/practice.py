@@ -86,6 +86,8 @@ def read_with(reader, *args):
         return {"ok": True, "days": days}
     except wels.NotThisWeek as error:
         return {"ok": False, "other_week": True, "error": str(error)[:200]}
+    except wels.claude_ai.StapelOffen:
+        return None  # KI-Lesung liegt im Claude-Stapel; ein späterer Lauf holt sie ab
     except Exception as error:  # jede Art zu scheitern ist ein Übungsergebnis, kein Programmfehler
         return {"ok": False, "other_week": False, "error": f"{type(error).__name__}: {error}"[:200]}
 
@@ -121,11 +123,17 @@ def judge(generic, ai):
 def practise(source, monday, text, ai_key="", ai_send=None, stored_ai=None):
     generic = read_with(wels.generic_week, text, monday)
     ai = stored_ai
+    waiting = False
     if ai is None and ai_key:
-        ai = read_with(wels.ai_week, text, monday, ai_key, ai_send)
+        with wels.claude_ai.kontext(schritt="uebung", lokal=str(source.get("id") or "")):
+            ai = read_with(wels.ai_week, text, monday, ai_key, ai_send)
+        waiting = ai is None
     verdict, detail = judge(generic, ai)
-    return {"id": source["id"], "week": monday.isoformat(), "verdict": verdict, "detail": detail,
-            "generic": generic, "ai": ai}
+    result = {"id": source["id"], "week": monday.isoformat(), "verdict": verdict, "detail": detail,
+              "generic": generic, "ai": ai}
+    if waiting:
+        result["ai_wartet"] = True
+    return result
 
 
 # ---------------------------------------------------------------------------

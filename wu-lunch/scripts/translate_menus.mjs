@@ -4,6 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
+import {Store,StapelOffen,enabled as batchEnabled,recordCost} from './claude_stapel.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const url=process.env.SUPABASE_URL||'https://vswnqdqnohbuzbwmsdvv.supabase.co';
@@ -48,18 +49,33 @@ export function readAnswer(message){
   if(!text.trim())throw new Error('Incomplete model response');
   return JSON.parse(text);
 }
+// Seit 14.12.2026 als Message Batch (halber Preis, CLAUDE_STAPEL=an): Fehlt die Antwort noch, liegt die
+// Anfrage im Stapel (StapelOffen) und der nächste Lauf holt sie ab. Die Prüfungen bleiben unverändert.
+let store;
+async function batchStore(){
+  if(!store)store=new Store({client:await claude()});
+  return store;
+}
 async function ask(instructions,input,schema){
-  const client=await claude();
+  const params={model,max_tokens:20000,
+    // Gleichbleibende Anweisungen werden gecacht (im Stapel mit 1 h Lebensdauer).
+    system:[{type:'text',text:instructions,cache_control:{type:'ephemeral'}}],
+    messages:[{role:'user',content:JSON.stringify(input)}],
+    output_config:{effort:'low',format:{type:'json_schema',schema}}};
   let message;
+  if(batchEnabled()){
+    const current=await batchStore();
+    message=await current.answer(params,{schritt:'uebersetzung'});
+    try{return readAnswer(message);}
+    catch(error){current.discard(params,{reason:error.message});throw error;}
+  }
+  const client=await claude();
   try{
-    message=await client.messages.stream({model,max_tokens:20000,
-      // Gleichbleibende Anweisungen werden gecacht.
-      system:[{type:'text',text:instructions,cache_control:{type:'ephemeral'}}],
-      messages:[{role:'user',content:JSON.stringify(input)}],
-      output_config:{effort:'low',format:{type:'json_schema',schema}}}).finalMessage();
+    message=await client.messages.stream(params).finalMessage();
   }catch(error){
     throw new Error('Translation model HTTP '+(error?.status??('unreachable: '+(error?.name||'error'))));
   }
+  if(process.env.CLAUDE_KOSTENBUCH)recordCost({schritt:'uebersetzung',model:message.model,usage:message.usage||{},batch:false});
   return readAnswer(message);
 }
 const translationSchema={type:'object',additionalProperties:false,properties:{items:{type:'array',items:{type:'object',additionalProperties:false,properties:{id:{type:'integer'},english:{type:'string'}},required:['id','english']}}},required:['items']};
@@ -105,16 +121,26 @@ export async function main(){
   const sources=[...new Set(menus.flatMap(data=>JSON.parse(execFileSync(process.execPath,['wu-lunch/scripts/collect_translation_texts.cjs'],{cwd:root,input:JSON.stringify([data,profiles,manual.filter(row=>row.week_start===data.weekStart),contact,announcements]),encoding:'utf8'}))))];
   const existing=new Set(known.map(x=>x.source_text));const missing=sources.filter(x=>!existing.has(x));
   console.log(`${sources.length} current texts, ${missing.length} missing English translations`);
-  const pending=[];
+  const pending=[];let waiting=0;
   for(let start=0;start<missing.length;start+=25){
     const batch=missing.slice(start,start+25);
-    const {done,failed}=await translateResilient(batch);
+    let result;
+    try{result=await translateResilient(batch);}
+    catch(error){
+      // Antwort liegt noch im Claude-Stapel: Texte bleiben vorerst "English translation pending".
+      if(error instanceof StapelOffen){waiting+=batch.length;continue;}
+      if(store)await store.flush();
+      throw error;
+    }
+    const {done,failed}=result;
     pending.push(...failed);
     if(!done.length)continue;
     // Insert-only protects manual edits even when they are saved during an AI run.
     await rest('lunch_translations?on_conflict=source_sha256',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=representation'},body:JSON.stringify(done.map(x=>({source_text:x.german,english_text:x.english,source_sha256:sha(x.german),origin:'ai',model})))});
     console.log(`Stored ${done.length} reviewed English texts of batch ${start+1}–${start+batch.length}`);
   }
+  if(store)await store.flush();
+  if(waiting)console.log(`${waiting} Text(e) warten auf den Claude-Stapel; der nächste Lauf holt die Übersetzungen ab.`);
   if(pending.length){
     console.log(`::warning::${pending.length} Text(e) ohne geprüfte englische Übersetzung – bleiben "English translation pending" und können im Admin ergänzt werden.`);
     for(const item of pending)console.log('- '+JSON.stringify(item.german.slice(0,140))+' → '+item.reason.slice(0,260));

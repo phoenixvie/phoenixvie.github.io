@@ -10,6 +10,10 @@ on:
   schedule:
     # Dienstag am späten Vormittag: Die meisten Wochenkarten stehen dann sicher online.
     - cron: '37 9 * * 2'
+    # Die KI-Vergleichslesung läuft als Message Batch (halber Preis): Der erste Lauf schickt ab, die
+    # Folgeläufe holen die Ergebnisse ab (gleiche Karte = keine neuen Kosten).
+    - cron: '37 11 * * 2'
+    - cron: '37 14 * * 2'
   workflow_dispatch:
 
 permissions:
@@ -38,6 +42,8 @@ jobs:
       - name: Karten der Übungslokale holen und von beiden Lesern lesen lassen
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_STAPEL: an
+          CLAUDE_STAPEL_DATEI: ${{ github.workspace }}/wu-lunch/practice/ai_batches.json
         working-directory: wu-lunch/scripts
         shell: bash
         run: python practice.py | tee "$RUNNER_TEMP/uebung.txt"
@@ -55,7 +61,9 @@ jobs:
         run: |
           set -euo pipefail
           folder="wu-lunch/practice"
+          ledger="wu-lunch/data/metrics/api_kosten.csv"
           git add "$folder"
+          if [[ -f "$ledger" ]]; then git add "$ledger"; fi
           if git diff --cached --quiet; then
             echo "Keine Änderung"
             exit 0
@@ -63,6 +71,7 @@ jobs:
           git config user.name "wu-lunch-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           rm -rf "$RUNNER_TEMP/uebung" && cp -r "$folder" "$RUNNER_TEMP/uebung"
+          bash wu-lunch/scripts/ki_stand.sh sichern "$RUNNER_TEMP/ki-stand"
           # Den Ordner schreibt nur dieser Workflow. Wird der Push abgelehnt (andere Dateien auf master sind
           # neuer), wird der eigene Stand auf den neuen master gesetzt – wie beim Wels-Import.
           for attempt in 1 2 3 4 5; do
@@ -74,7 +83,9 @@ jobs:
             git fetch origin master
             git reset -q --hard origin/master
             rm -rf "$folder" && cp -r "$RUNNER_TEMP/uebung" "$folder"
+            bash wu-lunch/scripts/ki_stand.sh zurueck "$RUNNER_TEMP/ki-stand"
             git add "$folder"
+            if [[ -f "$ledger" ]]; then git add "$ledger"; fi
             if git diff --cached --quiet; then
               echo "Stand ist inzwischen abgelegt"
               exit 0

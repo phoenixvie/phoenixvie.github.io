@@ -24,8 +24,11 @@ shared="wu-lunch/data/publication-observations.json"
 
 git add wu-lunch/data.js wu-lunch/data/menus.json wu-lunch/status.json
 git add wu-lunch/data/update-status.json
+# ai_batches.json: offene Claude-Stapel (IDs) und abgeholte Antworten; api_kosten.csv: Kostenbuch. Das
+# Kostenbuch schreiben mehrere Workflows; .gitattributes (merge=union) vereint gleichzeitige Anhänge.
 for optional in wu-lunch/data/menu-sanity-report.json wu-lunch/data/mensa-ai-candidate.json \
-                wu-lunch/data/repair-report.json "$shared"; do
+                wu-lunch/data/repair-report.json wu-lunch/data/ai_batches.json \
+                wu-lunch/data/metrics/api_kosten.csv "$shared"; do
   if [[ -f "$optional" ]]; then git add "$optional"; fi
 done
 if git diff --cached --quiet; then

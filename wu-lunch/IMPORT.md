@@ -88,7 +88,7 @@ Start läuft sofort.
 
 | Situation | Früher | Jetzt |
 | --- | --- | --- |
-| KI-Dienst kurz nicht erreichbar oder überlastet | Schritt scheitert, neuer Versuch frühestens am nächsten Tag | Bis zu drei automatische Wiederholungen mit Pausen im selben Lauf |
+| KI-Dienst kurz nicht erreichbar oder überlastet | Schritt scheitert, neuer Versuch frühestens am nächsten Tag | Anfragen laufen als Stapel; scheitert eine, wird sie am selben Tag noch einmal geschickt (höchstens 2 Versuche) |
 | KI-Antwort zur Mensa besteht eine Prüfung nicht (z. B. Preis im falschen Feld) | Ganze Mensa-Karte bleibt auf dem reduzierten Notstand | Bis zu drei Korrekturrunden: Das Modell bekommt dasselbe PDF, seine Antwort und den genauen Befund; das Ergebnis durchläuft wieder alle Prüfungen |
 | KI-Lesung (Mensa-PDF, Finn-Bild) scheitert endgültig | Erst am nächsten Tag wieder | Ein weiterer Versuch am selben Tag nach 60 Minuten; bei geänderter Quelle sofort |
 | Topf & Deckel: Browserabruf fällt aus oder Lauf startet zur "falschen" Stunde | Nur das Tagesmenü, restliche Woche leer | Der Browserabruf läuft bei jedem Import, bis alle fünf Tage geprüft vorliegen (Wiederholung nach 40 Minuten) |
@@ -104,10 +104,25 @@ Bei einem Quellenproblem bleiben gültige Daten derselben Woche stehen; Menüs e
 
 ## Englische Übersetzung
 
-Neue Gerichte werden **im Import selbst** übersetzt, unmittelbar nach der Abschlussprüfung und bevor die deutsche Karte online geht. Die
-englische Fassung liegt damit schon bereit, wenn das Gericht erscheint. Scheitert die Übersetzung, erscheint die deutsche Karte trotzdem
-pünktlich; der eigene Übersetzungs-Workflow (`wu-lunch-english.yml`) holt das Englische nach jedem Import und stündlich nach. Für im Admin
-von Hand eingetragene deutsche Texte gilt weiterhin dieser Nachholweg.
+Seit 14.12.2026 übersetzt nur noch der eigene Workflow `wu-lunch-english.yml` – direkt nach jedem Import und
+stündlich. Die Übersetzung läuft als Message Batch (halber Preis): Ein Lauf schickt die fehlenden Texte ab, der
+nächste holt die Übersetzungen ab und prüft sie wie bisher unabhängig. Neue Gerichte stehen deshalb meist ein bis
+zwei Stunden lang als „English translation pending“ da, bevor das Englische erscheint. Für im Admin von Hand
+eingetragene deutsche Texte gilt derselbe Weg.
+
+## KI-Anfragen als Stapel (Message Batches, seit 14.12.2026)
+
+Alle Claude-Anfragen der Workflows gehen als Stapel (halber Preis). Für Besucher heißt das: **Eine neue Karte
+erscheint erst, wenn ihre KI-Lesung und die Freigabeprüfung aus dem Stapel zurück sind und bestanden haben –
+meist im übernächsten Lauf, also etwa 1–2 Stunden später als bisher.** Bis dahin bleibt der zuletzt freigegebene
+Stand online (in einer neuen Woche: „Noch nicht veröffentlicht“). Nichts wird ungeprüft veröffentlicht, keine
+Prüfung wurde gelockert. Einzelheiten, Kostenbuch und Tagesdeckel: `AI-REPAIR.md`.
+
+| Situation | Was passiert |
+| --- | --- |
+| Neue Karte, Lesung liegt im Stapel | Alter Stand bleibt online, keine Störungsmeldung; nächster Lauf holt ab |
+| Stapel liefert Fehler oder ist nach 24 h nicht fertig | Wie früher ein KI-Fehler: Fehlversuch, Meldung als Issue; höchstens 2 Versuche je Eingabe und Tag |
+| Freigabeprüfung einer Karte zweimal am Tag gescheitert | Karte bleibt zurückgehalten, Issue „Freigabe zurückgehalten“; neuer Versuch am nächsten Tag oder bei geänderter Karte |
 
 ## Wo sehe ich, was passiert ist?
 

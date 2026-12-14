@@ -196,7 +196,8 @@ class MenuSanityTests(unittest.TestCase):
             # Derselbe beanstandete Kandidat wird beim nächsten Lauf nicht nochmals bezahlt geprüft.
             (root / 'data/menus.json').write_text(json.dumps({**live, 'restaurants': [by_id['mensa'], {**by_id['finn'], 'days': {'2026-11-16': new_finn}}]}), encoding='utf-8')
             again = sanity.run()
-            self.assertEqual(reviewer.call_count, 1)
+            # Seit 14.12.2026 je Karte eine eigene Prüfung (Mensa und Finn = 2 Aufrufe); kein weiterer Aufruf.
+            self.assertEqual(reviewer.call_count, 2)
             self.assertEqual(again['state'], 'partial')
             self.assertEqual(json.loads((root / 'data/menus.json').read_text())['restaurants'][1]['days']['2026-11-16'], old_finn)
             # Ein geänderter Kandidat wird neu geprüft und bei Bestehen freigegeben.
@@ -204,7 +205,7 @@ class MenuSanityTests(unittest.TestCase):
             (root / 'data/menus.json').write_text(json.dumps({**live, 'restaurants': [by_id['mensa'], {**by_id['finn'], 'days': {'2026-11-16': fixed}}]}), encoding='utf-8')
             reviewer.return_value = []
             final = sanity.run()
-            self.assertEqual((final['state'], reviewer.call_count), ('passed', 2))
+            self.assertEqual((final['state'], reviewer.call_count), ('passed', 3))
             self.assertNotIn('withheld', final)
             self.assertEqual(json.loads((root / 'data/menus.json').read_text())['restaurants'][1]['days']['2026-11-16'], fixed)
 
@@ -244,7 +245,8 @@ class MenuSanityTests(unittest.TestCase):
             reviewer.side_effect = None
             reviewer.return_value = []
             self.assertEqual(sanity.run()['state'], 'passed')
-            self.assertEqual(reviewer.call_count, 2)
+            # Je Karte eine Prüfung: zwei Karten, zwei Läufe.
+            self.assertEqual(reviewer.call_count, 4)
             self.assertIn('Neues Finn Gericht', (root / 'data/menus.json').read_text())
 
     def test_unassignable_finding_still_blocks_everything(self):

@@ -31,6 +31,9 @@ VERSION = 'menu-sanity-v2-word-forms-and-courses'
 # Gespart wird über Caching und darüber, dass nur geänderte Karten geprüft werden.
 MODEL = claude_ai.HARD
 REPORT = ROOT / 'data/menu-sanity-report.json'
+# Tagesdeckel der Freigabeprüfung je Karte (Eigentümer 14.12.2026): danach bleibt die Karte zurückgehalten.
+REVIEWS_PER_DAY = 2
+WAITING_MARK = 'Freigabeprüfung läuft'
 
 
 def normalized(value):
@@ -235,6 +238,7 @@ def review_with_luna(restaurants, week, key):
                                    schema, max_tokens=4000)
     if (not isinstance(result.get('issues'), list) or
             sorted(result.get('reviewed_restaurants', [])) != sorted(r['id'] for r in restaurants)):
+        claude_ai.discard_last('KI-Plausibilitätsprüfung unvollständig')
         raise ValueError('KI-Plausibilitätsprüfung unvollständig')
     return result['issues']
 
@@ -281,24 +285,43 @@ def restore_published(candidate, published, week):
     return blank
 
 
-def record_withheld(withheld):
+def restore_source(cleaned, published, week, ident, restored):
+    """Quellenzeile passend zum zurückgesetzten Restaurant (zuletzt veröffentlicht oder leer)."""
+    live_source = next((s for s in (published or {}).get('sources', []) if s.get('id') == ident), None)
+    for position, source in enumerate(cleaned.get('sources', [])):
+        if source.get('id') != ident:
+            continue
+        if live_source is not None and published.get('weekStart') == week:
+            cleaned['sources'][position] = copy.deepcopy(live_source)
+        else:
+            source.update(status=restored.get('status'), validFrom=None, validUntil=None)
+
+
+def record_withheld(withheld, waiting=None):
     """Im Importstatus vermerken und die Quelle zur erneuten Auswertung vormerken.
 
     Ohne diesen Vermerk hielte der Import die Quelle für "unverändert geprüft"
-    und würde das zurückgehaltene Restaurant nie neu auswerten.
+    und würde das zurückgehaltene Restaurant nie neu auswerten. Eine wartende Prüfung (Claude-Stapel)
+    wird genauso neu ausgewertet – die Lesungen kommen dann aus dem Stapel, ohne neue Kosten –, gilt aber
+    nicht als Störung (Zustand "review_pending", keine Meldung).
     """
+    waiting = waiting or {}
     path = ROOT / 'status.json'
     try:
         status = json.loads(path.read_text(encoding='utf-8'))
     except (OSError, ValueError):
         return
+    for ident, text in waiting.items():
+        source = status.setdefault('sources', {}).setdefault(ident, {})
+        source.update(state='review_pending', content_sha256=None,
+                      note=(WAITING_MARK + ' (Claude-Stapel, Ergebnis im nächsten Lauf): ' + text)[:300])
     problems = [p for p in status.get('problems', []) if WITHHELD_MARK not in p]
     for ident, entry in withheld.items():
         source = status.setdefault('sources', {}).setdefault(ident, {})
         source.update(state='withheld', content_sha256=None,
                       note=(WITHHELD_MARK + ': ' + '; '.join(entry['issues']))[:300])
         problems.append(f"{ident}: {WITHHELD_MARK}: " + '; '.join(entry['issues'])[:220])
-    if problems != status.get('problems', []) or withheld:
+    if problems != status.get('problems', []) or withheld or waiting:
         status['problems'] = problems
         status['health'] = 'degraded' if problems or status.get('quality_warning_count') else 'healthy'
         path.write_text(json.dumps(status, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
@@ -338,23 +361,33 @@ def run(*, offline=False):
                 findings[r['id']] = {'issues': list(known.get('issues', [])), 'source': 'luna',
                                      'since': known.get('since')}
                 pending.remove(r)
+    waiting = {}       # restaurant -> Hinweis: Prüfung liegt im Claude-Stapel, Ergebnis im nächsten Lauf
     if pending and not offline:
         luna_count = len(pending)
         key = claude_ai.api_key()
-        outage = None
         if not key:
-            outage = claude_ai.SECRET_NAME + ' fehlt (Secret für die Claude API); neue Menüs nicht freigegeben'
+            outages = {r['id']: claude_ai.SECRET_NAME + ' fehlt (Secret für die Claude API); neue Menüs nicht freigegeben'
+                       for r in pending}
         else:
-            try:
-                for issue in review_with_luna(pending, week, key):
-                    note(issue, 'luna')
-            except Exception as exc:
-                outage = str(exc)
-        if outage:
-            # Ungeprüfte neue Menüs gehen nicht live; beim nächsten Lauf wird erneut geprüft.
+            outages = {}
+            # Je Karte eine eigene Prüfung: Eine geänderte Karte macht die Prüfung der anderen nicht ungültig,
+            # und der Tagesdeckel gilt je Karte (Lokal + Woche + Eingabe-Hash, höchstens 2 Versuche am Tag).
             for r in pending:
+                with claude_ai.kontext(schritt='menu_sanity', lokal=r['id'], variante='',
+                                       identitaet=f"menu_sanity|{VERSION}|{r['id']}|{week}|{digests[r['id']]}",
+                                       max_pro_tag=REVIEWS_PER_DAY):
+                    try:
+                        for issue in review_with_luna([r], week, key):
+                            note(issue, 'luna')
+                    except claude_ai.StapelOffen as open_batch:
+                        waiting[r['id']] = str(open_batch)[:200]
+                    except Exception as exc:
+                        outages[r['id']] = str(exc)
+        for r in pending:
+            if r['id'] in outages:
+                # Ungeprüfte neue Menüs gehen nicht live; beim nächsten Lauf wird erneut geprüft.
                 findings.setdefault(r['id'], {'issues': [], 'source': 'outage'})['issues'].append(
-                    'Plausibilitätsprüfung nicht verfügbar: ' + outage[:200])
+                    'Plausibilitätsprüfung nicht verfügbar: ' + outages[r['id']][:200])
     all_issues = unassigned + [text for entry in findings.values() for text in entry['issues']]
     report = {'version': VERSION, 'model': MODEL, 'week_start': week,
               'checked_at': datetime.now(timezone.utc).isoformat(), 'cleanup': changes,
@@ -366,8 +399,8 @@ def run(*, offline=False):
             raise ValueError('Menüfreigabe blockiert: ' + json.dumps(all_issues, ensure_ascii=False)[:1600])
         print(json.dumps({'state': report['state'], 'cleaned_items': len(changes), 'luna_restaurants': 0}, ensure_ascii=False))
         return report
-    published = published_menu() if findings else None
-    if unassigned or (findings and published is None):
+    published = published_menu() if (findings or waiting) else None
+    if unassigned or ((findings or waiting) and published is None):
         report['state'] = 'blocked'
         REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         raise ValueError('Menüfreigabe blockiert: ' + json.dumps(all_issues, ensure_ascii=False)[:1600])
@@ -375,33 +408,38 @@ def run(*, offline=False):
     withheld = {}
     for index, restaurant in enumerate(cleaned['restaurants']):
         entry = findings.get(restaurant['id'])
+        if not entry and restaurant['id'] in waiting:
+            # Neue Karte wartet auf das Stapel-Ergebnis: bis dahin bleibt der zuletzt freigegebene Stand online.
+            # Das ist keine Störung (keine Meldung); veröffentlicht wird erst nach bestandener Prüfung.
+            cleaned['restaurants'][index] = restore_published(restaurant, published, week)
+            restore_source(cleaned, published, week, restaurant['id'], cleaned['restaurants'][index])
+            print(f"::notice::{restaurant['id']}: {WAITING_MARK} (Claude-Stapel) – bisheriger Stand bleibt online",
+                  flush=True)
+            continue
         if not entry:
             continue
         withheld[restaurant['id']] = {'candidate_digest': digests[restaurant['id']],
                                       'issues': entry['issues'][:12], 'source': entry['source'],
                                       'since': entry.get('since') or now}
         cleaned['restaurants'][index] = restore_published(restaurant, published, week)
-        live_source = next((s for s in (published or {}).get('sources', [])
-                            if s.get('id') == restaurant['id']), None)
-        for position, source in enumerate(cleaned.get('sources', [])):
-            if source.get('id') != restaurant['id']:
-                continue
-            if live_source is not None and published.get('weekStart') == week:
-                cleaned['sources'][position] = copy.deepcopy(live_source)
-            else:
-                source.update(status=cleaned['restaurants'][index].get('status'), validFrom=None, validUntil=None)
+        restore_source(cleaned, published, week, restaurant['id'], cleaned['restaurants'][index])
         print(f"::warning::{restaurant['id']}: {WITHHELD_MARK} – bisheriger Stand bleibt online: "
               + '; '.join(entry['issues'])[:300], flush=True)
-    report['reviewed'] = {**reviewed, **{ident: digest for ident, digest in digests.items() if ident not in withheld}}
-    if withheld:
+    report['reviewed'] = {**reviewed, **{ident: digest for ident, digest in digests.items()
+                                         if ident not in withheld and ident not in waiting}}
+    if withheld or waiting:
         report['state'] = 'partial'
+    if withheld:
         report['withheld'] = withheld
+    if waiting:
+        report['waiting'] = {ident: {'candidate_digest': digests[ident], 'note': text}
+                             for ident, text in waiting.items()}
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     data_path.write_text(json.dumps(cleaned, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (ROOT / 'data.js').write_text('window.CAMPUS_LUNCH_DATA = ' + json.dumps(cleaned, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
-    record_withheld(withheld)
+    record_withheld(withheld, waiting)
     print(json.dumps({'state': report['state'], 'cleaned_items': len(changes), 'luna_restaurants': luna_count,
-                      'withheld': sorted(withheld)}, ensure_ascii=False))
+                      'withheld': sorted(withheld), 'waiting': sorted(waiting)}, ensure_ascii=False))
     return report
 
 

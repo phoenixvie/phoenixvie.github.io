@@ -70,13 +70,20 @@ jobs:
       - name: Mittagsmenüs der Welser Restaurants lesen
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # KI-Leser als Message Batch (halber Preis): Lesung wird abgeschickt, der nächste Lauf holt sie ab.
+          # Eigener Stapelstand dieses Workflows; Kosten ins gemeinsame Kostenbuch.
+          CLAUDE_STAPEL: an
+          CLAUDE_STAPEL_DATEI: wu-lunch/data/ai_batches_wels.json
         run: python wu-lunch/scripts/update_wels.py
       - name: Nur bei Änderung veröffentlichen
         shell: bash
         run: |
           set -euo pipefail
           file="wu-lunch-app/preview/wels/menus.json"
+          state="wu-lunch/data/ai_batches_wels.json"
+          ledger="wu-lunch/data/metrics/api_kosten.csv"
           git add "$file"
+          for extra in "$state" "$ledger"; do if [[ -f "$extra" ]]; then git add "$extra"; fi; done
           if git diff --cached --quiet; then
             echo "Keine Änderung"
             exit 0
@@ -84,6 +91,7 @@ jobs:
           git config user.name "wu-lunch-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           cp "$file" "$RUNNER_TEMP/wels-menus.json"
+          bash wu-lunch/scripts/ki_stand.sh sichern "$RUNNER_TEMP/ki-stand" "$state"
           # Die Datei schreibt nur dieser Workflow, und seine Läufe laufen nacheinander. Wird der Push
           # abgelehnt (andere Dateien auf master sind neuer), wird der eigene Stand auf den neuen master gesetzt.
           for attempt in 1 2 3 4 5; do
@@ -95,7 +103,9 @@ jobs:
             git fetch origin master
             git reset -q --hard origin/master
             cp "$RUNNER_TEMP/wels-menus.json" "$file"
+            bash wu-lunch/scripts/ki_stand.sh zurueck "$RUNNER_TEMP/ki-stand"
             git add "$file"
+            for extra in "$state" "$ledger"; do if [[ -f "$extra" ]]; then git add "$extra"; fi; done
             if git diff --cached --quiet; then
               echo "Stand ist inzwischen veröffentlicht"
               exit 0
