@@ -55,15 +55,22 @@ class UpdatePolicyTests(unittest.TestCase):
         self.assertFalse(schedule.topf_browser_due(late,data=stale,status=failed))
         failed={'topf_browser_attempt':{'at':(late-timedelta(minutes=50)).isoformat()}}
         self.assertTrue(schedule.topf_browser_due(late,data=stale,status=failed))
-        # Vollständig geprüfte Woche: kein erneuter Abruf mehr (Vorgabe des Betreibers).
+        # Vollständig geprüfte Woche: am selben Tag kein erneuter Abruf mehr.
         done=topf_week('2026-11-16T07:20:00+01:00')
-        for moment in (datetime(2026,11,16,8,15,tzinfo=ZONE),datetime(2026,11,16,12,15,tzinfo=ZONE),datetime(2026,11,19,10,30,tzinfo=ZONE)):
+        for moment in (datetime(2026,11,16,8,15,tzinfo=ZONE),datetime(2026,11,16,12,15,tzinfo=ZONE)):
             self.assertFalse(schedule.topf_browser_due(moment,data=done,status={}))
             self.assertFalse(schedule.topf_browser_due(moment,'workflow_dispatch',data=done,status={}))
-        # Schon am Wochenende für die kommende Woche geprüft: gilt am Montag weiter.
+        # Tägliche Auffrischung (Betreiber 14.12.2026): an jedem weiteren Werktag ab 06:00 einmal neu lesen.
+        self.assertFalse(schedule.topf_browser_due(datetime(2026,11,19,5,30,tzinfo=ZONE),data=done,status={}))
+        self.assertTrue(schedule.topf_browser_due(datetime(2026,11,19,6,15,tzinfo=ZONE),data=done,status={}))
+        self.assertTrue(schedule.topf_browser_due(datetime(2026,11,19,10,30,tzinfo=ZONE),data=done,status={}))
+        self.assertFalse(schedule.topf_browser_due(datetime(2026,11,19,10,30,tzinfo=ZONE),
+                                                   data=topf_week('2026-11-19T06:20:00+01:00'),status={}))
+        # Schon am Wochenende für die kommende Woche geprüft: gilt bis Montag früh weiter, Montag ab 06:00 auffrischen.
         weekend=topf_week('2026-11-14T13:05:00+01:00')
         self.assertFalse(schedule.topf_browser_due(datetime(2026,11,15,9,0,tzinfo=ZONE),data=weekend,status={}))
         self.assertFalse(schedule.topf_browser_due(datetime(2026,11,16,5,30,tzinfo=ZONE),data=weekend,status={}))
+        self.assertTrue(schedule.topf_browser_due(datetime(2026,11,16,6,15,tzinfo=ZONE),data=weekend,status={}))
         # Code-Änderung oder ausdrückliche Vollprüfung: trotzdem einmal ausführen.
         self.assertTrue(schedule.topf_browser_due(datetime(2026,11,16,8,15,tzinfo=ZONE),'push',data=done,status={}))
         with patch.dict('os.environ',{'WU_RECHECK_ALL':'1'}):

@@ -6,8 +6,10 @@ instead of "did GitHub hit the planned minute?":
 
 - menus: every scheduled start during the day counts (a late run is better than
   none); skipped only at night or right after another completed import.
-- topf_browser: runs whenever the full weekly menu is not verified yet; a
-  published week is not fetched again (operator's rule, see update_menus.week_published).
+- topf_browser: runs whenever the full weekly menu is not verified yet; once
+  verified, it is read again once per weekday morning (from `daily_refresh_from`,
+  operator's rule of 14.12.2026), because Topf & Deckel sometimes swaps a dish
+  during the week. Other published weeks are not fetched again.
 """
 import json
 import os
@@ -58,7 +60,10 @@ def topf_browser_due(now=None, event='schedule', data=None, status=None):
 
     The browser reading is the only way to get all five weekday tabs. Tying it
     to two fixed hours meant a late GitHub start skipped it for the whole day.
-    Once all five days are browser-verified for the week, it is not read again.
+    Once all five days are browser-verified for the week, it is read again only
+    once per weekday (Monday to Friday, from `daily_refresh_from`, e.g. 06:00):
+    14.12.2026 Topf & Deckel replaced Wednesday's dish during the week and the
+    app kept showing the old one. A late GitHub start still refreshes later that day.
     """
     if event == 'push' or os.environ.get('WU_RECHECK_ALL') == '1':
         return True  # code change or explicit full re-check
@@ -79,7 +84,11 @@ def topf_browser_due(now=None, event='schedule', data=None, status=None):
     week_ok=(data.get('weekStart')==monday.isoformat() and restaurant.get('validFrom')==monday.isoformat()
              and verified is not None and verified.date()>=monday-timedelta(days=3)
              and all(restaurant.get('days',{}).get((monday+timedelta(days=i)).isoformat()) for i in range(5)))
-    return not week_ok
+    if not week_ok:
+        return True
+    # Tägliche Auffrischung (Betreiber 14.12.2026): Montag bis Freitag einmal am Tag neu lesen.
+    start=datetime.strptime(rule.get('daily_refresh_from','06:00'),'%H:%M').time()
+    return today.weekday()<5 and now.time()>=start and verified.date()<today
 
 def check_workflows():
     config=policy()
