@@ -332,6 +332,25 @@ class SecondListTests(unittest.TestCase):
         self.assertEqual((days['2026-11-23'][0]['price'], days['2026-11-23'][0]['priceLabel']), (None, ' '))
         self.assertEqual(days['2026-11-24'][0]['price'], 13.4)
 
+    def test_imturm_closed_party_day_is_a_notice_without_price(self):
+        # Live-Seite 14.12.2026: Mittwoch "€ 13,40 / Restaurant geschlossen. / Geschlossene Gesellschaft."
+        week = date(2026, 12, 14)
+        days = wels.check(wels.parse_imturm(read('imturm-2026-12-14.txt'), week), week)
+        self.assertEqual([(row['name'], row['price']) for row in days['2026-12-16']],
+                         [('Restaurant geschlossen.', None), ('Geschlossene Gesellschaft.', None)])
+        self.assertEqual([row['price'] for row in days['2026-12-17']], [13.4, 13.4, 13.4])
+
+    def test_celery_schnitzel_is_vegetarian_for_tariff_prices(self):
+        # Live-Seiten 14.12.2026: "Sellerieschnitzel" galt wegen "schnitzel" als Fleisch, der Tag blieb ohne Preise.
+        week = date(2026, 12, 14)
+        hannibal = wels.check(wels.parse_hannibal(read('hannibal-2026-12-14.txt'), week), week)
+        self.assertEqual([row['price'] for row in hannibal['2026-12-15']], [12.0, 11.5])
+        inshaas = wels.check(wels.parse_inshaas(read('inshaas-2026-12-14.txt'), week), week)
+        self.assertEqual([row['price'] for row in inshaas['2026-12-18']], [12.5, 11.9, 11.5, 4.9])
+        self.assertTrue(wels.meat_or_fish('Hühnerschnitzel mit Reis'))
+        self.assertTrue(wels.meat_or_fish('Wiener Schnitzel vom Freilandhuhn'))
+        self.assertFalse(wels.meat_or_fish('Knuspriges Sellerieschnitzel / Sauce Tatare'))
+
     def test_ai_reader_keeps_only_what_stands_word_for_word_in_the_card(self):
         week = date(2026, 11, 23)
         card = ("Unsere Mittagsteller\nKW 48 / 23.11. - 27.11.\nZu Wochenbeginn: Krautfleckerl mit\nSpeck 11,90\n"

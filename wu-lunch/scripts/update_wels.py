@@ -272,7 +272,9 @@ def dish(name, price=None, **extra):
 
 
 # Hinweise statt Gerichten: geschlossen, Ruhetag, Urlaub, Feiertag ("erholsamen Feiertag!")
-CLOSED = re.compile(r"\b(geschlossen|ruhetag|betriebsurlaub|urlaub|kein mittagsmenü|feiertag(?:e|s)?)\b", re.I)
+# 14.12.2026: auch "Geschlossene Gesellschaft." (Im Turm, Mittwoch KW 51: stand mit 13,40 € in der App).
+CLOSED = re.compile(r"\b(geschlossen|geschlossene\s+gesellschaft|ruhetag|betriebsurlaub|urlaub|kein mittagsmenü|"
+                    r"feiertag(?:e|s)?)\b", re.I)
 
 
 # ---------------------------------------------------------------------------
@@ -721,6 +723,16 @@ MEAT_OR_FISH = re.compile(
     # Ergänzt am 7.12.2026: "Hascheeknödel" (Hannibal) blieb ohne Preis; Haschee ist immer Faschiertes.
     r"haschee", re.I)
 
+# 14.12.2026: "Sellerieschnitzel" (Hannibal Dienstag, In's Haas Freitag, KW 51) galt wegen "schnitzel" als
+# Fleisch; der Tag blieb ohne Preise. Ein Schnitzel aus Gemüse, Pilzen, Tofu o. Ä. ist vegetarisch.
+VEGGIE_SCHNITZEL = re.compile(
+    r"\b(?:sellerie|gemüse|karfiol|blumenkohl|kohlrabi|melanzani|aubergine|zucchini|kürbis|champignon|pilz|"
+    r"austernpilz|tofu|seitan|tempeh|soja|halloumi|polenta)-?schnitzel", re.I)
+
+
+def meat_or_fish(name):
+    return MEAT_OR_FISH.search(VEGGIE_SCHNITZEL.sub(" ", name))
+
 
 def parse_inshaas(text, monday):
     rows = lines_of(text)
@@ -763,7 +775,7 @@ def parse_inshaas(text, monday):
         # durchgängige Muster "Fleisch/Fisch – vegetarisch – Salat"; weicht ein Tag
         # davon ab, bleiben die Einzelpreise leer und der Tarif steht als Hinweis da.
         pattern = (len(names) == 3 and {"meat", "veggie", "salad"} <= set(tariff)
-                   and MEAT_OR_FISH.search(names[0]) and not MEAT_OR_FISH.search(names[1])
+                   and meat_or_fish(names[0]) and not meat_or_fish(names[1])
                    and re.search(r"salat", names[2], re.I))
         if pattern:
             entries = [dish(names[0], tariff["meat"]), dish(names[1], tariff["veggie"]),
@@ -1089,8 +1101,8 @@ def parse_hannibal(text, monday):
             ("Fleischgericht", tariff.get("meat")), ("Vegetarisch", tariff.get("veggie")),
             ("Burger", tariff.get("burger"))) if value)
         burgers = all(re.search(r"burger", name, re.I) for name in names)
-        usual = (len(names) == 2 and {"meat", "veggie"} <= set(tariff) and MEAT_OR_FISH.search(names[0])
-                 and not MEAT_OR_FISH.search(names[1]) and not any(re.search(r"burger", name, re.I) for name in names))
+        usual = (len(names) == 2 and {"meat", "veggie"} <= set(tariff) and meat_or_fish(names[0])
+                 and not meat_or_fish(names[1]) and not any(re.search(r"burger", name, re.I) for name in names))
         if burgers and "burger" in tariff:
             result[day] = [dish(name, tariff["burger"]) for name in names]
         elif usual:
