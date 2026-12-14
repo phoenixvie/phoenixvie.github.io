@@ -6,6 +6,7 @@ never replaces good menu data. Runs after the conventional WU Lunch importer.
 """
 from __future__ import annotations
 import argparse
+import copy
 from datetime import date, datetime, timedelta, timezone
 import hashlib
 from difflib import SequenceMatcher
@@ -24,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import update_menus as legacy
 import attempts
+from claude_ai import StapelOffen
 
 DATA = ROOT / "data" / "menus.json"
 FRONT = ROOT / "data.js"
@@ -362,6 +364,31 @@ def attach_finn_weekly_extras(days, prices, image_url):
     return days
 
 
+def finn_extras_payload(ai, image, image_url):
+    # Independently scan the SAME image for sides and full menu prices.
+    # This is separate from the mains-only model extraction and is required
+    # to avoid dropping the soup/salad section of a valid weekly board.
+    extras_prompt=(
+        f"Prüfe ausschließlich separat bestellbare Suppen, Salate, Nachspeisen "
+        f"und ausdrücklich gedruckte Menü-Kombipreise auf DIESEM Wochenbild. "
+        f"Quelle exakt {image_url}. Verwende JSON-Schema. "
+        "Für einen einheitlichen Preis 'TAGESSUPPE ODER SALAT' genau EIN Objekt "
+        "mit date=null, name='Tagessuppe oder Salat', category='Suppe/Salat', "
+        "price_eur=gedruckter Einzelpreis. "
+        "Für 'HAUPTGERICHT MIT SUPPE' genau EIN Objekt mit date=null, "
+        "name='Hauptgericht mit Suppe', category='Menüoption', "
+        "price_eur=gedruckter GESAMTPREIS. "
+        "Nachspeisen nur wenn konkret mit Preis auf dem Wochenbild beworben. "
+        "Keine erfundenen Sorten; keine kostenlosen Inklusivleistungen. "
+        "Jeder Eintrag braucht ein kurzes wörtliches evidence_excerpt aus dem Bild. "
+        "Bei fehlenden/unklaren Zusatzpreisen status=unclear, nie raten."
+    )
+    return [{"role":"user","content":[
+        {"type":"text","text":extras_prompt},
+        ai.claude_ai.image_block(image),
+    ]}]
+
+
 def fetch_finn(monday, *, key, previous, now=None):
     raw = legacy.safe_get(FINN_URL)
     image_url = select_finn_image(raw, monday)
@@ -425,8 +452,22 @@ def fetch_finn(monday, *, key, previous, now=None):
     # Zwei unabhängige Lesungen der schwierigen Bildkarte, beide mit dem starken Modell
     # (zentral in ai-models.json); sie müssen übereinstimmen.
     strong = small = ai.claude_ai.HARD
-    first, _ = ai.call_model(key, strong, payload)
-    second, _ = ai.call_model(key, small, payload)
+    # Zusatzangebote (Suppe/Salat, Kombipreis) werden gleich mitgefragt, damit alle Lesungen im selben
+    # Claude-Stapel liegen (sonst je Runde ein Lauf Wartezeit).
+    extras_payload = finn_extras_payload(ai, image, image_url)
+
+    def reading(variant, model, request):
+        # Gleiche Anfrage, bewusst getrennte Lesungen: "variante" hält sie im Stapel auseinander.
+        def call():
+            with ai.claude_ai.kontext(schritt="finn_ai", lokal="finn", variante=variant):
+                return ai.call_model(key, model, request)[0]
+        return call
+    first, second, extra_a, extra_b = ai.claude_ai.collect_pending([
+        reading("lesung-1", strong, payload), reading("lesung-2", small, payload),
+        reading("zusatz-1", small, extras_payload), reading("zusatz-2", strong, extras_payload)])
+    for value in (first, second):
+        if isinstance(value, Exception):
+            raise value
     for label, res in (("Lesung 1", first), ("Lesung 2", second)):
         print("Finn analysis", label, "status", res.get("status"),
               "items", len(res.get("items") or []),
@@ -443,37 +484,16 @@ def fetch_finn(monday, *, key, previous, now=None):
         # reader independently rescans the original image. Require two
         # sufficiently agreeing full reads, not a single model's assertion.
         print("Finn: Widerspruch in der Doppelanalyse, dritte Kontrolle:", str(initial_error)[:120], flush=True)
-        third, _ = ai.call_model(key, strong, payload)
+        third = reading("lesung-3", strong, payload)()
         issues = ai.validate(third, [{"url": image_url, "fetched": True}], monday, "finn")
         if issues:
             raise ValueError("Finn: dritte KI-Validierung fehlgeschlagen: "+"; ".join(issues[:3]))
         days = resolve_finn_three_reads(first, second, third, monday, image_url)
-    # Independently scan the SAME image for sides and full menu prices.
-    # This is separate from the mains-only model extraction and is required
-    # to avoid dropping the soup/salad section of a valid weekly board.
-    extras_prompt=(
-        f"Prüfe ausschließlich separat bestellbare Suppen, Salate, Nachspeisen "
-        f"und ausdrücklich gedruckte Menü-Kombipreise auf DIESEM Wochenbild. "
-        f"Quelle exakt {image_url}. Verwende JSON-Schema. "
-        "Für einen einheitlichen Preis 'TAGESSUPPE ODER SALAT' genau EIN Objekt "
-        "mit date=null, name='Tagessuppe oder Salat', category='Suppe/Salat', "
-        "price_eur=gedruckter Einzelpreis. "
-        "Für 'HAUPTGERICHT MIT SUPPE' genau EIN Objekt mit date=null, "
-        "name='Hauptgericht mit Suppe', category='Menüoption', "
-        "price_eur=gedruckter GESAMTPREIS. "
-        "Nachspeisen nur wenn konkret mit Preis auf dem Wochenbild beworben. "
-        "Keine erfundenen Sorten; keine kostenlosen Inklusivleistungen. "
-        "Jeder Eintrag braucht ein kurzes wörtliches evidence_excerpt aus dem Bild. "
-        "Bei fehlenden/unklaren Zusatzpreisen status=unclear, nie raten."
-    )
-    extras_payload=[{"role":"user","content":[
-        {"type":"text","text":extras_prompt},
-        ai.claude_ai.image_block(image),
-    ]}]
     try:
-        a,_=ai.call_model(key,small,extras_payload)
-        b,_=ai.call_model(key,strong,extras_payload)
-        extras=verify_finn_weekly_extras(a,b,image_url)
+        for value in (extra_a, extra_b):
+            if isinstance(value, Exception):
+                raise value
+        extras=verify_finn_weekly_extras(extra_a,extra_b,image_url)
         days=attach_finn_weekly_extras(days,extras,image_url)
         print("Finn: bestätigte Zusatzangebote",extras,flush=True)
     except Exception as exc:
@@ -502,6 +522,7 @@ def run(today, *, karma_only=False):
             source_states[ident] = {**previous, "state": "cached",
                                     "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"}
             continue
+        untouched = copy.deepcopy(previous)
         try:
             if ident == "karmafood":
                 days, digest, source_url = fetch_karma(monday)
@@ -535,6 +556,12 @@ def run(today, *, karma_only=False):
                 "review_week_start": monday.isoformat(),
                 "source_pdf": source_url if ident == "karmafood" else None,
             }
+        except StapelOffen as pending:
+            # Lesungen liegen im Claude-Stapel: kein Fehlversuch (Zähler unverändert), Karte bleibt wie sie ist;
+            # der nächste Lauf holt die Ergebnisse ab und prüft sie wie bisher.
+            source_states[ident] = {**untouched, "checked_at": now,
+                                    "note": "KI-Lesung wartet auf den Claude-Stapel"}
+            print(f"::notice::{ident}: wartet auf den Claude-Stapel – {str(pending)[:180]}", flush=True)
         except Exception as exc:
             msg = str(exc)[:220]
             waiting = ("andere Woche" in msg or "noch nicht veröffentlicht" in msg)

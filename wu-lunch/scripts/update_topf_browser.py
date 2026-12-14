@@ -193,6 +193,12 @@ def collect_week(monday, *, with_snapshots=False):
             browser.close()
     return (days,hashes,snapshots) if with_snapshots else (days,hashes)
 
+def ai_waiting():
+    """Ausnahme "Antwort liegt noch im Claude-Stapel" (gemeinsamer Zugang claude_ai.py)."""
+    sys.path.insert(0,str(ROOT/"scripts"))
+    from claude_ai import StapelOffen
+    return StapelOffen
+
 def audit_with_luna(monday, days, hashes, snapshots, prior, key):
     """Check all five actual browser tabs with a second AI reader, not static initial HTML.
 
@@ -219,7 +225,9 @@ def audit_with_luna(monday, days, hashes, snapshots, prior, key):
         "Melde Unklarheiten in warnings, nicht als erfundenen Inhalt.")}]
     for day,html in sorted(snapshots.items()):
         content.append({"type":"text","text":f"DATUM {day} (sichtbarer Browser-Tab):\\n{html[:45000]}"})
-    result,usage=ai.call_model(key,model,[{"role":"user","content":content}])
+    # Eingabe-Identität = Inhalt der fünf Tabs (wie bisher der Fingerabdruck), nicht der wechselnde HTML-Rahmen.
+    with ai.claude_ai.kontext(schritt="topf_browser",lokal="topfdeckel",identitaet=f"topf|{digest}|{model}"):
+        result,usage=ai.call_model(key,model,[{"role":"user","content":content}])
     issues=ai.validate(result,[{"url":URL,"fetched":True}],monday,"topfdeckel")
     parser_names={day:{re.sub(r"\\W+"," ",x["name"].casefold()).strip() for x in items}
                   for day,items in days.items()}
@@ -266,6 +274,11 @@ def main():
         status["topf_luna_audit"]=audit_with_luna(
             monday,days,hashes,snapshots,status.get("topf_luna_audit",{}),
             os.environ.get("ANTHROPIC_API_KEY","").strip())
+    except ai_waiting() as pending:
+        # Kontrolllesung liegt im Claude-Stapel; bisherige Kontrolle bleibt stehen, nächster Lauf holt ab.
+        status["topf_luna_audit"]={**status.get("topf_luna_audit",{}),"state":"waiting_batch",
+                                   "note":str(pending)[:220]}
+        print("::notice::Topf KI-Kontrolllesung wartet auf den Claude-Stapel",flush=True)
     except Exception as error:
         status["topf_luna_audit"]={"state":"error","note":str(error)[:220]}
         print("::warning::Topf KI-Kontrollanalyse nicht verfügbar:",str(error)[:180],flush=True)

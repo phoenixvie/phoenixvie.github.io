@@ -9,16 +9,26 @@ Eine Stelle für Modellwahl, Schlüssel, Prompt-Caching und Fehlermeldungen:
 
 Die gleichbleibenden Anweisungen (System-Prompt) werden gecacht; auf Wunsch auch die
 Originalquellen der ersten Nachricht, damit eine Korrekturrunde sie billig wiederverwendet.
+Seit 14.12.2026 gehen alle Anfragen der Workflows als Message Batch (halber Preis, ``CLAUDE_STAPEL=an``):
+``ask_json``/``answer`` liefern dann eine fertige Antwort aus dem Stapel oder werfen ``StapelOffen``
+(Anfrage liegt im Stapel, nächster Lauf holt sie ab). Details in ai_stapel.py.
+
 Der Schlüssel kommt ausschließlich aus dem GitHub-Secret ANTHROPIC_API_KEY und erscheint nie
 in Meldungen oder Protokollen.
 """
 from __future__ import annotations
 
 import base64
+import contextlib
 import copy
 import json
 import os
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ai_stapel  # noqa: E402  (Message Batches, Kostenbuch, Tagesdeckel)
+from ai_stapel import StapelOffen  # noqa: E402,F401  (Aufrufer fangen sie über claude_ai ab)
 
 MODELS = json.loads((Path(__file__).resolve().parent / "ai-models.json").read_text(encoding="utf-8"))
 SIMPLE = MODELS["einfach"]
@@ -142,6 +152,37 @@ def send(key: str, params: dict) -> dict:
     return message.model_dump(mode="json")
 
 
+KONTEXT = {"schritt": "", "lokal": "", "variante": "", "identitaet": None, "max_pro_tag": ai_stapel.MAX_PRO_TAG}
+
+
+@contextlib.contextmanager
+def kontext(**values):
+    """Schritt/Lokal fürs Kostenbuch; ``variante`` trennt bewusst gleiche Anfragen (z. B. zwei unabhängige
+    Lesungen); ``identitaet`` ersetzt den Eingabe-Hash; ``max_pro_tag`` ist der Tagesdeckel je Eingabe."""
+    before = dict(KONTEXT)
+    KONTEXT.update(values)
+    try:
+        yield KONTEXT
+    finally:
+        KONTEXT.clear()
+        KONTEXT.update(before)
+
+
+def answer(key: str, params: dict) -> dict:
+    """Antwort in der Form von ``send``: als Stapel (Workflows) oder direkt (lokal, Pilot, Tests)."""
+    context = dict(KONTEXT)
+    schritt = context["schritt"] or os.environ.get("WU_SOURCE_STAGE") or "ki"
+    if ai_stapel.enabled():
+        return ai_stapel.store().answer(key, params, schritt=schritt, lokal=context["lokal"],
+                                        variante=context["variante"], identitaet=context["identitaet"],
+                                        max_pro_tag=context["max_pro_tag"])
+    message = send(key, params)
+    if os.environ.get("CLAUDE_KOSTENBUCH"):
+        ai_stapel.record_cost(schritt=schritt, lokal=context["lokal"], model=message.get("model"),
+                              usage=message.get("usage") or {}, batch=False)
+    return message
+
+
 def usage_of(answer: dict) -> dict:
     usage = answer.get("usage") or {}
     keys = ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")
@@ -166,8 +207,50 @@ def ask_json(key: str, model: str, system: str, messages: list, schema: dict, *,
     if not key:
         raise ValueError(missing_key("Dieser KI-Schritt"))
     params = build_params(model, system, messages, schema, max_tokens=max_tokens, cache_prefix=cache_prefix)
-    answer = send(key, params)
-    return read_json(answer), usage_of(answer)
+    LAST["params"], LAST["kontext"] = params, dict(KONTEXT)
+    reply = answer(key, params)
+    try:
+        result = read_json(reply)
+    except ValueError as exc:
+        if ai_stapel.enabled():
+            # Unbrauchbare Stapel-Antwort (Ablehnung, abgeschnitten) nicht ewig wiederverwenden:
+            # Sie darf im Rahmen des Tagesdeckels neu gefragt werden.
+            ai_stapel.store().discard(params, variante=KONTEXT["variante"], identitaet=KONTEXT["identitaet"],
+                                      reason=str(exc))
+        raise
+    return result, usage_of(reply)
+
+
+LAST = {"params": None, "kontext": {}}
+
+
+def discard_last(reason: str):
+    """Letzte Stapel-Antwort verwerfen (Prüfung nicht bestanden): neuer Versuch im Rahmen des Tagesdeckels."""
+    if ai_stapel.enabled() and LAST["params"] is not None:
+        context = LAST["kontext"]
+        ai_stapel.store().discard(LAST["params"], variante=context.get("variante", ""),
+                                  identitaet=context.get("identitaet"), reason=reason)
+
+
+def collect_pending(calls):
+    """Mehrere unabhängige Aufrufe (Funktionen ohne Argumente) in denselben Stapel legen.
+
+    Liefert die Ergebnisse in Reihenfolge; ein anderer Fehler steht als Ausnahme-Objekt an seiner Stelle.
+    Fehlt noch eine Antwort, wird erst NACH allen Aufrufen StapelOffen geworfen – so landen alle
+    Anfragen im selben Stapel statt nacheinander in mehreren Läufen.
+    """
+    results, waiting = [], []
+    for call in calls:
+        try:
+            results.append(call())
+        except StapelOffen as pending:
+            waiting.append(str(pending))
+            results.append(None)
+        except Exception as exc:  # noqa: BLE001 – der Aufrufer entscheidet
+            results.append(exc)
+    if waiting:
+        raise StapelOffen("; ".join(waiting))
+    return results
 
 
 def fake_answer(payload, *, stop_reason="end_turn", usage=None) -> dict:

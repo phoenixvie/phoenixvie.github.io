@@ -680,9 +680,15 @@ def run(today, model):
         attempts.register(audit, ident, clock)
         audit.update(source_sha256=pdf_source["sha256"], source_url=pdf_source["url"],
                      week_start=monday.isoformat(), version=REVIEW_VERSION, last_attempt_at=now)
-        days, pdf_source, usage = extract_for_week(monday, key, model, prepared)
+        with ai.claude_ai.kontext(schritt="mensa_ai", lokal="mensa"):
+            days, pdf_source, usage = extract_for_week(monday, key, model, prepared)
         apply_candidate(data, status, days, monday, pdf_source, usage, model)
         audit.update(state="ok", last_success=now, error=None, published_days_sha256=days_digest(days))
+    except ai.claude_ai.StapelOffen as waiting:
+        # Lesung liegt im Claude-Stapel: kein Fehlversuch, nichts ändern; der nächste Lauf holt das Ergebnis
+        # ab und prüft es vollständig. Bis dahin bleibt der bisher freigegebene Mensa-Stand online.
+        print("::notice::Mensa-KI wartet auf den Claude-Stapel: " + str(waiting)[:200], flush=True)
+        return False
     except Exception as exc:
         detail = str(exc)[:230]
         print("::warning::Mensa-KI nicht übernommen: " + detail)

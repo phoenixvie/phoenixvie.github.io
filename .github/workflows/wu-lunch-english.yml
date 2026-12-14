@@ -19,7 +19,8 @@ on:
   pull_request:
     paths: ['wu-lunch/**', 'wu-lunch-app/**', '.github/workflows/wu-lunch-english.yml']
 permissions:
-  contents: read
+  # Schreiben nur für den Claude-Stapelstand und das Kostenbuch (Übersetzung als Message Batch).
+  contents: write
   # Nur um den Taktgeber-Workflow starten zu können (siehe letzter Schritt).
   actions: write
 concurrency:
@@ -33,7 +34,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --test wu-lunch-app/scripts/i18n.test.mjs
+      - run: node --test wu-lunch-app/scripts/i18n.test.mjs wu-lunch/scripts/claude_stapel.test.mjs
   translate:
     # A source may fail after other verified menus were already published.
     # Translate only the finalized data, even when the import reports that warning.
@@ -55,7 +56,20 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           SUPABASE_URL: https://vswnqdqnohbuzbwmsdvv.supabase.co
+          # Als Message Batch (halber Preis): Ein Lauf schickt fehlende Übersetzungen ab, der nächste
+          # (stündlich und nach jedem Import) holt sie ab und prüft sie wie bisher.
+          CLAUDE_STAPEL: an
+          CLAUDE_STAPEL_DATEI: wu-lunch/data/ai_batches_english.json
         run: node wu-lunch/scripts/translate_menus.mjs
+      - name: Claude-Stapelstand und Kostenbuch sichern
+        # Auch nach einem Fehler: abgeschickte Stapel (IDs) dürfen nicht verloren gehen.
+        if: always()
+        shell: bash
+        run: |
+          git config user.name "wu-lunch-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash wu-lunch/scripts/ki_stand.sh veroeffentlichen master \
+            "WU Lunch: Claude-Stapelstand Übersetzung $(TZ=Europe/Vienna date +%F)" wu-lunch/data/ai_batches_english.json
       - name: Taktgeber für pünktliche Importe sicherstellen
         # Jeder tatsächlich gestartete Zeitplan-Lauf hilft, eine unterbrochene
         # Wache neu zu starten. Scheitert nie die Übersetzung.

@@ -17,6 +17,7 @@ Gemeldet wird:
         die Karte wird still nicht erkannt (falsche Überschrift, zurückgehaltene Freigabe). Beides soll ein
         Mensch ansehen.
   WU    Freigabe zurückgehalten ("withheld").
+  Beide: Claude-Stapel (Message Batch), der nicht innerhalb von 24 Stunden fertig wurde (ai_batches*.json).
 """
 import argparse
 import json
@@ -84,6 +85,28 @@ def wu_problems(status, data, now=None):
                 found[key] = {"name": row.get("name") or row.get("id"), "place": "WU", "url": urls.get(row.get("id")) or "",
                               "message": str(source.get("note") or source.get("error") or "keine Karte gelesen"),
                               "detail": SILENT}
+    return found
+
+
+def batch_problems(paths, scope, now):
+    """Abgelaufene Claude-Stapel der letzten zwei Tage: Ergebnis kam nie, die Schritte arbeiten mit dem alten Stand."""
+    found = {}
+    for path in paths:
+        try:
+            state = json.loads(Path(path).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for batch_id, info in sorted((state.get("stapel") or {}).items()):
+            try:
+                ended = datetime.fromisoformat(str(info.get("fertig_am")))
+            except ValueError:
+                continue
+            if info.get("status") == "abgelaufen" and now - ended <= timedelta(days=2):
+                found[f"{scope}:claude-stapel"] = {
+                    "name": "Claude-Stapel (KI-Anfragen)", "place": scope.upper() if scope == "wu" else "Wels",
+                    "url": "", "message": f"{batch_id}: {info.get('fehler') or 'nicht fertig'}",
+                    "detail": "Ein Stapel von KI-Anfragen wurde nicht innerhalb von 24 Stunden bearbeitet. "
+                              "Neue Karten bleiben zurückgehalten, bis ein neuer Versuch durchgeht."}
     return found
 
 
@@ -176,8 +199,11 @@ def main(argv=None):
     if args.scope == "wu":
         problems = wu_problems(json.loads(WU_STATUS.read_text(encoding="utf-8")),
                                json.loads(WU_DATA.read_text(encoding="utf-8")), now)
+        problems.update(batch_problems([ROOT / "wu-lunch/data/ai_batches.json",
+                                        ROOT / "wu-lunch/data/ai_batches_english.json"], "wu", now))
     else:
         problems = wels_problems(json.loads(WELS_DATA.read_text(encoding="utf-8")), now)
+        problems.update(batch_problems([ROOT / "wu-lunch/data/ai_batches_wels.json"], "wels", now))
     print("Störungen:", ", ".join(f"{key} ({value['message'][:80]})" for key, value in problems.items()) or "keine")
     if not args.dry_run and problems:
         try:  # Etikett anlegen, falls es fehlt; ein vorhandenes ist kein Fehler

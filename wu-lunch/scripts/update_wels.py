@@ -635,7 +635,7 @@ def ai_week(text, monday, key, send=None):
         f"Gesuchte Woche: {week[0].isoformat()} (Montag) bis {week[-1].isoformat()} (Freitag).\n\nKartentext:\n"
         + text[:14000])]}], AI_SCHEMA, max_tokens=6000)
     try:
-        result = claude_ai.read_json((send or claude_ai.send)(key, params))
+        result = claude_ai.read_json((send or claude_ai.answer)(key, params))
     except ValueError as exc:
         raise ValueError("KI-Leser: " + str(exc)[:200]) from exc
     source = _plain(text)
@@ -1665,7 +1665,12 @@ def build(previous, monday, now, get=http_get, ai_key="", ai_send=None):
                     if ai_key and not other_week and marks.get("ai_tried") != source:
                         marks["ai_tried"] = source  # je Kartentext höchstens ein KI-Aufruf
                         try:
-                            second_opinion = check(ai_week(text, monday, ai_key, ai_send), monday)
+                            with claude_ai.kontext(schritt="wels_ki", lokal=str(base.get("id") or "")):
+                                second_opinion = check(ai_week(text, monday, ai_key, ai_send), monday)
+                        except claude_ai.StapelOffen:
+                            # Lesung liegt im Claude-Stapel: beim nächsten Lauf abholen (zählt nicht als Versuch).
+                            marks.pop("ai_tried", None)
+                            print(f"{base['name']}: KI-Leser wartet auf den Claude-Stapel", flush=True)
                         except NotThisWeek as third:
                             other_week = True
                             print(f"{base['name']}: KI-Leser – {third}", flush=True)

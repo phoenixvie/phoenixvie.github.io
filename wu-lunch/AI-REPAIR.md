@@ -156,8 +156,9 @@ Caching, keine doppelten Aufrufe und nur geänderte Karten – nicht über schw�
   Mensa wird zusätzlich die Originalquelle (PDF und Layout-Messung) gecacht, sodass eine
   Korrekturrunde sie zum Zehntel des Preises wiederverwendet (im Probelauf bestätigt).
 - **Denktiefe:** Übersetzung mit niedriger, Kartenlesen mit mittlerer Stufe (Kosten vs. Gründlichkeit).
-- **Ablehnungen:** Lehnt Sonnet eine Anfrage aus Sicherheitsgründen ab, beantwortet der Dienst sie
-  automatisch mit einem Ersatzmodell; sonst gilt die Lesung als gescheitert (keine Veröffentlichung).
+- **Ablehnungen:** Bei Einzelaufrufen (nur noch KI-Pilot und Wels-Probelauf) beantwortet der Dienst eine
+  abgelehnte Anfrage automatisch mit einem Ersatzmodell. Im Stapel gibt es diese Weiterleitung nicht: Eine
+  Ablehnung gilt als gescheiterte Lesung (keine Veröffentlichung) und wird im Rahmen des Tagesdeckels neu gefragt.
 - **Fehlender oder ungültiger Schlüssel:** Die Skripte brechen nicht ab, sondern vermerken
   „ANTHROPIC_API_KEY fehlt …“ bzw. bei HTTP 401 „Anthropic-Schlüssel abgelaufen – neuen Schlüssel
   ins Secret ANTHROPIC_API_KEY eintragen“ im Status (der aktuelle Schlüssel läuft am 5.1.2027 ab); daraus entsteht wie bisher ein Issue
@@ -185,3 +186,59 @@ credit balance“ im Issue) und neue Menüs werden nicht freigegeben.
 Die tatsächlichen Werte stehen je Aufruf im Feld `usage` der Berichte (`input_tokens`,
 `output_tokens`, `cache_read_input_tokens`, `cache_creation_input_tokens`) und in der
 Kostenübersicht der Anthropic-Konsole; ein Ausgabenlimit dort ist empfehlenswert.
+
+### Message Batches, Kostenbuch und Tagesdeckel (seit 14.12.2026)
+
+Auftrag des Eigentümers: **alle** Claude-Aufrufe als Message Batch (halber Preis). Umgesetzt in
+`scripts/ai_stapel.py` (Python) und `scripts/claude_stapel.mjs` (Übersetzung); eingeschaltet über
+`CLAUDE_STAPEL=an` in den Workflows. Nur der manuelle KI-Pilot und der Wels-Probelauf fragen weiter einzeln.
+
+- **Ablauf:** Ein Lauf legt jede fällige Anfrage in einen Stapel und speichert Stapel-ID und Eingabe-Hash
+  (`data/ai_batches.json`; Wels `ai_batches_wels.json`, Übersetzung `ai_batches_english.json`, Leseübung
+  `practice/ai_batches.json`). Der nächste Lauf holt fertige Stapel ab; dieselbe Eingabe bekommt dann die
+  gespeicherte Antwort und durchläuft **genau dieselben Prüfungen** wie früher (Wochen-, Zitat-, Preis-,
+  Doppelprüfung, Freigabeprüfung). Bis dahin bleibt der zuletzt freigegebene Stand online; eine neue Karte
+  erscheint erst nach bestandener Prüfung – also meist ein bis zwei Läufe (1–2 Stunden) später als bisher.
+  Mehrstufige Lesungen (Mensa-Korrekturrunde, dritte Finn-Lesung, Freigabeprüfung danach) brauchen je Stufe
+  einen weiteren Lauf.
+- **Nie doppelt bezahlt:** Der Hash umfasst die ganze Anfrage (bzw. bei Topf & Deckel und der Freigabeprüfung
+  den Karteninhalt). Gleiche Eingabe = keine neue Anfrage, auch wenn ein abends abgeschickter Stapel erst nach
+  Mitternacht fertig wird. Eine Antwort gilt an dem Tag, an dem sie zuerst genutzt wird; besteht sie eine
+  Prüfung nicht, wird sie – wie bisher – frühestens am nächsten Tag neu gefragt. Bewusst getrennte Lesungen
+  (Finn: zwei unabhängige Lesungen) tragen eine eigene „Variante“.
+- **Prompt-Caching** bleibt: gleicher Anweisungsteil vorn, im Stapel mit 1 Stunde Lebensdauer.
+- **Störungen:** Liefert ein Stapel einen Fehler oder ist er nach 24 Stunden nicht fertig, gilt die Anfrage
+  als gescheitert – wie früher ein Fehler der Direktabfrage (gleiche Meldung als Issue). Je Eingabe höchstens
+  zwei Versuche am Tag; ein nie fertiger Stapel erzeugt zusätzlich das Issue „Claude-Stapel“.
+- **Tagesdeckel der Freigabeprüfung:** je Karte (Lokal + Woche + Inhalt) höchstens 2 Prüfungen am Tag. Danach
+  bleibt die Karte zurückgehalten und es entsteht bzw. bleibt die Meldung „Freigabe zurückgehalten“ mit dem
+  Text „heute bereits 2-mal an Claude geschickt … neuer Versuch erst morgen oder bei geänderter Karte“.
+  Eine Prüfung, die nur auf den Stapel wartet, ist **keine** Störung (Zustand `review_pending`, keine Meldung).
+- **Stapeldauer:** steht je Stapel in der Zustandsdatei (`dauer`, Minuten) und im Lauf-Protokoll
+  („Claude-Stapel … fertig nach … Minuten“). Laut Anthropic meist unter einer Stunde, höchstens 24 Stunden.
+  Eine echte Messung ohne Veröffentlichung: Workflow „WU Lunch – Claude-Stapel Probe“ von Hand starten
+  (2 kleine Anfragen, deutlich unter 0,01 $).
+
+**Kostenbuch** `data/metrics/api_kosten.csv` – je abgeschlossenem Aufruf eine Zeile: Zeit (UTC), Workflow,
+Schritt, Lokal, Modell, batch ja/nein, Eingabe-, Ausgabe-, Cache-Lese- und Cache-Schreib-Token und die
+geschätzten US-Dollar (Listenpreise aus `scripts/ai-models.json`, im Stapel halber Preis). Es wird mit dem
+normalen Daten-Commit veröffentlicht; mehrere Workflows hängen an dieselbe Datei an (`.gitattributes`:
+`merge=union`). Fehlgeschlagene Stapel-Anfragen kosten nichts und stehen nicht drin.
+
+**Monatssumme auslesen:**
+
+```bash
+python3 wu-lunch/scripts/ai_stapel.py summe 2026-12
+# Claude-API 2026-12: 412 Aufrufe, geschätzt 9.84 $
+#   WU Lunch – Speisepläne aktualisieren / menu_sanity: 120 Aufrufe, 3.10 $
+#   ...
+# Stapeldauer (letzte 57): Median 6.5 min, längste 41.0 min
+```
+
+Ohne Python: die CSV in einer Tabellenkalkulation öffnen, nach Monat in der Spalte `zeit` filtern und die
+Spalte `usd_geschaetzt` summieren. Einmal im Monat mit der Kostenübersicht in platform.claude.com vergleichen
+(die Schätzung kennt keine Sonderpreise, z. B. Haiku über 100 000 Eingabe-Token).
+
+**Erwartete Ersparnis:** Die Token-Preise halbieren sich für alle Workflow-Aufrufe; bei bisher 1–3 $ am Tag
+also etwa 0,5–1,5 $ am Tag (rund 15–45 $ im Monat weniger). Der Cache mit 1 Stunde Lebensdauer kostet beim
+Schreiben etwas mehr, wird aber bei Korrekturrunden und Folgeprüfungen öfter getroffen.

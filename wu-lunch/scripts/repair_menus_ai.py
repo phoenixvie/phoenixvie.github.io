@@ -427,7 +427,14 @@ def run(today, *, model=ai.claude_ai.HARD, max_calls=2, selected=None):
         remaining -= 1
         report["api_calls"] += 1
         try:
-            entry = analyze_one(ident, data, status, monday, today, key, model)
+            with ai.claude_ai.kontext(schritt="html_ai", lokal=ident):
+                entry = analyze_one(ident, data, status, monday, today, key, model)
+        except ai.claude_ai.StapelOffen as pending:
+            # Kontrolllesung liegt im Claude-Stapel: nicht als "heute geprüft" vermerken, damit der nächste
+            # Lauf das Ergebnis abholt und wie bisher prüft.
+            report["results"].append({"restaurant": ident, "action": "waiting_batch", "repairs": [],
+                                      "note": str(pending)[:200]})
+            continue
         except Exception as error:
             entry = {"restaurant": ident, "action": "failed_no_changes", "repairs": [],
                      "error": str(error)[:240]}
