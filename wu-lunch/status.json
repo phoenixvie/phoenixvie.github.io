@@ -1,46 +1,46 @@
 {
-  "checked_at": "2026-12-13T23:24:19+01:00",
+  "checked_at": "2026-12-14T05:30:58+01:00",
   "week_start": "2026-12-14",
   "week_end": "2026-12-18",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "withheld",
-      "last_success": "2026-12-13T23:24:31+01:00",
-      "checked_at": "2026-12-13T23:24:31+01:00",
+      "last_success": "2026-12-14T05:31:01+01:00",
+      "checked_at": "2026-12-14T05:31:01+01:00",
       "consecutive_failures": 0,
       "content_sha256": null,
       "source_image": null,
       "review_version": null,
       "review_week_start": "2026-12-14",
       "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-      "note": "Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 400: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChzWWWG6phwTdivgWVmmv, path: /v1/m"
+      "note": "Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
     },
     "finn": {
       "state": "error",
       "last_success": "2026-12-07T05:30:59+01:00",
-      "checked_at": "2026-12-13T23:24:31+01:00",
-      "consecutive_failures": 3,
+      "checked_at": "2026-12-14T05:31:01+01:00",
+      "consecutive_failures": 4,
       "content_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
       "review_version": "image-v2-year-warning",
       "review_week_start": "2026-12-07",
       "source_pdf": null,
-      "note": "Finn: diese Bildversion heute bereits 2-mal mit KI geprüft; neuer Versuch erst bei geänderter Quelle oder morgen",
+      "note": "Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen",
       "attempts": {
         "identity": "2026-12-14|image-v2-year-warning|aa84af92d943568fef6be51e0217009b141b106d4ec80456fec504a87f605903",
-        "day": "2026-12-13",
-        "count": 2,
-        "last_at": "2026-12-13T21:01:02+01:00"
+        "day": "2026-12-14",
+        "count": 1,
+        "last_at": "2026-12-14T05:31:03+01:00"
       },
       "last_attempt_sha256": "aa84af92d943568fef6be51e0217009b141b106d4ec80456fec504a87f605903",
-      "last_attempt_at": "2026-12-13T21:01:02+01:00",
+      "last_attempt_at": "2026-12-14T05:31:03+01:00",
       "last_attempt_version": "image-v2-year-warning",
       "last_attempt_week_start": "2026-12-14"
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-13T23:24:19+01:00",
+      "last_success": "2026-12-14T05:30:58+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
@@ -49,14 +49,16 @@
       "last_success": "2026-12-13T23:24:19+01:00",
       "consecutive_failures": 0,
       "parser_version": "ai-pdf-10-english-soup",
-      "content_sha256": "2949555ab3c3de0af7c635a2bdb5f6e42791dd2d2dcdc4a5b3bf268569a299bd"
+      "content_sha256": "2949555ab3c3de0af7c635a2bdb5f6e42791dd2d2dcdc4a5b3bf268569a299bd",
+      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "glashaus": {
-      "state": "ok",
+      "state": "cached",
       "last_success": "2026-12-13T23:24:19+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": "baadac145ebb5ade7d55cf453f96a557070ff67e0d9c5cc24b92c996e9b383a2"
+      "content_sha256": "baadac145ebb5ade7d55cf453f96a557070ff67e0d9c5cc24b92c996e9b383a2",
+      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "campus": {
       "state": "not_published",
@@ -66,12 +68,12 @@
     },
     "baschly": {
       "state": "withheld",
-      "last_success": "2026-12-13T23:24:19+01:00",
+      "last_success": "2026-12-14T05:30:58+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
       "content_sha256": null,
       "shown_week": "2026-12-14",
-      "note": "Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 400: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChzWWWG6phwTdivgWVmmv, path: /v1/m"
+      "note": "Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
     },
     "losteria": {
       "state": "cached",
@@ -81,7 +83,7 @@
       "content_sha256": null
     },
     "topfdeckel": {
-      "state": "ok_browser",
+      "state": "cached",
       "last_success": "2026-12-13T23:25:04+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
@@ -90,14 +92,16 @@
         "2026-12-16": "e8b10c0c6691c11c7b42af142eb91389a521c8c12f2b2f957bb68e138564a916",
         "2026-12-17": "911c1b110bdd604f053b58697ce5dbd4ac46edf516f585340d56a2b80e983d7f",
         "2026-12-18": "c25aeba226ec8ae2c07df2dd9a1f07ea1692124eca989420f5c64caed8b701ab"
-      }
+      },
+      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "gruenehuette": {
-      "state": "ok",
+      "state": "cached",
       "last_success": "2026-12-13T23:24:19+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": "52147501741683cc4d90b18254d6bfc2217e86246fe53ba7bff68e33cdabedb9"
+      "content_sha256": "52147501741683cc4d90b18254d6bfc2217e86246fe53ba7bff68e33cdabedb9",
+      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "lia": {
       "state": "not_published",
@@ -107,32 +111,32 @@
     }
   },
   "problems": [
-    "finn: ValueError: Finn: diese Bildversion heute bereits 2-mal mit KI geprüft; neuer Versuch erst bei geänderter Quelle oder morgen",
-    "baschly: Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 400: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChzWWWG6phwTdiv",
-    "karmafood: Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 400: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChzWWWG6phwTdiv"
+    "finn: ValueError: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen",
+    "baschly: Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen",
+    "karmafood: Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
   ],
   "schedule_url": "update-policy.json",
   "format_version": 1,
   "ai_repair": {
     "lia": {
-      "last_checked": "2026-12-13T09:04:29+01:00",
+      "last_checked": "2026-12-14T05:31:05+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-14",
       "source_fingerprint": null,
       "model": "claude-sonnet-5-5",
-      "action": "review_only",
+      "action": "failed_no_changes",
       "repairs": 0,
-      "error": null
+      "error": "Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
     },
     "campus": {
-      "last_checked": "2026-12-13T09:04:29+01:00",
+      "last_checked": "2026-12-14T05:31:05+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-14",
       "source_fingerprint": null,
       "model": "claude-sonnet-5-5",
-      "action": "review_only",
+      "action": "failed_no_changes",
       "repairs": 0,
-      "error": null
+      "error": "Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
     },
     "glashaus": {
       "last_checked": "2026-12-12T23:36:56+01:00",
@@ -155,24 +159,24 @@
       "error": null
     },
     "baschly": {
-      "last_checked": "2026-12-13T23:25:05+01:00",
+      "last_checked": "2026-12-14T05:31:05+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-14",
       "source_fingerprint": "b85f60c68be2ceef958a6cf2f421c70563c5cc56cf1941989b543dfdf09aca20",
       "model": "claude-sonnet-5-5",
       "action": "failed_no_changes",
       "repairs": 0,
-      "error": "Claude API HTTP 400: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChzWWJHXFf7UacCZihG2p, path: /v1/messages, type: invalid_request_error)"
+      "error": "Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
     },
     "losteria": {
-      "last_checked": "2026-12-13T09:04:29+01:00",
+      "last_checked": "2026-12-14T05:31:05+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-14",
       "source_fingerprint": null,
       "model": "claude-sonnet-5-5",
-      "action": "review_only",
+      "action": "failed_no_changes",
       "repairs": 0,
-      "error": null
+      "error": "Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
     },
     "karmafood": {
       "last_checked": "2026-12-13T23:25:05+01:00",
@@ -251,7 +255,11 @@
       "zartes kalbsrahmgulasch in paprika oberssauce mit sauerrahm dip"
     ]
   },
-  "quality_warnings": [],
-  "quality_warning_count": 0,
+  "quality_warnings": [
+    "finn 2026-12-14: kein Menü vorhanden",
+    "lia 2026-12-14: kein Menü vorhanden",
+    "campus 2026-12-14: kein Menü vorhanden"
+  ],
+  "quality_warning_count": 3,
   "next_run": "Wachlauf Fr-Nacht bis Mo-Abend (Sa/So je 3x, Mo vormittags alle 15 Minuten, solange Menüs fehlen), sonst nach GitHub-Zeitplan (Europe/Vienna)"
 }

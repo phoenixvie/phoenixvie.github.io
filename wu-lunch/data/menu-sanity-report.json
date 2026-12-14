@@ -2,11 +2,11 @@
   "version": "menu-sanity-v2-word-forms-and-courses",
   "model": "claude-sonnet-5-5",
   "week_start": "2026-12-14",
-  "checked_at": "2026-12-13T22:25:10.854447+00:00",
+  "checked_at": "2026-12-14T04:31:12.421118+00:00",
   "cleanup": [],
   "issues": [
-    "Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 400: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChzWWWG6phwTdivgWVmmv, path: /v1/m",
-    "Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 400: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChzWWWG6phwTdivgWVmmv, path: /v1/m"
+    "Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen",
+    "Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
   ],
   "state": "partial",
   "reviewed": {
@@ -26,18 +26,18 @@
     "baschly": {
       "candidate_digest": "36eafacd9367895139a3e15fd18e4c2b6928f3f668e3e54f93f2851672cf444c",
       "issues": [
-        "Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 400: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChzWWWG6phwTdivgWVmmv, path: /v1/m"
+        "Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
       ],
       "source": "outage",
-      "since": "2026-12-13T22:25:10.858471+00:00"
+      "since": "2026-12-14T04:31:12.424852+00:00"
     },
     "karmafood": {
-      "candidate_digest": "0dcfa4d9487eca196e2830ba83ebde39461862bc0d8ba3c61149791a7baef0b1",
+      "candidate_digest": "a1f07944116311c179a0a77297b2e7af6d20b49310787f400d9c67708dfba6e1",
       "issues": [
-        "Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 400: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChzWWWG6phwTdivgWVmmv, path: /v1/m"
+        "Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
       ],
       "source": "outage",
-      "since": "2026-12-13T22:25:10.858471+00:00"
+      "since": "2026-12-14T04:31:12.424852+00:00"
     }
   }
 }

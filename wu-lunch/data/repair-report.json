@@ -1,36 +1,37 @@
 {
-  "checked_at": "2026-12-13T23:25:05+01:00",
+  "checked_at": "2026-12-14T05:31:05+01:00",
   "week_start": "2026-12-14",
   "model": "claude-sonnet-5-5",
-  "api_calls": 2,
+  "api_calls": 4,
   "results": [
+    {
+      "restaurant": "lia",
+      "action": "failed_no_changes",
+      "repairs": [],
+      "error": "Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
+    },
+    {
+      "restaurant": "campus",
+      "action": "failed_no_changes",
+      "repairs": [],
+      "error": "Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
+    },
     {
       "restaurant": "baschly",
       "action": "failed_no_changes",
       "repairs": [],
-      "error": "Claude API HTTP 400: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChzWWJHXFf7UacCZihG2p, path: /v1/messages, type: invalid_request_error)"
+      "error": "Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
     },
     {
-      "restaurant": "karmafood",
+      "restaurant": "losteria",
       "action": "failed_no_changes",
       "repairs": [],
-      "error": "Claude API HTTP 400: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChzWWNW2aMALV21pvyQGC, path: /v1/messages, type: invalid_request_error)"
-    },
-    {
-      "restaurant": "mensa",
-      "issues": [],
-      "action": "dedicated_pdf_ai",
-      "repairs": []
-    },
-    {
-      "restaurant": "topfdeckel",
-      "issues": [],
-      "action": "browser_import",
-      "repairs": []
+      "error": "Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
     },
     {
       "restaurant": "finn",
       "issues": [
+        "missing_day",
         "source_error"
       ],
       "action": "dedicated_image_ai",
