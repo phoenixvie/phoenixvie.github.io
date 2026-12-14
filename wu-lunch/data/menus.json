@@ -2,7 +2,7 @@
   "weekStart": "2026-12-14",
   "weekEnd": "2026-12-18",
   "timezone": "Europe/Vienna",
-  "checkedAt": "2026-12-14T13:31:03+01:00",
+  "checkedAt": "2026-12-14T13:49:46+01:00",
   "origin": "Originalquellen; Mensa KW45 direkt aus frisch heruntergeladener PDF geprüft (nicht durch bisherigen PDF-Parser)",
   "sources": [
     {
@@ -18,7 +18,7 @@
       "id": "baschly",
       "name": "Baschly",
       "url": "https://shop.baschly.com/collections/lunch-special",
-      "status": "not_published",
+      "status": "undated",
       "note": "",
       "validFrom": null,
       "validUntil": null
@@ -36,19 +36,19 @@
       "id": "lia",
       "name": "Lia Coffee WU",
       "url": "https://lia.coffee/",
-      "status": "not_published",
+      "status": "verified",
       "note": "",
-      "validFrom": null,
-      "validUntil": null
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-18"
     },
     {
       "id": "campus",
       "name": "Das Campus",
       "url": "https://www.dascampus.at/dc-mittagsmenues",
-      "status": "not_published",
+      "status": "verified",
       "note": "",
-      "validFrom": null,
-      "validUntil": null
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17"
     },
     {
       "id": "karmafood",
@@ -1146,16 +1146,138 @@
       "name": "Baschly",
       "monogram": "BA",
       "url": "https://shop.baschly.com/collections/lunch-special",
-      "status": "not_published",
+      "status": "undated",
       "note": "",
       "validFrom": null,
       "validUntil": null,
       "days": {
-        "2026-12-14": [],
-        "2026-12-15": [],
-        "2026-12-16": [],
-        "2026-12-17": [],
-        "2026-12-18": []
+        "2026-12-14": [
+          {
+            "name": "Knackiger Gemüse-Wok mit Jasminreis, Frühlingsrollen und Sweet-Chili-Sauce",
+            "price": 9.5,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "Mit Tagessuppe oder kleinem Salat",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [
+              "Tagessuppe",
+              "kleiner Salat"
+            ]
+          },
+          {
+            "name": "Butter Chicken Masala mit Basmatireis Allergene: Glutenfrei, Laktosefrei",
+            "price": 9.5,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "Mit Tagessuppe oder kleinem Salat",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [
+              "Tagessuppe",
+              "kleiner Salat"
+            ]
+          }
+        ],
+        "2026-12-15": [
+          {
+            "name": "Ofen Süßkartoffel mit gegrilltem Gemüse, Parmesan und Joghurt-Kräutersoße mit Rukola Salat",
+            "price": 9.5,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "Mit Tagessuppe oder kleinem Salat",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [
+              "Tagessuppe",
+              "kleiner Salat"
+            ]
+          },
+          {
+            "name": "Hühnerschnitzel und Preiselbeeren mit Kartoffel Salat",
+            "price": 9.5,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "Mit Tagessuppe oder kleinem Salat",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [
+              "Tagessuppe",
+              "kleiner Salat"
+            ]
+          }
+        ],
+        "2026-12-16": [
+          {
+            "name": "Thai Kokos Gemüse Curry mit Basmatireis",
+            "price": 9.5,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "Mit Tagessuppe oder kleinem Salat",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [
+              "Tagessuppe",
+              "kleiner Salat"
+            ]
+          },
+          {
+            "name": "Crispy Chicken mit gebratenem Eierreis",
+            "price": 9.5,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "Mit Tagessuppe oder kleinem Salat",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [
+              "Tagessuppe",
+              "kleiner Salat"
+            ]
+          }
+        ],
+        "2026-12-17": [
+          {
+            "name": "Linsen Gemüse Curry mit Basmatireis",
+            "price": 9.5,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "Mit Tagessuppe oder kleinem Salat",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [
+              "Tagessuppe",
+              "kleiner Salat"
+            ]
+          }
+        ],
+        "2026-12-18": [
+          {
+            "name": "Falafel-Bowl mit Reis, Hummus, frischem Salat & Gemüse",
+            "price": 9.5,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "Mit Tagessuppe oder kleinem Salat",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [
+              "Tagessuppe",
+              "kleiner Salat"
+            ]
+          },
+          {
+            "name": "Tandoori Chicken Tikka Masala mit Basmatireis",
+            "price": 9.5,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "Mit Tagessuppe oder kleinem Salat",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [
+              "Tagessuppe",
+              "kleiner Salat"
+            ]
+          }
+        ]
       }
     },
     {
@@ -1181,16 +1303,160 @@
       "name": "Lia Coffee WU",
       "monogram": "L",
       "url": "https://lia.coffee/",
-      "status": "not_published",
+      "status": "verified",
       "note": "",
-      "validFrom": null,
-      "validUntil": null,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-18",
       "days": {
-        "2026-12-14": [],
-        "2026-12-15": [],
-        "2026-12-16": [],
-        "2026-12-17": [],
-        "2026-12-18": []
+        "2026-12-14": [
+          {
+            "name": "Hühnergeschnetzeltes mit Gemüse und Tomatensauce",
+            "price": null,
+            "category": "Hauptgericht",
+            "diet": "meat",
+            "description": "Suppe oder Salat auf Wunsch; Preis nicht bestätigt; AG-Sticker -1,00 €",
+            "allergens": [
+              "L",
+              "O"
+            ],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Käsespätzle mit grünem Salat",
+            "price": null,
+            "category": "Hauptgericht",
+            "diet": "veggie",
+            "description": "Suppe oder Salat auf Wunsch; Preis nicht bestätigt; AG-Sticker -1,00 €",
+            "allergens": [
+              "A",
+              "C",
+              "G",
+              "L",
+              "O"
+            ],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
+        "2026-12-15": [
+          {
+            "name": "Rindsragout mit Butterspätzle und Sauerrahm",
+            "price": null,
+            "category": "Hauptgericht",
+            "diet": "meat",
+            "description": "Suppe oder Salat auf Wunsch; Preis nicht bestätigt; AG-Sticker -1,00 €",
+            "allergens": [
+              "A",
+              "C",
+              "G",
+              "L"
+            ],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Kürbis-Kichererbsen-Eintopf mit Reis",
+            "price": null,
+            "category": "Hauptgericht",
+            "diet": "veggie",
+            "description": "Suppe oder Salat auf Wunsch; Preis nicht bestätigt; AG-Sticker -1,00 €",
+            "allergens": [
+              "L"
+            ],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
+        "2026-12-16": [
+          {
+            "name": "Lasagne al forno mit Parmesan und Tomatensauce",
+            "price": null,
+            "category": "Hauptgericht",
+            "diet": "meat",
+            "description": "Suppe oder Salat auf Wunsch; Preis nicht bestätigt; AG-Sticker -1,00 €",
+            "allergens": [
+              "A",
+              "G",
+              "L",
+              "O"
+            ],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Mozzarella-Lasagne mit Parmesan und Tomatensauce",
+            "price": null,
+            "category": "Hauptgericht",
+            "diet": "veggie",
+            "description": "Suppe oder Salat auf Wunsch; Preis nicht bestätigt; AG-Sticker -1,00 €",
+            "allergens": [
+              "A",
+              "G",
+              "L",
+              "O"
+            ],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
+        "2026-12-17": [
+          {
+            "name": "Paprika mit Reis-Rindfleischfüllung auf Tomatensauce",
+            "price": null,
+            "category": "Hauptgericht",
+            "diet": "meat",
+            "description": "Suppe oder Salat auf Wunsch; Preis nicht bestätigt; AG-Sticker -1,00 €",
+            "allergens": [
+              "L",
+              "O"
+            ],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Rote-Linsen-Dal mit Reis",
+            "price": null,
+            "category": "Hauptgericht",
+            "diet": "veggie",
+            "description": "Suppe oder Salat auf Wunsch; Preis nicht bestätigt; AG-Sticker -1,00 €",
+            "allergens": [
+              "L"
+            ],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
+        "2026-12-18": [
+          {
+            "name": "Rindfleisch-Gemüse-Wok mit Reis",
+            "price": null,
+            "category": "Hauptgericht",
+            "diet": "meat",
+            "description": "Suppe oder Salat auf Wunsch; Preis nicht bestätigt; AG-Sticker -1,00 €",
+            "allergens": [
+              "F",
+              "L",
+              "O"
+            ],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Tofu-Gemüse-Wok mit Reis",
+            "price": null,
+            "category": "Hauptgericht",
+            "diet": "veggie",
+            "description": "Suppe oder Salat auf Wunsch; Preis nicht bestätigt; AG-Sticker -1,00 €",
+            "allergens": [
+              "F",
+              "L",
+              "O"
+            ],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ]
       }
     },
     {
@@ -1198,15 +1464,107 @@
       "name": "Das Campus",
       "monogram": "DC",
       "url": "https://www.dascampus.at/dc-mittagsmenues",
-      "status": "not_published",
+      "status": "verified",
       "note": "",
-      "validFrom": null,
-      "validUntil": null,
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-17",
       "days": {
-        "2026-12-14": [],
-        "2026-12-15": [],
-        "2026-12-16": [],
-        "2026-12-17": [],
+        "2026-12-14": [
+          {
+            "name": "Ofenfrischer Schweinsbraten mit Knödel und Krautsalat",
+            "price": 13.9,
+            "category": "Menü mit Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_source": "admin_tariff"
+          },
+          {
+            "name": "Hausgemachte Käsespätzle mit Röstzwiebeln",
+            "price": 12.9,
+            "category": "Vegetarisches Menü",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_source": "admin_tariff"
+          }
+        ],
+        "2026-12-15": [
+          {
+            "name": "Gegrillter Zander mit Paprikagemüse und Bratkartoffeln",
+            "price": 13.9,
+            "category": "Menü mit Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_source": "admin_tariff"
+          },
+          {
+            "name": "Kürbis-Gnocchi in Kürbissauce mit Grana",
+            "price": 12.9,
+            "category": "Vegetarisches Menü",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_source": "admin_tariff"
+          }
+        ],
+        "2026-12-16": [
+          {
+            "name": "Gebackene Hühnerkeule mit Kartoffelsalat",
+            "price": 13.9,
+            "category": "Menü mit Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_source": "admin_tariff"
+          },
+          {
+            "name": "Spinatstrudel mit Kräutersauce",
+            "price": 12.9,
+            "category": "Vegetarisches Menü",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_source": "admin_tariff"
+          }
+        ],
+        "2026-12-17": [
+          {
+            "name": "Gekochtes Rindfleisch mit Kartoffeln und Semmelkren",
+            "price": 13.9,
+            "category": "Menü mit Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_source": "admin_tariff"
+          },
+          {
+            "name": "Gebratener Eierreis mit Gemüse und Knoblauchsauce",
+            "price": 12.9,
+            "category": "Vegetarisches Menü",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_source": "admin_tariff"
+          }
+        ],
         "2026-12-18": []
       }
     },
@@ -1230,7 +1588,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "f2732fc79212c1491e36cba13c496153d3cb5431c046614d2f948c830ba0becf"
+            "source_sha256": "ef27f2b8378aa502595b24d680b0e76035c8067e9521eef83f13eb334546abb3"
           },
           {
             "name": "Tofu Mango Coconut Veggie Curry",
@@ -1243,7 +1601,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "f2732fc79212c1491e36cba13c496153d3cb5431c046614d2f948c830ba0becf"
+            "source_sha256": "ef27f2b8378aa502595b24d680b0e76035c8067e9521eef83f13eb334546abb3"
           },
           {
             "name": "Dal Makhni mit veganer Butter",
@@ -1256,7 +1614,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "f2732fc79212c1491e36cba13c496153d3cb5431c046614d2f948c830ba0becf"
+            "source_sha256": "ef27f2b8378aa502595b24d680b0e76035c8067e9521eef83f13eb334546abb3"
           }
         ],
         "2026-12-15": [
@@ -1271,7 +1629,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "f2732fc79212c1491e36cba13c496153d3cb5431c046614d2f948c830ba0becf"
+            "source_sha256": "ef27f2b8378aa502595b24d680b0e76035c8067e9521eef83f13eb334546abb3"
           },
           {
             "name": "Vegetarisches Butter Gemüse Curry",
@@ -1284,7 +1642,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "f2732fc79212c1491e36cba13c496153d3cb5431c046614d2f948c830ba0becf"
+            "source_sha256": "ef27f2b8378aa502595b24d680b0e76035c8067e9521eef83f13eb334546abb3"
           },
           {
             "name": "Dal mit Punjabi Gewürz Tadka",
@@ -1297,7 +1655,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "f2732fc79212c1491e36cba13c496153d3cb5431c046614d2f948c830ba0becf"
+            "source_sha256": "ef27f2b8378aa502595b24d680b0e76035c8067e9521eef83f13eb334546abb3"
           }
         ],
         "2026-12-16": [
@@ -1312,7 +1670,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "f2732fc79212c1491e36cba13c496153d3cb5431c046614d2f948c830ba0becf"
+            "source_sha256": "ef27f2b8378aa502595b24d680b0e76035c8067e9521eef83f13eb334546abb3"
           },
           {
             "name": "Vindaloo Veggie Curry",
@@ -1325,7 +1683,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "f2732fc79212c1491e36cba13c496153d3cb5431c046614d2f948c830ba0becf"
+            "source_sha256": "ef27f2b8378aa502595b24d680b0e76035c8067e9521eef83f13eb334546abb3"
           },
           {
             "name": "Veggie (M)eatballs mit Parmesan",
@@ -1338,7 +1696,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "f2732fc79212c1491e36cba13c496153d3cb5431c046614d2f948c830ba0becf"
+            "source_sha256": "ef27f2b8378aa502595b24d680b0e76035c8067e9521eef83f13eb334546abb3"
           }
         ],
         "2026-12-17": [
@@ -1353,7 +1711,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "f2732fc79212c1491e36cba13c496153d3cb5431c046614d2f948c830ba0becf"
+            "source_sha256": "ef27f2b8378aa502595b24d680b0e76035c8067e9521eef83f13eb334546abb3"
           },
           {
             "name": "Kashmiri Kokos Süßkartoffel Curry",
@@ -1366,7 +1724,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "f2732fc79212c1491e36cba13c496153d3cb5431c046614d2f948c830ba0becf"
+            "source_sha256": "ef27f2b8378aa502595b24d680b0e76035c8067e9521eef83f13eb334546abb3"
           },
           {
             "name": "South Indian Dal mit Kürbis",
@@ -1379,7 +1737,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "f2732fc79212c1491e36cba13c496153d3cb5431c046614d2f948c830ba0becf"
+            "source_sha256": "ef27f2b8378aa502595b24d680b0e76035c8067e9521eef83f13eb334546abb3"
           }
         ],
         "2026-12-18": [
@@ -1394,7 +1752,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "f2732fc79212c1491e36cba13c496153d3cb5431c046614d2f948c830ba0becf"
+            "source_sha256": "ef27f2b8378aa502595b24d680b0e76035c8067e9521eef83f13eb334546abb3"
           },
           {
             "name": "Gelbes Thai Veggie Curry",
@@ -1407,7 +1765,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "f2732fc79212c1491e36cba13c496153d3cb5431c046614d2f948c830ba0becf"
+            "source_sha256": "ef27f2b8378aa502595b24d680b0e76035c8067e9521eef83f13eb334546abb3"
           },
           {
             "name": "Green Palak Dal",
@@ -1420,7 +1778,7 @@
             "included_choices": [],
             "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
             "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "f2732fc79212c1491e36cba13c496153d3cb5431c046614d2f948c830ba0becf"
+            "source_sha256": "ef27f2b8378aa502595b24d680b0e76035c8067e9521eef83f13eb334546abb3"
           }
         ]
       },

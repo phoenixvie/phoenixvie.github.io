@@ -1,26 +1,25 @@
 {
-  "checked_at": "2026-12-14T13:31:03+01:00",
+  "checked_at": "2026-12-14T13:49:46+01:00",
   "week_start": "2026-12-14",
   "week_end": "2026-12-18",
   "health": "degraded",
   "sources": {
     "karmafood": {
-      "state": "withheld",
-      "last_success": "2026-12-14T13:31:06+01:00",
-      "checked_at": "2026-12-14T13:31:06+01:00",
+      "state": "ok",
+      "last_success": "2026-12-14T13:49:50+01:00",
+      "checked_at": "2026-12-14T13:49:50+01:00",
       "consecutive_failures": 0,
-      "content_sha256": null,
+      "content_sha256": "ef27f2b8378aa502595b24d680b0e76035c8067e9521eef83f13eb334546abb3",
       "source_image": null,
       "review_version": null,
       "review_week_start": "2026-12-14",
-      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-      "note": "Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
+      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987"
     },
     "finn": {
       "state": "error",
       "last_success": "2026-12-07T05:30:59+01:00",
-      "checked_at": "2026-12-14T13:31:06+01:00",
-      "consecutive_failures": 36,
+      "checked_at": "2026-12-14T13:49:50+01:00",
+      "consecutive_failures": 37,
       "content_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
       "review_version": "image-v2-year-warning",
@@ -40,7 +39,7 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-14T13:31:03+01:00",
+      "last_success": "2026-12-14T13:49:46+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
@@ -61,21 +60,19 @@
       "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "campus": {
-      "state": "withheld",
-      "last_success": "2026-12-14T13:31:03+01:00",
+      "state": "ok",
+      "last_success": "2026-12-14T13:49:46+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": null,
-      "note": "Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
+      "content_sha256": "d59ac473e5e6d41284c03b8a6769aa2e8737ed448fdb074ff89ddc5771569acf"
     },
     "baschly": {
-      "state": "withheld",
-      "last_success": "2026-12-14T13:31:03+01:00",
+      "state": "ok",
+      "last_success": "2026-12-14T13:49:46+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": null,
-      "shown_week": "2026-12-14",
-      "note": "Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
+      "content_sha256": "b85f60c68be2ceef958a6cf2f421c70563c5cc56cf1941989b543dfdf09aca20",
+      "shown_week": "2026-12-14"
     },
     "losteria": {
       "state": "cached",
@@ -106,20 +103,15 @@
       "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "lia": {
-      "state": "withheld",
-      "last_success": "2026-12-14T13:31:03+01:00",
+      "state": "ok",
+      "last_success": "2026-12-14T13:49:46+01:00",
       "consecutive_failures": 0,
       "parser_version": 4,
-      "content_sha256": null,
-      "note": "Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
+      "content_sha256": null
     }
   },
   "problems": [
-    "finn: ValueError: Finn: diese Bildversion heute bereits 2-mal mit KI geprüft; neuer Versuch erst bei geänderter Quelle oder morgen",
-    "baschly: Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen",
-    "lia: Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen",
-    "campus: Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen",
-    "karmafood: Freigabe zurückgehalten: Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
+    "finn: ValueError: Finn: diese Bildversion heute bereits 2-mal mit KI geprüft; neuer Versuch erst bei geänderter Quelle oder morgen"
   ],
   "schedule_url": "update-policy.json",
   "format_version": 1,
