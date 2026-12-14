@@ -2,9 +2,10 @@
   "version": "menu-sanity-v2-word-forms-and-courses",
   "model": "claude-sonnet-5-5",
   "week_start": "2026-12-14",
-  "checked_at": "2026-12-14T04:47:49.984248+00:00",
+  "checked_at": "2026-12-14T05:04:40.984770+00:00",
   "cleanup": [],
   "issues": [
+    "Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen",
     "Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen",
     "Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
   ],
@@ -29,15 +30,23 @@
         "Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
       ],
       "source": "outage",
-      "since": "2026-12-14T04:47:49.987889+00:00"
+      "since": "2026-12-14T05:04:40.987864+00:00"
     },
-    "karmafood": {
-      "candidate_digest": "bae1bfbd17800d467faeb1372037c441e14d8e3f0a7db5a2e7771fe33c756200",
+    "lia": {
+      "candidate_digest": "03ce12b9758c0176aa2ba6fc5751afc92998917c903c93c31eefc56391874b3a",
       "issues": [
         "Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
       ],
       "source": "outage",
-      "since": "2026-12-14T04:47:49.987889+00:00"
+      "since": "2026-12-14T05:04:40.987864+00:00"
+    },
+    "karmafood": {
+      "candidate_digest": "ae52868c5134b78f6304e4d93937981a740fed5b3457a827a9f4083adf91d743",
+      "issues": [
+        "Plausibilitätsprüfung nicht verfügbar: Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
+      ],
+      "source": "outage",
+      "since": "2026-12-14T05:04:40.987864+00:00"
     }
   }
 }
