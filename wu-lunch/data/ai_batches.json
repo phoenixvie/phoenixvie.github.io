@@ -1,46 +1,160 @@
 {
  "anfragen": {
-  "82d61fb67d032cf6d9f01fd57503ef20dc31c765351b081e7e56593529dac246": {
-   "custom_id": "h82d61fb67d032cf6d9f01fd57503ef20dc31c765",
+  "7c57891811d558584ae7613ac71ff41d5bf0d8235d0dbd956eaf95f1252bc010": {
+   "custom_id": "h7c57891811d558584ae7613ac71ff41d5bf0d823",
    "fehler_vorher": null,
+   "gesendet_am": "2026-12-14T14:31:15+00:00",
+   "lokal": "karmafood",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "menu_sanity",
+   "stapel": "msgbatch_011jaJurkCuhHME1iRkMGZnR",
+   "status": "offen",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
+  "82d61fb67d032cf6d9f01fd57503ef20dc31c765351b081e7e56593529dac246": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"reviewed_restaurants\":[\"karmafood\"],\"issues\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci1hDooc5wWhFS9cmigg5",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 1322,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 1322,
+     "cache_read_input_tokens": 0,
+     "inference_geo": "global",
+     "input_tokens": 4359,
+     "output_tokens": 28,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
+   "custom_id": "h82d61fb67d032cf6d9f01fd57503ef20dc31c765",
+   "fehler": null,
+   "fehler_vorher": null,
+   "fertig_am": "2026-12-14T13:27:26+00:00",
    "gesendet_am": "2026-12-14T13:26:12+00:00",
    "lokal": "karmafood",
    "modell": "claude-sonnet-5-5",
    "schritt": "menu_sanity",
    "stapel": "msgbatch_01CUdn3cvoPUhbBwtUm92ChZ",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "edca68da5188feb5c981e6239d912d14626a5a04af65c9292de398523e04f74f": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"found\",\"period\":\"2026-12-14 bis 2026-12-18\",\"notes\":\"Wochenmenü Karma Food 14.12-18.12 gefunden. Nur bei zwei Specials ist ein Einzelpreis belegt. Lunch Combo €13,50 (Lassi & Lunch) ist ein Kombitarif ohne eindeutige Zuordnung zu einzelnen Gerichten und wird daher nur in extra_costs der Gerichte ohne Einzelpreis nicht übernommen. Extras (Samosas, Sweets & Mango Lassi, Spice it up, Masala Chai) ohne Datum und Preis, nicht als Tagesgerichte erfasst. Keine Allergencodes angegeben.\",\"warnings\":[\"Lunch Combo €13,50 nicht eindeutig einzelnen Gerichten zugeordnet; Preise der übrigen Gerichte null\",\"Extras ohne Preis und Datum nicht erfasst\",\"Keine Allergenangaben in der Quelle\"],\"items\":[{\"date\":\"2026-12-14\",\"name\":\"Orientalische Couscous Bowl mit Harissa Dip\",\"category\":\"Hauptgericht vegan\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Orientalische Couscous Bowl mit Harissa Dip\",\"confidence\":\"medium\"},{\"date\":\"2026-12-14\",\"name\":\"Tofu Mango Coconut Veggie Curry\",\"category\":\"Special vegan glutenfrei\",\"portion\":null,\"price_eur\":11.5,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Tofu Mango Coconut Veggie Curry Special € 11,50\",\"confidence\":\"high\"},{\"date\":\"2026-12-14\",\"name\":\"Dal Makhni mit veganer Butter\",\"category\":\"Hauptgericht vegan glutenfrei\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Dal Makhni mit veganer Butter\",\"confidence\":\"medium\"},{\"date\":\"2026-12-15\",\"name\":\"Veggie Bolognese Lasagne mit Salat\",\"category\":\"Hauptgericht vegetarisch\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Veggie Bolognese Lasagne mit Salat\",\"confidence\":\"medium\"},{\"date\":\"2026-12-15\",\"name\":\"Vegetarisches Butter Gemüse Curry\",\"category\":\"Hauptgericht vegan glutenfrei\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Vegetarisches Butter Gemüse Curry\",\"confidence\":\"medium\"},{\"date\":\"2026-12-15\",\"name\":\"Dal mit Punjabi Gewürz Tadka\",\"category\":\"Hauptgericht vegan glutenfrei\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Dal mit Punjabi Gewürz Tadka\",\"confidence\":\"medium\"},{\"date\":\"2026-12-16\",\"name\":\"Kaffir Lime Kokos Biryani mit Raita\",\"category\":\"Hauptgericht vegan glutenfrei\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Kaffir Lime Kokos Biryani mit Raita\",\"confidence\":\"medium\"},{\"date\":\"2026-12-16\",\"name\":\"Vindaloo Veggie Curry\",\"category\":\"Hauptgericht vegan glutenfrei\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Vindaloo Veggie Curry\",\"confidence\":\"medium\"},{\"date\":\"2026-12-16\",\"name\":\"Veggie (M)eatballs mit Parmesan\",\"category\":\"Special vegan glutenfrei\",\"portion\":null,\"price_eur\":11.5,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Veggie (M)eatballs mit Parmesan Special €11,50\",\"confidence\":\"high\"},{\"date\":\"2026-12-17\",\"name\":\"White Bean Pesto Lasagne mit Salat\",\"category\":\"Hauptgericht vegetarisch\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"White Bean Pesto Lasagne mit Salat\",\"confidence\":\"medium\"},{\"date\":\"2026-12-17\",\"name\":\"Kashmiri Kokos Süßkartoffel Curry\",\"category\":\"Hauptgericht vegan glutenfrei\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Kashmiri Kokos Süßkartoffel Curry\",\"confidence\":\"medium\"},{\"date\":\"2026-12-17\",\"name\":\"South Indian Dal mit Kürbis\",\"category\":\"Hauptgericht vegan glutenfrei\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"South Indian Dal mit Kürbis\",\"confidence\":\"medium\"},{\"date\":\"2026-12-18\",\"name\":\"Bean Power Biryani mit Röstzwiebel\",\"category\":\"Hauptgericht vegan\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Bean Power Biryani mit Röstzwiebel\",\"confidence\":\"medium\"},{\"date\":\"2026-12-18\",\"name\":\"Gelbes Thai Veggie Curry\",\"category\":\"Hauptgericht vegan glutenfrei\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Gelbes Thai Veggie Curry\",\"confidence\":\"medium\"},{\"date\":\"2026-12-18\",\"name\":\"Green Palak Dal\",\"category\":\"Hauptgericht vegan glutenfrei\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Green Palak Dal\",\"confidence\":\"medium\"}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci1hDoq6TzXQ2P6wo5TGJ",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 2443,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 2443,
+     "cache_read_input_tokens": 0,
+     "inference_geo": "global",
+     "input_tokens": 2728,
+     "output_tokens": 2889,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "hedca68da5188feb5c981e6239d912d14626a5a04",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-14T13:27:15+00:00",
    "gesendet_am": "2026-12-14T13:26:09+00:00",
    "lokal": "karmafood",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01BKfdGxbRumLtpfPZgJ3j5p",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   }
  },
- "dauer": [],
+ "dauer": [
+  {
+   "anfragen": 1,
+   "fertig_am": "2026-12-14T13:27:15+00:00",
+   "gesendet_am": "2026-12-14T13:26:09+00:00",
+   "minuten": 1.1,
+   "stapel": "msgbatch_01BKfdGxbRumLtpfPZgJ3j5p"
+  },
+  {
+   "anfragen": 1,
+   "fertig_am": "2026-12-14T13:27:26+00:00",
+   "gesendet_am": "2026-12-14T13:26:12+00:00",
+   "minuten": 1.2,
+   "stapel": "msgbatch_01CUdn3cvoPUhbBwtUm92ChZ"
+  }
+ ],
  "stapel": {
+  "msgbatch_011jaJurkCuhHME1iRkMGZnR": {
+   "anzahl": 1,
+   "gesendet_am": "2026-12-14T14:31:15+00:00",
+   "status": "offen"
+  },
   "msgbatch_01BKfdGxbRumLtpfPZgJ3j5p": {
    "anzahl": 1,
+   "dauer_min": 1.1,
+   "fertig_am": "2026-12-14T13:27:15+00:00",
    "gesendet_am": "2026-12-14T13:26:09+00:00",
-   "status": "offen"
+   "status": "fertig"
   },
   "msgbatch_01CUdn3cvoPUhbBwtUm92ChZ": {
    "anzahl": 1,
+   "dauer_min": 1.2,
+   "fertig_am": "2026-12-14T13:27:26+00:00",
    "gesendet_am": "2026-12-14T13:26:12+00:00",
-   "status": "offen"
+   "status": "fertig"
   }
  },
  "version": 1,
  "versuche": {
   "eingabe|edca68da5188feb5c981e6239d912d14626a5a04af65c9292de398523e04f74f": {
+   "anzahl": 1,
+   "tag": "2026-12-14"
+  },
+  "eingabe|menu_sanity|menu-sanity-v2-word-forms-and-courses|karmafood|2026-12-14|4bd703388b51bd0044ef19046dd7953f294ed37064dbe9c23fbc2c36c2ab21cd": {
    "anzahl": 1,
    "tag": "2026-12-14"
   },
@@ -53,7 +167,7 @@
    "tag": "2026-12-14"
   },
   "platz|menu_sanity/karmafood": {
-   "anzahl": 1,
+   "anzahl": 2,
    "tag": "2026-12-14"
   }
  }

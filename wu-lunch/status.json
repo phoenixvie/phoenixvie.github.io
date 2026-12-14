@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-14T14:25:22+01:00",
+  "checked_at": "2026-12-14T15:31:07+01:00",
   "week_start": "2026-12-14",
   "week_end": "2026-12-18",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "review_pending",
-      "last_success": "2026-12-14T14:25:31+01:00",
-      "checked_at": "2026-12-14T14:25:31+01:00",
+      "last_success": "2026-12-14T15:31:09+01:00",
+      "checked_at": "2026-12-14T15:31:09+01:00",
       "consecutive_failures": 0,
       "content_sha256": null,
       "source_image": null,
@@ -19,8 +19,8 @@
     "finn": {
       "state": "error",
       "last_success": "2026-12-07T05:30:59+01:00",
-      "checked_at": "2026-12-14T14:25:31+01:00",
-      "consecutive_failures": 39,
+      "checked_at": "2026-12-14T15:31:09+01:00",
+      "consecutive_failures": 40,
       "content_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
       "review_version": "image-v2-year-warning",
@@ -40,7 +40,7 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-14T14:25:22+01:00",
+      "last_success": "2026-12-14T15:31:07+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
@@ -49,14 +49,16 @@
       "last_success": "2026-12-14T13:59:34+01:00",
       "consecutive_failures": 0,
       "parser_version": "ai-pdf-10-english-soup",
-      "content_sha256": "de0e443eafe1602ad75147da2a5250e32837be4bfb04b3ebbfc895015e062dcf"
+      "content_sha256": "de0e443eafe1602ad75147da2a5250e32837be4bfb04b3ebbfc895015e062dcf",
+      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "glashaus": {
-      "state": "ok",
+      "state": "cached",
       "last_success": "2026-12-14T14:25:22+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": "baadac145ebb5ade7d55cf453f96a557070ff67e0d9c5cc24b92c996e9b383a2"
+      "content_sha256": "baadac145ebb5ade7d55cf453f96a557070ff67e0d9c5cc24b92c996e9b383a2",
+      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "campus": {
       "state": "cached",
@@ -81,7 +83,7 @@
       "content_sha256": null
     },
     "topfdeckel": {
-      "state": "ok_browser",
+      "state": "cached",
       "last_success": "2026-12-14T14:26:06+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
@@ -90,21 +92,24 @@
         "2026-12-16": "46517a9614fa22859157935678aa17bf7d099bc437c745317c72f91ba4b384b6",
         "2026-12-17": "828b1ac5d0f56394a3fad7513f5774b03933c550cbcdf3f1120f19422d81db8c",
         "2026-12-18": "0287759afe7ad56a04b3b6f822dc7e4cd9d126d0c6a457d19d7c4f9dfbac1989"
-      }
+      },
+      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "gruenehuette": {
       "state": "cached",
       "last_success": "2026-12-14T13:56:06+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": "52147501741683cc4d90b18254d6bfc2217e86246fe53ba7bff68e33cdabedb9"
+      "content_sha256": "52147501741683cc4d90b18254d6bfc2217e86246fe53ba7bff68e33cdabedb9",
+      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "lia": {
       "state": "cached",
       "last_success": "2026-12-14T13:56:06+01:00",
       "consecutive_failures": 0,
       "parser_version": 4,
-      "content_sha256": "085320c143910bc6f10850498f3b262b262ed6771eb13b8adc337538923b34cf"
+      "content_sha256": "085320c143910bc6f10850498f3b262b262ed6771eb13b8adc337538923b34cf",
+      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     }
   },
   "problems": [
