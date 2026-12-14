@@ -193,6 +193,40 @@ def collect_week(monday, *, with_snapshots=False):
             browser.close()
     return (days,hashes,snapshots) if with_snapshots else (days,hashes)
 
+def _content(items):
+    """Inhalt eines Tages ohne die Seiten-Prüfsumme: Gerichte, Preise, Kategorien."""
+    return json.dumps([{k:v for k,v in item.items() if k!="source_sha256"} for item in items or []],
+                      sort_keys=True,ensure_ascii=False)
+
+
+def merge_week(monday,today,restaurant,old_hashes,days,hashes):
+    """Neu gelesene Woche mit der schon geprüften zusammenführen (tägliche Auffrischung, 14.12.2026).
+
+    Topf & Deckel tauschte am 14.12.2026 das Mittwochsgericht (Käsespätzle statt Hamshuka); die
+    geprüfte Woche wurde bisher nicht neu geladen. Jetzt gilt: Vergangene Tage bleiben, wie sie
+    sind; ein Tag mit unverändertem Inhalt behält Einträge und Prüfsumme (so bleibt auch der
+    Fingerabdruck der KI-Kontrolllesung gleich – keine neue Anfrage); nur geänderte Tage werden
+    übernommen. War die Woche noch nicht browsergeprüft, gilt die neue Lesung ganz (wie bisher).
+    Rückgabe: (Tage, Prüfsummen, Liste der geänderten Tage, war_schon_geprüft).
+    """
+    known=(restaurant.get("validFrom")==monday.isoformat() and bool(restaurant.get("browser_verified_at"))
+           and all(day in (restaurant.get("days") or {}) for day in days))
+    if not known:
+        return days,hashes,sorted(days),False
+    old_days=restaurant.get("days") or {}
+    merged,merged_hashes,changed={},{},[]
+    for day,items in days.items():
+        old=old_days.get(day)
+        if day<today.isoformat() or _content(old)==_content(items):
+            merged[day]=old
+            merged_hashes[day]=(old_hashes or {}).get(day) or hashes[day]
+            continue
+        merged[day]=items
+        merged_hashes[day]=hashes[day]
+        changed.append(day)
+    return merged,merged_hashes,changed,True
+
+
 def ai_waiting():
     """Ausnahme "Antwort liegt noch im Claude-Stapel" (gemeinsamer Zugang claude_ai.py)."""
     sys.path.insert(0,str(ROOT/"scripts"))
@@ -258,6 +292,10 @@ def main():
     r=next(x for x in data["restaurants"] if x["id"]=="topfdeckel")
     status=json.loads(STATUS.read_text(encoding="utf-8"))
     reject_last_week(monday,days,previous_mains(monday,status,r))
+    old_hashes=((status.get("sources") or {}).get("topfdeckel") or {}).get("day_sha256") or {}
+    days,hashes,changed,refresh=merge_week(monday,today,r,old_hashes,days,hashes)
+    if refresh:
+        print("Topf-Auffrischung: geänderte Tage:",", ".join(changed) or "keine",flush=True)
     r["days"]=days
     r["status"]="verified"
     r["validFrom"]=monday.isoformat()
@@ -270,10 +308,15 @@ def main():
     DATA.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     FRONTEND.write_text("window.CAMPUS_LUNCH_DATA = "+json.dumps(data,ensure_ascii=False,separators=(",",":"))+";\n",encoding="utf-8")
     status["topf_week_mains"]={"week":monday.isoformat(),"mains":main_dishes(days)}
+    prior_audit=status.get("topf_luna_audit",{})
     try:
-        status["topf_luna_audit"]=audit_with_luna(
-            monday,days,hashes,snapshots,status.get("topf_luna_audit",{}),
-            os.environ.get("ANTHROPIC_API_KEY","").strip())
+        if refresh and not changed and prior_audit.get("state")!="waiting_batch":
+            # Inhalt unverändert: keine neue KI-Kontrolllesung, keine Zusatzkosten.
+            pass
+        else:
+            status["topf_luna_audit"]=audit_with_luna(
+                monday,days,hashes,snapshots,prior_audit,
+                os.environ.get("ANTHROPIC_API_KEY","").strip())
     except ai_waiting() as pending:
         # Kontrolllesung liegt im Claude-Stapel; bisherige Kontrolle bleibt stehen, nächster Lauf holt ab.
         status["topf_luna_audit"]={**status.get("topf_luna_audit",{}),"state":"waiting_batch",
