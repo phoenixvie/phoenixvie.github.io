@@ -14,13 +14,13 @@ Leseübung mittwochs). Wird bei Bedarf aktualisiert. Stand: 15.12.2026.
 - Finn und Lia verlangen eine Browser-Bestätigung – nicht umgehen, nur vermerken.
 
 ## Offene Pull Requests (Zusammenführen nur nach ausdrücklicher Freigabe des Eigentümers)
-- #171 Import-Check 15.12. (In's Haas Aussetzer, Finn-Hinweise, Baschly neu lesen) – wartet auf Freigabe.
+- keine aus diesen Läufen.
 - Ältere offene PRs (#168, #151, #2, #1) stammen nicht aus diesen Läufen.
 
 ## Zuletzt zusammengeführt
 - #143, #145, #146 (Leser, Leseübung), #157 (Baschly, Im Turm, Sellerieschnitzel),
   #163 (alle Claude-Aufrufe als Message Batch, Kostenbuch wu-lunch/data/metrics/api_kosten.csv,
-  Tagesdeckel Freigabeprüfung 2× je Karte und Tag), #169 (Topf & Deckel werktags täglich neu lesen).
+  Tagesdeckel Freigabeprüfung 2× je Karte und Tag), #169 (Topf & Deckel werktags täglich neu lesen), #171 (In's Haas Aussetzer, Finn-Hinweise, Baschly neu lesen; 15.12.).
 
 ## Claude-API-Schlüssel (nur Namen, nie Werte)
 - Secret ANTHROPIC_API_KEY = Schlüssel „wu-food-2“ im Arbeitsbereich „wu-food“ (40 $/Monat), seit 14.12. 13:46, funktioniert.
