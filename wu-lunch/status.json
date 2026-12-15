@@ -1,46 +1,36 @@
 {
-  "checked_at": "2026-12-15T07:01:05+01:00",
+  "checked_at": "2026-12-15T14:48:24+01:00",
   "week_start": "2026-12-14",
   "week_end": "2026-12-18",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "review_pending",
-      "last_success": "2026-12-15T07:01:08+01:00",
-      "checked_at": "2026-12-15T07:01:08+01:00",
+      "last_success": "2026-12-15T14:48:38+01:00",
+      "checked_at": "2026-12-15T14:48:38+01:00",
       "consecutive_failures": 0,
       "content_sha256": null,
       "source_image": null,
       "review_version": null,
       "review_week_start": "2026-12-14",
-      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
+      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-vegan-KW-51.pdf?v=1797325901",
       "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/karmafood: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
     },
     "finn": {
-      "state": "error",
-      "last_success": "2026-12-07T05:30:59+01:00",
-      "checked_at": "2026-12-15T07:01:08+01:00",
-      "consecutive_failures": 42,
-      "content_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
+      "state": "review_pending",
+      "last_success": "2026-12-15T14:48:38+01:00",
+      "checked_at": "2026-12-15T14:48:38+01:00",
+      "consecutive_failures": 0,
+      "content_sha256": null,
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
       "review_version": "image-v2-year-warning",
-      "review_week_start": "2026-12-07",
+      "review_week_start": "2026-12-14",
       "source_pdf": null,
-      "note": "KI-Lesung wartet auf den Claude-Stapel",
-      "attempts": {
-        "identity": "2026-12-14|image-v2-year-warning|aa84af92d943568fef6be51e0217009b141b106d4ec80456fec504a87f605903",
-        "day": "2026-12-14",
-        "count": 2,
-        "last_at": "2026-12-14T06:37:44+01:00"
-      },
-      "last_attempt_sha256": "aa84af92d943568fef6be51e0217009b141b106d4ec80456fec504a87f605903",
-      "last_attempt_at": "2026-12-14T06:37:44+01:00",
-      "last_attempt_version": "image-v2-year-warning",
-      "last_attempt_week_start": "2026-12-14"
+      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/finn: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-15T07:01:05+01:00",
+      "last_success": "2026-12-15T14:48:24+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
@@ -49,16 +39,14 @@
       "last_success": "2026-12-14T13:59:34+01:00",
       "consecutive_failures": 0,
       "parser_version": "ai-pdf-10-english-soup",
-      "content_sha256": "de0e443eafe1602ad75147da2a5250e32837be4bfb04b3ebbfc895015e062dcf",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "content_sha256": "de0e443eafe1602ad75147da2a5250e32837be4bfb04b3ebbfc895015e062dcf"
     },
     "glashaus": {
       "state": "cached",
       "last_success": "2026-12-14T20:50:17+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": "d31d47f4386f21d1cfc147abed9bee75d8d54e89d0d2f33d8160f0fc35f6c883",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "content_sha256": "d31d47f4386f21d1cfc147abed9bee75d8d54e89d0d2f33d8160f0fc35f6c883"
     },
     "campus": {
       "state": "cached",
@@ -68,12 +56,13 @@
       "content_sha256": "d59ac473e5e6d41284c03b8a6769aa2e8737ed448fdb074ff89ddc5771569acf"
     },
     "baschly": {
-      "state": "cached",
-      "last_success": "2026-12-14T13:49:46+01:00",
+      "state": "review_pending",
+      "last_success": "2026-12-15T14:48:24+01:00",
       "consecutive_failures": 0,
-      "parser_version": null,
-      "content_sha256": "b85f60c68be2ceef958a6cf2f421c70563c5cc56cf1941989b543dfdf09aca20",
-      "shown_week": "2026-12-14"
+      "parser_version": 2,
+      "content_sha256": null,
+      "shown_week": "2026-12-14",
+      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/baschly: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
     },
     "losteria": {
       "state": "cached",
@@ -83,33 +72,32 @@
       "content_sha256": null
     },
     "topfdeckel": {
-      "state": "cached",
-      "last_success": "2026-12-15T06:08:36+01:00",
+      "state": "review_pending",
+      "last_success": "2026-12-15T14:49:10+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
-        "2026-12-14": "0d170c493e18ee517edd2ef5f202c8c8578f4c6a3ee68d0b0b4d8e2e0005d28d",
-        "2026-12-15": "6e6c2cfb8684edfcdf74e0e7698f13a4d1a3fcfd8b6416e3cb1239df50193e28",
-        "2026-12-16": "46517a9614fa22859157935678aa17bf7d099bc437c745317c72f91ba4b384b6",
-        "2026-12-17": "828b1ac5d0f56394a3fad7513f5774b03933c550cbcdf3f1120f19422d81db8c",
-        "2026-12-18": "0287759afe7ad56a04b3b6f822dc7e4cd9d126d0c6a457d19d7c4f9dfbac1989"
+        "2026-12-14": "d334740da7542f153c82d4ff5310ebc67053ff661b6d8649fdc8bcb230307463",
+        "2026-12-15": "6b1136317f90716f1d6b58fde5197a53b9bca0e1c4ef04ac8f899e31ca3f9174",
+        "2026-12-16": "c547911d1d9f71ffdceeff61d5741db3fbb75e6acc57425e4b5e3571d9776331",
+        "2026-12-17": "c646557ffccf875eb6d8091ad5bac35d26c2d1c3ccd450072c57da0ed7f2b527",
+        "2026-12-18": "8168efe7517e2db7e0024e2befffe8b4383fd40f9ba25430fe6d0f7a3b702925"
       },
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "content_sha256": null,
+      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/topfdeckel: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
     },
     "gruenehuette": {
       "state": "cached",
       "last_success": "2026-12-14T13:56:06+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": "52147501741683cc4d90b18254d6bfc2217e86246fe53ba7bff68e33cdabedb9",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "content_sha256": "52147501741683cc4d90b18254d6bfc2217e86246fe53ba7bff68e33cdabedb9"
     },
     "lia": {
       "state": "cached",
       "last_success": "2026-12-14T13:56:06+01:00",
       "consecutive_failures": 0,
       "parser_version": 4,
-      "content_sha256": "085320c143910bc6f10850498f3b262b262ed6771eb13b8adc337538923b34cf",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "content_sha256": "085320c143910bc6f10850498f3b262b262ed6771eb13b8adc337538923b34cf"
     }
   },
   "problems": [],
@@ -188,7 +176,7 @@
     }
   },
   "topf_luna_audit": {
-    "state": "review_needed",
+    "state": "waiting_batch",
     "model": "claude-sonnet-5-5",
     "fingerprint": "5ee28db3c06ca3e3fca5eb4e3e03eec54cf6ce01c0e7cd610bf4c7bb64f83b81",
     "checked_at": "2026-12-14T14:01:06+01:00",
@@ -209,10 +197,11 @@
       "output_tokens": 12479,
       "cache_read_input_tokens": 2443,
       "cache_creation_input_tokens": 0
-    }
+    },
+    "note": "topf_browser/topfdeckel: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
   },
   "mensa_luna_audit": {
-    "checked_at": "2026-12-14T20:50:28+01:00",
+    "checked_at": "2026-12-15T14:48:36+01:00",
     "source_sha256": "de0e443eafe1602ad75147da2a5250e32837be4bfb04b3ebbfc895015e062dcf",
     "source_url": "https://www.wumensa.at/menuplan-deutsch/",
     "week_start": "2026-12-14",
@@ -254,13 +243,11 @@
     ]
   },
   "quality_warnings": [
-    "finn 2026-12-14: kein Menü vorhanden",
-    "finn 2026-12-15: kein Menü vorhanden",
     "lia 2026-12-14: Preis fehlt: Hühnergeschnetzeltes mit Gemüse und Tomatensauce",
     "lia 2026-12-14: Preis fehlt: Käsespätzle mit grünem Salat",
     "lia 2026-12-15: Preis fehlt: Rindsragout mit Butterspätzle und Sauerrahm",
     "lia 2026-12-15: Preis fehlt: Kürbis-Kichererbsen-Eintopf mit Reis"
   ],
-  "quality_warning_count": 6,
+  "quality_warning_count": 4,
   "next_run": "Wachlauf Fr-Nacht bis Mo-Abend (Sa/So je 3x, Mo vormittags alle 15 Minuten, solange Menüs fehlen), sonst nach GitHub-Zeitplan (Europe/Vienna)"
 }
