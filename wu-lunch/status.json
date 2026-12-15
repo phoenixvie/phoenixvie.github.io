@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-15T06:07:58+01:00",
+  "checked_at": "2026-12-15T07:01:05+01:00",
   "week_start": "2026-12-14",
   "week_end": "2026-12-18",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "review_pending",
-      "last_success": "2026-12-15T06:08:00+01:00",
-      "checked_at": "2026-12-15T06:08:00+01:00",
+      "last_success": "2026-12-15T07:01:08+01:00",
+      "checked_at": "2026-12-15T07:01:08+01:00",
       "consecutive_failures": 0,
       "content_sha256": null,
       "source_image": null,
@@ -19,7 +19,7 @@
     "finn": {
       "state": "error",
       "last_success": "2026-12-07T05:30:59+01:00",
-      "checked_at": "2026-12-15T06:08:00+01:00",
+      "checked_at": "2026-12-15T07:01:08+01:00",
       "consecutive_failures": 42,
       "content_sha256": "8e3f2132891038adce581e611055f6b460de696f1728c665195b3507533da3cf",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
@@ -40,7 +40,7 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-15T06:07:58+01:00",
+      "last_success": "2026-12-15T07:01:05+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
@@ -83,7 +83,7 @@
       "content_sha256": null
     },
     "topfdeckel": {
-      "state": "ok_browser",
+      "state": "cached",
       "last_success": "2026-12-15T06:08:36+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
@@ -92,7 +92,8 @@
         "2026-12-16": "46517a9614fa22859157935678aa17bf7d099bc437c745317c72f91ba4b384b6",
         "2026-12-17": "828b1ac5d0f56394a3fad7513f5774b03933c550cbcdf3f1120f19422d81db8c",
         "2026-12-18": "0287759afe7ad56a04b3b6f822dc7e4cd9d126d0c6a457d19d7c4f9dfbac1989"
-      }
+      },
+      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "gruenehuette": {
       "state": "cached",
@@ -166,14 +167,14 @@
       "error": "Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
     },
     "losteria": {
-      "last_checked": "2026-12-14T05:31:05+01:00",
+      "last_checked": "2026-12-15T07:01:15+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-14",
       "source_fingerprint": null,
       "model": "claude-sonnet-5-5",
-      "action": "failed_no_changes",
+      "action": "review_only",
       "repairs": 0,
-      "error": "Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
+      "error": null
     },
     "karmafood": {
       "last_checked": "2026-12-14T14:01:07+01:00",

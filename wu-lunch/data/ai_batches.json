@@ -1,5 +1,17 @@
 {
  "anfragen": {
+  "19a9c133e707c68129cb2965677fd63ce5004b5842b6caf2e151abfc526ba68f": {
+   "custom_id": "h19a9c133e707c68129cb2965677fd63ce5004b58",
+   "fehler_vorher": null,
+   "gesendet_am": "2026-12-15T06:01:20+00:00",
+   "lokal": "lia",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "html_ai",
+   "stapel": "msgbatch_01Dg9rDj8zU8tuiL3k3v6j8n",
+   "status": "offen",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
   "263c9991e47f20f367b587c407a9ee69e96c4025ea3f1dac5de2927679d86156": {
    "antwort": {
     "container": null,
@@ -98,16 +110,77 @@
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
-  "58d65ce717accdb7ab71943a5a167bd9487ee9b9c92ebd40b4efca6bd766dafc": {
-   "custom_id": "h58d65ce717accdb7ab71943a5a167bd9487ee9b9",
+  "52033838a35d8de826ee6e0804e0e7f75e88b16943b8b46380b844989b87c7f9": {
+   "custom_id": "h52033838a35d8de826ee6e0804e0e7f75e88b169",
    "fehler_vorher": null,
+   "gesendet_am": "2026-12-15T06:01:20+00:00",
+   "lokal": "baschly",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "html_ai",
+   "stapel": "msgbatch_01Dg9rDj8zU8tuiL3k3v6j8n",
+   "status": "offen",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
+  "58d65ce717accdb7ab71943a5a167bd9487ee9b9c92ebd40b4efca6bd766dafc": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"reviewed_restaurants\":[\"karmafood\"],\"issues\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci2w8PgXRvQfiaFXMJYeX",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 1322,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 1322,
+     "cache_read_input_tokens": 0,
+     "inference_geo": "global",
+     "input_tokens": 4404,
+     "output_tokens": 28,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
+   "custom_id": "h58d65ce717accdb7ab71943a5a167bd9487ee9b9",
+   "fehler": null,
+   "fehler_vorher": null,
+   "fertig_am": "2026-12-15T05:10:58+00:00",
    "gesendet_am": "2026-12-15T05:08:42+00:00",
    "lokal": "karmafood",
    "modell": "claude-sonnet-5-5",
    "schritt": "menu_sanity",
    "stapel": "msgbatch_015xDazbHJj8Z8qbzTkNQs5D",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
+  "6c6d7a72e24d9baefaef06ed7cb088c258d60c3732c8a98e328a4ff9a123b54c": {
+   "custom_id": "h6c6d7a72e24d9baefaef06ed7cb088c258d60c37",
+   "fehler_vorher": null,
+   "gesendet_am": "2026-12-15T06:01:15+00:00",
+   "lokal": "finn",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "finn_ai",
+   "stapel": "msgbatch_012urY9aM3GvRPysX4T9eQfK",
+   "status": "offen",
+   "variante": "lesung-3",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "7c57891811d558584ae7613ac71ff41d5bf0d8235d0dbd956eaf95f1252bc010": {
@@ -160,14 +233,51 @@
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "81d9d8e425ca983a7ea06c8c1ff8d566f277dbd11c6602584b72dedaeeb5e114": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"not_published\",\"period\":null,\"notes\":\"Die übergebene Startseite lia.coffee enthält kein Wochenmenü mit datierten Mittagsgerichten für 2026-12-14 bis 2026-12-18. Sie verweist nur auf eine Unterseite für das Wochenmenü (/pages/lia-coffee-1020#weekly-menu, WU Wien), deren Inhalt nicht übergeben wurde. Die sichtbaren Produkte sind Catering-, Kaffee- und Getränkeprodukte, keine Tagesmenüs.\",\"warnings\":[\"Wochenmenü-Unterseite für LIA Coffee WU Wien wurde nicht mitgeliefert und konnte nicht geprüft werden.\",\"Catering- und Kaffeeprodukte wurden bewusst nicht als Mittagsmenü erfasst.\"],\"items\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci2w8PjkLr7Jv2d3gAVVf",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 16275,
+     "output_tokens": 306,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h81d9d8e425ca983a7ea06c8c1ff8d566f277dbd1",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-15T05:11:04+00:00",
    "gesendet_am": "2026-12-15T05:08:40+00:00",
    "lokal": "lia",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01Dt3qfGdy6P6gFYXkeLJKt3",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
@@ -221,52 +331,204 @@
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "879be86499b25d618783c627eaa8e2bbcb7b3f2b8aa6efb3cae51222fd25931c": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"not_published\",\"period\":\"2026-12-07 bis 2026-12-10\",\"notes\":\"Die Seite zeigt nur das Menü für 07.12.26 – 10.12.26, also eine ältere Woche. Für die geprüfte Woche 14.12.–18.12.2026 ist kein Menü veröffentlicht. Preise stehen nicht auf der Seite.\",\"warnings\":[\"Quelle zeigt ältere Woche (07.12.26–10.12.26), nicht übernommen\",\"Keine Preise in der Quelle\"],\"items\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci2w8Pf3EgAsSRjGrSd9Z",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 1723,
+     "output_tokens": 192,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h879be86499b25d618783c627eaa8e2bbcb7b3f2b",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-15T05:11:04+00:00",
    "gesendet_am": "2026-12-15T05:08:40+00:00",
    "lokal": "campus",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01Dt3qfGdy6P6gFYXkeLJKt3",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "916d437fec61b250eda490e5e9f301c8b839e704ddd82bb7aec0115e7788a7a5": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"unclear\",\"period\":null,\"notes\":\"Die beiden übergebenen Baschly-Produktseiten (Lunch Special Veggie und Lunch Special mit Fleisch) enthalten im lesbaren HTML nur Bild-Tags (Menü-Grafiken), allgemeine Werbetexte und keine Gerichtsnamen, Daten, Preise oder Allergene. Das Wochenmenü steht vermutlich nur in den Bildern, die nicht als Text lesbar sind. Eine Zuordnung zur Woche 2026-12-14 bis 2026-12-18 ist nicht belegbar.\",\"warnings\":[\"Menüinhalte nur als Bilder eingebunden, kein lesbarer Text\",\"Kein Datum, kein Preis, keine Gerichte im HTML\",\"Keine Items erfunden\"],\"items\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci2w8PbZtynvWcE8EbPBb",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 2916,
+     "output_tokens": 297,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h916d437fec61b250eda490e5e9f301c8b839e704",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-15T05:11:04+00:00",
    "gesendet_am": "2026-12-15T05:08:40+00:00",
    "lokal": "baschly",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01Dt3qfGdy6P6gFYXkeLJKt3",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "95a125d83b0156beef6cd1a09b3ab9536e68ea511080c0333d6063401d5b23e5": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"found\",\"period\":\"14.12.–18.12.\",\"notes\":\"Auf dem Wochenbild sind ein einheitlicher Preis für Suppe/Salat (3,50 €) und ein Gesamtpreis für Hauptgericht mit Suppe (11,00 €) gedruckt. Es werden keine Nachspeisen mit Preis beworben. Die tägliche Tagessuppe hat keinen eigenen Einzelpreis, sondern fällt unter den Tarif SUPPE/SALAT. Der Preis gilt laut Bild für die Woche, Jahr nicht angegeben.\",\"warnings\":[\"Kein Jahr auf dem Bild angegeben (KW51 laut Dateiname).\",\"Keine Nachspeisen mit Preis auf dem Wochenbild.\",\"Konkrete Salatsorten sind nicht angegeben; nur die Tagessuppe ist je Tag benannt.\"],\"items\":[{\"date\":null,\"name\":\"Tagessuppe oder Salat\",\"category\":\"Suppe/Salat\",\"portion\":null,\"price_eur\":3.5,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120\",\"evidence_excerpt\":\"SUPPE/SALAT: € 3,50\",\"confidence\":\"high\"},{\"date\":null,\"name\":\"Hauptgericht mit Suppe\",\"category\":\"Menüoption\",\"portion\":null,\"price_eur\":11.0,\"included_items\":[\"Suppe\"],\"extra_costs\":[\"Gesamtpreis Hauptgericht mit Suppe: 11,00 € (Hauptgericht allein 10,00 €)\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120\",\"evidence_excerpt\":\"HAUPTGERICHT MIT SUPPE: € 11,00\",\"confidence\":\"high\"}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci2w3eh2R4YhkuSeo1MDs",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 2443,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 2443,
+     "cache_read_input_tokens": 0,
+     "inference_geo": "global",
+     "input_tokens": 4129,
+     "output_tokens": 725,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h95a125d83b0156beef6cd1a09b3ab9536e68ea51",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-15T05:09:38+00:00",
+   "genutzt_tag": "2026-12-15",
    "gesendet_am": "2026-12-15T05:08:05+00:00",
    "lokal": "finn",
    "modell": "claude-sonnet-5-5",
    "schritt": "finn_ai",
    "stapel": "msgbatch_01Beo1iLWcL4pAh1TB1HVgoa",
-   "status": "offen",
+   "status": "fertig",
    "variante": "zusatz-1",
-   "workflow": "WU Lunch – Speisepläne aktualisieren"
+   "workflow": "WU Lunch – Speisepläne aktualisieren",
+   "zuletzt_genutzt": "2026-12-15T06:01:14+00:00"
   },
   "975558d89cdb1b14526c8f1d68594051f7df29db0080870d98f18bbe62da18c3": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"found\",\"period\":\"14.12–18.12\",\"notes\":\"Auf dem Wochenbild sind zwei Zusatzpreise ausdrücklich gedruckt: Suppe/Salat 3,50 € und Hauptgericht mit Suppe 11,00 €. Nachspeisen werden nicht mit Preis beworben und daher nicht erfasst. Die Tagessuppen stehen täglich ohne Einzelpreis in der Tageskarte; der gedruckte Preis 'SUPPE/SALAT' wird gemäß Vorgabe als ein einheitlicher Eintrag erfasst. Der Salat ist mit keiner konkreten Sorte genannt.\",\"warnings\":[\"Keine Nachspeisen mit Preis auf dem Wochenbild\",\"Allergene der Tagessuppe nur 'laut Tagesaushang', daher nicht erfasst\",\"Auf dem Bild steht 'SUPPE/SALAT', nicht wörtlich 'TAGESSUPPE ODER SALAT'; Zuordnung gemäß Vorgabe\"],\"items\":[{\"date\":null,\"name\":\"Tagessuppe oder Salat\",\"category\":\"Suppe/Salat\",\"portion\":null,\"price_eur\":3.5,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120\",\"evidence_excerpt\":\"SUPPE/SALAT: € 3,50\",\"confidence\":\"medium\"},{\"date\":null,\"name\":\"Hauptgericht mit Suppe\",\"category\":\"Menüoption\",\"portion\":null,\"price_eur\":11.0,\"included_items\":[\"Suppe\"],\"extra_costs\":[\"Gesamtpreis Hauptgericht mit Suppe: € 11,00\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120\",\"evidence_excerpt\":\"HAUPTGERICHT MIT SUPPE: € 11,00\",\"confidence\":\"high\"}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci2w3eiWZSdLfmSgkcRCi",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 4129,
+     "output_tokens": 765,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h975558d89cdb1b14526c8f1d68594051f7df29db",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-15T05:09:38+00:00",
+   "genutzt_tag": "2026-12-15",
    "gesendet_am": "2026-12-15T05:08:05+00:00",
    "lokal": "finn",
    "modell": "claude-sonnet-5-5",
    "schritt": "finn_ai",
    "stapel": "msgbatch_01Beo1iLWcL4pAh1TB1HVgoa",
-   "status": "offen",
+   "status": "fertig",
    "variante": "zusatz-2",
-   "workflow": "WU Lunch – Speisepläne aktualisieren"
+   "workflow": "WU Lunch – Speisepläne aktualisieren",
+   "zuletzt_genutzt": "2026-12-15T06:01:14+00:00"
   },
   "9dc7a6054070c1b78d1a05476a5048c8b4d2dd076e360caa53a6667964e7b03d": {
    "antwort": {
@@ -318,39 +580,180 @@
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "a7e9a7a8a31cc475aaad60ee6dbaf2c123e7ab98b11c2edcd2575118531380af": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"found\",\"period\":null,\"notes\":\"Die Seite 'Menu della Casa' von L'Osteria zeigt eine saisonale Karte ohne Datumsangaben, kein Tagesmenü für 14.–18.12.2026. Erfasst als Saisonkarte mit date=null. Allergene sind nur in einem verlinkten PDF genannt, das nicht geladen wurde, daher leer.\",\"warnings\":[\"Saisonkarte ohne Gültigkeitszeitraum; kein konkretes Wochenmenü belegt.\",\"Allergene nicht auf der Seite angegeben (nur Verweis auf Allergenkarten-PDF).\"],\"items\":[{\"date\":null,\"name\":\"Crema di Patate con Tartufo\",\"category\":\"Suppe\",\"portion\":null,\"price_eur\":7.9,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://losteria.net/at/menue/menu-della-casa/\",\"evidence_excerpt\":\"Kartoffelsuppe mit Sahne, Pfeffer und schwarzem Trüffel (7,90)\",\"confidence\":\"high\"},{\"date\":null,\"name\":\"Pizza Bianca Tacchino e Cipolle Tartufo di Cielo\",\"category\":\"Pizza\",\"portion\":null,\"price_eur\":21.95,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://losteria.net/at/menue/menu-della-casa/\",\"evidence_excerpt\":\"schwarzem Trüffel (21,95)\",\"confidence\":\"high\"},{\"date\":null,\"name\":\"Tagliatelle Tartufo e Funghi\",\"category\":\"Pasta\",\"portion\":null,\"price_eur\":17.9,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://losteria.net/at/menue/menu-della-casa/\",\"evidence_excerpt\":\"Pasta mit Trüffel-Sahne-Sauce, Champignons, Steinpilzen, Pfeffer, Petersilie und schwarzem Trüffel (17,90)\",\"confidence\":\"high\"},{\"date\":null,\"name\":\"Tortina di Mandorle\",\"category\":\"Nachspeise\",\"portion\":null,\"price_eur\":8.5,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://losteria.net/at/menue/menu-della-casa/\",\"evidence_excerpt\":\"Warmer italienischer Mandelkuchen mit Crema di Mascarpone, Bratapfelragout und Pistazien (8,50)\",\"confidence\":\"high\"}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci2w8PdoAdtZzgo3FcenY",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 1586,
+     "output_tokens": 928,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "ha7e9a7a8a31cc475aaad60ee6dbaf2c123e7ab98",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-15T05:11:04+00:00",
+   "genutzt_tag": "2026-12-15",
    "gesendet_am": "2026-12-15T05:08:40+00:00",
    "lokal": "losteria",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01Dt3qfGdy6P6gFYXkeLJKt3",
+   "status": "fertig",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren",
+   "zuletzt_genutzt": "2026-12-15T06:01:20+00:00"
+  },
+  "af975c83f35b1b25e500a80fa9472193fdbca63de86adc37ed688707d23b36df": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"found\",\"period\":\"2026-12-14 bis 2026-12-18\",\"notes\":\"Hauptgerichte aus dem Finn-Wochenmenü (Montag 14.12 bis Freitag 18.12). Regulärer Hauptgerichtpreis € 10,00 laut Fußzeile; Kombipreis mit Suppe (€ 11,00), Tagessuppe, Suppe/Salat, Getränke und El Tony Lunch Special nicht als Gerichte erfasst. Jahr 2026 laut Anfrage, im Bild nur Tag.Monat sichtbar.\",\"warnings\":[],\"items\":[{\"date\":\"2026-12-14\",\"name\":\"Käsespätzle mit grünem Salat\",\"category\":\"Veggie\",\"portion\":null,\"price_eur\":10.0,\"included_items\":[],\"extra_costs\":[\"Hauptgericht mit Suppe: € 11,00\"],\"allergens\":[\"A\",\"C\",\"G\",\"L\",\"O\"],\"energy_kcal\":null,\"source_url\":\"https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120\",\"evidence_excerpt\":\"VEGGIE Käsespätzle mit grünem Salat ACGLO\",\"confidence\":\"high\"},{\"date\":\"2026-12-14\",\"name\":\"Hühnergeschnetzeltes mit Gemüse und Tomatensauce\",\"category\":\"Fleisch\",\"portion\":null,\"price_eur\":10.0,\"included_items\":[],\"extra_costs\":[\"Hauptgericht mit Suppe: € 11,00\"],\"allergens\":[\"L\",\"O\"],\"energy_kcal\":null,\"source_url\":\"https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120\",\"evidence_excerpt\":\"FLEISCH Hühnergeschnetzeltes mit Gemüse und Tomatensauce LO\",\"confidence\":\"high\"},{\"date\":\"2026-12-15\",\"name\":\"Kürbis-Kichererbsen-Eintopf mit Reis\",\"category\":\"Veggie\",\"portion\":null,\"price_eur\":10.0,\"included_items\":[],\"extra_costs\":[\"Hauptgericht mit Suppe: € 11,00\"],\"allergens\":[\"L\"],\"energy_kcal\":null,\"source_url\":\"https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120\",\"evidence_excerpt\":\"VEGGIE Kürbis-Kichererbsen-Eintopf mit Reis L\",\"confidence\":\"high\"},{\"date\":\"2026-12-15\",\"name\":\"Rindsragout mit Butterspätzle und Sauerrahm\",\"category\":\"Fleisch\",\"portion\":null,\"price_eur\":10.0,\"included_items\":[],\"extra_costs\":[\"Hauptgericht mit Suppe: € 11,00\"],\"allergens\":[\"A\",\"C\",\"G\",\"L\"],\"energy_kcal\":null,\"source_url\":\"https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120\",\"evidence_excerpt\":\"FLEISCH Rindsragout mit Butterspätzle und Sauerrahm ACGL\",\"confidence\":\"high\"},{\"date\":\"2026-12-16\",\"name\":\"Mozzarella-Lasagne mit Parmesan und Tomatensauce\",\"category\":\"Veggie\",\"portion\":null,\"price_eur\":10.0,\"included_items\":[],\"extra_costs\":[\"Hauptgericht mit Suppe: € 11,00\"],\"allergens\":[\"A\",\"G\",\"L\",\"O\"],\"energy_kcal\":null,\"source_url\":\"https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120\",\"evidence_excerpt\":\"VEGGIE Mozzarella-Lasagne mit Parmesan und Tomatensauce AGLO\",\"confidence\":\"high\"},{\"date\":\"2026-12-16\",\"name\":\"Lasagne al forno mit Parmesan und Tomatensauce\",\"category\":\"Fleisch\",\"portion\":null,\"price_eur\":10.0,\"included_items\":[],\"extra_costs\":[\"Hauptgericht mit Suppe: € 11,00\"],\"allergens\":[\"A\",\"G\",\"L\",\"O\"],\"energy_kcal\":null,\"source_url\":\"https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120\",\"evidence_excerpt\":\"FLEISCH Lasagne al forno mit Parmesan und Tomatensauce AGLO\",\"confidence\":\"high\"},{\"date\":\"2026-12-17\",\"name\":\"Rote-Linsen-Dal mit Reis\",\"category\":\"Veggie\",\"portion\":null,\"price_eur\":10.0,\"included_items\":[],\"extra_costs\":[\"Hauptgericht mit Suppe: € 11,00\"],\"allergens\":[\"L\"],\"energy_kcal\":null,\"source_url\":\"https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120\",\"evidence_excerpt\":\"VEGGIE Rote-Linsen-Dal mit Reis L\",\"confidence\":\"high\"},{\"date\":\"2026-12-17\",\"name\":\"Paprika mit Reis-Rindfleischfüllung auf Tomatensauce\",\"category\":\"Fleisch\",\"portion\":null,\"price_eur\":10.0,\"included_items\":[],\"extra_costs\":[\"Hauptgericht mit Suppe: € 11,00\"],\"allergens\":[\"L\",\"O\"],\"energy_kcal\":null,\"source_url\":\"https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120\",\"evidence_excerpt\":\"FLEISCH Paprika mit Reis-Rindfleischfüllung auf Tomatensauce LO\",\"confidence\":\"high\"},{\"date\":\"2026-12-18\",\"name\":\"Tofu-Gemüse-Wok mit Reis\",\"category\":\"Veggie\",\"portion\":null,\"price_eur\":10.0,\"included_items\":[],\"extra_costs\":[\"Hauptgericht mit Suppe: € 11,00\"],\"allergens\":[\"F\",\"L\",\"O\"],\"energy_kcal\":null,\"source_url\":\"https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120\",\"evidence_excerpt\":\"VEGGIE Tofu-Gemüse-Wok mit Reis FLO\",\"confidence\":\"high\"},{\"date\":\"2026-12-18\",\"name\":\"Rindfleisch-Gemüse-Wok mit Reis\",\"category\":\"Fleisch\",\"portion\":null,\"price_eur\":10.0,\"included_items\":[],\"extra_costs\":[\"Hauptgericht mit Suppe: € 11,00\"],\"allergens\":[\"F\",\"L\",\"O\"],\"energy_kcal\":null,\"source_url\":\"https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120\",\"evidence_excerpt\":\"FLEISCH Rindfleisch-Gemüse-Wok mit Reis FLO\",\"confidence\":\"high\"}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci2w3f2NPymQ1DHh6FqPJ",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 4244,
+     "output_tokens": 2477,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
+   "custom_id": "haf975c83f35b1b25e500a80fa9472193fdbca63d",
+   "fehler": null,
+   "fehler_vorher": null,
+   "fertig_am": "2026-12-15T05:09:38+00:00",
+   "genutzt_tag": "2026-12-15",
+   "gesendet_am": "2026-12-15T05:08:05+00:00",
+   "lokal": "finn",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "finn_ai",
+   "stapel": "msgbatch_01Beo1iLWcL4pAh1TB1HVgoa",
+   "status": "fertig",
+   "variante": "lesung-2",
+   "workflow": "WU Lunch – Speisepläne aktualisieren",
+   "zuletzt_genutzt": "2026-12-15T06:01:14+00:00"
+  },
+  "c02da10f837bb4d2493f45953ad40534808cc7b2206d45f8ab9e02509b73bf1f": {
+   "custom_id": "hc02da10f837bb4d2493f45953ad40534808cc7b2",
+   "fehler_vorher": null,
+   "gesendet_am": "2026-12-15T06:01:20+00:00",
+   "lokal": "campus",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "html_ai",
+   "stapel": "msgbatch_01Dg9rDj8zU8tuiL3k3v6j8n",
    "status": "offen",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
-  "af975c83f35b1b25e500a80fa9472193fdbca63de86adc37ed688707d23b36df": {
-   "custom_id": "haf975c83f35b1b25e500a80fa9472193fdbca63d",
-   "fehler_vorher": null,
-   "gesendet_am": "2026-12-15T05:08:05+00:00",
-   "lokal": "finn",
-   "modell": "claude-sonnet-5-5",
-   "schritt": "finn_ai",
-   "stapel": "msgbatch_01Beo1iLWcL4pAh1TB1HVgoa",
-   "status": "offen",
-   "variante": "lesung-2",
-   "workflow": "WU Lunch – Speisepläne aktualisieren"
-  },
   "c7d56427c8320d93c4722e8f6e350615f0db08972b0584d3a1ee6e38ab01fdab": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"found\",\"period\":\"2026-12-14 bis 2026-12-18\",\"notes\":\"Wochenmenü von Finn mit sichtbaren Tagesdaten 14.12 bis 18.12. Es wurden nur die Hauptgerichte erfasst, keine Tagessuppe. Reguläre Hauptgerichtpreis: € 10,00. Allergenkürzel wie im Bild gedruckt.\",\"warnings\":[\"Jahr 2026 ist im Bild nicht sichtbar; Zuordnung nur über Wochentage und Tagesdaten 14.12–18.12 sowie die Dateibezeichnung KW51.\",\"Hauptgericht mit Suppe (€ 11,00) wurde nicht als Preis verwendet.\"],\"items\":[{\"date\":\"2026-12-14\",\"name\":\"Käsespätzle mit grünem Salat\",\"category\":\"Veggie\",\"portion\":null,\"price_eur\":10.0,\"included_items\":[],\"extra_costs\":[],\"allergens\":[\"A\",\"C\",\"G\",\"L\",\"O\"],\"energy_kcal\":null,\"source_url\":\"https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120\",\"evidence_excerpt\":\"MONTAG 14.12 VEGGIE Käsespätzle mit grünem Salat ACGLO; HAUPTGERICHT: € 10,00\",\"confidence\":\"high\"},{\"date\":\"2026-12-14\",\"name\":\"Hühnergeschnetzeltes mit Gemüse und Tomatensauce\",\"category\":\"Fleisch\",\"portion\":null,\"price_eur\":10.0,\"included_items\":[],\"extra_costs\":[],\"allergens\":[\"L\",\"O\"],\"energy_kcal\":null,\"source_url\":\"https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120\",\"evidence_excerpt\":\"FLEISCH Hühnergeschnetzeltes mit Gemüse und Tomatensauce LO; HAUPTGERICHT: € 10,00\",\"confidence\":\"high\"},{\"date\":\"2026-12-15\",\"name\":\"Kürbis-Kichererbsen-Eintopf mit Reis\",\"category\":\"Veggie\",\"portion\":null,\"price_eur\":10.0,\"included_items\":[],\"extra_costs\":[],\"allergens\":[\"L\"],\"energy_kcal\":null,\"source_url\":\"https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120\",\"evidence_excerpt\":\"DIENSTAG 15.12 VEGGIE Kürbis-Kichererbsen-Eintopf mit Reis L; HAUPTGERICHT: € 10,00\",\"confidence\":\"high\"},{\"date\":\"2026-12-15\",\"name\":\"Rindsragout mit Butterspätzle und Sauerrahm\",\"category\":\"Fleisch\",\"portion\":null,\"price_eur\":10.0,\"included_items\":[],\"extra_costs\":[],\"allergens\":[\"A\",\"C\",\"G\",\"L\"],\"energy_kcal\":null,\"source_url\":\"https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120\",\"evidence_excerpt\":\"FLEISCH Rindsragout mit Butterspätzle und Sauerrahm ACGL; HAUPTGERICHT: € 10,00\",\"confidence\":\"high\"},{\"date\":\"2026-12-16\",\"name\":\"Mozzarella-Lasagne mit Parmesan und Tomatensauce\",\"category\":\"Veggie\",\"portion\":null,\"price_eur\":10.0,\"included_items\":[],\"extra_costs\":[],\"allergens\":[\"A\",\"G\",\"L\",\"O\"],\"energy_kcal\":null,\"source_url\":\"https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120\",\"evidence_excerpt\":\"MITTWOCH 16.12 VEGGIE Mozzarella-Lasagne mit Parmesan und Tomatensauce AGLO; HAUPTGERICHT: € 10,00\",\"confidence\":\"high\"},{\"date\":\"2026-12-16\",\"name\":\"Lasagne al forno mit Parmesan und Tomatensauce\",\"category\":\"Fleisch\",\"portion\":null,\"price_eur\":10.0,\"included_items\":[],\"extra_costs\":[],\"allergens\":[\"A\",\"G\",\"L\",\"O\"],\"energy_kcal\":null,\"source_url\":\"https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120\",\"evidence_excerpt\":\"FLEISCH Lasagne al forno mit Parmesan und Tomatensauce AGLO; HAUPTGERICHT: € 10,00\",\"confidence\":\"high\"},{\"date\":\"2026-12-17\",\"name\":\"Rote-Linsen-Dal mit Reis\",\"category\":\"Veggie\",\"portion\":null,\"price_eur\":10.0,\"included_items\":[],\"extra_costs\":[],\"allergens\":[\"L\"],\"energy_kcal\":null,\"source_url\":\"https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120\",\"evidence_excerpt\":\"DONNERSTAG 17.12 VEGGIE Rote-Linsen-Dal mit Reis L; HAUPTGERICHT: € 10,00\",\"confidence\":\"high\"},{\"date\":\"2026-12-17\",\"name\":\"Paprika mit Reis-Rindfleischfüllung auf Tomatensauce\",\"category\":\"Fleisch\",\"portion\":null,\"price_eur\":10.0,\"included_items\":[],\"extra_costs\":[],\"allergens\":[\"L\",\"O\"],\"energy_kcal\":null,\"source_url\":\"https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120\",\"evidence_excerpt\":\"FLEISCH Paprika mit Reis-Rindfleischfüllung auf Tomatensauce LO; HAUPTGERICHT: € 10,00\",\"confidence\":\"high\"},{\"date\":\"2026-12-18\",\"name\":\"Tofu-Gemüse-Wok mit Reis\",\"category\":\"Veggie\",\"portion\":null,\"price_eur\":10.0,\"included_items\":[],\"extra_costs\":[],\"allergens\":[\"F\",\"L\",\"O\"],\"energy_kcal\":null,\"source_url\":\"https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120\",\"evidence_excerpt\":\"FREITAG 18.12 VEGGIE Tofu-Gemüse-Wok mit Reis FLO; HAUPTGERICHT: € 10,00\",\"confidence\":\"high\"},{\"date\":\"2026-12-18\",\"name\":\"Rindfleisch-Gemüse-Wok mit Reis\",\"category\":\"Fleisch\",\"portion\":null,\"price_eur\":10.0,\"included_items\":[],\"extra_costs\":[],\"allergens\":[\"F\",\"L\",\"O\"],\"energy_kcal\":null,\"source_url\":\"https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120\",\"evidence_excerpt\":\"FLEISCH Rindfleisch-Gemüse-Wok mit Reis FLO; HAUPTGERICHT: € 10,00\",\"confidence\":\"high\"}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci2w3efnmkeSy2FeB6WE2",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 4244,
+     "output_tokens": 2549,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "hc7d56427c8320d93c4722e8f6e350615f0db0897",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-15T05:09:38+00:00",
+   "genutzt_tag": "2026-12-15",
    "gesendet_am": "2026-12-15T05:08:05+00:00",
    "lokal": "finn",
    "modell": "claude-sonnet-5-5",
    "schritt": "finn_ai",
    "stapel": "msgbatch_01Beo1iLWcL4pAh1TB1HVgoa",
-   "status": "offen",
+   "status": "fertig",
    "variante": "lesung-1",
+   "workflow": "WU Lunch – Speisepläne aktualisieren",
+   "zuletzt_genutzt": "2026-12-15T06:01:14+00:00"
+  },
+  "ce66e6647d6192e3ad5d761e9c711fa9a4505f7509bb044d100680a0317fef2b": {
+   "custom_id": "hce66e6647d6192e3ad5d761e9c711fa9a4505f75",
+   "fehler_vorher": null,
+   "gesendet_am": "2026-12-15T06:01:23+00:00",
+   "lokal": "karmafood",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "menu_sanity",
+   "stapel": "msgbatch_01BtrLhMmBm8V3R1nbk81WN8",
+   "status": "offen",
+   "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "ec143fe23813991cd0521c89536cd730759d8ac7cacb494b91c7cec590374de1": {
@@ -494,6 +897,27 @@
    "gesendet_am": "2026-12-14T19:51:08+00:00",
    "minuten": 1.5,
    "stapel": "msgbatch_01PSwNJohHKah7a3Hgirrv5u"
+  },
+  {
+   "anfragen": 1,
+   "fertig_am": "2026-12-15T05:10:58+00:00",
+   "gesendet_am": "2026-12-15T05:08:42+00:00",
+   "minuten": 2.3,
+   "stapel": "msgbatch_015xDazbHJj8Z8qbzTkNQs5D"
+  },
+  {
+   "anfragen": 4,
+   "fertig_am": "2026-12-15T05:09:38+00:00",
+   "gesendet_am": "2026-12-15T05:08:05+00:00",
+   "minuten": 1.6,
+   "stapel": "msgbatch_01Beo1iLWcL4pAh1TB1HVgoa"
+  },
+  {
+   "anfragen": 4,
+   "fertig_am": "2026-12-15T05:11:04+00:00",
+   "gesendet_am": "2026-12-15T05:08:40+00:00",
+   "minuten": 2.4,
+   "stapel": "msgbatch_01Dt3qfGdy6P6gFYXkeLJKt3"
   }
  ],
  "stapel": {
@@ -511,10 +935,17 @@
    "gesendet_am": "2026-12-14T14:31:15+00:00",
    "status": "fertig"
   },
+  "msgbatch_012urY9aM3GvRPysX4T9eQfK": {
+   "anzahl": 1,
+   "gesendet_am": "2026-12-15T06:01:15+00:00",
+   "status": "offen"
+  },
   "msgbatch_015xDazbHJj8Z8qbzTkNQs5D": {
    "anzahl": 1,
+   "dauer_min": 2.3,
+   "fertig_am": "2026-12-15T05:10:58+00:00",
    "gesendet_am": "2026-12-15T05:08:42+00:00",
-   "status": "offen"
+   "status": "fertig"
   },
   "msgbatch_018R6sap7qvYWrRfYrUpWGii": {
    "anzahl": 1,
@@ -532,7 +963,14 @@
   },
   "msgbatch_01Beo1iLWcL4pAh1TB1HVgoa": {
    "anzahl": 4,
+   "dauer_min": 1.6,
+   "fertig_am": "2026-12-15T05:09:38+00:00",
    "gesendet_am": "2026-12-15T05:08:05+00:00",
+   "status": "fertig"
+  },
+  "msgbatch_01BtrLhMmBm8V3R1nbk81WN8": {
+   "anzahl": 1,
+   "gesendet_am": "2026-12-15T06:01:23+00:00",
    "status": "offen"
   },
   "msgbatch_01CUdn3cvoPUhbBwtUm92ChZ": {
@@ -542,10 +980,17 @@
    "gesendet_am": "2026-12-14T13:26:12+00:00",
    "status": "fertig"
   },
+  "msgbatch_01Dg9rDj8zU8tuiL3k3v6j8n": {
+   "anzahl": 3,
+   "gesendet_am": "2026-12-15T06:01:20+00:00",
+   "status": "offen"
+  },
   "msgbatch_01Dt3qfGdy6P6gFYXkeLJKt3": {
    "anzahl": 4,
+   "dauer_min": 2.4,
+   "fertig_am": "2026-12-15T05:11:04+00:00",
    "gesendet_am": "2026-12-15T05:08:40+00:00",
-   "status": "offen"
+   "status": "fertig"
   },
   "msgbatch_01PSwNJohHKah7a3Hgirrv5u": {
    "anzahl": 2,
@@ -557,6 +1002,18 @@
  },
  "version": 1,
  "versuche": {
+  "eingabe|19a9c133e707c68129cb2965677fd63ce5004b5842b6caf2e151abfc526ba68f": {
+   "anzahl": 1,
+   "tag": "2026-12-15"
+  },
+  "eingabe|52033838a35d8de826ee6e0804e0e7f75e88b16943b8b46380b844989b87c7f9": {
+   "anzahl": 1,
+   "tag": "2026-12-15"
+  },
+  "eingabe|6c6d7a72e24d9baefaef06ed7cb088c258d60c3732c8a98e328a4ff9a123b54c": {
+   "anzahl": 1,
+   "tag": "2026-12-15"
+  },
   "eingabe|81d9d8e425ca983a7ea06c8c1ff8d566f277dbd11c6602584b72dedaeeb5e114": {
    "anzahl": 1,
    "tag": "2026-12-15"
@@ -585,6 +1042,10 @@
    "anzahl": 1,
    "tag": "2026-12-15"
   },
+  "eingabe|c02da10f837bb4d2493f45953ad40534808cc7b2206d45f8ab9e02509b73bf1f": {
+   "anzahl": 1,
+   "tag": "2026-12-15"
+  },
   "eingabe|c7d56427c8320d93c4722e8f6e350615f0db08972b0584d3a1ee6e38ab01fdab": {
    "anzahl": 1,
    "tag": "2026-12-15"
@@ -593,11 +1054,19 @@
    "anzahl": 1,
    "tag": "2026-12-15"
   },
+  "eingabe|menu_sanity|menu-sanity-v2-word-forms-and-courses|karmafood|2026-12-14|e6946a54b286318d831bd2518eb59d285d05bc2e2442f6d118f44bb4030917f7": {
+   "anzahl": 1,
+   "tag": "2026-12-15"
+  },
   "platz|finn_ai/finn/lesung-1": {
    "anzahl": 1,
    "tag": "2026-12-15"
   },
   "platz|finn_ai/finn/lesung-2": {
+   "anzahl": 1,
+   "tag": "2026-12-15"
+  },
+  "platz|finn_ai/finn/lesung-3": {
    "anzahl": 1,
    "tag": "2026-12-15"
   },
@@ -610,15 +1079,15 @@
    "tag": "2026-12-15"
   },
   "platz|html_ai/baschly": {
-   "anzahl": 1,
+   "anzahl": 2,
    "tag": "2026-12-15"
   },
   "platz|html_ai/campus": {
-   "anzahl": 1,
+   "anzahl": 2,
    "tag": "2026-12-15"
   },
   "platz|html_ai/lia": {
-   "anzahl": 1,
+   "anzahl": 2,
    "tag": "2026-12-15"
   },
   "platz|html_ai/losteria": {
@@ -626,7 +1095,7 @@
    "tag": "2026-12-15"
   },
   "platz|menu_sanity/karmafood": {
-   "anzahl": 1,
+   "anzahl": 2,
    "tag": "2026-12-15"
   }
  }
