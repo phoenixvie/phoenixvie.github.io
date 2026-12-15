@@ -227,9 +227,19 @@ def validate_finn_pair(first, second, monday, img_url):
         warnings = [normal(w) for w in (result.get("warnings") or [])]
         # Finn images omit a year; validated ISO week AND recent Shopify
         # version timestamp independently anchor the source year.
-        benign = lambda w: (("jahreszahl" in w or "jahresangabe" in w) and
-                            any(x in w for x in ("nicht angegeben", "fehlt", "nicht genannt", "keine jahreszahl", "keine jahresangabe")) and
-                            not any(x in w for x in ("unklar", "widerspruch", "abweich", "preis", "unlesbar", "nicht überein")))
+        # 15.12.2026: auch "Jahr 2026 ist im Bild nicht sichtbar" (Finn KW 51; sonst dritte Lesung, Tag ohne Menü).
+        benign_year = lambda w: (bool(re.search(r"\bjahr(?:es(?:zahl|angabe))?\b", w)) and
+                                 any(x in w for x in ("nicht angegeben", "fehlt", "nicht genannt", "keine jahreszahl",
+                                                      "keine jahresangabe", "nicht sichtbar", "nicht erkennbar",
+                                                      "nicht ersichtlich", "nicht gedruckt", "nicht vorhanden")) and
+                                 not any(x in w for x in ("unklar", "widerspruch", "abweich", "preis", "unlesbar", "nicht überein")))
+        # Hinweis, dass der gedruckte Kombipreis ("Hauptgericht mit Suppe € 11,00") bewusst nicht als Gerichtpreis
+        # gilt: Das ist die gewünschte Lesart, kein Zweifel. Die Zusatzangebote prüft eine eigene Doppellesung.
+        benign_combo = lambda w: (any(x in w for x in ("mit suppe", "kombi", "menüpreis", "suppe/salat")) and
+                                  any(x in w for x in ("nicht als preis", "nicht als gerichtpreis", "nicht als hauptgerichtpreis",
+                                                       "nicht verwendet", "nicht übernommen", "nicht erfasst")) and
+                                  not any(x in w for x in ("unklar", "widerspruch", "abweich", "unlesbar", "nicht überein", "fehlt")))
+        benign = lambda w: benign_year(w) or benign_combo(w)
         # Ein ausdrücklich als geschlossen genannter Tag ist kein Lesefehler.
         closed = lambda w: (any(x in w for x in ("geschlossen", "feiertag", "ruhetag", "kein mittagsmen")) and
                             not any(x in w for x in ("unklar", "widerspruch", "abweich", "preis", "unlesbar", "nicht überein")))

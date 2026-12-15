@@ -278,6 +278,10 @@ def parse_glashaus(raw,monday):
         raise ValueError("Glashaus: zu wenige Speisen erkannt")
     return result,p
 
+# Fassung des Baschly-Lesers. Erhöhen, wenn sich das Leseergebnis einer unveränderten Karte ändert: Dann wird
+# die Karte derselben Woche einmal neu gelesen (sonst gilt sie als unverändert und bleibt, wie sie war).
+BASCHLY_PARSER_VERSION=2
+
 def parse_baschly(raw,monday,meat=False):
     """Auch neue Produktseiten mit 'Tagessuppe:' und 'Hauptgericht:' korrekt lesen."""
     lines=html_lines(raw); txt="\n".join(lines)
@@ -1224,6 +1228,11 @@ def run(today):
                     prefetched_raw=(safe_get(URLS["baschly_veg"]),safe_get(URLS["baschly_meat"]))
                     observed_digest=hashlib.sha256((menu_fingerprint(prefetched_raw[0])+menu_fingerprint(prefetched_raw[1])).encode()).hexdigest()
                 should_check=observed_digest!=meta["content_sha256"]
+                # 15.12.2026: Ein verbesserter Leser (PR #157: Allergene in der Gerichtzeile) kam bei unveränderter
+                # Karte nie zum Zug – Montag blieb "… Allergene: Glutenfrei, Laktosefrei" im Namen, das Donnerstags-
+                # Fleischgericht fehlte die ganze Woche. Neue Leserfassung: unveränderte Karte einmal neu lesen.
+                if ident=="baschly" and meta.get("parser_version")!=BASCHLY_PARSER_VERSION:
+                    should_check=True
             except Exception as exc:
                 problems.append(f"{ident}: Änderungsprüfung fehlgeschlagen: {str(exc)[:145]}")
                 should_check=False
@@ -1341,7 +1350,7 @@ def run(today):
                 restaurant(data,"losteria")["status"]="seasonal"
                 source(data,"losteria")["status"]="seasonal"
             operations[ident]={"state":"ok","last_success":now,"consecutive_failures":0,
-                               "parser_version":4 if ident=="lia" else meta.get("parser_version"),
+                               "parser_version":4 if ident=="lia" else BASCHLY_PARSER_VERSION if ident=="baschly" else meta.get("parser_version"),
                                "content_sha256":observed_digest}
             if ident=="baschly":
                 operations[ident]["shown_week"]=monday.isoformat()

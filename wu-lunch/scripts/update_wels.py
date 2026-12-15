@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "wu-lunch-app/preview/wels/menus.json"
 TZ = ZoneInfo("Europe/Vienna")
 # Offene Kennung mit Kontakt-Link wie im Hauptimport; robots.txt wird vor jedem Abruf beachtet (robots_check.py).
-from robots_check import USER_AGENT, RobotsBlocked, ensure_allowed  # noqa: E402
+from robots_check import USER_AGENT, RobotsBlocked, RobotsUnreachable, ensure_allowed  # noqa: E402
 MONTHS = {name: number for number, name in enumerate(
     ("januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober",
      "november", "dezember"), start=1)}
@@ -1636,6 +1636,10 @@ def build(previous, monday, now, get=http_get, ai_key="", ai_send=None):
             state, message, days = "not_published", str(reason), old.get("days", {})
         except Outdated as reason:  # nachweislich überholt: nichts Altes weiter zeigen
             state, message, days = "error", str(reason), {}
+        except RobotsUnreachable as reason:
+            # robots.txt in diesem Lauf nicht erreichbar: ein Abruffehler, kein Verbot. Nichts wird abgerufen,
+            # der gute Stand derselben Woche bleibt (15.12.2026: In's Haas verlor so mehrmals täglich die Karte).
+            state, message, days = "error", str(reason), old.get("days", {})
         except RobotsBlocked as reason:  # robots.txt verbietet den Abruf: Lokal als nicht abrufbar führen
             state, message, days = "error", str(reason), {}
         except Exception as error:  # Abruf- oder Lesefehler: guten Stand derselben Woche behalten
