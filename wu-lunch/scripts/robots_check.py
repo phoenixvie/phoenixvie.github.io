@@ -25,6 +25,14 @@ class RobotsBlocked(ValueError):
     """robots.txt verbietet den Abruf (oder ist wegen Serverfehler nicht lesbar)."""
 
 
+class RobotsUnreachable(RobotsBlocked):
+    """robots.txt in diesem Lauf nicht erreichbar (Netzwerkfehler oder 5xx): ein Abruffehler, kein Verbot.
+
+    Nach RFC 9309 wird dann nichts abgerufen. Anders als bei einem echten Verbot behält der Import aber den
+    letzten guten Stand derselben Woche (15.12.2026: In's Haas in Wels verlor so mehrmals am Tag seine Karte).
+    """
+
+
 def _fetch_robots(robots_url, timeout):
     # Nur Standardbibliothek: der Baustein läuft auch in Workflows, die requests nicht installieren.
     import urllib.error
@@ -43,27 +51,32 @@ def rules_for(url, fetch=None, timeout=(6, 15)):
     parsed = urlparse(url)
     origin = (parsed.scheme, parsed.netloc)
     if origin in _cache:
-        return _cache[origin]
+        return _cache[origin][:2]
     robots_url = urlunparse((parsed.scheme, parsed.netloc, "/robots.txt", "", "", ""))
     try:
-        status, body = (fetch or _fetch_robots)(robots_url, timeout)
+        try:
+            status, body = (fetch or _fetch_robots)(robots_url, timeout)
+        except Exception:  # 15.12.2026: kurze Netzaussetzer (In's Haas) – einmal neu versuchen
+            status, body = (fetch or _fetch_robots)(robots_url, timeout)
     except Exception as error:  # Netzwerkfehler: nach RFC 9309 als Verbot behandeln
-        result = (lambda _url: False, f"robots.txt nicht erreichbar ({type(error).__name__})")
+        result = (lambda _url: False, f"robots.txt nicht erreichbar ({type(error).__name__})", True)
     else:
         if 200 <= status < 300:
             parser = RobotFileParser()
             parser.parse(body.decode("utf-8", "replace").splitlines())
-            result = (lambda target, p=parser: p.can_fetch(ROBOTS_TOKEN, target), "robots.txt verbietet den Abruf")
+            result = (lambda target, p=parser: p.can_fetch(ROBOTS_TOKEN, target), "robots.txt verbietet den Abruf", False)
         elif 400 <= status < 500:
-            result = (lambda _url: True, "")
+            result = (lambda _url: True, "", False)
         else:
-            result = (lambda _url: False, f"robots.txt antwortet mit Serverfehler {status}")
+            result = (lambda _url: False, f"robots.txt antwortet mit Serverfehler {status}", True)
     _cache[origin] = result
-    return result
+    return result[:2]
 
 
 def ensure_allowed(url, fetch=None):
     """Wirft RobotsBlocked, wenn die robots.txt den Abruf dieser Adresse nicht erlaubt."""
     allowed, reason = rules_for(url, fetch)
     if not allowed(url):
-        raise RobotsBlocked(f"nicht abrufbar: {reason} ({urlparse(url).netloc})")
+        parsed = urlparse(url)
+        temporary = _cache.get((parsed.scheme, parsed.netloc), (None, None, False))[2]
+        raise (RobotsUnreachable if temporary else RobotsBlocked)(f"nicht abrufbar: {reason} ({parsed.netloc})")
