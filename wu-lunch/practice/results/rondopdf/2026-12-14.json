@@ -1,5 +1,59 @@
 {
- "ai": null,
+ "ai": {
+  "days": {
+   "2026-12-14": [
+    {
+     "name": "Rondo Hühnerwok mit Basmatireis und Sprossen",
+     "price": 13.8
+    },
+    {
+     "name": "Geröstete Knödel mit Ei und Blattsalat",
+     "price": 13.3
+    }
+   ],
+   "2026-12-15": [
+    {
+     "name": "Schweinskotelett mit Pilzsauce und Butterspätzle",
+     "price": 13.8
+    },
+    {
+     "name": "Pasta mit Ratatouille-Gemüse, Parmesan und Blattsalat",
+     "price": 13.3
+    }
+   ],
+   "2026-12-16": [
+    {
+     "name": "Hirschravioli mit Portweinsauce und Rotkraut",
+     "price": 13.8
+    },
+    {
+     "name": "Überbackene Linsenlasagne mit Hummus und Salat",
+     "price": 13.3
+    }
+   ],
+   "2026-12-17": [
+    {
+     "name": "Faschierte Laibchen mit Kartoffelpüree und Röstzwiebel",
+     "price": 13.8
+    },
+    {
+     "name": "Spinat-Ricotta-Ravioli in Olivenöl mit Bergkäse und Salat",
+     "price": 13.3
+    }
+   ],
+   "2026-12-18": [
+    {
+     "name": "Zanderfilet in der Kräuterkruste auf cremigen Gemüserisotto",
+     "price": 13.8
+    },
+    {
+     "name": "Kartoffelrösti mit Gemüse und Schafkäse belegt, Sauerrahmdip und Salat",
+     "price": 13.3
+    }
+   ]
+  },
+  "ok": true
+ },
  "detail": null,
  "generic": {
   "error": "ValueError: Ersatzleser: kein Beleg für die Woche (weder Zeitraum noch Tagesdatum)",
@@ -7,6 +61,6 @@
   "other_week": false
  },
  "id": "rondopdf",
- "verdict": "beide_gescheitert",
+ "verdict": "nur_ki",
  "week": "2026-12-14"
 }
