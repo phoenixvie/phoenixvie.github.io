@@ -1,33 +1,105 @@
 {
  "anfragen": {
+  "6e57bb4fb397dd1307b2574d6c65e8e1ee537a5f1f999f474f046e71e5ad1745": {
+   "custom_id": "h6e57bb4fb397dd1307b2574d6c65e8e1ee537a5f",
+   "gesendet_am": "2026-12-16T22:39:25+00:00",
+   "lokal": "",
+   "modell": "claude-haiku-5-5",
+   "schritt": "uebersetzung",
+   "stapel": "msgbatch_015KxEgsd5c3w8qTynXZ9PJ8",
+   "status": "offen",
+   "variante": "",
+   "workflow": "WU Lunch – englische Menüs"
+  },
   "cc443a066039508eea2dbe8eb16fa14c1edd7260437aaa2c60454d9b13284bed": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "signature": "CAQS/wYKEAgkGAI4AUIIdGhpbmtpbmcSDAvNiAcf7pMe0M2MHhoMJWYCwrQn8VpDE8F+IjBJTkzeBo1Ef9qWu+2G75OxOO4bx5B3sXk6/+OKOxcfG8EmQUNzcAogdmS5VTWXMtUqnAaBQ9BPtxZr8qiNY9rKvg/pgkms1gdujJRKH+yDApQa7dOytrvRTTR5AScFlKXh64OW2/Iqy/f/PbbhGDtnSvMqzdsdXPik1PhBvQACkldRLchcXN1TAQGiVMRo/+ktwhKZOkyqGMLYZm3OIB7Aokgq8LEe5IiRTvOyeWGDaHvoi9+p8adb0PmJwZgi91Naedyvzf6RMe5y59TSGd9DiyEULGZZkooORB8Ci/Qkcvw/W+gAMkRXShN5pxUk5FDqQLr7T4C9MTcIKQMLSOlKYhtIIDFSOhotzy1T0adLxQQ9Pho6wgT0Apk5QTYlPftpVroV1UFymqsino20r73OHICz54ggmOGD8xG9kIXq5/SYoYXtol9sn1SeVbFrA7vwtrq/a09Z28j1AJSJOW/31gVPRNJ2bGDhtlBMMO/FkoM0jfo0n42TvV2RhYnWg/qu4tnoBtnt8I0O+8iJOVS4wqTsXNPajvPsIpxLoYDHASQlQIbpV4alejRZL+NlxnOeVMKEdnaFJbwclrJXrOaXIFgMqjJZDvL5iysQ8ovnFQqE3wJylq1hQXJznFH3xvf+PMnv+AcA2KzPhdIt8J+GtaXMnEcUVztrLIlDc3usM8zEd7J+7oa0Bsf8wvYvmrpcIaBlD7YfK4K5KQ/ZahSVL7o8xFi0tZYSAEBYxPrq3k3ZbL3qtcne836Y1bVAXNfmBWT14aB9bNykD4/QHf+B0QNl201gDB3VYb2NAMWyrq7eaFuzMu9m0WxKke5B1sMzoyc3OgCOui+6fk/L69GX1ASy3KmvSmbO7xRbFqr0YXKmKCuARrJ18QnTMq9WMh2lf8NMtBNAZ8Fe8RrUNTMsUPNGlfcKYlSIg7JxAj6iQGlhswd7s2etBNW43pJkA/86B21KZDsw20xNB+eVEUmXmc/gvdl7ir8czs7y5OOhnqa1BxXsof4qpmv55hRTGlLjk5HR+mz2EBCIN6FLh6gxP+o/yb9K7c2TMb4fmfqOIvVzghQssTM+pxzNs9vDsksIC+bu6mkydUtyVqiO2TTzLcfFyl2BKVcBSLCq8EYqGAE=",
+      "thinking": "",
+      "type": "thinking"
+     },
+     {
+      "text": "{\"items\":[{\"id\":0,\"english\":\"Fajita chicken with saffron rice & lemon yoghurt\"}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64cz8KDKWF8FDqpcoku",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 547,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 547,
+     "cache_read_input_tokens": 0,
+     "inference_geo": "global",
+     "input_tokens": 67,
+     "output_tokens": 157,
+     "output_tokens_details": {
+      "thinking_tokens": 114
+     },
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "hcc443a066039508eea2dbe8eb16fa14c1edd7260",
+   "fehler": null,
+   "fertig_am": "2026-12-16T20:50:04+00:00",
+   "genutzt_tag": "2026-12-16",
    "gesendet_am": "2026-12-16T20:49:02+00:00",
    "lokal": "",
    "modell": "claude-haiku-5-5",
    "schritt": "uebersetzung",
    "stapel": "msgbatch_01TbRj9JwzQSVtsGV6zEhL9a",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
-   "workflow": "WU Lunch – englische Menüs"
+   "workflow": "WU Lunch – englische Menüs",
+   "zuletzt_genutzt": "2026-12-16T22:39:25+00:00"
   }
  },
- "dauer": [],
+ "dauer": [
+  {
+   "anfragen": 1,
+   "fertig_am": "2026-12-16T20:50:04+00:00",
+   "gesendet_am": "2026-12-16T20:49:02+00:00",
+   "minuten": 1,
+   "stapel": "msgbatch_01TbRj9JwzQSVtsGV6zEhL9a"
+  }
+ ],
  "stapel": {
+  "msgbatch_015KxEgsd5c3w8qTynXZ9PJ8": {
+   "anzahl": 1,
+   "gesendet_am": "2026-12-16T22:39:25+00:00",
+   "status": "offen"
+  },
   "msgbatch_01TbRj9JwzQSVtsGV6zEhL9a": {
    "anzahl": 1,
+   "dauer_min": 1,
+   "fertig_am": "2026-12-16T20:50:04+00:00",
    "gesendet_am": "2026-12-16T20:49:02+00:00",
-   "status": "offen"
+   "status": "fertig"
   }
  },
  "version": 1,
  "versuche": {
+  "eingabe|6e57bb4fb397dd1307b2574d6c65e8e1ee537a5f1f999f474f046e71e5ad1745": {
+   "anzahl": 1,
+   "tag": "2026-12-16"
+  },
   "eingabe|cc443a066039508eea2dbe8eb16fa14c1edd7260437aaa2c60454d9b13284bed": {
    "anzahl": 1,
    "tag": "2026-12-16"
   },
   "platz|uebersetzung": {
-   "anzahl": 1,
+   "anzahl": 2,
    "tag": "2026-12-16"
   }
  }
