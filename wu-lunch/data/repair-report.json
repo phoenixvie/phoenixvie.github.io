@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-16T15:24:17+01:00",
+  "checked_at": "2026-12-16T21:48:13+01:00",
   "week_start": "2026-12-14",
   "model": "claude-sonnet-5-5",
-  "api_calls": 4,
+  "api_calls": 5,
   "results": [
     {
       "restaurant": "lia",
@@ -17,39 +17,34 @@
       "note": "html_ai/campus: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
     },
     {
+      "restaurant": "glashaus",
+      "action": "waiting_batch",
+      "repairs": [],
+      "note": "html_ai/glashaus: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+    },
+    {
       "restaurant": "baschly",
       "action": "waiting_batch",
       "repairs": [],
       "note": "html_ai/baschly: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
     },
     {
-      "restaurant": "losteria",
-      "issues": [],
-      "action": "review_only",
+      "restaurant": "karmafood",
+      "action": "waiting_batch",
       "repairs": [],
-      "validation_issues": [
-        "Saisonkarte ohne Datum, nicht explizit der Woche 2026-12-14 bis 2026-12-18 zugeordnet",
-        "Allergene nicht auf der Seite angegeben (nur Verweis auf Allergenkarte-PDF)"
-      ],
-      "ai_only_items": 4,
-      "parser_only_items": 0,
-      "ai_only_examples": [
-        "None: crema di patate con tartufo",
-        "None: pizza bianca tacchino e cipolleta tartufo di cielo",
-        "None: tagliatelle tartufo e funghi",
-        "None: tortina di mandorle"
-      ],
-      "parser_only_examples": [],
-      "source_hashes": {
-        "https://losteria.net/at/menue/menu-della-casa/": "8da008772d85e728825683e196b182e0b505fe13bc02de4444e333a640d0550f"
-      },
-      "usage": {
-        "model": "claude-sonnet-5-5",
-        "input_tokens": 1582,
-        "output_tokens": 980,
-        "cache_read_input_tokens": 0,
-        "cache_creation_input_tokens": 2443
-      }
+      "note": "html_ai/karmafood: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+    },
+    {
+      "restaurant": "mensa",
+      "issues": [],
+      "action": "dedicated_pdf_ai",
+      "repairs": []
+    },
+    {
+      "restaurant": "topfdeckel",
+      "issues": [],
+      "action": "browser_import",
+      "repairs": []
     },
     {
       "restaurant": "finn",
