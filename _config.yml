@@ -1,3 +1,6 @@
 # Keep original third-party HTML in GitHub, outside the app/Admin web origin.
 # Preserve Jekyll's standard exclusions when adding the source archive.
-exclude: ["Gemfile", "Gemfile.lock", "node_modules", "vendor/bundle/", "vendor/cache/", "vendor/gems/", "vendor/ruby/", "wu-lunch/source-archive"]
+# Kopierschutz (16.12.2026): Beschreibung und Skripte der Falle nicht auf wufood.at ausliefern (docs/KOPIERSCHUTZ.md).
+exclude: ["Gemfile", "Gemfile.lock", "node_modules", "vendor/bundle/", "vendor/cache/", "vendor/gems/", "vendor/ruby/", "wu-lunch/source-archive", "docs", "wu-lunch/scripts/fallen.py", "wu-lunch/scripts/kopier_waechter.py", "wu-lunch/scripts/test_fallen.py"]
+# Nutzungsvorbehalt für KI-Training und Text- und Data-Mining (16.12.2026): Jekyll lässt Ordner mit Punkt sonst weg.
+include: [".well-known"]
