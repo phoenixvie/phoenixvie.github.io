@@ -54,13 +54,97 @@
   },
   "ok": true
  },
- "detail": null,
+ "detail": {
+  "agreement": 0.808,
+  "only_ai": [],
+  "only_generic": [
+   "2026-11-23: suppe oder salat",
+   "2026-11-24: suppe oder salat",
+   "2026-11-25: suppe oder salat",
+   "2026-11-26: suppe oder salat",
+   "2026-11-27: suppe oder salat"
+  ]
+ },
  "generic": {
-  "error": "ValueError: Ersatzleser: kein Beleg für die Woche (weder Zeitraum noch Tagesdatum)",
-  "ok": false,
-  "other_week": false
+  "days": {
+   "2026-11-23": [
+    {
+     "name": "Suppe oder Salat",
+     "price": null
+    },
+    {
+     "name": "Naturschnitzerl vom Steirerschwein, Serviettenknödel",
+     "price": null
+    },
+    {
+     "name": "Griechische Nudelpfanne mit Oliven, Kapern, Fetakäse und Blattsalat",
+     "price": null
+    }
+   ],
+   "2026-11-24": [
+    {
+     "name": "Suppe oder Salat",
+     "price": null
+    },
+    {
+     "name": "Gebackene Maishenderlbrust mit Erbsenreis",
+     "price": null
+    },
+    {
+     "name": "Süßkartoffelauflauf mit Rotkraut und Gemüsejus, Blattsalat",
+     "price": null
+    }
+   ],
+   "2026-11-25": [
+    {
+     "name": "Suppe oder Salat",
+     "price": null
+    },
+    {
+     "name": "Open Pulled Pork Sandwich mit spicy wedges, Cole slaw",
+     "price": null
+    },
+    {
+     "name": "Kürbisrisotto mit süßsauren",
+     "price": null
+    },
+    {
+     "name": "Zuchiniwürfel, Parmesan, Salat",
+     "price": null
+    }
+   ],
+   "2026-11-26": [
+    {
+     "name": "Überbackene Schinkenspätzle mit Blattsalat",
+     "price": null
+    },
+    {
+     "name": "Suppe oder Salat",
+     "price": null
+    },
+    {
+     "name": "Oma`s Gemüse-Linsen-Eintopf mit flaumigen Serviettenknödel",
+     "price": null
+    }
+   ],
+   "2026-11-27": [
+    {
+     "name": "Suppe oder Salat",
+     "price": null
+    },
+    {
+     "name": "Zanderfilet nach Mailänder Art, Selleriepüree, Basilikumpesto",
+     "price": null
+    },
+    {
+     "name": "Gebackener Blumenkohl auf Gemüsebouquet, Sauce Tartar, Salat",
+     "price": null
+    }
+   ]
+  },
+  "ok": true
  },
  "id": "rondopdf",
- "verdict": "nur_ki",
+ "verdict": "mehr_gelesen",
  "week": "2026-11-23"
 }

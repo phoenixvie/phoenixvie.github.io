@@ -96,22 +96,22 @@
   "layout": "3-page PDF; long priced a-la-carte weekly card with date range, lunch plates as 'Weekday: dish  price' lines (Tue-Fri) in a small MITTAGSTELLER section"
  },
  {
-  "id": "innswirtshaus",
-  "name": "Inn's Wirtshaus (ATZ OÖ)",
-  "city": "Braunau am Inn",
-  "url": "https://www.atzooe.at/inns-wirtshaus/",
-  "kind": "pdf-link",
-  "pdf_link_hint": "app/download/\\d+/Menu[^\"]*plan\\+KW\\+\\d+[^\"]*\\.pdf",
-  "layout": "PDF with two side-by-side columns (Klassisches Menü / Vitales Menü, price in column header), 'Weekday, DD.MM.YYYY' headings Mon-Thu, phone number and origin table as noise"
+  "id": "goldenpub",
+  "name": "Golden Pub",
+  "city": "Linz",
+  "url": "https://www.goldenpub.at/wochenmenue.html",
+  "kind": "html",
+  "layout": "HTML; 'Mittagsmenü vom … bis …' line, weekday headings, 'Menü 1:' / 'Menü 2:' labels with soup, main and salad per day",
+  "ersetzt": "16.12.2026 statt Inn's Wirtshaus (atzooe.at): robots.txt verbietet seit 7.12. den Abruf"
  },
  {
-  "id": "krall",
-  "name": "Gasthof Krall",
-  "city": "Klagenfurt",
-  "url": "https://www.gasthofkrall.at/speisekarten",
-  "kind": "pdf-link",
-  "pdf_link_hint": "app/download/\\d+/Wochenmen[^\"]*\\.pdf",
-  "layout": "one-page PDF; 'Di DD.MM- Fr DD.MM' line, flat price, centered weekday headings Tue-Fri with two dishes side by side in columns and allergen letter codes"
+  "id": "woodfire",
+  "name": "Woodfire Steak & More",
+  "city": "Innsbruck",
+  "url": "https://www.woodfire.at/karte/wochenkarte/",
+  "kind": "html",
+  "layout": "HTML; business-lunch block with one menu price, date range 'TT.MM.JJJJ – TT.MM.JJJJ', weekday headings, dish line plus side-dish line",
+  "ersetzt": "16.12.2026 statt Gasthof Krall (gasthofkrall.at): robots.txt verbietet seit 7.12. den Abruf"
  },
  {
   "id": "rondopdf",
