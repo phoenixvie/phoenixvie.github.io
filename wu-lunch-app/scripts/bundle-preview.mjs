@@ -8,7 +8,11 @@ const [webTemplate, css, js, meet, font] = await Promise.all([read('preview/inde
 // Der Statistik-Zählcode gehört nur zur Webseite wufood.at, nie in die App: vor allem anderen entfernen,
 // damit Prüfsumme und eingebaute Fassung genau so bleiben, als gäbe es ihn nicht.
 const statsBlock = /\n[ \t]*<!-- Statistik nur auf wufood\.at[^\n]*-->\n[ \t]*<script>[^\n]*statistik\.startit\.at[^\n]*<\/script>/;
-const template = webTemplate.replace(statsBlock, '');
+// Nutzungsvorbehalt (tdm-reservation/tdm-policy) gilt der Webseite; in der App-Fassung entfernen, damit Prüfsumme und
+// nachladbare Oberfläche gleich bleiben (16.12.2026).
+const tdmMeta = /\n[ \t]*<meta name="tdm-(?:reservation|policy)"[^>]*>/g;
+const template = webTemplate.replace(statsBlock, '').replace(tdmMeta, '');
+if (template.includes('tdm-reservation')) throw new Error('Nutzungsvorbehalt: konnte nicht aus der App-Fassung entfernt werden');
 if (template.includes('statistik.startit.at')) throw new Error('Statistik-Zählcode: konnte nicht aus der App-Fassung entfernt werden');
 const i18n=await read('../wu-lunch/i18n.js');
 // Das Treffpunkt-Foto wird fest in die App eingebaut. Sonst lädt die installierte App es von der Webseite und
