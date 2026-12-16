@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-16T10:31:00+01:00",
+  "checked_at": "2026-12-16T15:23:41+01:00",
   "week_start": "2026-12-14",
   "week_end": "2026-12-18",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "review_pending",
-      "last_success": "2026-12-16T10:31:04+01:00",
-      "checked_at": "2026-12-16T10:31:04+01:00",
+      "last_success": "2026-12-16T15:23:44+01:00",
+      "checked_at": "2026-12-16T15:23:44+01:00",
       "consecutive_failures": 0,
       "content_sha256": null,
       "source_image": null,
@@ -19,8 +19,8 @@
     "finn": {
       "state": "error",
       "last_success": "2026-12-15T14:48:38+01:00",
-      "checked_at": "2026-12-16T10:31:04+01:00",
-      "consecutive_failures": 1,
+      "checked_at": "2026-12-16T15:23:44+01:00",
+      "consecutive_failures": 2,
       "content_sha256": null,
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
       "review_version": "image-v2-year-warning",
@@ -30,17 +30,17 @@
       "attempts": {
         "identity": "2026-12-14|image-v2-year-warning|aa84af92d943568fef6be51e0217009b141b106d4ec80456fec504a87f605903",
         "day": "2026-12-16",
-        "count": 1,
-        "last_at": "2026-12-16T10:31:06+01:00"
+        "count": 2,
+        "last_at": "2026-12-16T15:23:46+01:00"
       },
       "last_attempt_sha256": "aa84af92d943568fef6be51e0217009b141b106d4ec80456fec504a87f605903",
-      "last_attempt_at": "2026-12-16T10:31:06+01:00",
+      "last_attempt_at": "2026-12-16T15:23:46+01:00",
       "last_attempt_version": "image-v2-year-warning",
       "last_attempt_week_start": "2026-12-14"
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-16T10:31:00+01:00",
+      "last_success": "2026-12-16T15:23:41+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
@@ -84,14 +84,14 @@
     },
     "topfdeckel": {
       "state": "review_pending",
-      "last_success": "2026-12-16T10:31:43+01:00",
+      "last_success": "2026-12-16T15:24:15+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
         "2026-12-14": "d334740da7542f153c82d4ff5310ebc67053ff661b6d8649fdc8bcb230307463",
         "2026-12-15": "6b1136317f90716f1d6b58fde5197a53b9bca0e1c4ef04ac8f899e31ca3f9174",
-        "2026-12-16": "4b690f51b3cefabd0cf1817c7c5279701b863001e42d2a77ac38178509b7497f",
+        "2026-12-16": "06ca75dc6c1966834bd5d3487dd881640cbbb8678bce24af7b105ed835bae4de",
         "2026-12-17": "c646557ffccf875eb6d8091ad5bac35d26c2d1c3ccd450072c57da0ed7f2b527",
-        "2026-12-18": "3ae6cc023be2da3e38757d76b3b1b300533375103b78ff871286b9f0748445f6"
+        "2026-12-18": "2314f69e18407e7ce1207dd259e6545c7d44ed5e92350b9fba90acf8f10bbff2"
       },
       "content_sha256": null,
       "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/topfdeckel: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
@@ -170,7 +170,7 @@
       "error": "Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
     },
     "losteria": {
-      "last_checked": "2026-12-15T07:01:15+01:00",
+      "last_checked": "2026-12-16T15:24:17+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-14",
       "source_fingerprint": null,

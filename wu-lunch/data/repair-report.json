@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-16T10:31:45+01:00",
+  "checked_at": "2026-12-16T15:24:17+01:00",
   "week_start": "2026-12-14",
   "model": "claude-sonnet-5-5",
   "api_calls": 4,
@@ -24,9 +24,32 @@
     },
     {
       "restaurant": "losteria",
-      "action": "waiting_batch",
+      "issues": [],
+      "action": "review_only",
       "repairs": [],
-      "note": "html_ai/losteria: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "validation_issues": [
+        "Saisonkarte ohne Datum, nicht explizit der Woche 2026-12-14 bis 2026-12-18 zugeordnet",
+        "Allergene nicht auf der Seite angegeben (nur Verweis auf Allergenkarte-PDF)"
+      ],
+      "ai_only_items": 4,
+      "parser_only_items": 0,
+      "ai_only_examples": [
+        "None: crema di patate con tartufo",
+        "None: pizza bianca tacchino e cipolleta tartufo di cielo",
+        "None: tagliatelle tartufo e funghi",
+        "None: tortina di mandorle"
+      ],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://losteria.net/at/menue/menu-della-casa/": "8da008772d85e728825683e196b182e0b505fe13bc02de4444e333a640d0550f"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 1582,
+        "output_tokens": 980,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2443
+      }
     },
     {
       "restaurant": "finn",
