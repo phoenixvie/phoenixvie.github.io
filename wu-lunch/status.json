@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-16T07:00:59+01:00",
+  "checked_at": "2026-12-16T10:31:00+01:00",
   "week_start": "2026-12-14",
   "week_end": "2026-12-18",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "review_pending",
-      "last_success": "2026-12-16T07:01:02+01:00",
-      "checked_at": "2026-12-16T07:01:02+01:00",
+      "last_success": "2026-12-16T10:31:04+01:00",
+      "checked_at": "2026-12-16T10:31:04+01:00",
       "consecutive_failures": 0,
       "content_sha256": null,
       "source_image": null,
@@ -17,20 +17,30 @@
       "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/karmafood: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
     },
     "finn": {
-      "state": "review_pending",
+      "state": "error",
       "last_success": "2026-12-15T14:48:38+01:00",
-      "checked_at": "2026-12-16T07:01:02+01:00",
-      "consecutive_failures": 0,
+      "checked_at": "2026-12-16T10:31:04+01:00",
+      "consecutive_failures": 1,
       "content_sha256": null,
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
       "review_version": "image-v2-year-warning",
       "review_week_start": "2026-12-14",
       "source_pdf": null,
-      "note": "KI-Lesung wartet auf den Claude-Stapel"
+      "note": "Finn: drei Bildanalysen widersprechen sich; keine Veröffentlichung",
+      "attempts": {
+        "identity": "2026-12-14|image-v2-year-warning|aa84af92d943568fef6be51e0217009b141b106d4ec80456fec504a87f605903",
+        "day": "2026-12-16",
+        "count": 1,
+        "last_at": "2026-12-16T10:31:06+01:00"
+      },
+      "last_attempt_sha256": "aa84af92d943568fef6be51e0217009b141b106d4ec80456fec504a87f605903",
+      "last_attempt_at": "2026-12-16T10:31:06+01:00",
+      "last_attempt_version": "image-v2-year-warning",
+      "last_attempt_week_start": "2026-12-14"
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-16T07:00:59+01:00",
+      "last_success": "2026-12-16T10:31:00+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
@@ -58,7 +68,7 @@
       "content_sha256": "d59ac473e5e6d41284c03b8a6769aa2e8737ed448fdb074ff89ddc5771569acf"
     },
     "baschly": {
-      "state": "ok",
+      "state": "cached",
       "last_success": "2026-12-16T07:00:59+01:00",
       "consecutive_failures": 0,
       "parser_version": 2,
@@ -74,14 +84,14 @@
     },
     "topfdeckel": {
       "state": "review_pending",
-      "last_success": "2026-12-16T07:01:39+01:00",
+      "last_success": "2026-12-16T10:31:43+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
         "2026-12-14": "d334740da7542f153c82d4ff5310ebc67053ff661b6d8649fdc8bcb230307463",
         "2026-12-15": "6b1136317f90716f1d6b58fde5197a53b9bca0e1c4ef04ac8f899e31ca3f9174",
-        "2026-12-16": "47799d9de0066326893b24a80b883d08733aba5aa21ec07e2ca9f1bbacafc7bc",
+        "2026-12-16": "4b690f51b3cefabd0cf1817c7c5279701b863001e42d2a77ac38178509b7497f",
         "2026-12-17": "c646557ffccf875eb6d8091ad5bac35d26c2d1c3ccd450072c57da0ed7f2b527",
-        "2026-12-18": "9fae49d557214b39c484f7c4990fe86eb5745eae11fc8e6abc0584f5736e8ac4"
+        "2026-12-18": "3ae6cc023be2da3e38757d76b3b1b300533375103b78ff871286b9f0748445f6"
       },
       "content_sha256": null,
       "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/topfdeckel: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
@@ -103,7 +113,9 @@
       "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     }
   },
-  "problems": [],
+  "problems": [
+    "finn: ValueError: Finn: drei Bildanalysen widersprechen sich; keine Veröffentlichung"
+  ],
   "schedule_url": "update-policy.json",
   "format_version": 1,
   "ai_repair": {
