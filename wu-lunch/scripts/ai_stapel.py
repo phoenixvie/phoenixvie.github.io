@@ -237,12 +237,16 @@ class Store:
             return canonical_hash({"identitaet": identitaet, "modell": params.get("model")}, f"{variante}|")
         return canonical_hash(params, f"{variante}||")
 
-    def usable(self, entry) -> bool:
+    def usable(self, entry, ueber_tage=False) -> bool:
         """Fertige Antwort gilt an dem Tag, an dem sie zum ersten Mal genutzt wird. Wurde sie schon an einem
         früheren Tag genutzt und fragt der Schritt erneut, hat sie eine Prüfung nicht bestanden: dann – wie
-        bisher – am neuen Tag ein neuer Versuch (im Rahmen des Tagesdeckels)."""
+        bisher – am neuen Tag ein neuer Versuch (im Rahmen des Tagesdeckels).
+
+        ``ueber_tage``: Der Schritt weiß, dass die Antwort ihre eigene Prüfung bestanden hat und nur noch auf
+        eine spätere Prüfung (Freigabe im Stapel) wartet – dann gilt sie auch an Folgetagen (Finn 16.12.2026:
+        sonst kostet jeder Tageswechsel zwischen Lesung und Freigabe eine neue Lesung und einen Lauf mehr)."""
         first = entry.get("genutzt_tag")
-        return first is None or first == self.today()
+        return ueber_tage or first is None or first == self.today()
 
     def prune(self):
         cutoff = self.clock() - timedelta(days=KEEP_DAYS)
@@ -343,7 +347,8 @@ class Store:
                 entry.update(status="fehler", fehler="Claude-Stapel: " + reason, fertig_am=_iso(self.clock()))
 
     # -- Fragen -------------------------------------------------------------
-    def answer(self, key, params, *, schritt, lokal="", variante="", identitaet=None, max_pro_tag=MAX_PRO_TAG):
+    def answer(self, key, params, *, schritt, lokal="", variante="", identitaet=None, max_pro_tag=MAX_PRO_TAG,
+               ueber_tage=False):
         """Fertige Antwort (dict wie claude_ai.send) oder StapelOffen; ValueError bei Störung/Tagesdeckel."""
         self.key = self.key or key
         self.collect()
@@ -351,7 +356,7 @@ class Store:
         digest = self.digest(params, variante, ident)
         entry = self.data["anfragen"].get(digest)
         label = "/".join(x for x in (schritt, lokal, variante) if x)
-        if entry and entry.get("status") == "fertig" and self.usable(entry):
+        if entry and entry.get("status") == "fertig" and self.usable(entry, ueber_tage):
             entry["zuletzt_genutzt"] = _iso(self.clock())
             entry.setdefault("genutzt_tag", self.today())
             self._dirty = True

@@ -1,0 +1,98 @@
+{
+ "hinweis": "Finn 15./16.12.2026: Lesungen am 15.12. bestanden, Freigabeprüfung (menu_sanity) im Stapel, Ergebnis issues=[] um 13:50 UTC; nächster Lauf erst 16.12. 06:00 UTC. Weil die Lesungen am Vortag genutzt waren, wurden sie neu bezahlt und Finn blieb einen weiteren Tag leer.",
+ "status_finn_15_12_abends": {
+  "state": "review_pending",
+  "last_success": "2026-12-15T14:48:38+01:00",
+  "checked_at": "2026-12-15T14:48:38+01:00",
+  "consecutive_failures": 0,
+  "content_sha256": null,
+  "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
+  "review_version": "image-v2-year-warning",
+  "review_week_start": "2026-12-14",
+  "source_pdf": null,
+  "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/finn: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+ },
+ "status_finn_16_12_morgens": {
+  "state": "review_pending",
+  "last_success": "2026-12-15T14:48:38+01:00",
+  "checked_at": "2026-12-16T07:01:02+01:00",
+  "consecutive_failures": 0,
+  "content_sha256": null,
+  "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
+  "review_version": "image-v2-year-warning",
+  "review_week_start": "2026-12-14",
+  "source_pdf": null,
+  "note": "KI-Lesung wartet auf den Claude-Stapel"
+ },
+ "freigabe_finn_15_12": {
+  "custom_id": "h5efd5a7ea0c48b7ba95ecd0fe38e3987d2a3316e",
+  "fehler": null,
+  "fehler_vorher": null,
+  "fertig_am": "2026-12-15T13:50:56+00:00",
+  "gesendet_am": "2026-12-15T13:49:18+00:00",
+  "lokal": "finn",
+  "modell": "claude-sonnet-5-5",
+  "schritt": "menu_sanity",
+  "stapel": "msgbatch_01CLeEE3aw9a42D7uuW9Jy7H",
+  "status": "fertig",
+  "variante": "",
+  "workflow": "WU Lunch – Speisepläne aktualisieren"
+ },
+ "anfragen_finn_16_12": [
+  {
+   "custom_id": "h95a125d83b0156beef6cd1a09b3ab9536e68ea51",
+   "fehler_vorher": null,
+   "gesendet_am": "2026-12-16T06:01:09+00:00",
+   "lokal": "finn",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "finn_ai",
+   "stapel": "msgbatch_017j67csHAdLBZbmRy2r6a29",
+   "status": "offen",
+   "variante": "zusatz-1",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
+  {
+   "custom_id": "h975558d89cdb1b14526c8f1d68594051f7df29db",
+   "fehler_vorher": null,
+   "gesendet_am": "2026-12-16T06:01:09+00:00",
+   "lokal": "finn",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "finn_ai",
+   "stapel": "msgbatch_017j67csHAdLBZbmRy2r6a29",
+   "status": "offen",
+   "variante": "zusatz-2",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
+  {
+   "custom_id": "haf975c83f35b1b25e500a80fa9472193fdbca63d",
+   "fehler_vorher": null,
+   "gesendet_am": "2026-12-16T06:01:09+00:00",
+   "lokal": "finn",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "finn_ai",
+   "stapel": "msgbatch_017j67csHAdLBZbmRy2r6a29",
+   "status": "offen",
+   "variante": "lesung-2",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
+  {
+   "custom_id": "hc7d56427c8320d93c4722e8f6e350615f0db0897",
+   "fehler_vorher": null,
+   "gesendet_am": "2026-12-16T06:01:09+00:00",
+   "lokal": "finn",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "finn_ai",
+   "stapel": "msgbatch_017j67csHAdLBZbmRy2r6a29",
+   "status": "offen",
+   "variante": "lesung-1",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  }
+ ],
+ "menus_finn_16_12": {
+  "2026-12-14": 0,
+  "2026-12-15": 0,
+  "2026-12-16": 0,
+  "2026-12-17": 0,
+  "2026-12-18": 0
+ }
+}
