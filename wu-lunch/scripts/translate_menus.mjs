@@ -75,7 +75,7 @@ async function ask(instructions,input,schema){
   }catch(error){
     throw new Error('Translation model HTTP '+(error?.status??('unreachable: '+(error?.name||'error'))));
   }
-  if(process.env.CLAUDE_KOSTENBUCH)recordCost({schritt:'uebersetzung',model:message.model,usage:message.usage||{},batch:false});
+  if(process.env.CLAUDE_KOSTENBUCH||process.env.GITHUB_ACTIONS)recordCost({schritt:'uebersetzung',model:message.model,usage:message.usage||{},batch:false});
   return readAnswer(message);
 }
 const translationSchema={type:'object',additionalProperties:false,properties:{items:{type:'array',items:{type:'object',additionalProperties:false,properties:{id:{type:'integer'},english:{type:'string'}},required:['id','english']}}},required:['items']};

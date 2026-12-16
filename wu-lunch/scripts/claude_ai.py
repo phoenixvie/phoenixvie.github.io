@@ -177,7 +177,8 @@ def answer(key: str, params: dict) -> dict:
                                         variante=context["variante"], identitaet=context["identitaet"],
                                         max_pro_tag=context["max_pro_tag"])
     message = send(key, params)
-    if os.environ.get("CLAUDE_KOSTENBUCH"):
+    if os.environ.get("CLAUDE_KOSTENBUCH") or os.environ.get("GITHUB_ACTIONS"):
+        # Auch ein Direktaufruf im Workflow kommt ins Kostenbuch (Sparplan Punkt 14, 16.12.2026).
         ai_stapel.record_cost(schritt=schritt, lokal=context["lokal"], model=message.get("model"),
                               usage=message.get("usage") or {}, batch=False)
     return message
