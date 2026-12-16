@@ -1,7 +1,7 @@
 # WU Food – Betriebsstand der automatischen Läufe
 
 Gedächtnis der Sitzung „⚙ WU Food – automatische Läufe“ (täglicher Import-Check werktags 09:47,
-Leseübung mittwochs). Wird bei Bedarf aktualisiert. Stand: 15.12.2026.
+Leseübung mittwochs). Wird bei Bedarf aktualisiert. Stand: 16.12.2026 abends (Übergabe an die neue Sitzung für die automatischen Läufe).
 
 ## Stichproben der letzten Import-Checks (nächstes Mal andere Lokale nehmen)
 - 07.12. Karma Food, Baschly
@@ -11,10 +11,13 @@ Leseübung mittwochs). Wird bei Bedarf aktualisiert. Stand: 15.12.2026.
 - 11.12. Karma Food, Inshaas
 - 14.12. Topf & Deckel, Im Turm
 - 15.12. Mensa, Sorry Mama
+- 16.12. Glashaus, Gösserbräu
 - Finn und Lia verlangen eine Browser-Bestätigung – nicht umgehen, nur vermerken.
 
 ## Offene Pull Requests (Zusammenführen nur nach ausdrücklicher Freigabe des Eigentümers)
-- keine aus diesen Läufen.
+- #174 Import-Check 16.12. (Finn-Lesungen über Tageswechsel behalten) – wartet auf Freigabe.
+- #175 Leseübung 16.12. (zweispaltige Karten, umbrochene Gerichtnamen, Quellen Golden Pub/Woodfire) – wartet auf Freigabe.
+  Hinweis: #174 ändert diese Datei ebenfalls; bei Konflikt diese Fassung (master) behalten und nur Neues ergänzen.
 - Ältere offene PRs (#168, #151, #2, #1) stammen nicht aus diesen Läufen.
 
 ## Zuletzt zusammengeführt
@@ -32,6 +35,8 @@ Leseübung mittwochs). Wird bei Bedarf aktualisiert. Stand: 15.12.2026.
 
 ## Offene Fragen an den Eigentümer
 - Mensa am Feiertag: Wochenangebote ausblenden? (keine Antwort bisher)
+- 16.12.: Eigentümer gebeten, den WU-Import „WU Lunch – Speisepläne aktualisieren“ von Hand zu starten (Lauf seit 07:00 ausgeblieben, Stapel-Ergebnisse warteten). Rückmeldung offen.
+- Leseübung 16.12.: Punktestand Woche 14.12. 12/14 (vorher 11/14); 23.11. 14/16, 30.11. 12/15, 7.12. 8/12.
 
 ## Technische Hinweise für Helfer
 - Git-Historie am 7.12.2026 umgeschrieben: nur `git fetch` + `git checkout -B <zweig> origin/<zweig>`,
