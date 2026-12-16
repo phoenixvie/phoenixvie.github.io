@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-15T14:48:24+01:00",
+  "checked_at": "2026-12-16T07:00:59+01:00",
   "week_start": "2026-12-14",
   "week_end": "2026-12-18",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "review_pending",
-      "last_success": "2026-12-15T14:48:38+01:00",
-      "checked_at": "2026-12-15T14:48:38+01:00",
+      "last_success": "2026-12-16T07:01:02+01:00",
+      "checked_at": "2026-12-16T07:01:02+01:00",
       "consecutive_failures": 0,
       "content_sha256": null,
       "source_image": null,
@@ -19,18 +19,18 @@
     "finn": {
       "state": "review_pending",
       "last_success": "2026-12-15T14:48:38+01:00",
-      "checked_at": "2026-12-15T14:48:38+01:00",
+      "checked_at": "2026-12-16T07:01:02+01:00",
       "consecutive_failures": 0,
       "content_sha256": null,
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
       "review_version": "image-v2-year-warning",
       "review_week_start": "2026-12-14",
       "source_pdf": null,
-      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/finn: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "note": "KI-Lesung wartet auf den Claude-Stapel"
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-15T14:48:24+01:00",
+      "last_success": "2026-12-16T07:00:59+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
@@ -39,14 +39,16 @@
       "last_success": "2026-12-14T13:59:34+01:00",
       "consecutive_failures": 0,
       "parser_version": "ai-pdf-10-english-soup",
-      "content_sha256": "de0e443eafe1602ad75147da2a5250e32837be4bfb04b3ebbfc895015e062dcf"
+      "content_sha256": "de0e443eafe1602ad75147da2a5250e32837be4bfb04b3ebbfc895015e062dcf",
+      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "glashaus": {
       "state": "cached",
       "last_success": "2026-12-14T20:50:17+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": "d31d47f4386f21d1cfc147abed9bee75d8d54e89d0d2f33d8160f0fc35f6c883"
+      "content_sha256": "d31d47f4386f21d1cfc147abed9bee75d8d54e89d0d2f33d8160f0fc35f6c883",
+      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "campus": {
       "state": "cached",
@@ -56,13 +58,12 @@
       "content_sha256": "d59ac473e5e6d41284c03b8a6769aa2e8737ed448fdb074ff89ddc5771569acf"
     },
     "baschly": {
-      "state": "review_pending",
-      "last_success": "2026-12-15T14:48:24+01:00",
+      "state": "ok",
+      "last_success": "2026-12-16T07:00:59+01:00",
       "consecutive_failures": 0,
       "parser_version": 2,
-      "content_sha256": null,
-      "shown_week": "2026-12-14",
-      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/baschly: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "content_sha256": "b85f60c68be2ceef958a6cf2f421c70563c5cc56cf1941989b543dfdf09aca20",
+      "shown_week": "2026-12-14"
     },
     "losteria": {
       "state": "cached",
@@ -73,14 +74,14 @@
     },
     "topfdeckel": {
       "state": "review_pending",
-      "last_success": "2026-12-15T14:49:10+01:00",
+      "last_success": "2026-12-16T07:01:39+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
         "2026-12-14": "d334740da7542f153c82d4ff5310ebc67053ff661b6d8649fdc8bcb230307463",
         "2026-12-15": "6b1136317f90716f1d6b58fde5197a53b9bca0e1c4ef04ac8f899e31ca3f9174",
-        "2026-12-16": "c547911d1d9f71ffdceeff61d5741db3fbb75e6acc57425e4b5e3571d9776331",
+        "2026-12-16": "47799d9de0066326893b24a80b883d08733aba5aa21ec07e2ca9f1bbacafc7bc",
         "2026-12-17": "c646557ffccf875eb6d8091ad5bac35d26c2d1c3ccd450072c57da0ed7f2b527",
-        "2026-12-18": "8168efe7517e2db7e0024e2befffe8b4383fd40f9ba25430fe6d0f7a3b702925"
+        "2026-12-18": "9fae49d557214b39c484f7c4990fe86eb5745eae11fc8e6abc0584f5736e8ac4"
       },
       "content_sha256": null,
       "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/topfdeckel: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
@@ -90,14 +91,16 @@
       "last_success": "2026-12-14T13:56:06+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": "52147501741683cc4d90b18254d6bfc2217e86246fe53ba7bff68e33cdabedb9"
+      "content_sha256": "52147501741683cc4d90b18254d6bfc2217e86246fe53ba7bff68e33cdabedb9",
+      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "lia": {
       "state": "cached",
       "last_success": "2026-12-14T13:56:06+01:00",
       "consecutive_failures": 0,
       "parser_version": 4,
-      "content_sha256": "085320c143910bc6f10850498f3b262b262ed6771eb13b8adc337538923b34cf"
+      "content_sha256": "085320c143910bc6f10850498f3b262b262ed6771eb13b8adc337538923b34cf",
+      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     }
   },
   "problems": [],
@@ -222,7 +225,7 @@
     "week": "2026-12-14",
     "mains": [
       "backhendl streifen mit erdäpfel vogerlsalat gerösteten kürbiskernen",
-      "chicken fajita pfanne mit safranreis zitronen joghurt",
+      "fajita chicken mit safranreis zitronen joghurt",
       "griechisches moussaka aus dem ofen mit fleischragout schmormelanzani",
       "halloumi pfanne mit mediterranem schmorgemüse joghurt kräuter dip",
       "hamshuka mit cremigem hummus salat",
@@ -243,11 +246,16 @@
     ]
   },
   "quality_warnings": [
+    "finn 2026-12-14: kein Menü vorhanden",
+    "finn 2026-12-15: kein Menü vorhanden",
+    "finn 2026-12-16: kein Menü vorhanden",
     "lia 2026-12-14: Preis fehlt: Hühnergeschnetzeltes mit Gemüse und Tomatensauce",
     "lia 2026-12-14: Preis fehlt: Käsespätzle mit grünem Salat",
     "lia 2026-12-15: Preis fehlt: Rindsragout mit Butterspätzle und Sauerrahm",
-    "lia 2026-12-15: Preis fehlt: Kürbis-Kichererbsen-Eintopf mit Reis"
+    "lia 2026-12-15: Preis fehlt: Kürbis-Kichererbsen-Eintopf mit Reis",
+    "lia 2026-12-16: Preis fehlt: Lasagne al forno mit Parmesan und Tomatensauce",
+    "lia 2026-12-16: Preis fehlt: Mozzarella-Lasagne mit Parmesan und Tomatensauce"
   ],
-  "quality_warning_count": 4,
+  "quality_warning_count": 9,
   "next_run": "Wachlauf Fr-Nacht bis Mo-Abend (Sa/So je 3x, Mo vormittags alle 15 Minuten, solange Menüs fehlen), sonst nach GitHub-Zeitplan (Europe/Vienna)"
 }
