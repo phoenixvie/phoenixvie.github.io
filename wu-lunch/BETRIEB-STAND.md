@@ -15,7 +15,7 @@ Leseübung mittwochs). Wird bei Bedarf aktualisiert. Stand: 16.12.2026.
 - Finn und Lia verlangen eine Browser-Bestätigung – nicht umgehen, nur vermerken.
 
 ## Offene Pull Requests (Zusammenführen nur nach ausdrücklicher Freigabe des Eigentümers)
-- #PRNR (16.12.): Finn-Lesungen über den Tageswechsel behalten, solange nur die Freigabeprüfung wartet.
+- #174 (16.12.): Finn-Lesungen über den Tageswechsel behalten, solange nur die Freigabeprüfung wartet.
 - Ältere offene PRs (#168, #151, #2, #1) stammen nicht aus diesen Läufen.
 
 ## Zuletzt zusammengeführt
