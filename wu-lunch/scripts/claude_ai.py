@@ -152,13 +152,15 @@ def send(key: str, params: dict) -> dict:
     return message.model_dump(mode="json")
 
 
-KONTEXT = {"schritt": "", "lokal": "", "variante": "", "identitaet": None, "max_pro_tag": ai_stapel.MAX_PRO_TAG}
+KONTEXT = {"schritt": "", "lokal": "", "variante": "", "identitaet": None, "max_pro_tag": ai_stapel.MAX_PRO_TAG,
+           "ueber_tage": False}
 
 
 @contextlib.contextmanager
 def kontext(**values):
     """Schritt/Lokal fürs Kostenbuch; ``variante`` trennt bewusst gleiche Anfragen (z. B. zwei unabhängige
-    Lesungen); ``identitaet`` ersetzt den Eingabe-Hash; ``max_pro_tag`` ist der Tagesdeckel je Eingabe."""
+    Lesungen); ``identitaet`` ersetzt den Eingabe-Hash; ``max_pro_tag`` ist der Tagesdeckel je Eingabe;
+    ``ueber_tage`` lässt eine bereits geprüfte Antwort auch an Folgetagen gelten (siehe ai_stapel.Store.usable)."""
     before = dict(KONTEXT)
     KONTEXT.update(values)
     try:
@@ -175,7 +177,8 @@ def answer(key: str, params: dict) -> dict:
     if ai_stapel.enabled():
         return ai_stapel.store().answer(key, params, schritt=schritt, lokal=context["lokal"],
                                         variante=context["variante"], identitaet=context["identitaet"],
-                                        max_pro_tag=context["max_pro_tag"])
+                                        max_pro_tag=context["max_pro_tag"],
+                                        ueber_tage=bool(context.get("ueber_tage")))
     message = send(key, params)
     if os.environ.get("CLAUDE_KOSTENBUCH"):
         ai_stapel.record_cost(schritt=schritt, lokal=context["lokal"], model=message.get("model"),

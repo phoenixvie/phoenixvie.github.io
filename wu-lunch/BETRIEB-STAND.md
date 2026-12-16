@@ -1,7 +1,7 @@
 # WU Food – Betriebsstand der automatischen Läufe
 
 Gedächtnis der Sitzung „⚙ WU Food – automatische Läufe“ (täglicher Import-Check werktags 09:47,
-Leseübung mittwochs). Wird bei Bedarf aktualisiert. Stand: 15.12.2026.
+Leseübung mittwochs). Wird bei Bedarf aktualisiert. Stand: 16.12.2026.
 
 ## Stichproben der letzten Import-Checks (nächstes Mal andere Lokale nehmen)
 - 07.12. Karma Food, Baschly
@@ -11,10 +11,11 @@ Leseübung mittwochs). Wird bei Bedarf aktualisiert. Stand: 15.12.2026.
 - 11.12. Karma Food, Inshaas
 - 14.12. Topf & Deckel, Im Turm
 - 15.12. Mensa, Sorry Mama
+- 16.12. Glashaus, Gösserbräu (dazu gezielt: Finn, Baschly, In's Haas, Topf & Deckel, Das Campus, Gasthaus Huber)
 - Finn und Lia verlangen eine Browser-Bestätigung – nicht umgehen, nur vermerken.
 
 ## Offene Pull Requests (Zusammenführen nur nach ausdrücklicher Freigabe des Eigentümers)
-- keine aus diesen Läufen.
+- #PRNR (16.12.): Finn-Lesungen über den Tageswechsel behalten, solange nur die Freigabeprüfung wartet.
 - Ältere offene PRs (#168, #151, #2, #1) stammen nicht aus diesen Läufen.
 
 ## Zuletzt zusammengeführt
@@ -28,7 +29,7 @@ Leseübung mittwochs). Wird bei Bedarf aktualisiert. Stand: 15.12.2026.
 - Ungenutzter Schlüssel „wu-food“ kann deaktiviert werden; „wu-food-github“ (Arbeitsbereich Default) erst abschalten,
   wenn wu-food-2 einige Tage sauber lief. Ein Schlüsselwert stand am 14.12. in einem Chat → beim Eigentümer offen,
   welcher es war; ggf. ersetzen (neuen anlegen, Secret tauschen, Lauf prüfen, dann alten deaktivieren).
-- Kosten laut Kostenbuch: 0,09 $ (14.12.), 0,09 $ (15.12.). Stapel brauchen 1–2,5 Minuten.
+- Kosten laut Kostenbuch: 0,09 $ (14.12.), 0,37 $ (15.12., davon Topf-Browserlesung 0,13 $), 16.12. bis 9 Uhr 0,05 $ (Leseübung). Stapel brauchen 1–2,5 Minuten.
 
 ## Offene Fragen an den Eigentümer
 - Mensa am Feiertag: Wochenangebote ausblenden? (keine Antwort bisher)
@@ -39,3 +40,6 @@ Leseübung mittwochs). Wird bei Bedarf aktualisiert. Stand: 15.12.2026.
   claude/import-check-<datum>.
 - `gh api` auf actions/* ist aus den Sitzungen gesperrt; Laufzeiten aus status.json / git log ablesen.
 - Vor Tests `python3 -m pip install -q pymupdf`.
+- Lia zeigt dieselben Gerichte wie das Finn-Wochenbild; KW 51 ohne Preis („Preis nicht bestätigt“), Lia-Seite selbst
+  nur mit Browser-Bestätigung prüfbar (Finn-Bild nennt Hauptgericht 10,00 €).
+- Seit 15.12. nachmittags kaum geplante GitHub-Läufe; Stapel-Ergebnisse warten dann bis zum nächsten Lauf (16.12. 07:00).
