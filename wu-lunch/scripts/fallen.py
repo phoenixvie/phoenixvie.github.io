@@ -20,7 +20,7 @@ import pathlib
 import re
 import sys
 
-FALLEN_AN = False
+FALLEN_AN = True
 
 FALLE = {
     "id": "krieauer-suppenkuchl",

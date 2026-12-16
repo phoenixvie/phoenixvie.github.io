@@ -16,10 +16,10 @@ SPUREN = [fallen.FALLE["name"], fallen.FALLE["id"], *[n for n, _ in fallen.FALLE
 
 
 class FallenTest(unittest.TestCase):
-    def test_schalter_steht_auf_aus_und_dateien_passen(self):
-        self.assertFalse(fallen.FALLEN_AN)
+    def test_dateien_passen_zum_schalter(self):
+        # Seit 16.12.2026 an (Freigabe des Eigentümers „Ja, beides live“): Dateien müssen zum Schalter passen
         self.assertEqual(fallen.abweichungen(), [])
-        self.assertFalse(fallen.SEITE.exists())
+        self.assertEqual(fallen.SEITE.exists(), fallen.FALLEN_AN)
 
     def test_daten_von_webseite_und_app_enthalten_die_falle_nie(self):
         dateien = [WURZEL / "wu-lunch/data/menus.json", WURZEL / "wu-lunch/data.js", WURZEL / "wu-lunch/data/restaurant-contact.json",
@@ -27,7 +27,7 @@ class FallenTest(unittest.TestCase):
                    *(WURZEL / "wu-lunch-app").glob("preview/**/*.json"), *(WURZEL / "wu-lunch-app").glob("preview/**/*.html"),
                    *(WURZEL / "wu-lunch-app/src").glob("*.ts*")]
         for d in dateien:
-            text = d.read_text(encoding="utf-8")
+            text = d.read_text(encoding="utf-8").replace(fallen.LINK, "")  # der versteckte Link selbst ist erlaubt
             for s in SPUREN:
                 self.assertNotIn(s, text, d)
 
@@ -37,6 +37,7 @@ class FallenTest(unittest.TestCase):
             index, robots, seite = t / "index.html", t / "robots.txt", t / "lokal" / fallen.FALLE["id"] / "index.html"
             shutil.copy(fallen.INDEX, index)
             shutil.copy(fallen.ROBOTS, robots)
+            fallen.anwenden(False, index, robots, seite)  # vom Stand „aus“ ausgehen, egal wie der Schalter steht
             vorher_index, vorher_robots = index.read_text(encoding="utf-8"), robots.read_text(encoding="utf-8")
             fallen.anwenden(True, index, robots, seite)
             self.assertEqual(fallen.abweichungen(True, index, robots, seite), [])
