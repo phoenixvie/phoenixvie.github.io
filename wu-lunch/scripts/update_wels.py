@@ -312,6 +312,11 @@ PRICE_LEAD = re.compile(r"€\s*" + PRICE + r"(?=\s*(?:\(|$))")
 PRICE_END = re.compile(r"\s*(?:€\s*" + PRICE + r"|" + PRICE + r"\s*€)\s*$")
 
 
+# Ein Gericht endet nie auf Bindewort, Verhältniswort oder Artikel: Die nächste Zeile setzt es fort ("Naturschnitzerl vom" /
+# "Steirerschwein, Serviettenknödel", "Gebackener Blumenkohl auf" / "Gemüsebouquet" – Leseübung 16.12.2026).
+OPEN_END = re.compile(r"(?:[,-]|\s(?:und|mit|oder|vom|von|auf|in|im|an|am|aus|zum|zur|nach|der|die|das|dem|den|des))$")
+
+
 def _day_heading(line):
     """(Wochentag 0–4, Rest der Zeile) oder None. "Montag – Freitag …" ist keine Tagesüberschrift."""
     found = DAY_WORD.match(line)
@@ -384,18 +389,32 @@ def _dish_before_heading(rows, run):
     return out
 
 
+def _day_runs(marks, pairs):
+    """Tagesüberschriften in aufsteigende Folgen teilen; pairs=True: derselbe Tag darf zweimal hintereinander kommen."""
+    runs, run = [], []
+    for mark in marks:
+        twice = pairs and run and mark[1] == run[-1][1] and not (len(run) >= 2 and run[-2][1] == mark[1])
+        if run and ((mark[1] <= run[-1][1] and not twice) or mark[0] - run[-1][0] > 30):
+            runs.append(run)
+            run = []
+        run.append(mark)
+    runs.append(run)
+    return runs
+
+
 def generic_week(text, monday, _reordered=False):
     """Wochenkarte aus beliebigem Seitentext: {ISO-Datum: [Gericht, …]} – nur mit Beleg für die gesuchte Woche."""
     rows = lines_of(text)
     marks = [(index, *heading) for index, line in enumerate(rows) if (heading := _day_heading(line))]
     # Erste aufsteigende Folge von mindestens drei Tagen (Seiten enthalten die Karte oft doppelt oder mehrere Wochen).
-    runs, run = [], []
-    for mark in marks:
-        if run and (mark[1] <= run[-1][1] or mark[0] - run[-1][0] > 30):
-            runs.append(run)
-            run = []
-        run.append(mark)
-    runs.append(run)
+    # Dieselbe Überschrift direkt noch einmal ("Montag", "Montag") ist eine weitere Menülinie desselben Tages, wenn das
+    # bei mindestens zwei Tagen so ist: Zweispaltige PDFs liefern die Spalten Tag für Tag abwechselnd (Leseübung
+    # 16.12.2026: Menü 1 / Menü 2, je Tag eine Überschrift). Ein einzelnes doppeltes "Mo" (Öffnungszeiten "Mo. - Sa."
+    # über der Karte) beginnt dagegen wie bisher eine neue Folge.
+    runs = []
+    for run in _day_runs(marks, pairs=True):
+        repeated = {a[1] for a, b in zip(run, run[1:]) if a[1] == b[1]}
+        runs.extend([run] if len(repeated) >= 2 else _day_runs(run, pairs=False))
     run = next((candidate for candidate in runs if len(candidate) >= 3), None)
     if not run:
         raise ValueError("Ersatzleser: keine Folge von Wochentagen gefunden")
@@ -436,7 +455,12 @@ def generic_week(text, monday, _reordered=False):
     blocks = [run]
     for following in runs[runs.index(run) + 1:]:
         last = blocks[-1][-1][0]
-        if ({mark[1] for mark in following} != {mark[1] for mark in run} or following[0][0] - last > 30
+        # Auch nur ein Teil der Tage (zweispaltige PDFs: "Do, Fr" der zweiten Spalte kommen erst hinter "Fr" der ersten),
+        # aber nur, wenn die Folge schon Tage doppelt nennt – also erkennbar mehrere Menülinien hat.
+        days_here, days_run = {mark[1] for mark in following}, {mark[1] for mark in run}
+        repeated = len(run) > len(days_run)
+        if (not (days_here == days_run or (repeated and len(days_here) >= 2 and days_here <= days_run))
+                or following[0][0] - last > 30
                 or week_proof(" ".join(rows[last + 1:following[0][0]]), monday) is False):
             break
         blocks.append(following)
@@ -517,7 +541,7 @@ def generic_week(text, monday, _reordered=False):
             previous = entries[-1] if entries and not separated else None
             separated = False
             if (previous and len(name) >= 3 and not NOT_A_DISH.search(name) and len(previous["name"]) + len(name) <= 240
-                    and (previous["name"].count("(") > previous["name"].count(")") or previous["name"].endswith((",", "-", " und", " mit"))
+                    and (previous["name"].count("(") > previous["name"].count(")") or OPEN_END.search(previous["name"])
                          or name[0].islower())):
                 previous["name"] = clean(previous["name"] + " " + name)
                 if price is not None and previous["price"] is None:
