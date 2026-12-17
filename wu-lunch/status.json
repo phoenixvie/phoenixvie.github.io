@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-16T21:47:21+01:00",
+  "checked_at": "2026-12-17T07:00:58+01:00",
   "week_start": "2026-12-14",
   "week_end": "2026-12-18",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "review_pending",
-      "last_success": "2026-12-16T21:47:28+01:00",
-      "checked_at": "2026-12-16T21:47:28+01:00",
+      "last_success": "2026-12-17T07:01:01+01:00",
+      "checked_at": "2026-12-17T07:01:01+01:00",
       "consecutive_failures": 0,
       "content_sha256": null,
       "source_image": null,
@@ -19,14 +19,14 @@
     "finn": {
       "state": "error",
       "last_success": "2026-12-15T14:48:38+01:00",
-      "checked_at": "2026-12-16T21:47:28+01:00",
+      "checked_at": "2026-12-17T07:01:01+01:00",
       "consecutive_failures": 3,
       "content_sha256": null,
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
       "review_version": "image-v2-year-warning",
       "review_week_start": "2026-12-14",
       "source_pdf": null,
-      "note": "Finn: diese Bildversion heute bereits 2-mal mit KI geprüft; neuer Versuch erst bei geänderter Quelle oder morgen",
+      "note": "KI-Lesung wartet auf den Claude-Stapel",
       "attempts": {
         "identity": "2026-12-14|image-v2-year-warning|aa84af92d943568fef6be51e0217009b141b106d4ec80456fec504a87f605903",
         "day": "2026-12-16",
@@ -40,7 +40,7 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-16T21:47:21+01:00",
+      "last_success": "2026-12-17T07:00:58+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
@@ -49,14 +49,16 @@
       "last_success": "2026-12-14T13:59:34+01:00",
       "consecutive_failures": 0,
       "parser_version": "ai-pdf-10-english-soup",
-      "content_sha256": "de0e443eafe1602ad75147da2a5250e32837be4bfb04b3ebbfc895015e062dcf"
+      "content_sha256": "de0e443eafe1602ad75147da2a5250e32837be4bfb04b3ebbfc895015e062dcf",
+      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "glashaus": {
       "state": "cached",
       "last_success": "2026-12-14T20:50:17+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": "d31d47f4386f21d1cfc147abed9bee75d8d54e89d0d2f33d8160f0fc35f6c883"
+      "content_sha256": "d31d47f4386f21d1cfc147abed9bee75d8d54e89d0d2f33d8160f0fc35f6c883",
+      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "campus": {
       "state": "cached",
@@ -82,7 +84,7 @@
     },
     "topfdeckel": {
       "state": "ok_browser",
-      "last_success": "2026-12-16T21:48:09+01:00",
+      "last_success": "2026-12-17T07:01:38+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
         "2026-12-14": "0efb8444731bed8b343f8160946e6246b24e0009317419a2100a030b5b69d368",
@@ -97,19 +99,19 @@
       "last_success": "2026-12-14T13:56:06+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": "52147501741683cc4d90b18254d6bfc2217e86246fe53ba7bff68e33cdabedb9"
+      "content_sha256": "52147501741683cc4d90b18254d6bfc2217e86246fe53ba7bff68e33cdabedb9",
+      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "lia": {
       "state": "cached",
       "last_success": "2026-12-14T13:56:06+01:00",
       "consecutive_failures": 0,
       "parser_version": 4,
-      "content_sha256": "085320c143910bc6f10850498f3b262b262ed6771eb13b8adc337538923b34cf"
+      "content_sha256": "085320c143910bc6f10850498f3b262b262ed6771eb13b8adc337538923b34cf",
+      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     }
   },
-  "problems": [
-    "finn: ValueError: Finn: diese Bildversion heute bereits 2-mal mit KI geprüft; neuer Versuch erst bei geänderter Quelle oder morgen"
-  ],
+  "problems": [],
   "schedule_url": "update-policy.json",
   "format_version": 1,
   "ai_repair": {
@@ -185,29 +187,34 @@
     }
   },
   "topf_luna_audit": {
-    "state": "waiting_batch",
+    "state": "review_needed",
     "model": "claude-sonnet-5-5",
-    "fingerprint": "5ee28db3c06ca3e3fca5eb4e3e03eec54cf6ce01c0e7cd610bf4c7bb64f83b81",
-    "checked_at": "2026-12-14T14:01:06+01:00",
+    "fingerprint": "5dc350c49db01276e94b69e1812db79b9968bf228a708e00277d55d44a6f0f85",
+    "checked_at": "2026-12-17T07:01:39+01:00",
     "validation_issues": [
       "Über 55 Gerichte: Ausgabe gekürzt/verdächtig"
     ],
-    "ai_only_examples": {},
+    "ai_only_examples": {
+      "2026-12-15": [
+        "süsskartoffel-cashew tikka masala in cremiger kokossauce",
+        "thai larb-salat mit faschiertem, kräutermix & limetten-dressing",
+        "kürbis- feta pfanne mit couscous"
+      ]
+    },
     "warnings": [
-      "Keine Menükombinationen oder Kombipreise auf den Tabs sichtbar.",
-      "Haussalat hat keinen eigenen Preis; der Vorspeisen-Tarif (klein 3,90 / groß 5,90) steht nur im Abschnittskopf und wurde als Abschnittstarif übernommen.",
-      "Dessert des Tages ohne konkrete Bezeichnung; der Preis 2,90 steht im Abschnittskopf.",
-      "Beilagen ohne Allergenangabe (Bulgur, Langkornreis & Blattsalat bei Chicken Fajita) bleiben ohne Allergene; bei Backhendl Streifen ist keine Beilage angegeben (Salat steht im Namen).",
-      "Allergenangaben in Klammern beziehen sich auf das Gericht inkl. Beilage; bei Suppen sind 'Veggie'/'Glutenfrei'-Labels sichtbar, Allergen G (Milch) wird aber trotzdem genannt."
+      "Keine Menükombinationen (z.B. Suppe + Hauptspeise) im Tab-Inhalt belegt.",
+      "Haussalat hat keinen eigenen Preis; der Preis stammt aus der Kopfzeile des Abschnitts Vorspeisen (klein 3,90 / groß 5,90). Die Zuordnung ist wahrscheinlich, aber nicht ausdrücklich belegt.",
+      "Dessert des Tages ohne konkrete Bezeichnung (nur Veggie-Hinweis). Der Preis 2,90 stammt aus der Abschnittskopfzeile.",
+      "Thai Larb-Salat: Optionale Beilage Basmatireis mit Allergenkennzeichen D (Fisch laut Legende) – ungewöhnlich, Aufpreis nicht angegeben.",
+      "Backhendl (Di), Fajita Chicken (Mi) und Hamshuka (Do): Beilage bzw. Allergene teilweise nicht angegeben (Backhendl ohne Beilage, Fajita und Hamshuka ohne Allergenkennzeichnung)."
     ],
     "usage": {
       "model": "claude-sonnet-5-5",
-      "input_tokens": 67935,
-      "output_tokens": 12479,
+      "input_tokens": 68154,
+      "output_tokens": 12604,
       "cache_read_input_tokens": 2443,
       "cache_creation_input_tokens": 0
-    },
-    "note": "topf_browser/topfdeckel: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+    }
   },
   "mensa_luna_audit": {
     "checked_at": "2026-12-16T21:47:26+01:00",
@@ -255,13 +262,16 @@
     "finn 2026-12-14: kein Menü vorhanden",
     "finn 2026-12-15: kein Menü vorhanden",
     "finn 2026-12-16: kein Menü vorhanden",
+    "finn 2026-12-17: kein Menü vorhanden",
     "lia 2026-12-14: Preis fehlt: Hühnergeschnetzeltes mit Gemüse und Tomatensauce",
     "lia 2026-12-14: Preis fehlt: Käsespätzle mit grünem Salat",
     "lia 2026-12-15: Preis fehlt: Rindsragout mit Butterspätzle und Sauerrahm",
     "lia 2026-12-15: Preis fehlt: Kürbis-Kichererbsen-Eintopf mit Reis",
     "lia 2026-12-16: Preis fehlt: Lasagne al forno mit Parmesan und Tomatensauce",
-    "lia 2026-12-16: Preis fehlt: Mozzarella-Lasagne mit Parmesan und Tomatensauce"
+    "lia 2026-12-16: Preis fehlt: Mozzarella-Lasagne mit Parmesan und Tomatensauce",
+    "lia 2026-12-17: Preis fehlt: Paprika mit Reis-Rindfleischfüllung auf Tomatensauce",
+    "lia 2026-12-17: Preis fehlt: Rote-Linsen-Dal mit Reis"
   ],
-  "quality_warning_count": 9,
+  "quality_warning_count": 12,
   "next_run": "Wachlauf Fr-Nacht bis Mo-Abend (Sa/So je 3x, Mo vormittags alle 15 Minuten, solange Menüs fehlen), sonst nach GitHub-Zeitplan (Europe/Vienna)"
 }
