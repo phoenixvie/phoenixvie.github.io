@@ -12,12 +12,14 @@ Leseübung mittwochs). Wird bei Bedarf aktualisiert. Stand: 16.12.2026 abends (�
 - 14.12. Topf & Deckel, Im Turm
 - 15.12. Mensa, Sorry Mama
 - 16.12. Glashaus, Gösserbräu
+- 17.12. La lina, OX
 - Finn und Lia verlangen eine Browser-Bestätigung – nicht umgehen, nur vermerken.
 
 ## Offene Pull Requests (Zusammenführen nur nach ausdrücklicher Freigabe des Eigentümers)
 - #174 Import-Check 16.12. (Finn-Lesungen über Tageswechsel behalten) – wartet auf Freigabe.
 - #175 Leseübung 16.12. (zweispaltige Karten, umbrochene Gerichtnamen, Quellen Golden Pub/Woodfire) – wartet auf Freigabe.
   Hinweis: #174 ändert diese Datei ebenfalls; bei Konflikt diese Fassung (master) behalten und nur Neues ergänzen.
+- Import-Check 17.12. (Finn: harmlose Hinweise der Bildlesung zu Jahr/Allergenen/Energiewerten sperrten die Woche; OX: „Tortellini“ galt als Dessert) – wartet auf Freigabe.
 - Ältere offene PRs (#168, #151, #2, #1) stammen nicht aus diesen Läufen.
 
 ## Zuletzt zusammengeführt
