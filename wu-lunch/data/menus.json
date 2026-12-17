@@ -2,7 +2,7 @@
   "weekStart": "2026-12-14",
   "weekEnd": "2026-12-18",
   "timezone": "Europe/Vienna",
-  "checkedAt": "2026-12-17T07:00:58+01:00",
+  "checkedAt": "2026-12-17T10:30:59+01:00",
   "origin": "Originalquellen; Mensa KW45 direkt aus frisch heruntergeladener PDF geprüft (nicht durch bisherigen PDF-Parser)",
   "sources": [
     {
@@ -27,10 +27,10 @@
       "id": "finn",
       "name": "Finn",
       "url": "https://finn.wien/blogs/news/mittagsmenu",
-      "status": "empty",
+      "status": "ai_crosschecked",
       "note": "Original-Wochenkarte als Bild; automatischer Bildimport nur nach aktueller Wochenprüfung",
-      "validFrom": null,
-      "validUntil": null
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-18"
     },
     {
       "id": "lia",
@@ -989,17 +989,152 @@
       "monogram": "FI",
       "url": "https://finn.wien/blogs/news/mittagsmenu",
       "note": "Wochenbild, Wochenkennzeichnung und zwei KI-Modellprüfungen",
-      "status": "empty",
+      "status": "ai_crosschecked",
       "days": {
-        "2026-12-14": [],
-        "2026-12-15": [],
-        "2026-12-16": [],
-        "2026-12-17": [],
-        "2026-12-18": []
+        "2026-12-14": [
+          {
+            "name": "Käsespätzle mit grünem Salat",
+            "price": 10.0,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
+            "evidence_excerpt": "VEGGIE Käsespätzle mit grünem Salat ACGLO",
+            "ai_confidence": "two-model-agreement"
+          },
+          {
+            "name": "Hühnergeschnetzeltes mit Gemüse und Tomatensauce",
+            "price": 10.0,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
+            "evidence_excerpt": "FLEISCH Hühnergeschnetzeltes mit Gemüse und Tomatensauce LO",
+            "ai_confidence": "two-model-agreement"
+          }
+        ],
+        "2026-12-15": [
+          {
+            "name": "Kürbis-Kichererbsen-Eintopf mit Reis",
+            "price": 10.0,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
+            "evidence_excerpt": "VEGGIE Kürbis-Kichererbsen-Eintopf mit Reis L",
+            "ai_confidence": "two-model-agreement"
+          },
+          {
+            "name": "Rindsragout mit Butterspätzle und Sauerrahm",
+            "price": 10.0,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
+            "evidence_excerpt": "FLEISCH Rindsragout mit Butterspätzle und Sauerrahm ACGL",
+            "ai_confidence": "two-model-agreement"
+          }
+        ],
+        "2026-12-16": [
+          {
+            "name": "Mozzarella-Lasagne mit Parmesan und Tomatensauce",
+            "price": 10.0,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
+            "evidence_excerpt": "VEGGIE Mozzarella-Lasagne mit Parmesan und Tomatensauce AGLO",
+            "ai_confidence": "two-model-agreement"
+          },
+          {
+            "name": "Lasagne al forno mit Parmesan und Tomatensauce",
+            "price": 10.0,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
+            "evidence_excerpt": "FLEISCH Lasagne al forno mit Parmesan und Tomatensauce AGLO",
+            "ai_confidence": "two-model-agreement"
+          }
+        ],
+        "2026-12-17": [
+          {
+            "name": "Rote-Linsen-Dal mit Reis",
+            "price": 10.0,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
+            "evidence_excerpt": "VEGGIE Rote-Linsen-Dal mit Reis L",
+            "ai_confidence": "two-model-agreement"
+          },
+          {
+            "name": "Paprika mit Reis-Rindfleischfüllung auf Tomatensauce",
+            "price": 10.0,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
+            "evidence_excerpt": "FLEISCH Paprika mit Reis-Rindfleischfüllung auf Tomatensauce LO",
+            "ai_confidence": "two-model-agreement"
+          }
+        ],
+        "2026-12-18": [
+          {
+            "name": "Tofu-Gemüse-Wok mit Reis",
+            "price": 10.0,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
+            "evidence_excerpt": "VEGGIE Tofu-Gemüse-Wok mit Reis FLO",
+            "ai_confidence": "two-model-agreement"
+          },
+          {
+            "name": "Rindfleisch-Gemüse-Wok mit Reis",
+            "price": 10.0,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
+            "evidence_excerpt": "FLEISCH Rindfleisch-Gemüse-Wok mit Reis FLO",
+            "ai_confidence": "two-model-agreement"
+          }
+        ]
       },
       "seasonal": [],
-      "validFrom": null,
-      "validUntil": null
+      "validFrom": "2026-12-14",
+      "validUntil": "2026-12-18"
     },
     {
       "id": "lia",

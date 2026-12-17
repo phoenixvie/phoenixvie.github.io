@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-17T07:00:58+01:00",
+  "checked_at": "2026-12-17T10:30:59+01:00",
   "week_start": "2026-12-14",
   "week_end": "2026-12-18",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "review_pending",
-      "last_success": "2026-12-17T07:01:01+01:00",
-      "checked_at": "2026-12-17T07:01:01+01:00",
+      "last_success": "2026-12-17T10:31:02+01:00",
+      "checked_at": "2026-12-17T10:31:02+01:00",
       "consecutive_failures": 0,
       "content_sha256": null,
       "source_image": null,
@@ -17,30 +17,19 @@
       "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/karmafood: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
     },
     "finn": {
-      "state": "error",
-      "last_success": "2026-12-15T14:48:38+01:00",
-      "checked_at": "2026-12-17T07:01:01+01:00",
-      "consecutive_failures": 3,
-      "content_sha256": null,
+      "state": "ok",
+      "last_success": "2026-12-17T10:31:02+01:00",
+      "checked_at": "2026-12-17T10:31:02+01:00",
+      "consecutive_failures": 0,
+      "content_sha256": "aa84af92d943568fef6be51e0217009b141b106d4ec80456fec504a87f605903",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
       "review_version": "image-v2-year-warning",
       "review_week_start": "2026-12-14",
-      "source_pdf": null,
-      "note": "KI-Lesung wartet auf den Claude-Stapel",
-      "attempts": {
-        "identity": "2026-12-14|image-v2-year-warning|aa84af92d943568fef6be51e0217009b141b106d4ec80456fec504a87f605903",
-        "day": "2026-12-16",
-        "count": 2,
-        "last_at": "2026-12-16T15:23:46+01:00"
-      },
-      "last_attempt_sha256": "aa84af92d943568fef6be51e0217009b141b106d4ec80456fec504a87f605903",
-      "last_attempt_at": "2026-12-16T15:23:46+01:00",
-      "last_attempt_version": "image-v2-year-warning",
-      "last_attempt_week_start": "2026-12-14"
+      "source_pdf": null
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-17T07:00:58+01:00",
+      "last_success": "2026-12-17T10:30:59+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
@@ -83,7 +72,7 @@
       "content_sha256": null
     },
     "topfdeckel": {
-      "state": "ok_browser",
+      "state": "cached",
       "last_success": "2026-12-17T07:01:38+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
@@ -92,7 +81,8 @@
         "2026-12-16": "06ca75dc6c1966834bd5d3487dd881640cbbb8678bce24af7b105ed835bae4de",
         "2026-12-17": "8119aa4315146405b330bd8a76c7ee976e866d09020843d4b190f49a2139fdb4",
         "2026-12-18": "2314f69e18407e7ce1207dd259e6545c7d44ed5e92350b9fba90acf8f10bbff2"
-      }
+      },
+      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "gruenehuette": {
       "state": "cached",
@@ -126,14 +116,14 @@
       "error": "Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
     },
     "campus": {
-      "last_checked": "2026-12-14T05:31:05+01:00",
+      "last_checked": "2026-12-17T10:31:08+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-14",
-      "source_fingerprint": null,
+      "source_fingerprint": "d59ac473e5e6d41284c03b8a6769aa2e8737ed448fdb074ff89ddc5771569acf",
       "model": "claude-sonnet-5-5",
-      "action": "failed_no_changes",
+      "action": "review_only",
       "repairs": 0,
-      "error": "Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
+      "error": null
     },
     "glashaus": {
       "last_checked": "2026-12-12T23:36:56+01:00",
@@ -166,7 +156,7 @@
       "error": "Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
     },
     "losteria": {
-      "last_checked": "2026-12-16T15:24:17+01:00",
+      "last_checked": "2026-12-17T10:31:08+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-14",
       "source_fingerprint": null,
@@ -259,10 +249,6 @@
     ]
   },
   "quality_warnings": [
-    "finn 2026-12-14: kein Menü vorhanden",
-    "finn 2026-12-15: kein Menü vorhanden",
-    "finn 2026-12-16: kein Menü vorhanden",
-    "finn 2026-12-17: kein Menü vorhanden",
     "lia 2026-12-14: Preis fehlt: Hühnergeschnetzeltes mit Gemüse und Tomatensauce",
     "lia 2026-12-14: Preis fehlt: Käsespätzle mit grünem Salat",
     "lia 2026-12-15: Preis fehlt: Rindsragout mit Butterspätzle und Sauerrahm",
@@ -272,6 +258,6 @@
     "lia 2026-12-17: Preis fehlt: Paprika mit Reis-Rindfleischfüllung auf Tomatensauce",
     "lia 2026-12-17: Preis fehlt: Rote-Linsen-Dal mit Reis"
   ],
-  "quality_warning_count": 12,
+  "quality_warning_count": 8,
   "next_run": "Wachlauf Fr-Nacht bis Mo-Abend (Sa/So je 3x, Mo vormittags alle 15 Minuten, solange Menüs fehlen), sonst nach GitHub-Zeitplan (Europe/Vienna)"
 }
