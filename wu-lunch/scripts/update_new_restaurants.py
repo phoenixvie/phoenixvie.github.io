@@ -318,6 +318,37 @@ def resolve_finn_three_reads(first, second, third, monday, image_url):
     raise ValueError("Finn: drei Bildanalysen widersprechen sich; keine Veröffentlichung")
 
 
+FINN_EXTRAS_DOUBT = ("unklar", "unsicher", "widersprech", "widerspruch", "unlesbar", "schwer lesbar", "kaum lesbar",
+                     "abweich", "nicht überein", "verdeckt", "abgeschnitten", "geschätzt", "vermut", "möglicherweise",
+                     "nicht eindeutig", "vorwoche", "andere woche", "datum")
+
+
+def finn_extras_warning_harmless(warning):
+    """Hinweise der Zusatz-Lesung nach Thema freigeben (Import-Check 18.12.2026).
+
+    Am 17.12.2026 lasen beide Zusatz-Lesungen Suppe/Salat 3,50 € und Hauptgericht mit Suppe 11,00 € gleich und
+    richtig, trugen aber Hinweise wie „Keine Nachspeisen auf dem Wochenbild“, „Allergene laut Tagesaushang“ oder
+    „Sorte des Salats nicht angegeben“ – damit fielen die Zusatzangebote die ganze Woche weg. Frei sind nur Themen,
+    die der Code ohnehin nicht übernimmt (Nachspeise fehlt, Allergene/Energiewerte, Sorte/Bezeichnung, Jahr);
+    ein Zweifelswort sperrt weiterhin. Die Preise selbst sichert die Übereinstimmung beider Lesungen.
+    """
+    w = normal(warning)
+    if not w:
+        return True
+    if any(x in w for x in FINN_EXTRAS_DOUBT):
+        return False
+    year = "jahr" in w and any(x in w for x in ("nicht angegeben", "nicht sichtbar", "nicht gedruckt", "nicht ersichtlich",
+                                                "kein jahr", "keine jahreszahl", "nicht lesbar", "nicht abgedruckt"))
+    if "lesbar" in w and not year:
+        return False
+    no_dessert = (any(x in w for x in ("nachspeise", "dessert")) and
+                  any(x in w for x in ("keine", "nicht beworben", "nicht angeboten", "nicht vorhanden")))
+    meta = any(x in w for x in ("allergen", "energiewert", "kcal", "kalorien", "nährwert"))
+    label = (any(x in w for x in ("sorte", "bezeichnung")) and
+             any(x in w for x in ("nicht angegeben", "nicht genannt", "vorgegeben", "nicht näher")))
+    return year or no_dessert or meta or label
+
+
 def verify_finn_weekly_extras(first, second, image_url):
     """Validate a separate image scan for menu sides and combo prices."""
     aliases = {
@@ -329,7 +360,7 @@ def verify_finn_weekly_extras(first, second, image_url):
         "nachspeise": "Nachspeise",
     }
     def extract(result):
-        if result.get("status") != "found" or result.get("warnings"):
+        if result.get("status") != "found" or not all(map(finn_extras_warning_harmless, result.get("warnings") or [])):
             raise ValueError("Finn: Zusatzpreise nicht klar lesbar")
         prices={}
         for row in result.get("items") or []:
@@ -341,7 +372,12 @@ def verify_finn_weekly_extras(first, second, image_url):
             amount=row.get("price_eur")
             if isinstance(amount, bool) or not isinstance(amount,(int,float)) or not 0.5 <= amount <= 30:
                 raise ValueError("Finn: fehlender Zusatzpreis")
-            if name in prices or len(row.get("evidence_excerpt") or "") < 8 or row.get("included_items"):
+            included=[normal(x) for x in row.get("included_items") or []]
+            # Der Kombipreis "Hauptgericht mit Suppe" enthält die Suppe schon dem Namen nach (17.12.2026: beide
+            # Lesungen nannten included_items ["Suppe"]); alles andere bleibt gesperrt.
+            if name == "Hauptgericht mit Suppe" and all(x in ("suppe", "tagessuppe") for x in included):
+                included=[]
+            if name in prices or len(row.get("evidence_excerpt") or "") < 8 or included:
                 raise ValueError("Finn: doppelter/unbelegter Menüpreis")
             prices[name]=round(float(amount),2)
         if not prices:
