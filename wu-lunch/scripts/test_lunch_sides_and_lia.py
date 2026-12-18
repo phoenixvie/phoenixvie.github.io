@@ -108,16 +108,54 @@ class SideAndPriceTests(unittest.TestCase):
             new.verify_finn_weekly_extras(first,second,SOURCE)
 
     def test_finn_soup_not_included_without_claim(self):
+        # Prüft nur die feste Regel an den veröffentlichten Daten: Suppe/Salat ist nie im Hauptgericht enthalten.
+        # Bis 17.12.2026 verlangte der Test hier auch Suppe/Salat 3,50 € in den Live-Daten. Fehlten die
+        # Zusatzangebote (Lesung nicht freigegeben), scheiterte der Testjob – und damit blieb jeder WU-Import
+        # aus (17.12. 10:31 bis 18.12.). Die Zusatzangebote selbst prüfen die Fixture-Tests unten.
         raw=json.loads((ROOT/"data"/"menus.json").read_text())
         finn=next(r for r in raw["restaurants"] if r["id"]=="finn")
-        if not finn["days"] or not all(finn["days"].values()):
-            self.skipTest("Finn-Wochenkarte noch nicht veröffentlicht")
         for meals in finn["days"].values():
-            self.assertEqual(meals[0]["category"],"Suppe/Salat")
-            self.assertEqual(meals[0]["price"],3.5)
-            for item in meals[1:]:
+            for item in meals:
+                if item.get("category") in ("Suppe/Salat","Nachspeise"):
+                    self.assertIn("nicht im Hauptgerichtpreis enthalten",item.get("description",""))
+                    continue
                 self.assertFalse(item.get("included_choices"))
-                self.assertEqual(item["menu_options"][0]["total_price"],11)
+                self.assertFalse(item.get("included_soup"))
+
+    def finn_extras_fixture(self):
+        raw=json.loads((ROOT/"scripts"/"fixtures"/"finn-2026-12-17-zusatzangebote.json").read_text(encoding="utf-8"))
+        return raw["quelle"],raw["lesungen"]["zusatz-1"],raw["lesungen"]["zusatz-2"]
+
+    def test_finn_extras_harmless_warnings_2026_12_17(self):
+        source,first,second=self.finn_extras_fixture()
+        prices=new.verify_finn_weekly_extras(first,second,source)
+        self.assertEqual(prices,{"Tagessuppe oder Salat":3.5,"Hauptgericht mit Suppe":11.0})
+        days={"2026-12-18":[{"name":"Tofu-Gemüse-Wok mit Reis","category":"Veggie","price":10.0},
+                            {"name":"Rindfleisch-Gemüse-Wok mit Reis","category":"Fleisch","price":10.0}]}
+        new.attach_finn_weekly_extras(days,prices,source)
+        meals=days["2026-12-18"]
+        self.assertEqual((meals[0]["category"],meals[0]["price"]),("Suppe/Salat",3.5))
+        self.assertEqual([m["menu_options"][0]["total_price"] for m in meals[1:]],[11.0,11.0])
+
+    def test_finn_extras_doubt_still_blocks(self):
+        source,first,second=self.finn_extras_fixture()
+        for doubt in ("Preis für Suppe/Salat unklar, Ziffer teilweise verdeckt",
+                      "Kombipreis schwer lesbar",
+                      "Datum der Karte weicht ab"):
+            changed=json.loads(json.dumps(second)); changed["warnings"]=changed["warnings"]+[doubt]
+            with self.assertRaisesRegex(ValueError,"nicht klar lesbar"):
+                new.verify_finn_weekly_extras(first,changed,source)
+        changed=json.loads(json.dumps(second)); changed["items"][0]["price_eur"]=4.0
+        with self.assertRaisesRegex(ValueError,"widersprechen"):
+            new.verify_finn_weekly_extras(first,changed,source)
+
+    def test_finn_extras_warning_topics(self):
+        ok=new.finn_extras_warning_harmless
+        self.assertTrue(ok("Keine Nachspeisen auf dem Wochenbild beworben."))
+        self.assertTrue(ok("Allergene der Tagessuppe: 'laut Tagesaushang', daher nicht angegeben."))
+        self.assertTrue(ok("Das Jahr ist im Bild nicht lesbar."))
+        self.assertFalse(ok("Suppenpreis nicht lesbar"))
+        self.assertFalse(ok("Möglicherweise gilt der Kombipreis nur für Fleisch"))
 
     def test_shared_frontend_sorting(self):
         html=(ROOT/"index.html").read_text()
