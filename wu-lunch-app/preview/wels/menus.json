@@ -68,8 +68,8 @@
     ]
    },
    "import": {
-    "state": "ok",
-    "message": ""
+    "state": "error",
+    "message": "HTTPError: 403 Client Error: Forbidden for url: https://www.billa.at/unsere-maerkte/billa-plus/marktkueche"
    }
   },
   {
@@ -627,8 +627,8 @@
     "2026-12-25": []
    },
    "import": {
-    "state": "not_published",
-    "message": "La lina zeigt die Woche ab 2026-12-15"
+    "state": "error",
+    "message": "nicht abrufbar: robots.txt nicht erreichbar (URLError) (lalina.at)"
    }
   },
   {
@@ -810,5 +810,5 @@
    }
   }
  ],
- "updatedAt": "2026-12-19T16:57:30+01:00"
+ "updatedAt": "2026-12-19T20:54:26+01:00"
 }
