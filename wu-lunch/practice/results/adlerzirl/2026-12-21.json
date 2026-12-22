@@ -1,9 +1,12 @@
 {
  "ai": null,
  "detail": null,
- "error": "RobotsUnreachable: nicht abrufbar: robots.txt nicht erreichbar (URLError) (www.schwarzer-adler-zirl.at)",
- "generic": null,
+ "generic": {
+  "error": "ValueError: Ersatzleser: kein Beleg für die Woche (weder Zeitraum noch Tagesdatum)",
+  "ok": false,
+  "other_week": false
+ },
  "id": "adlerzirl",
- "verdict": "abruf_fehlgeschlagen",
+ "verdict": "beide_gescheitert",
  "week": "2026-12-21"
 }

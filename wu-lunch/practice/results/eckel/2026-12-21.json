@@ -1,9 +1,12 @@
 {
  "ai": null,
  "detail": null,
- "error": "HTTPError: 403 Client Error: Forbidden for url: https://restauranteckel.at/karten/Wochenkarte_Restaurant_Eckel.pdf",
- "generic": null,
+ "generic": {
+  "error": "ValueError: Ersatzleser: kein Beleg für die Woche (weder Zeitraum noch Tagesdatum)",
+  "ok": false,
+  "other_week": false
+ },
  "id": "eckel",
- "verdict": "abruf_fehlgeschlagen",
+ "verdict": "beide_gescheitert",
  "week": "2026-12-21"
 }

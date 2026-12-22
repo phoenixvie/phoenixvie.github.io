@@ -1,6 +1,53 @@
 {
- "ai": null,
- "detail": null,
+ "ai": {
+  "days": {
+   "2026-12-21": [
+    {
+     "name": "Steirerschnitzel mit Petersilienkartoffel",
+     "price": 13.8
+    },
+    {
+     "name": "Gemüsecurry mit Kichererbsen, Kokosreis und gebratenem Tofu",
+     "price": 13.3
+    }
+   ],
+   "2026-12-22": [
+    {
+     "name": "Rinderragout mit flaumigen Serviettenknödel",
+     "price": 13.8
+    },
+    {
+     "name": "Spinatgnocchi mit Gorgonzolasauce Trauben und Nüsse, Salat",
+     "price": 13.3
+    }
+   ],
+   "2026-12-23": [
+    {
+     "name": "Rondo Grillteller mit Kräuterbutter und Pommes frites",
+     "price": 13.8
+    },
+    {
+     "name": "Spaghetti mit cremiger Trüffelsauce, Erbsen, Parmesan und Salat",
+     "price": 13.3
+    }
+   ]
+  },
+  "ok": true
+ },
+ "detail": {
+  "agreement": 0.545,
+  "only_ai": [],
+  "only_generic": [
+   "2026-12-21: rinderragout mit flaumigen serviettenknödel",
+   "2026-12-21: spinatgnocchi mit gorgonzolasauce trauben und nüsse salat",
+   "2026-12-21: suppe oder salat",
+   "2026-12-22: rondo grillteller mit kräuterbutter und pommes frites",
+   "2026-12-22: spaghetti mit cremiger trüffelsauce erbsen parmesan und salat",
+   "2026-12-22: suppe oder salat",
+   "2026-12-23: das rondo team wünscht frohe weihnachten",
+   "2026-12-23: suppe oder salat"
+  ]
+ },
  "generic": {
   "days": {
    "2026-12-21": [
@@ -83,6 +130,6 @@
   "ok": true
  },
  "id": "rondo",
- "verdict": "nur_ersatzleser",
+ "verdict": "mehr_gelesen",
  "week": "2026-12-21"
 }

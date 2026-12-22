@@ -1,148 +1,652 @@
 {
  "anfragen": {
-  "330963656b073cbb877cd32ab5fd076867b9e168bf95f84ec3ed9aca2c07e920": {
-   "custom_id": "h330963656b073cbb877cd32ab5fd076867b9e168",
+  "08dafbaad20e2c1e99f383f4d680dd9c931b167dd3d6c82ec5026ff50aea876e": {
+   "custom_id": "h08dafbaad20e2c1e99f383f4d680dd9c931b167d",
    "fehler_vorher": null,
+   "gesendet_am": "2026-12-22T18:13:48+00:00",
+   "lokal": "adlerzirl",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "uebung",
+   "stapel": "msgbatch_01J5yvsykqj7KPnk531tocDY",
+   "status": "offen",
+   "variante": "",
+   "workflow": "WU Lunch – Leseübung an fremden Karten"
+  },
+  "1ecbdc703c86eaf7af126f8fc67b1313e1c4d7cbc0487023950aca920f7130ef": {
+   "custom_id": "h1ecbdc703c86eaf7af126f8fc67b1313e1c4d7cb",
+   "fehler_vorher": null,
+   "gesendet_am": "2026-12-22T18:13:48+00:00",
+   "lokal": "eckel",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "uebung",
+   "stapel": "msgbatch_01J5yvsykqj7KPnk531tocDY",
+   "status": "offen",
+   "variante": "",
+   "workflow": "WU Lunch – Leseübung an fremden Karten"
+  },
+  "330963656b073cbb877cd32ab5fd076867b9e168bf95f84ec3ed9aca2c07e920": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"week_evidence\":\"BUSINESS LUNCH 21.12.2026 – 25.12.2026\",\"days\":[{\"date\":\"2026-12-21\",\"dishes\":[{\"name\":\"Penne con Pollo mit zartem Huhn, Brokkoli, Champignons und frisch gehobeltem Parmesan\",\"price\":16.0}]},{\"date\":\"2026-12-22\",\"dishes\":[{\"name\":\"Schweinefilet vom Holzkohlegrill mit cremigem Kräuterrisotto und feiner Rotweinsauce\",\"price\":16.0}]},{\"date\":\"2026-12-23\",\"dishes\":[{\"name\":\"Rinderfiletspitzen vom Holzkohlegrill mit asiatischen Wokgemüse-Nudeln und aromatischer Sojasauce\",\"price\":16.0}]},{\"date\":\"2026-12-24\",\"dishes\":[]},{\"date\":\"2026-12-25\",\"dishes\":[]}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiH8vtfAXHJNqtprhFpBL",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 826,
+     "inference_geo": "global",
+     "input_tokens": 899,
+     "output_tokens": 318,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
+   "custom_id": "h330963656b073cbb877cd32ab5fd076867b9e168",
+   "fehler": null,
+   "fehler_vorher": null,
+   "fertig_am": "2026-12-22T17:13:19+00:00",
+   "genutzt_tag": "2026-12-22",
    "gesendet_am": "2026-12-22T17:11:58+00:00",
    "lokal": "woodfire",
    "modell": "claude-sonnet-5-5",
    "schritt": "uebung",
    "stapel": "msgbatch_01YDYDhUDvHVdAXbbtot4dDG",
+   "status": "fertig",
+   "variante": "",
+   "workflow": "WU Lunch – Leseübung an fremden Karten",
+   "zuletzt_genutzt": "2026-12-22T18:13:46+00:00"
+  },
+  "3b998f300eb336410e37e8f579eb4e2497deb1a1078780a0da33321585377bd3": {
+   "custom_id": "h3b998f300eb336410e37e8f579eb4e2497deb1a1",
+   "fehler_vorher": null,
+   "gesendet_am": "2026-12-22T18:13:48+00:00",
+   "lokal": "oxwn",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "uebung",
+   "stapel": "msgbatch_01J5yvsykqj7KPnk531tocDY",
    "status": "offen",
    "variante": "",
    "workflow": "WU Lunch – Leseübung an fremden Karten"
   },
   "3deae03c94fc24a928c72d6ba5a8b9f8ca4a7e8edafbed98ee981a985f8f5db8": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"week_evidence\":\"Unser aktuelles Wochenmenü 21.12. - 23.12.2026\",\"days\":[{\"date\":\"2026-12-21\",\"dishes\":[{\"name\":\"Gemüse Suppe\",\"price\":10.9},{\"name\":\"Wiener Schnitzel vom Schwein oder Pute, serviert mit Pommes und Blatt Salat\",\"price\":10.9}]},{\"date\":\"2026-12-22\",\"dishes\":[{\"name\":\"Zwiebel Suppe\",\"price\":10.9},{\"name\":\"Mixspieß gegrillte Schweinefleisch und Hühnerfleisch serviert mit Pommes und Salat (A, G,O) G, O)\",\"price\":10.9}]},{\"date\":\"2026-12-23\",\"dishes\":[{\"name\":\"Fritatten Suppe\",\"price\":10.9},{\"name\":\"Cordon bleu von der heimischen Pute oder Schwein gefüllt mit Schinken und Käse, serviert mit Kartoffeln, Preiselbeeren und grüner Salat (A, C, G, O)\",\"price\":10.9}]}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiH8vtmMx5ZBUPtZxULZo",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 826,
+     "inference_geo": "global",
+     "input_tokens": 1727,
+     "output_tokens": 369,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h3deae03c94fc24a928c72d6ba5a8b9f8ca4a7e8e",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T17:13:19+00:00",
+   "genutzt_tag": "2026-12-22",
    "gesendet_am": "2026-12-22T17:11:58+00:00",
    "lokal": "rauchkuchl",
    "modell": "claude-sonnet-5-5",
    "schritt": "uebung",
    "stapel": "msgbatch_01YDYDhUDvHVdAXbbtot4dDG",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
-   "workflow": "WU Lunch – Leseübung an fremden Karten"
+   "workflow": "WU Lunch – Leseübung an fremden Karten",
+   "zuletzt_genutzt": "2026-12-22T18:13:26+00:00"
   },
   "53014ff20d41859d567bfff391207e01187acd12612b269c5d4ca97631c06027": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"week_evidence\":\"WOCHE KW 52 (21. Dezember - 28. Dezember 2026)\",\"days\":[{\"date\":\"2026-12-21\",\"dishes\":[{\"name\":\"Reisfleisch mit kleinem Salat\",\"price\":20.9}]},{\"date\":\"2026-12-22\",\"dishes\":[{\"name\":\"Krautfleckerl mit Erdäpfel- Endiviensalat\",\"price\":18.9}]},{\"date\":\"2026-12-23\",\"dishes\":[{\"name\":\"Hirschragout mit Semmelknödel und Preiselbeeren\",\"price\":28.9}]},{\"date\":\"2026-12-24\",\"dishes\":[]},{\"date\":\"2026-12-25\",\"dishes\":[]}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiH8vtdBZRwStNifYfKzx",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 826,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 826,
+     "cache_read_input_tokens": 0,
+     "inference_geo": "global",
+     "input_tokens": 1149,
+     "output_tokens": 242,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h53014ff20d41859d567bfff391207e01187acd12",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T17:13:19+00:00",
+   "genutzt_tag": "2026-12-22",
    "gesendet_am": "2026-12-22T17:11:58+00:00",
    "lokal": "cafebazar",
    "modell": "claude-sonnet-5-5",
    "schritt": "uebung",
    "stapel": "msgbatch_01YDYDhUDvHVdAXbbtot4dDG",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
-   "workflow": "WU Lunch – Leseübung an fremden Karten"
+   "workflow": "WU Lunch – Leseübung an fremden Karten",
+   "zuletzt_genutzt": "2026-12-22T18:13:18+00:00"
   },
   "53ddf376761944cdafa748d2402dacd40b282f347ea1804c6e7b42840788c7dd": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"week_evidence\":\"21.12. bis 25.12. von 11 bis 14 Uhr\",\"days\":[{\"date\":\"2026-12-21\",\"dishes\":[{\"name\":\"Salat oder Leberknödelsuppe\",\"price\":null},{\"name\":\"Hausgemachte Lasagne verde, Tomatensauce\",\"price\":13.6},{\"name\":\"Salat oder Tagessuppe\",\"price\":null},{\"name\":\"Crunchy Kimchi Burger, Brioche Bun, Mango Chutney, Pommes\",\"price\":13.6}]},{\"date\":\"2026-12-22\",\"dishes\":[{\"name\":\"Salat oder Fleischstrudelsuppe\",\"price\":null},{\"name\":\"Geschmorte Entenkeule, Natursauce, Haselnussspätzle\",\"price\":13.6},{\"name\":\"Salat oder Tagessuppe\",\"price\":null},{\"name\":\"Crunchy Kimchi Burger, Brioche Bun, Mango Chutney, Pommes\",\"price\":13.6}]},{\"date\":\"2026-12-23\",\"dishes\":[{\"name\":\"Salat oder Frittatensuppe\",\"price\":null},{\"name\":\"Schnitzel Wiener Art vom Huhn, Petersilkartoffeln\",\"price\":13.6},{\"name\":\"Salat oder Tagessuppe\",\"price\":null},{\"name\":\"Crunchy Kimchi Burger, Brioche Bun, Mango Chutney, Pommes\",\"price\":13.6}]},{\"date\":\"2026-12-24\",\"dishes\":[]},{\"date\":\"2026-12-25\",\"dishes\":[]}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiH8vtcgXFwJzgD63t4AU",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 826,
+     "inference_geo": "global",
+     "input_tokens": 1249,
+     "output_tokens": 530,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h53ddf376761944cdafa748d2402dacd40b282f34",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T17:13:19+00:00",
+   "genutzt_tag": "2026-12-22",
    "gesendet_am": "2026-12-22T17:11:58+00:00",
    "lokal": "dreihasen",
    "modell": "claude-sonnet-5-5",
    "schritt": "uebung",
    "stapel": "msgbatch_01YDYDhUDvHVdAXbbtot4dDG",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
-   "workflow": "WU Lunch – Leseübung an fremden Karten"
+   "workflow": "WU Lunch – Leseübung an fremden Karten",
+   "zuletzt_genutzt": "2026-12-22T18:13:20+00:00"
   },
   "7a14d3ce1121b1c7eabd6a46cea68ea878581fb2e0bf562e31c922e14cf877dd": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"week_evidence\":\"MENÜPLAN KW 52 (11:30-14:00 Uhr) 21.12. bis 25.12.2026\",\"days\":[{\"date\":\"2026-12-21\",\"dishes\":[{\"name\":\"Linsencremesuppe und Salate vom Buffet\",\"price\":11.5},{\"name\":\"Focaccia mit Prosciutto, Rucola und Burrata\",\"price\":11.5},{\"name\":\"Gemüse-Erdäpfelgröstel\",\"price\":11.5}]},{\"date\":\"2026-12-22\",\"dishes\":[{\"name\":\"Gemüsecremesuppe und Salate vom Buffet\",\"price\":11.5},{\"name\":\"Crispy Pork auf Wok-Gemüse und Basmatireis\",\"price\":11.5},{\"name\":\"Falaffel mit Roter Bete auf orientalischem Rohkostsalat\",\"price\":11.5}]},{\"date\":\"2026-12-23\",\"dishes\":[{\"name\":\"Klare Gemüsesuppe mit Kaspressknödel und Salate vom Buffet\",\"price\":11.5},{\"name\":\"Spaghetti Carbonara mit Pecorino\",\"price\":11.5},{\"name\":\"Gebackener Emmentaler auf Kartoffel-Gurkensalat\",\"price\":11.5}]},{\"date\":\"2026-12-24\",\"dishes\":[]},{\"date\":\"2026-12-25\",\"dishes\":[]}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiH8vtjdYkdLhn2LKvnq1",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 826,
+     "inference_geo": "global",
+     "input_tokens": 642,
+     "output_tokens": 471,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h7a14d3ce1121b1c7eabd6a46cea68ea878581fb2",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T17:13:19+00:00",
+   "genutzt_tag": "2026-12-22",
    "gesendet_am": "2026-12-22T17:11:58+00:00",
    "lokal": "fruehwirth",
    "modell": "claude-sonnet-5-5",
    "schritt": "uebung",
    "stapel": "msgbatch_01YDYDhUDvHVdAXbbtot4dDG",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
-   "workflow": "WU Lunch – Leseübung an fremden Karten"
+   "workflow": "WU Lunch – Leseübung an fremden Karten",
+   "zuletzt_genutzt": "2026-12-22T18:13:34+00:00"
   },
   "98526b5d6daafabdfc135228debbb55dee5d93d5a9e66d5bb98c8f20f8dd3522": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"week_evidence\":\"21.12. bis 25.12.\",\"days\":[{\"date\":\"2026-12-21\",\"dishes\":[{\"name\":\"Salat oder Leberknödelsuppe\",\"price\":null},{\"name\":\"Hausgemachte Lasagne verde, Tomatensauce\",\"price\":13.6},{\"name\":\"Crunchy Kimchi Burger, Brioche Bun, Mango Chutney, Pommes\",\"price\":13.6}]},{\"date\":\"2026-12-22\",\"dishes\":[{\"name\":\"Salat oder Fleischstrudelsuppe\",\"price\":null},{\"name\":\"Geschmorte Entenkeule, Natursauce, Haselnussspätzle\",\"price\":13.6},{\"name\":\"Crunchy Kimchi Burger, Brioche Bun, Mango Chutney, Pommes\",\"price\":13.6}]},{\"date\":\"2026-12-23\",\"dishes\":[{\"name\":\"Salat oder Frittatensuppe\",\"price\":null},{\"name\":\"Schnitzel Wiener Art vom Huhn, Petersilkartoffeln\",\"price\":13.6},{\"name\":\"Crunchy Kimchi Burger, Brioche Bun, Mango Chutney, Pommes\",\"price\":13.6}]},{\"date\":\"2026-12-24\",\"dishes\":[]},{\"date\":\"2026-12-25\",\"dishes\":[]}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiH8vtdBVtnK2JSoMx32i",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 826,
+     "inference_geo": "global",
+     "input_tokens": 474,
+     "output_tokens": 451,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h98526b5d6daafabdfc135228debbb55dee5d93d5",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T17:13:19+00:00",
+   "genutzt_tag": "2026-12-22",
    "gesendet_am": "2026-12-22T17:11:58+00:00",
    "lokal": "dreihasenpdf",
    "modell": "claude-sonnet-5-5",
    "schritt": "uebung",
    "stapel": "msgbatch_01YDYDhUDvHVdAXbbtot4dDG",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
-   "workflow": "WU Lunch – Leseübung an fremden Karten"
+   "workflow": "WU Lunch – Leseübung an fremden Karten",
+   "zuletzt_genutzt": "2026-12-22T18:13:48+00:00"
   },
   "af9a764dbed31b3a636af7c276e74758b62215674c45fb4c41adabd142fc4300": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"week_evidence\":\"Menüplan für KW 52\",\"days\":[{\"date\":\"2026-12-21\",\"dishes\":[{\"name\":\"Steirerschnitzel mit Petersilienkartoffel\",\"price\":13.8},{\"name\":\"Gemüsecurry mit Kichererbsen, Kokosreis und gebratenem Tofu\",\"price\":13.3}]},{\"date\":\"2026-12-22\",\"dishes\":[{\"name\":\"Rinderragout mit flaumigen Serviettenknödel\",\"price\":13.8},{\"name\":\"Spinatgnocchi mit Gorgonzolasauce Trauben und Nüsse, Salat\",\"price\":13.3}]},{\"date\":\"2026-12-23\",\"dishes\":[{\"name\":\"Rondo Grillteller mit Kräuterbutter und Pommes frites\",\"price\":13.8},{\"name\":\"Spaghetti mit cremiger Trüffelsauce, Erbsen, Parmesan und Salat\",\"price\":13.3}]},{\"date\":\"2026-12-24\",\"dishes\":[]},{\"date\":\"2026-12-25\",\"dishes\":[]}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiH8vtcSKBFBprEJbdBP5",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 826,
+     "inference_geo": "global",
+     "input_tokens": 1287,
+     "output_tokens": 367,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "haf9a764dbed31b3a636af7c276e74758b6221567",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T17:13:19+00:00",
+   "genutzt_tag": "2026-12-22",
    "gesendet_am": "2026-12-22T17:11:58+00:00",
    "lokal": "rondo",
    "modell": "claude-sonnet-5-5",
    "schritt": "uebung",
    "stapel": "msgbatch_01YDYDhUDvHVdAXbbtot4dDG",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
-   "workflow": "WU Lunch – Leseübung an fremden Karten"
+   "workflow": "WU Lunch – Leseübung an fremden Karten",
+   "zuletzt_genutzt": "2026-12-22T18:13:27+00:00"
   },
   "bc9169eaea81b7df57bcd8fb952ee672218c27c05bb4a4fd0cfa8c0ce8b60fe8": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"week_evidence\":\"Wochenmenü KW 51 (21.12-25.12.26)\",\"days\":[{\"date\":\"2026-12-21\",\"dishes\":[{\"name\":\"Penne Bolognese\",\"price\":null}]},{\"date\":\"2026-12-22\",\"dishes\":[{\"name\":\"Ravioli della Nonna\",\"price\":null}]}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiH8vthQ3CExLBHEPEDYv",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 826,
+     "inference_geo": "global",
+     "input_tokens": 1013,
+     "output_tokens": 116,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "hbc9169eaea81b7df57bcd8fb952ee672218c27c0",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T17:13:19+00:00",
+   "genutzt_tag": "2026-12-22",
    "gesendet_am": "2026-12-22T17:11:58+00:00",
    "lokal": "engelhard",
    "modell": "claude-sonnet-5-5",
    "schritt": "uebung",
    "stapel": "msgbatch_01YDYDhUDvHVdAXbbtot4dDG",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
-   "workflow": "WU Lunch – Leseübung an fremden Karten"
+   "workflow": "WU Lunch – Leseübung an fremden Karten",
+   "zuletzt_genutzt": "2026-12-22T18:13:22+00:00"
   },
   "c44f72f1b4244bcf3e4448c0f6aedf15e191a7d9295ba67f371ef5a8b703c4df": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"week_evidence\":\"Mittagsmenü 21. bis 25. Dezember 2026\",\"days\":[{\"date\":\"2026-12-21\",\"dishes\":[{\"name\":\"Rindsuppe | Grießnockerl\",\"price\":14.6},{\"name\":\"Schweinsfiletspitzen | Champignon-Pfeffersauce | Spätzle\",\"price\":14.6}]},{\"date\":\"2026-12-22\",\"dishes\":[{\"name\":\"Kichererbsensuppe\",\"price\":14.6},{\"name\":\"Gebratene Hühnerkeule | provenzialischer Reis\",\"price\":14.6}]},{\"date\":\"2026-12-23\",\"dishes\":[{\"name\":\"Rindsuppe | Fleischstrudel\",\"price\":14.6},{\"name\":\"Schweinsbrat´l | Serviettenknödel | Krautsalat\",\"price\":14.6}]},{\"date\":\"2026-12-24\",\"dishes\":[]},{\"date\":\"2026-12-25\",\"dishes\":[]}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiH8vtgA4D4AV5jKjQiSz",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 826,
+     "inference_geo": "global",
+     "input_tokens": 649,
+     "output_tokens": 329,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "hc44f72f1b4244bcf3e4448c0f6aedf15e191a7d9",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T17:13:19+00:00",
+   "genutzt_tag": "2026-12-22",
    "gesendet_am": "2026-12-22T17:11:58+00:00",
    "lokal": "waldviertlerhof",
    "modell": "claude-sonnet-5-5",
    "schritt": "uebung",
    "stapel": "msgbatch_01YDYDhUDvHVdAXbbtot4dDG",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
-   "workflow": "WU Lunch – Leseübung an fremden Karten"
+   "workflow": "WU Lunch – Leseübung an fremden Karten",
+   "zuletzt_genutzt": "2026-12-22T18:13:29+00:00"
   },
   "f1c77708562ebb75404a0c43de11de4bcbf98130494a3f718e3fc04ce0c84c3f": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"week_evidence\":\"Mittagsmenü vom 21.12.2026 bis 25.12.2026\",\"days\":[{\"date\":\"2026-12-21\",\"dishes\":[{\"name\":\"Suppe oder Salat | Fleckerlspeise mit hausgemachtem Haschee\",\"price\":14.2},{\"name\":\"Suppe oder Salat | Champignonsauce mit Semmelknödel\",\"price\":14.2}]}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiH8vtheTBtYRTswnjehr",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 826,
+     "inference_geo": "global",
+     "input_tokens": 624,
+     "output_tokens": 145,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "hf1c77708562ebb75404a0c43de11de4bcbf98130",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T17:13:19+00:00",
+   "genutzt_tag": "2026-12-22",
    "gesendet_am": "2026-12-22T17:11:58+00:00",
    "lokal": "goldenpub",
    "modell": "claude-sonnet-5-5",
    "schritt": "uebung",
    "stapel": "msgbatch_01YDYDhUDvHVdAXbbtot4dDG",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
-   "workflow": "WU Lunch – Leseübung an fremden Karten"
+   "workflow": "WU Lunch – Leseübung an fremden Karten",
+   "zuletzt_genutzt": "2026-12-22T18:13:41+00:00"
   },
   "f8d2cacd6df3fec311d6bd3af80752dd9e276f9193b21d9ba41166ac5d3b17ea": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"week_evidence\":\"Wochenplan von 21. bis 25. Dezember 2026\",\"days\":[{\"date\":\"2026-12-21\",\"dishes\":[{\"name\":\"Tagessuppe\",\"price\":11.6},{\"name\":\"Rindsbraten mit Teigwaren und Salat\",\"price\":11.6}]},{\"date\":\"2026-12-22\",\"dishes\":[{\"name\":\"Tagessuppe\",\"price\":11.6},{\"name\":\"geb. Schnitzel mit Pommes frites und Salat\",\"price\":11.6}]}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiH8vtfAhCFwnBV1L8nm3",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 826,
+     "inference_geo": "global",
+     "input_tokens": 1024,
+     "output_tokens": 179,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "hf8d2cacd6df3fec311d6bd3af80752dd9e276f91",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T17:13:19+00:00",
+   "genutzt_tag": "2026-12-22",
    "gesendet_am": "2026-12-22T17:11:58+00:00",
    "lokal": "bokan",
    "modell": "claude-sonnet-5-5",
    "schritt": "uebung",
    "stapel": "msgbatch_01YDYDhUDvHVdAXbbtot4dDG",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
-   "workflow": "WU Lunch – Leseübung an fremden Karten"
+   "workflow": "WU Lunch – Leseübung an fremden Karten",
+   "zuletzt_genutzt": "2026-12-22T18:13:16+00:00"
   },
   "fef0293ead339738ad17b327846b2c4eea0be2b5d48a63cbfd33c4db05be0a38": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"week_evidence\":\"Montag, 21. Dezember 2026 / Dienstag, 22. Dezember 2026 / Mittwoch, 23. Dezember 2026 / Donnerstag, 24. Dezember 2026\",\"days\":[{\"date\":\"2026-12-21\",\"dishes\":[{\"name\":\"Tagessuppe\",\"price\":12.7},{\"name\":\"Strozzapreti alla Puttanesca\",\"price\":12.7},{\"name\":\"Gemüsestrudel\",\"price\":12.7}]},{\"date\":\"2026-12-22\",\"dishes\":[{\"name\":\"Tagessuppe\",\"price\":12.7},{\"name\":\"Rindsroulade mit Kartoffelpüree\",\"price\":12.7},{\"name\":\"Makkaroni Stroganoff\",\"price\":12.7}]}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiH8vtcgcSQRbAciH8c2y",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 826,
+     "inference_geo": "global",
+     "input_tokens": 1173,
+     "output_tokens": 265,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "hfef0293ead339738ad17b327846b2c4eea0be2b5",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T17:13:19+00:00",
+   "genutzt_tag": "2026-12-22",
    "gesendet_am": "2026-12-22T17:11:58+00:00",
    "lokal": "gasthofweiss",
    "modell": "claude-sonnet-5-5",
    "schritt": "uebung",
    "stapel": "msgbatch_01YDYDhUDvHVdAXbbtot4dDG",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
-   "workflow": "WU Lunch – Leseübung an fremden Karten"
+   "workflow": "WU Lunch – Leseübung an fremden Karten",
+   "zuletzt_genutzt": "2026-12-22T18:13:23+00:00"
   }
  },
  "dauer": [
@@ -152,18 +656,44 @@
    "gesendet_am": "2026-12-16T04:31:03+00:00",
    "minuten": 1.2,
    "stapel": "msgbatch_01CcccBxEvbyNtvM9cvs2qCg"
+  },
+  {
+   "anfragen": 12,
+   "fertig_am": "2026-12-22T17:13:19+00:00",
+   "gesendet_am": "2026-12-22T17:11:58+00:00",
+   "minuten": 1.4,
+   "stapel": "msgbatch_01YDYDhUDvHVdAXbbtot4dDG"
   }
  ],
  "stapel": {
+  "msgbatch_01J5yvsykqj7KPnk531tocDY": {
+   "anzahl": 3,
+   "gesendet_am": "2026-12-22T18:13:48+00:00",
+   "status": "offen"
+  },
   "msgbatch_01YDYDhUDvHVdAXbbtot4dDG": {
    "anzahl": 12,
+   "dauer_min": 1.4,
+   "fertig_am": "2026-12-22T17:13:19+00:00",
    "gesendet_am": "2026-12-22T17:11:58+00:00",
-   "status": "offen"
+   "status": "fertig"
   }
  },
  "version": 1,
  "versuche": {
+  "eingabe|08dafbaad20e2c1e99f383f4d680dd9c931b167dd3d6c82ec5026ff50aea876e": {
+   "anzahl": 1,
+   "tag": "2026-12-22"
+  },
+  "eingabe|1ecbdc703c86eaf7af126f8fc67b1313e1c4d7cbc0487023950aca920f7130ef": {
+   "anzahl": 1,
+   "tag": "2026-12-22"
+  },
   "eingabe|330963656b073cbb877cd32ab5fd076867b9e168bf95f84ec3ed9aca2c07e920": {
+   "anzahl": 1,
+   "tag": "2026-12-22"
+  },
+  "eingabe|3b998f300eb336410e37e8f579eb4e2497deb1a1078780a0da33321585377bd3": {
    "anzahl": 1,
    "tag": "2026-12-22"
   },
@@ -211,6 +741,10 @@
    "anzahl": 1,
    "tag": "2026-12-22"
   },
+  "platz|uebung/adlerzirl": {
+   "anzahl": 1,
+   "tag": "2026-12-22"
+  },
   "platz|uebung/bokan": {
    "anzahl": 1,
    "tag": "2026-12-22"
@@ -227,6 +761,10 @@
    "anzahl": 1,
    "tag": "2026-12-22"
   },
+  "platz|uebung/eckel": {
+   "anzahl": 1,
+   "tag": "2026-12-22"
+  },
   "platz|uebung/engelhard": {
    "anzahl": 1,
    "tag": "2026-12-22"
@@ -240,6 +778,10 @@
    "tag": "2026-12-22"
   },
   "platz|uebung/goldenpub": {
+   "anzahl": 1,
+   "tag": "2026-12-22"
+  },
+  "platz|uebung/oxwn": {
    "anzahl": 1,
    "tag": "2026-12-22"
   },
