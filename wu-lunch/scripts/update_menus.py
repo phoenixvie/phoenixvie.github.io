@@ -678,6 +678,10 @@ def topf_combo_items():
                   13.90,"Menükombo","unknown","Eine Option zum großen Hauptgericht wählbar"),
     ]
 
+def week_start(day,month,end_month,year):
+    """Beginn von "28. Dezember – 1. Jänner 2027": Die Jahreszahl gehört zum Enddatum."""
+    return date(year-(1 if month>end_month else 0),month,day)
+
 def parse_topfdeckel(raw,today,monday):
     """Read dated daily HTML including starters. Does not borrow other days."""
     lines=html_lines(raw)
@@ -698,7 +702,7 @@ def parse_topfdeckel_week(raw,today,monday):
     m=re.search(r"(\d{1,2})\.\s*(Jänner|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s*[–-]\s*(\d{1,2})\.\s*(Jänner|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s*(\d{4})",whole,re.I)
     if not m:raise ValueError("Topf&Deckel Wochenmenü: Datumsbereich fehlt")
     months={"jänner":1,"januar":1,"februar":2,"märz":3,"april":4,"mai":5,"juni":6,"juli":7,"august":8,"september":9,"oktober":10,"november":11,"dezember":12}
-    first=date(int(m.group(5)),months[m.group(2).casefold()],int(m.group(1)))
+    first=week_start(int(m.group(1)),months[m.group(2).casefold()],months[m.group(4).casefold()],int(m.group(5)))
     last=date(int(m.group(5)),months[m.group(4).casefold()],int(m.group(3)))
     if first!=monday or last!=monday+timedelta(days=4):
         raise ValueError("Topf&Deckel Wochenmenü: nicht aktuelle Woche")
@@ -824,12 +828,12 @@ def parse_lia_table(raw,monday):
         match=pattern.search(tidy(heading.get_text(" "))) if heading else None
         if not match:continue
         weekday=next(i for i,w in enumerate(WEEKDAYS) if w.lower()==match.group(1).lower())
+        expected=monday+timedelta(days=weekday)
         try:
-            actual=date(monday.year,int(match.group(3)),int(match.group(2)))
+            actual=date(expected.year,int(match.group(3)),int(match.group(2)))  # Jahr des Tages, nicht des Montags (1.1.)
         except ValueError:
             continue
         found_dates.append(actual.isoformat())
-        expected=monday+timedelta(days=weekday)
         # Der Beleg für die Woche bleibt streng: Datum und Wochentag müssen zur gesuchten Woche passen.
         if actual!=expected:continue
         items=[]
@@ -919,11 +923,11 @@ def parse_lia_week(raw,monday):
     for n,(idx,match) in enumerate(headings):
         weekday=next((i for i,w in enumerate(WEEKDAYS) if w.lower()==match.group(1).lower()),None)
         if weekday is None:continue
+        expected=monday+timedelta(days=weekday)
         try:
-            actual=date(monday.year,int(match.group(3)),int(match.group(2)))
+            actual=date(expected.year,int(match.group(3)),int(match.group(2)))  # Jahr des Tages, nicht des Montags (1.1.)
         except ValueError:
             continue
-        expected=monday+timedelta(days=weekday)
         found_dates.append(actual.isoformat())
         if actual!=expected:continue
         limit=headings[n+1][0] if n+1<len(headings) else len(region)

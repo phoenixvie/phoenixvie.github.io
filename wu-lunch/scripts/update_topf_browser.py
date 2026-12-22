@@ -81,7 +81,9 @@ def reject_last_week(monday,days,previous):
 def verify_week(text,monday):
     m=re.search(r"(\d{1,2})\.\s*(Jänner|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s*[–-]\s*(\d{1,2})\.\s*(Jänner|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s*(\d{4})",text,re.I)
     if not m:raise ValueError("Topf-Browser: sichtbares Wochendatum fehlt")
-    start=date(int(m.group(5)),MONTHS[m.group(2).casefold()],int(m.group(1)))
+    month,end_month=MONTHS[m.group(2).casefold()],MONTHS[m.group(4).casefold()]
+    # "28. Dezember – 1. Jänner 2027": Die Jahreszahl gehört zum Enddatum.
+    start=date(int(m.group(5))-(1 if month>end_month else 0),month,int(m.group(1)))
     end=date(int(m.group(5)),MONTHS[m.group(4).casefold()],int(m.group(3)))
     # Das Startdatum belegt die Woche; ein vertipptes Enddatum sperrt die Karte nicht.
     if start!=monday:

@@ -242,6 +242,11 @@ def near_date(day, month, monday):
     return min(options, key=lambda value: abs((value - monday).days)) if options else None
 
 
+def week_start(day, month, end_month, year):
+    """Beginn von '28.12. – 01.01.2027': Die Jahreszahl gehört zum Enddatum."""
+    return date(year - (1 if month > end_month else 0), month, day)
+
+
 PERIOD = re.compile(
     r"(\d{1,2})\.\s*(?:([A-Za-zäöüÄÖÜ]+)\.?)?\s*(?:\d{4})?\s*(?:[–-]|\bbis\b)\s*(?:[A-Za-zäöüÄÖÜ]+,\s*)?"
     r"(\d{1,2})\.\s*([A-Za-zäöüÄÖÜ]+)\.?(?:\s+(\d{4}))?")
@@ -717,7 +722,7 @@ def parse_naschmarkt(text, monday):
     period = re.search(r"(\d{1,2})\.(\d{1,2})\.\s*[–-]\s*(\d{1,2})\.(\d{1,2})\.(\d{4})", flat)
     if not period:
         raise ValueError("Naschmarkt: Zeitraum der Wochenkarte nicht gefunden")
-    start = date(int(period.group(5)), int(period.group(2)), int(period.group(1)))
+    start = week_start(int(period.group(1)), int(period.group(2)), int(period.group(4)), int(period.group(5)))
     if start != monday:
         raise NotThisWeek(f"Naschmarkt zeigt die Woche ab {start.isoformat()}")
     body = flat[period.end():]
@@ -731,7 +736,7 @@ def parse_naschmarkt(text, monday):
     weekly = [{**row, "description": "Star der Woche"} for row in offers(star)]
     days = {}
     for index, mark in enumerate(marks):
-        day = date(monday.year, int(mark.group(3)), int(mark.group(2)))
+        day = near_date(int(mark.group(2)), int(mark.group(3)), monday)
         if day not in week_dates(monday) or DAY_NAMES[day.weekday()] != mark.group(1):
             raise ValueError(f"Naschmarkt: Tagesangabe {mark.group(0)} passt nicht zur Woche")
         part = body[mark.end():marks[index + 1].start() if index + 1 < len(marks) else len(body)]
@@ -997,7 +1002,7 @@ def parse_billa_page(page, monday):
     valid = re.search(r"Gültig von\s*(\d{1,2})\.\s*(\d{1,2})\.\s*bis\s*(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})", whole)
     if not valid:
         raise ValueError("BILLA: Gültigkeitszeitraum nicht gefunden")
-    start = date(int(valid.group(5)), int(valid.group(2)), int(valid.group(1)))
+    start = week_start(int(valid.group(1)), int(valid.group(2)), int(valid.group(4)), int(valid.group(5)))
     if start != monday:
         return None
     words = page["words"]
@@ -1119,10 +1124,10 @@ def parse_imturm(text, monday):
 
 def parse_hannibal(text, monday):
     rows = lines_of(text)
-    span = re.search(r"(\d{1,2})\.\s*([A-Za-zäöü]+)\s+bis\s+\d{1,2}\.\s*[A-Za-zäöü]+\s+(\d{4})", "\n".join(rows))
-    if not span or span.group(2).lower() not in MONTHS:
+    span = re.search(r"(\d{1,2})\.\s*([A-Za-zäöü]+)\s+bis\s+\d{1,2}\.\s*([A-Za-zäöü]+)\s+(\d{4})", "\n".join(rows))
+    if not span or span.group(2).lower() not in MONTHS or span.group(3).lower() not in MONTHS:
         raise ValueError("Hannibal: Zeitraum der Mittagskarte nicht gefunden")
-    period = date(int(span.group(3)), MONTHS[span.group(2).lower()], int(span.group(1)))
+    period = week_start(int(span.group(1)), MONTHS[span.group(2).lower()], MONTHS[span.group(3).lower()], int(span.group(4)))
     if period != monday:
         raise NotThisWeek(f"Hannibal zeigt die Woche ab {period.isoformat()}")
     whole = "\n".join(rows)
