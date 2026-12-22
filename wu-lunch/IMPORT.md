@@ -182,7 +182,7 @@ Vier Schichten:
    Modell. Probelauf ohne Veröffentlichung: Workflow „Wels – Mittagsmenüs aktualisieren" mit `ki_probe`.
 4. **Störungsmeldung (`scripts/report_problems.py`)** – läuft nach jedem Import. Für jede anhaltende Störung
    gibt es genau ein offenes GitHub-Issue mit dem Etikett `import-stoerung`. Eine E-Mail an den Betreiber geht erst
-   hinaus, wenn die Störung 24 Stunden dauert (einmal, mit „failed“ im Titel). Das Issue
+   hinaus, wenn die Störung 24 Stunden dauert (einmal, der Titel beginnt mit „Dauerstörung“). Das Issue
    schließt sich selbst, sobald die Karte wieder gelesen wird. „Noch nicht veröffentlicht“ ist keine Störung.
 
 Weitere Regeln aus der Durchsicht vom 23.11.2026:
