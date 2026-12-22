@@ -275,6 +275,10 @@ def dish(name, price=None, **extra):
 # 14.12.2026: auch "Geschlossene Gesellschaft." (Im Turm, Mittwoch KW 51: stand mit 13,40 € in der App).
 CLOSED = re.compile(r"\b(geschlossen|geschlossene\s+gesellschaft|ruhetag|betriebsurlaub|urlaub|kein mittagsmenü|"
                     r"feiertag(?:e|s)?)\b", re.I)
+# 21.12.2026: Am 24./25.12. stand statt eines Gerichts nur ein Gruß ("Wir wünschen Ihnen frohe Weihnachten!" bei OX,
+# "Wir wünschen Frohe Weihnachten" bei Im Turm) – in der App mit 13,90 € bzw. 13,40 €. Grüße sind Hinweise ohne Preis.
+GREETING = re.compile(r"\b(frohe(?:s)?\s+(?:weihnacht(?:en|sfest)|fest|festtage|feiertage|neues\s+jahr)|"
+                      r"schöne\s+(?:feiertage|festtage|weihnachten)|guten\s+rutsch|wir\s+wünschen)\b", re.I)
 
 
 # ---------------------------------------------------------------------------
@@ -1118,14 +1122,22 @@ def parse_hannibal(text, monday):
 
 def parse_lalina(text, monday):
     rows = lines_of(text)
-    header = re.compile(r"Mittagslunch\s+(\d{1,2})\.\s*[-–]\s*(\d{1,2})\.\s*([A-Za-zäöü]+)\s+(\d{4})")
+    # 21.12.2026: "Mittagslunch 22.-25.Dezember" ohne Jahreszahl – der Leser nahm den nächsten Block mit Jahr
+    # (15.-18.12.) und meldete "zeigt die Woche ab 2026-12-15". Fehlt das Jahr, gilt das der gesuchten Woche
+    # (über den Jahreswechsel das nächstliegende); der Wochenbeleg bleibt Tag und Monat im Kopf.
+    header = re.compile(r"Mittagslunch\s+(\d{1,2})\.\s*[-–]\s*(\d{1,2})\.\s*([A-Za-zäöü]+)(?:\s+(\d{4}))?")
     marks = [index for index, line in enumerate(rows) if header.match(line)]
     if not marks:
         raise ValueError("La lina: kein Mittagslunch gefunden")
     first = header.match(rows[marks[0]])
     if first.group(3).lower() not in MONTHS:
         raise ValueError("La lina: Monat nicht lesbar")
-    start = date(int(first.group(4)), MONTHS[first.group(3).lower()], int(first.group(1)))
+    month = MONTHS[first.group(3).lower()]
+    if first.group(4):
+        year = int(first.group(4))
+    else:
+        year = monday.year + (1 if month - monday.month < -6 else -1 if month - monday.month > 6 else 0)
+    start = date(year, month, int(first.group(1)))
     if start not in week_dates(monday):
         raise NotThisWeek(f"La lina zeigt die Woche ab {start.isoformat()}")
     cost = re.search(r"€\s*" + PRICE, "\n".join(rows[:marks[0]]))
@@ -1137,13 +1149,16 @@ def parse_lalina(text, monday):
         label = re.match(r"Vegetarisches Wochengericht\s*[:\-–]\s*(.*)", line)
         if label and not veggie:
             veggie = label.group(1) or (block[index + 1] if index + 1 < len(block) else "")
-        if line in upper and index + 1 < len(block):
+        # 21.12.2026: Wochentage auch in normaler Schreibung ("Dienstag" statt "DIENSTAG").
+        if line.strip().upper() in upper and index + 1 < len(block):
             name = re.sub(r"\s*/\s*Vegetarisches Wochengericht", "", block[index + 1])
-            entries = [dish(name, price)]
+            # 21.12.2026: "a la carte" (Weihnachtswoche) ist kein Mittagsmenü, sondern ein Hinweis ohne Preis.
+            notice = CLOSED.search(name) or re.fullmatch(r"(?i)[àa]\s*la\s*carte\.?", name.strip())
+            entries = [dish(name, None, priceLabel=" ") if notice else dish(name, price)]
             # 8.12.2026: "Feiertag- a la carte" – an einem Feiertag gibt es kein Wochengericht.
-            if veggie and not CLOSED.search(name):
+            if veggie and not notice:
                 entries.append(dish(veggie, price, description="Vegetarisches Wochengericht"))
-            days[(monday + timedelta(days=upper[line])).isoformat()] = entries
+            days[(monday + timedelta(days=upper[line.strip().upper()])).isoformat()] = entries
     return days
 
 
@@ -1594,7 +1609,7 @@ def check(days, monday):
                 raise ValueError(f"HTML-Zeichen im Gerichttext am {day}: {row['name'][:60]!r}")
             if row.get("price") is not None and not 2 <= row["price"] <= 45:
                 raise ValueError(f"unplausibler Preis am {day}: {row['price']}")
-            if CLOSED.search(row["name"]):
+            if CLOSED.search(row["name"]) or GREETING.search(row["name"]):
                 # "Restaurant geschlossen." ist ein Hinweis, kein Gericht: ohne Preis anzeigen
                 # (Im Turm, KW 48/2026: geschlossen, in der App stand daneben "13,40 €").
                 row["price"], row["priceLabel"] = None, " "
