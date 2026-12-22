@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-22T12:22:24+01:00",
+  "checked_at": "2026-12-22T12:45:54+01:00",
   "week_start": "2026-12-21",
   "model": "claude-sonnet-5-5",
-  "api_calls": 5,
+  "api_calls": 7,
   "results": [
     {
       "restaurant": "lia",
@@ -12,15 +12,91 @@
     },
     {
       "restaurant": "campus",
-      "action": "waiting_batch",
+      "issues": [],
+      "action": "review_only",
       "repairs": [],
-      "note": "html_ai/campus: Claude-Stapel läuft (seit 2026-12-22T11:15:01+00:00)"
+      "validation_issues": [
+        "Keine Preise in der Quelle angegeben",
+        "Donnerstag 24.12. als Feiertag gekennzeichnet, kein Angebot",
+        "Freitag 25.12. nicht aufgeführt",
+        "Allergenkürzel stammen aus der Quelle, die Zuordnung ist je Gericht direkt angegeben"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://www.dascampus.at/dc-mittagsmenues": "6b4cd45663c2a8833d5a03642db0232b3c734dd9bdf3f6a8b1bf7050fd3af9c1"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 1750,
+        "output_tokens": 1453,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
     },
     {
       "restaurant": "glashaus",
-      "action": "waiting_batch",
+      "issues": [],
+      "action": "review_only",
       "repairs": [],
-      "note": "html_ai/glashaus: Claude-Stapel läuft (seit 2026-12-22T11:15:01+00:00)"
+      "validation_issues": [
+        "Bei jedem Wochentag steht der Hinweis FEIERTAG, obwohl Gerichte genannt sind; Verfügbarkeit unklar.",
+        "Donnerstag und Freitag enthalten keine Gerichte.",
+        "Suppe oder Salat werden nicht namentlich genannt.",
+        "Allergenkürzel stehen hinter den Gerichten und wurden dem jeweiligen Gericht zugeordnet."
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://www.dasglashaus.at/menues": "4abc94dd3db7e67cad16f3772b72761c891178e3b8fa308216c5f672759ad0e6"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 2233,
+        "output_tokens": 1457,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "restaurant": "gruenehuette",
+      "issues": [],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Do 24.12. nur A LA CARTE, kein Tagesmenü",
+        "Fr 25.12. Feiertag geschlossen",
+        "Preis für Veggie-Gerichte nicht ausdrücklich getrennt ausgewiesen, Tagestarif Mo-Do 13,5 € gilt für Tagesteller/Lunch Special",
+        "Allergene und Kalorien nicht angegeben"
+      ],
+      "ai_only_items": 3,
+      "parser_only_items": 8,
+      "ai_only_examples": [
+        "2026-12-21: veggie wiener krautfleckerl mit buntem blattsalat",
+        "2026-12-22: veggie gemüsestrudel mit couscous kräuterrahmsosse brokkoli und petersilerdäpfel",
+        "2026-12-23: veggie feine gemüsequiche mit salatgarnitur"
+      ],
+      "parser_only_examples": [
+        "2026-12-21: suppen zur auswahl frittatensuppe griessnockerlsuppe leberknödelsuppe oder kürbissuppe mit kürbiskernen und kürbisöl",
+        "2026-12-21: wiener krautfleckerl mit buntem blattsalat",
+        "2026-12-22: gemüsestrudel mit couscous kräuterrahmsosse brokkoli und petersilerdäpfel",
+        "2026-12-22: suppen zur auswahl frittatensuppe griessnockerlsuppe leberknödelsuppe oder kürbissuppe mit kürbiskernen und kürbisöl",
+        "2026-12-23: feine gemüsequiche mit salatgarnitur"
+      ],
+      "source_hashes": {
+        "https://www.zurgruenenhuette.com/mittags-menu": "e1dfd96ee0e863cad458e7a9034ffc8f9acb6fa1437fa9af73ea02e692103361"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 1808,
+        "output_tokens": 1691,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
     },
     {
       "restaurant": "baschly",
@@ -30,9 +106,38 @@
     },
     {
       "restaurant": "losteria",
+      "issues": [],
+      "action": "review_only",
+      "repairs": [],
+      "validation_issues": [
+        "Saisonkarte, kein Tagesmenü der Woche 2026-12-21 bis 2026-12-25",
+        "Allergene nicht pro Gericht auf der Seite belegt"
+      ],
+      "ai_only_items": 4,
+      "parser_only_items": 0,
+      "ai_only_examples": [
+        "None: crema di patate con tartufo",
+        "None: pizza bianca tacchino e cipolle tartufo di cielo",
+        "None: tagliatelle tartufo e funghi",
+        "None: tortina di mandorle"
+      ],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://losteria.net/at/menue/menu-della-casa/": "a25ff0109805fcf3e2a1d0e298f730c4a50b4d9fe0439cf7933c64e5452bcffa"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 1592,
+        "output_tokens": 982,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
+    },
+    {
+      "restaurant": "karmafood",
       "action": "waiting_batch",
       "repairs": [],
-      "note": "html_ai/losteria: Claude-Stapel läuft (seit 2026-12-22T11:15:01+00:00)"
+      "note": "html_ai/karmafood: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
     },
     {
       "restaurant": "mensa",

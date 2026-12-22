@@ -1,16 +1,55 @@
 {
  "anfragen": {
   "003b6bd13642c9985f86bd3fd61e884a7ec3d488c0aeb2d730671aa1598069ba": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"found\",\"period\":\"2026-12-21 bis 2026-12-25\",\"notes\":\"Wochenkarte Grüne Hütte mit Datum 21.12.2026. Mo-Mi Tagesteller und Veggie-Gericht, Do à la carte (kein Tagesmenü), Fr geschlossen (Feiertag). Preis Mo-Do 13,5 € (Take-out 12,5 €), Suppe +2 €. Die Preisangabe gilt laut Quelle für Tagesteller allgemein. Die Suppenauswahl ist undatiert und nur als Zusatz (+2,-) belegt, daher nicht auf einzelne Tage verteilt und ohne separaten Einzelpreis. Kaffeepause ist ein Zusatzangebot (Torte oder Apfelstrudel + Kaffee 8,5 €) ohne Tagesbezug.\",\"warnings\":[\"Do 24.12. nur A LA CARTE, kein Tagesmenü\",\"Fr 25.12. Feiertag geschlossen\",\"Preis für Veggie-Gerichte nicht ausdrücklich getrennt ausgewiesen, Tagestarif Mo-Do 13,5 € gilt für Tagesteller/Lunch Special\",\"Allergene und Kalorien nicht angegeben\"],\"items\":[{\"date\":\"2026-12-21\",\"name\":\"Surschnitzel vom Schwein mit Erdäpfelsalat\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":13.5,\"included_items\":[],\"extra_costs\":[\"Suppe +2,-\",\"Take out 12,5\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.zurgruenenhuette.com/mittags-menu\",\"evidence_excerpt\":\"MO: Surschnitzel vom Schwein mit Erdäpfelsalat\",\"confidence\":\"medium\"},{\"date\":\"2026-12-21\",\"name\":\"Veggie: \\\"Wiener Krautfleckerl\\\" mit buntem Blattsalat\",\"category\":\"Vegetarisch\",\"portion\":null,\"price_eur\":13.5,\"included_items\":[],\"extra_costs\":[\"Suppe +2,-\",\"Take out 12,5\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.zurgruenenhuette.com/mittags-menu\",\"evidence_excerpt\":\"Veggie: “Wiener Krautfleckerl” mit buntem Blattsalat\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Schweinsbraten mit Erdäpfelknödel, Bratensaftl und Gabelkraut\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":13.5,\"included_items\":[],\"extra_costs\":[\"Suppe +2,-\",\"Take out 12,5\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.zurgruenenhuette.com/mittags-menu\",\"evidence_excerpt\":\"DI: Schweinsbraten mit Erdäpfelknödel, Bratensaftl und Gabelkraut\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Veggie: Gemüsestrudel mit Couscous, Kräuterrahmsosse, Brokkoli und Petersilerdäpfel\",\"category\":\"Vegetarisch\",\"portion\":null,\"price_eur\":13.5,\"included_items\":[],\"extra_costs\":[\"Suppe +2,-\",\"Take out 12,5\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.zurgruenenhuette.com/mittags-menu\",\"evidence_excerpt\":\"Veggie: Gemüsestrudel mit Couscous, Kräuterrahmsosse, Brokkoli und Petersilerdäpfel\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Champignonschnitzel mit Erbsenreis und Salat\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":13.5,\"included_items\":[],\"extra_costs\":[\"Suppe +2,-\",\"Take out 12,5\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.zurgruenenhuette.com/mittags-menu\",\"evidence_excerpt\":\"MI: Champignonschnitzel mit Erbsenreis und Salat\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Veggie: Feine Gemüsequiche mit Salatgarnitur\",\"category\":\"Vegetarisch\",\"portion\":null,\"price_eur\":13.5,\"included_items\":[],\"extra_costs\":[\"Suppe +2,-\",\"Take out 12,5\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.zurgruenenhuette.com/mittags-menu\",\"evidence_excerpt\":\"Veggie: Feine Gemüsequiche mit Salatgarnitur\",\"confidence\":\"medium\"}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGfiX8defCSrvubnSG49",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 1808,
+     "output_tokens": 1691,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h003b6bd13642c9985f86bd3fd61e884a7ec3d488",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T11:28:30+00:00",
+   "genutzt_tag": "2026-12-22",
    "gesendet_am": "2026-12-22T11:15:01+00:00",
    "lokal": "gruenehuette",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01EMUiHfkGmnEbBGU9pKKhtc",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
-   "workflow": "WU Lunch – Speisepläne aktualisieren"
+   "workflow": "WU Lunch – Speisepläne aktualisieren",
+   "zuletzt_genutzt": "2026-12-22T11:45:57+00:00"
   },
   "01325caeb6b489b53b0e436a84e59f934bb6505128c470fc35a42bcb5cc6c37a": {
    "antwort": {
@@ -166,37 +205,162 @@
    "zuletzt_genutzt": "2026-12-22T11:18:38+00:00"
   },
   "1cffc0cd1d3235a93676aea5137208b354e789a8a0d1abc3d8aba2d54e2589a2": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"not_published\",\"period\":null,\"notes\":\"Die übergebene Startseite lia.coffee enthält nur Verweise auf Wochenmenü-Unterseiten (u. a. /pages/lia-coffee-1020 für WU Wien) sowie Catering-, Sponsions- und Kaffeeprodukte. Ein konkretes Mittagsmenü für 2026-12-21 bis 2026-12-25 ist in den gelieferten Inhalten nicht lesbar. Die Catering-Preise sind keine Tagesgerichte und werden nicht übernommen.\",\"warnings\":[\"Die Wochenmenü-Seite der Filiale WU Wien (/pages/lia-coffee-1020) wurde nicht mitgeliefert.\",\"Catering-Produkte wie Bagel, Belegte Brötchen und Sektempfang sind keine datierten Mittagsgerichte und wurden nicht erfasst.\"],\"items\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGgGNMgczd7M71dhcXYL",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 19039,
+     "output_tokens": 326,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h1cffc0cd1d3235a93676aea5137208b354e789a8",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T11:23:47+00:00",
    "gesendet_am": "2026-12-22T11:18:36+00:00",
    "lokal": "lia",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01QvXJ5H9vukFE7CkW81M7ht",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "280b4b2bf70555b86c1f9f48935784ea348c5e05c3835573cad5280deb43a5c9": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"not_published\",\"period\":\"2026-12-21 bis 2026-12-25\",\"notes\":\"Die übergebene Startseite lia.coffee enthält nur Verweise auf die Wochenmenü-Unterseiten, darunter /pages/lia-coffee-1020#weekly-menu für WU Wien. Diese Unterseiten wurden nicht mitgeliefert. Es gibt keine datierten Mittagsgerichte für die Woche. Die sichtbaren Produkte sind Catering, Kaffee und Sponsion und gehören nicht zum Mittagsmenü.\",\"warnings\":[\"Wochenmenü der Filiale WU/1020 nicht im übergebenen Inhalt enthalten\",\"Catering- und Shop-Preise wurden bewusst nicht als Mittagsgerichte erfasst\"],\"items\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGgbokvkKymrDNKNfaMv",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 19046,
+     "output_tokens": 290,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h280b4b2bf70555b86c1f9f48935784ea348c5e05",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T11:27:44+00:00",
    "gesendet_am": "2026-12-22T11:15:42+00:00",
    "lokal": "lia",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_011T4WFDfUfvsYkPttac75x4",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "296229fbd48762f7c43f4b927988ef35e0b9e8c4d1bf8b9902dc8abb87d96a48": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"found\",\"period\":\"2026-12-21 bis 2026-12-25\",\"notes\":\"PDF KW 52 (Kopfzeile 21.12.2026-24.12.2026). Im Bild sind Montag bis Mittwoch belegt, Donnerstag und Freitag sind eine graue Fläche mit Weihnachtsbaum ohne Angebot. Die Layout-Messung ordnet Krautfleckerl und Hühnerschnitzel auch Donnerstag und Freitag zu, das widerspricht dem Bild; erfasst sind nur Montag bis Mittwoch. Der Soup Deal gilt laut Tagesaushang (Tarif 4,25), Pasta & Co hat einen Tarif, der für alle belegten Tage gilt.\",\"warnings\":[\"Donnerstag/Freitag: Die Messung ordnet dort Zellen zu, im PDF-Bild ist dort eine graue Fläche mit Weihnachtsbaum ohne Angebot. Nicht erfasst.\",\"Soup Deal: Preis 4,25 EUR, konkrete Suppe nur 'laut Tagesaushang'.\",\"Pasta & Co: Preise stammen aus der linken Tarifspalte und sind nach Bildposition zugeordnet (7,90 Pasta, 8,20 Gnocchi, 1,50 Bolognese-Aufpreis, 8,20 Spezialpasta).\",\"Smart Menü: bedingtes Wochenangebot um 7,60 EUR, keinem einzelnen Hauptgericht zugeordnet.\",\"Tagessuppe: kein Preis im PDF, daher null.\",\"Allergene im PDF nicht ausgewiesen.\",\"American Hot Dog: nur Montag; Dienstag und Mittwoch XXX (kein Angebot, nicht erfasst).\"],\"items\":[{\"date\":\"2026-12-21\",\"name\":\"Klare Gemüsesuppe | Einlage\",\"category\":\"Tagessuppe\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Tagesuppe Klare Gemüsesuppe | Einlage\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Kräutercremesuppe\",\"category\":\"Tagessuppe\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Tagesuppe ... Kräutercremesuppe\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Klare Gemüsesuppe | Einlage\",\"category\":\"Tagessuppe\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Tagesuppe ... Klare Gemüsesuppe | Einlage\",\"confidence\":\"medium\"},{\"date\":\"2026-12-21\",\"name\":\"Soup Deal (Inhalt laut Tagesaushang)\",\"category\":\"Soup Deal\",\"portion\":null,\"price_eur\":4.25,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Soup Deal € 4,25 laut Tagesaushang\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Soup Deal (Inhalt laut Tagesaushang)\",\"category\":\"Soup Deal\",\"portion\":null,\"price_eur\":4.25,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Soup Deal € 4,25 laut Tagesaushang\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Soup Deal (Inhalt laut Tagesaushang)\",\"category\":\"Soup Deal\",\"portion\":null,\"price_eur\":4.25,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Soup Deal € 4,25 laut Tagesaushang\",\"confidence\":\"medium\"},{\"date\":\"2026-12-21\",\"name\":\"Eiernockerl Schnittlauch\",\"category\":\"Powered by plants / Veggie\",\"portion\":null,\"price_eur\":5.8,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Eiernockerl | Schnittlauch € 5,80\",\"confidence\":\"high\"},{\"date\":\"2026-12-22\",\"name\":\"Orientalische Cous Cous & Linsen-Laibchen Chili Erdäpfel Dip\",\"category\":\"Powered by plants / Veggie\",\"portion\":null,\"price_eur\":6.3,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Orientalische Cous Cous & Linsen-Laibchen • Chili-Erdäpfel • Dip € 6,30\",\"confidence\":\"high\"},{\"date\":\"2026-12-23\",\"name\":\"Wiener Krautfleckerl Knoblauch-Sojajoghurt (vegan)\",\"category\":\"Powered by plants / Veggie\",\"portion\":null,\"price_eur\":6.3,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Wiener Krautfleckerl • Knoblauch-Sojajoghurt (vegan) € 6,30\",\"confidence\":\"high\"},{\"date\":\"2026-12-21\",\"name\":\"Tandoori Hühnerkeule Gemüsereis\",\"category\":\"Meaty\",\"portion\":null,\"price_eur\":6.4,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Tandoori Hühnerkeule • Gemüsereis € 6,40\",\"confidence\":\"high\"},{\"date\":\"2026-12-22\",\"name\":\"Chicken Teriyaki Basmatireis\",\"category\":\"Meaty\",\"portion\":null,\"price_eur\":5.8,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Chicken Teriyaki | Basmatireis € 5,80\",\"confidence\":\"high\"},{\"date\":\"2026-12-23\",\"name\":\"Gebackenes Hühnerschnitzel Petersilkartoffel\",\"category\":\"Meaty\",\"portion\":null,\"price_eur\":5.8,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Gebackenes Hühnerschnitzel | Petersilkartoffel € 5,80\",\"confidence\":\"high\"},{\"date\":\"2026-12-21\",\"name\":\"Hausgemachte Pasta, wahlweise Tomatensauce oder Pesto\",\"category\":\"Pasta & Co\",\"portion\":null,\"price_eur\":7.9,\"included_items\":[],\"extra_costs\":[\"Aufpreis Rinder Bolognese € 1,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"€ 7,90 Hausgemachte Pasta; wahlweise Tomatensauce oder Pesto; € 1,50 Aufpreis Rinder Bolognese\",\"confidence\":\"medium\"},{\"date\":\"2026-12-21\",\"name\":\"Hausgemachte Gnocchi, wahlweise Tomatensauce oder Pesto\",\"category\":\"Pasta & Co\",\"portion\":null,\"price_eur\":8.2,\"included_items\":[],\"extra_costs\":[\"Aufpreis Rinder Bolognese € 1,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"€ 8,20 Hausgemachte Gnocchi; wahlweise Tomatensauce oder Pesto\",\"confidence\":\"medium\"},{\"date\":\"2026-12-21\",\"name\":\"Spezialpasta lt. Tagesaushang\",\"category\":\"Pasta & Co\",\"portion\":null,\"price_eur\":8.2,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"€ 8,20 Spezialpasta lt. Tagesaushang\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Hausgemachte Pasta, wahlweise Tomatensauce oder Pesto\",\"category\":\"Pasta & Co\",\"portion\":null,\"price_eur\":7.9,\"included_items\":[],\"extra_costs\":[\"Aufpreis Rinder Bolognese € 1,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Hausgemachte Pasta; wahlweise Tomatensauce oder Pesto; Aufpreis Rinder Bolognese (Tarif links € 7,90)\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Hausgemachte Gnocchi, wahlweise Tomatensauce oder Pesto\",\"category\":\"Pasta & Co\",\"portion\":null,\"price_eur\":8.2,\"included_items\":[],\"extra_costs\":[\"Aufpreis Rinder Bolognese € 1,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Hausgemachte Gnocchi; wahlweise Tomatensauce oder Pesto (Tarif links € 8,20)\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Spezialpasta lt. Tagesaushang\",\"category\":\"Pasta & Co\",\"portion\":null,\"price_eur\":8.2,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Spezialpasta lt. Tagesaushang (Tarif links € 8,20)\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Hausgemachte Pasta, wahlweise Tomatensauce oder Pesto\",\"category\":\"Pasta & Co\",\"portion\":null,\"price_eur\":7.9,\"included_items\":[],\"extra_costs\":[\"Aufpreis Rinder Bolognese € 1,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Hausgemachte Pasta; wahlweise Tomatensauce oder Pesto; Aufpreis Rinder Bolognese (Tarif links € 7,90)\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Hausgemachte Gnocchi, wahlweise Tomatensauce oder Pesto\",\"category\":\"Pasta & Co\",\"portion\":null,\"price_eur\":8.2,\"included_items\":[],\"extra_costs\":[\"Aufpreis Rinder Bolognese € 1,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Hausgemachte Gnocchi; wahlweise Tomatensauce oder Pesto (Tarif links € 8,20)\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Spezialpasta lt. Tagesaushang\",\"category\":\"Pasta & Co\",\"portion\":null,\"price_eur\":8.2,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Spezialpasta lt. Tagesaushang (Tarif links € 8,20)\",\"confidence\":\"medium\"},{\"date\":\"2026-12-21\",\"name\":\"American Hot Dog | Toppings nach Wahl\",\"category\":\"Global & Grill\",\"portion\":\"Stück\",\"price_eur\":3.9,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Global & Grill American Hot Dog | Toppings nach Wahl Stück € 3,90\",\"confidence\":\"high\"},{\"date\":\"2026-12-21\",\"name\":\"Smart Menü: Deal des Tages + Suppe + Beilagensalat\",\"category\":\"Menüoption\",\"portion\":null,\"price_eur\":7.6,\"included_items\":[\"Suppe\",\"Beilagensalat\"],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Mach den Deal des Tages jetzt zum Smart Menü! + Suppe + Beilagensalat um nur € 7,60\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Smart Menü: Deal des Tages + Suppe + Beilagensalat\",\"category\":\"Menüoption\",\"portion\":null,\"price_eur\":7.6,\"included_items\":[\"Suppe\",\"Beilagensalat\"],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Mach den Deal des Tages jetzt zum Smart Menü! + Suppe + Beilagensalat um nur € 7,60\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Smart Menü: Deal des Tages + Suppe + Beilagensalat\",\"category\":\"Menüoption\",\"portion\":null,\"price_eur\":7.6,\"included_items\":[\"Suppe\",\"Beilagensalat\"],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Mach den Deal des Tages jetzt zum Smart Menü! + Suppe + Beilagensalat um nur € 7,60\",\"confidence\":\"medium\"}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGgFCWZsTsJ9N5sG5UVx",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 7150,
+     "inference_geo": "global",
+     "input_tokens": 6098,
+     "output_tokens": 5313,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h296229fbd48762f7c43f4b927988ef35e0b9e8c4",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T11:23:47+00:00",
+   "genutzt_tag": "2026-12-22",
    "gesendet_am": "2026-12-22T11:21:49+00:00",
    "lokal": "mensa",
    "modell": "claude-sonnet-5-5",
    "schritt": "mensa_ai",
    "stapel": "msgbatch_01TEZnFxDpsLVPFf6XWUvWaG",
+   "status": "fertig",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren",
+   "zuletzt_genutzt": "2026-12-22T11:45:21+00:00"
+  },
+  "2bd28b9e836dd1243e0d0db7526f32a1f7b609ed319db31dfaf2e69d9350507a": {
+   "custom_id": "h2bd28b9e836dd1243e0d0db7526f32a1f7b609ed",
+   "fehler_vorher": null,
+   "gesendet_am": "2026-12-22T11:45:22+00:00",
+   "lokal": "mensa",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "mensa_ai",
+   "stapel": "msgbatch_01QNZ5xaP5pULZi8svJmmwAY",
    "status": "offen",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
@@ -251,50 +415,212 @@
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "30fb010f980738e94e6e8d1248e39955cacef7158936e57c4c0eeb4626aa8e88": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"found\",\"period\":\"Saisonkarte (Menu della Casa), kein Datum angegeben\",\"notes\":\"L'Osteria Menu della Casa ist eine Saisonkarte ohne Datumsangaben; daher date=null. Allergene sind auf der Seite nicht pro Gericht angegeben (nur Verweis auf Allergenkarte-PDF), daher leer. Preise stehen in Klammern hinter der Beschreibung und sind den Gerichten eindeutig zugeordnet.\",\"warnings\":[\"Saisonkarte, kein Tagesmenü der Woche 2026-12-21 bis 2026-12-25\",\"Allergene nicht pro Gericht auf der Seite belegt\"],\"items\":[{\"date\":null,\"name\":\"Crema di Patate con Tartufo\",\"category\":\"Suppe\",\"portion\":null,\"price_eur\":7.9,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://losteria.net/at/menue/menu-della-casa/\",\"evidence_excerpt\":\"Kartoffelsuppe mit Sahne, Pfeffer und schwarzem Trüffel (7,90)\",\"confidence\":\"high\"},{\"date\":null,\"name\":\"Pizza Bianca Tacchino e Cipolle Tartufo di Cielo\",\"category\":\"Pizza\",\"portion\":null,\"price_eur\":21.95,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://losteria.net/at/menue/menu-della-casa/\",\"evidence_excerpt\":\"Pizza mit Mascarpone-Trüffel-Creme sowie Parmesan, Mozzarella, gebratenen Champignons ... (21,95)\",\"confidence\":\"high\"},{\"date\":null,\"name\":\"Tagliatelle Tartufo e Funghi\",\"category\":\"Pasta\",\"portion\":null,\"price_eur\":17.9,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://losteria.net/at/menue/menu-della-casa/\",\"evidence_excerpt\":\"Pasta mit Trüffel-Sahne-Sauce, Champignons, Steinpilzen, Pfeffer, Petersilie und schwarzem Trüffel (17,90)\",\"confidence\":\"high\"},{\"date\":null,\"name\":\"Tortina di Mandorle\",\"category\":\"Nachspeise\",\"portion\":null,\"price_eur\":8.5,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://losteria.net/at/menue/menu-della-casa/\",\"evidence_excerpt\":\"Warmer italienischer Mandelkuchen mit Crema di Mascarpone, Bratapfelragout und Pistazien (8,50)\",\"confidence\":\"high\"}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGfiXHJuVFU7w8iMsXCt",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 1592,
+     "output_tokens": 982,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h30fb010f980738e94e6e8d1248e39955cacef715",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T11:28:30+00:00",
+   "genutzt_tag": "2026-12-22",
    "gesendet_am": "2026-12-22T11:15:01+00:00",
    "lokal": "losteria",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01EMUiHfkGmnEbBGU9pKKhtc",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
-   "workflow": "WU Lunch – Speisepläne aktualisieren"
+   "workflow": "WU Lunch – Speisepläne aktualisieren",
+   "zuletzt_genutzt": "2026-12-22T11:46:00+00:00"
   },
   "484ce60724504e6cd453e8e40bfa929c7508b78349d80285b5142a11dc06b205": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"not_published\",\"period\":\"2026-12-21 bis 2026-12-25\",\"notes\":\"Die geladenen Quellen (shop.baschly.com/password) enthalten nur eine Passwortseite mit Hinweis auf Winterpause des Onlineshops bis 4. Jänner 2027. Es sind keine Tagesmenüs, Suppen, Salate, Nachspeisen oder Preise für die Woche 21.-25.12.2026 lesbar.\",\"warnings\":[\"Keine Menüdaten in den Quellen vorhanden\",\"Beide übergebenen Quellen sind die gleiche Passwortseite mit unterschiedlichem SHA256\"],\"items\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGfyxVnU9o7MTD3H6WV9",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 1336,
+     "output_tokens": 236,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h484ce60724504e6cd453e8e40bfa929c7508b783",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T11:23:47+00:00",
    "gesendet_am": "2026-12-22T11:18:36+00:00",
    "lokal": "baschly",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01QvXJ5H9vukFE7CkW81M7ht",
+   "status": "fertig",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
+  "48e7f557429d0c5614b3a0757a51823b4bb24e522d10a7971ee5b16e8bbca63a": {
+   "custom_id": "h48e7f557429d0c5614b3a0757a51823b4bb24e52",
+   "fehler_vorher": null,
+   "gesendet_am": "2026-12-22T11:46:01+00:00",
+   "lokal": "lia",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "html_ai",
+   "stapel": "msgbatch_018CbcAxV2jPFsr9Qd3avEzY",
    "status": "offen",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "4c7b2ee3d32f539bf5f1ba6299d852ae7cda878a7efef72d9e2bedd8cf65ef45": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"not_published\",\"period\":null,\"notes\":\"Die übergebenen Quellen (shop.baschly.com/password) enthalten nur einen Hinweis auf Winterpause des Onlineshops bis 4. Jänner 2027 und die Info, dass das Restaurant heute geschlossen ist. Es sind keine Mittagsmenüs, Gerichte oder Preise für die Woche 2026-12-21 bis 2026-12-25 veröffentlicht.\",\"warnings\":[\"Keine Gerichte oder Preise in der Quelle lesbar\",\"Quelle ist eine Passwortseite/Platzhalterseite, kein Menü\"],\"items\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGfiXB7hfBAdZqmZjNSu",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 1327,
+     "output_tokens": 230,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h4c7b2ee3d32f539bf5f1ba6299d852ae7cda878a",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T11:28:30+00:00",
    "gesendet_am": "2026-12-22T11:15:01+00:00",
    "lokal": "baschly",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01EMUiHfkGmnEbBGU9pKKhtc",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "4cfb36c85174f176fa4b3cc6e59272556518ae8ecb473d21ef9e8bb9897cea87": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"not_published\",\"period\":null,\"notes\":\"Die übergebene Startseite lia.coffee enthält nur Verlinkungen auf Wochenmenü-Unterseiten (u. a. /pages/lia-coffee-1020 für WU Wien) sowie Catering- und Shop-Produkte. Es sind keine datierten Mittagsgerichte für 2026-12-21 bis 2026-12-25 enthalten. Die Unterseiten selbst wurden nicht übergeben. Catering-, Kaffee- und Sponsionsprodukte sind keine Tagesmenüs und wurden nicht übernommen.\",\"warnings\":[\"Wochenmenü der Filiale WU Wien (/pages/lia-coffee-1020#weekly-menu) nicht in den übergebenen Quellen enthalten\",\"Catering- und Shopprodukte bewusst nicht mit Mittagsmenüs vermischt\"],\"items\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGgeJRAS2z4H3rGBeftY",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 19044,
+     "output_tokens": 323,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h4cfb36c85174f176fa4b3cc6e59272556518ae8e",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T11:28:30+00:00",
    "gesendet_am": "2026-12-22T11:15:01+00:00",
    "lokal": "lia",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01EMUiHfkGmnEbBGU9pKKhtc",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
@@ -500,31 +826,119 @@
    "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren",
-   "zuletzt_genutzt": "2026-12-22T11:21:49+00:00"
+   "zuletzt_genutzt": "2026-12-22T11:45:21+00:00"
   },
   "620eaaad6e0d54e02007da55905aaff74111215b0c28ea3426fba2ac1631527a": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"not_published\",\"period\":\"2026-12-21 bis 2026-12-25\",\"notes\":\"Die Quelle (shop.baschly.com/password) ist nur eine Platzhalterseite ohne Speisen, Preise oder Wochenmenü. Sie nennt lediglich eine Winterpause des Onlineshops bis 4. Jänner 2027 und dass das Restaurant heute geschlossen ist. Ein Mittagsmenü für die geprüfte Woche ist nicht belegt.\",\"warnings\":[\"Keine Gerichte, Preise oder Tagesmenüs in der Quelle gefunden.\",\"Beide übergebenen Quellen sind inhaltlich identische Passwortseiten.\"],\"items\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGfm6MhY76CTgrPxDd9K",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 1330,
+     "output_tokens": 251,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h620eaaad6e0d54e02007da55905aaff74111215b",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T11:27:44+00:00",
    "gesendet_am": "2026-12-22T11:15:42+00:00",
    "lokal": "baschly",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_011T4WFDfUfvsYkPttac75x4",
+   "status": "fertig",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
+  "6ccc2a50b02dd107974e3008276e6c037489aa139b6c300647a2f23c8095f9cc": {
+   "custom_id": "h6ccc2a50b02dd107974e3008276e6c037489aa13",
+   "fehler_vorher": null,
+   "gesendet_am": "2026-12-22T11:46:04+00:00",
+   "lokal": "karmafood",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "menu_sanity",
+   "stapel": "msgbatch_0193bJAFAoYd6RnSextD44RE",
    "status": "offen",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "7b8b7f3eb3bcde72e59b749109bef10d513c6a1d2acf93e982e69d3ab7591562": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"found\",\"period\":\"2026-12-21 bis 2026-12-25\",\"notes\":\"Wochenkarte 21.–25. Dez. 2026 gefunden. Pauschalpreis: Vegetarisch € 14,90 / Fisch&Fleisch € 15,90, jeweils mit Suppe oder Salat. Montag bis Mittwoch mit je einem vegetarischen und einem Fleischgericht, obwohl bei jedem Tag das Wort FEIERTAG steht. Donnerstag und Freitag ohne Gerichte. Zuordnung der Preise: vegetarisch zum ersten, Fleisch/Fisch zum zweiten Gericht (aus Struktur abgeleitet).\",\"warnings\":[\"Bei jedem Wochentag steht der Hinweis FEIERTAG, obwohl Gerichte genannt sind; Verfügbarkeit unklar.\",\"Donnerstag und Freitag enthalten keine Gerichte.\",\"Suppe oder Salat werden nicht namentlich genannt.\",\"Allergenkürzel stehen hinter den Gerichten und wurden dem jeweiligen Gericht zugeordnet.\"],\"items\":[{\"date\":\"2026-12-21\",\"name\":\"Eiernockerl mit grünem Salat\",\"category\":\"Vegetarisch\",\"portion\":null,\"price_eur\":14.9,\"included_items\":[\"Suppe oder Salat\"],\"extra_costs\":[],\"allergens\":[\"A\",\"C\",\"G\"],\"energy_kcal\":null,\"source_url\":\"https://www.dasglashaus.at/menues\",\"evidence_excerpt\":\"Eiernockerl mit grünem Salat ACG\",\"confidence\":\"medium\"},{\"date\":\"2026-12-21\",\"name\":\"Hühnercurry mit Basmatireis\",\"category\":\"Fleisch\",\"portion\":null,\"price_eur\":15.9,\"included_items\":[\"Suppe oder Salat\"],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.dasglashaus.at/menues\",\"evidence_excerpt\":\"Hühnercurry mit Basmatireis\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Kürbis-Ravioli\",\"category\":\"Vegetarisch\",\"portion\":null,\"price_eur\":14.9,\"included_items\":[\"Suppe oder Salat\"],\"extra_costs\":[],\"allergens\":[\"A\",\"G\"],\"energy_kcal\":null,\"source_url\":\"https://www.dasglashaus.at/menues\",\"evidence_excerpt\":\"Kürbis-Ravioli AG\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Putenbrustrolle mit Zwetschken und Walnüssen, dazu Erdäpfel-Sellerie-Püree\",\"category\":\"Fleisch\",\"portion\":null,\"price_eur\":15.9,\"included_items\":[\"Suppe oder Salat\"],\"extra_costs\":[],\"allergens\":[\"C\"],\"energy_kcal\":null,\"source_url\":\"https://www.dasglashaus.at/menues\",\"evidence_excerpt\":\"Putenbrustrolle mit Zwetschken und Walnüssen, dazu Erdäpfel-Sellerie-Püree C\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Spinat-Feta Knödel mit Butter und Grana\",\"category\":\"Vegetarisch\",\"portion\":null,\"price_eur\":14.9,\"included_items\":[\"Suppe oder Salat\"],\"extra_costs\":[],\"allergens\":[\"A\",\"C\",\"G\"],\"energy_kcal\":null,\"source_url\":\"https://www.dasglashaus.at/menues\",\"evidence_excerpt\":\"Spinat-Feta Knödel mit Butter und Grana ACG\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Schweinschnitzel mit Erdäpfelsalat\",\"category\":\"Fleisch\",\"portion\":null,\"price_eur\":15.9,\"included_items\":[\"Suppe oder Salat\"],\"extra_costs\":[],\"allergens\":[\"A\",\"C\",\"G\"],\"energy_kcal\":null,\"source_url\":\"https://www.dasglashaus.at/menues\",\"evidence_excerpt\":\"Schweinschnitzel mit Erdäpfelsalat ACG\",\"confidence\":\"medium\"}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGfiXFLAH2j7Wwbewpgx",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 2233,
+     "output_tokens": 1457,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h7b8b7f3eb3bcde72e59b749109bef10d513c6a1d",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T11:28:30+00:00",
+   "genutzt_tag": "2026-12-22",
    "gesendet_am": "2026-12-22T11:15:01+00:00",
    "lokal": "glashaus",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01EMUiHfkGmnEbBGU9pKKhtc",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
-   "workflow": "WU Lunch – Speisepläne aktualisieren"
+   "workflow": "WU Lunch – Speisepläne aktualisieren",
+   "zuletzt_genutzt": "2026-12-22T11:45:57+00:00"
   },
   "7d7a6f56cfa50dc5e1305f4b872515f7841d206ab904139d1c371b666c2e0381": {
    "antwort": {
@@ -678,26 +1092,100 @@
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "8e1bbfdae7baeaf540d7956b2446e5b79e3123a209300636d74994e01bdea62e": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"not_published\",\"period\":null,\"notes\":\"Die übergebenen Quellen (shop.baschly.com/password) enthalten nur eine Winterpausen-/Schließhinweis-Seite. Es sind keine Mittagsmenüs, Gerichte oder Preise für die Woche 2026-12-21 bis 2026-12-25 lesbar.\",\"warnings\":[\"Beide Quellen sind identische Passwortseiten ohne Speiseangebot.\",\"Onlineshop in Winterpause bis 4. Jänner 2027; Restaurant laut Seite heute geschlossen.\"],\"items\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGgHpKfV7q8kz8GgQBeQ",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 1331,
+     "output_tokens": 211,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h8e1bbfdae7baeaf540d7956b2446e5b79e3123a2",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T11:25:22+00:00",
    "gesendet_am": "2026-12-22T11:22:30+00:00",
    "lokal": "baschly",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01EVCLjKUvWaSd5qgqYcAxAj",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "8e84b67e00efcd170657c1c6ddd2e04daab351d8ae984178da248272dce8c8fd": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"found\",\"period\":\"2026-12-21 bis 2026-12-23\",\"notes\":\"Wochenmenü 'Karma Food 21.12-23.12' für Mo–Mi. Donnerstag 'Happy Holidays!', Freitag Pause bis 07. Jänner, keine Gerichte. Lunch Combo €13,50 (Lassi & Lunch) ist eine Kombination ohne eindeutige Zuordnung zu einem Gericht. Nur zwei Specials haben Einzelpreise, die übrigen Gerichte ohne Preis. Extras ohne Datum und Preis nicht erfasst.\",\"warnings\":[\"Preise nur bei Specials belegt; übrige Gerichte price_eur=null\",\"Lunch Combo €13,50 gilt als Kombipreis (Lassi & Lunch), nicht als Einzelpreis\",\"Donnerstag und Freitag kein Angebot\",\"Extras ohne Tagesdatum und Preis nicht aufgenommen\"],\"items\":[{\"date\":\"2026-12-21\",\"name\":\"Chana Masala Quinoa Bowl mit Lemon Tahini Dip\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo €13,50 (Lassi & Lunch)\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Chana Masala Quinoa Bowl mit Lemon Tahini Dip\",\"confidence\":\"medium\"},{\"date\":\"2026-12-21\",\"name\":\"Tofu Tikka Masala Veggie Curry\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":11.5,\"included_items\":[],\"extra_costs\":[\"Lunch Combo €13,50 (Lassi & Lunch)\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Tofu Tikka Masala Veggie Curry Special € 11,50\",\"confidence\":\"high\"},{\"date\":\"2026-12-21\",\"name\":\"Dal Tadka mit roten Linsen\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo €13,50 (Lassi & Lunch)\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Dal Tadka mit roten Linsen\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Tandoori Style Veggie Lasagne mit Salat\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo €13,50 (Lassi & Lunch)\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Tandoori Style Veggie Lasagne mit Salat\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Fruchtiges Chana Veggie Curry\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo €13,50 (Lassi & Lunch)\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Fruchtiges Chana Veggie Curry\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Toor Dal mit Sambar Kürbis\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo €13,50 (Lassi & Lunch)\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Toor Dal mit Sambar Kürbis\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Kerala Veggie Biryani mit Raita\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo €13,50 (Lassi & Lunch)\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Kerala Veggie Biryani mit Raita\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Süßkartoffel Paprika Masala Curry\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo €13,50 (Lassi & Lunch)\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Süßkartoffel Paprika Masala Curry\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Protein Power Chili sin Carne\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":11.5,\"included_items\":[],\"extra_costs\":[\"Lunch Combo €13,50 (Lassi & Lunch)\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Protein Power Chili sin Carne Special €11,50\",\"confidence\":\"high\"}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGfiXFKuerNCi4x8TMup",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 2504,
+     "output_tokens": 2043,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h8e84b67e00efcd170657c1c6ddd2e04daab351d8",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T11:28:30+00:00",
    "gesendet_am": "2026-12-22T11:15:01+00:00",
    "lokal": "karmafood",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01EMUiHfkGmnEbBGU9pKKhtc",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
@@ -752,6 +1240,18 @@
    "workflow": "WU Lunch – Speisepläne aktualisieren",
    "zuletzt_genutzt": "2026-12-22T11:18:38+00:00"
   },
+  "9a5ecb866a834db60762aee50c6e9e36d2be3a6562b0e9598e87dfd019d1200f": {
+   "custom_id": "h9a5ecb866a834db60762aee50c6e9e36d2be3a65",
+   "fehler_vorher": null,
+   "gesendet_am": "2026-12-22T11:46:01+00:00",
+   "lokal": "karmafood",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "html_ai",
+   "stapel": "msgbatch_018CbcAxV2jPFsr9Qd3avEzY",
+   "status": "offen",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
   "a951ec6a0c060e2f0da3fdf70165dfd8e26754f20d2a78c0a48c81e4f2e69b36": {
    "antwort": {
     "container": null,
@@ -804,14 +1304,51 @@
    "zuletzt_genutzt": "2026-12-22T11:21:55+00:00"
   },
   "ab4d658e98a3a27e1554444b5120c4910f8d80db9bd9306b36d1d0bf6f1712da": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"found\",\"period\":\"2026-12-21 bis 2026-12-23\",\"notes\":\"Wochenmenü 'Karma Food 21.12-23.12' mit Gerichten für Montag bis Mittwoch. Donnerstag und Freitag: Betriebsurlaub (Happy Holidays, Wiedereröffnung am 07. Jänner). Lunch Combo €13,50 (Lassi & Lunch) ist ein Kombipreis, nicht Einzelpreis. Nur Specials haben Einzelpreis 11,50; für übrige Gerichte ist kein Einzelpreis belegt. Extras ohne Datum/Preis nicht erfasst.\",\"warnings\":[\"Nur Specials haben einen Einzelpreis; andere Gerichte price_eur=null\",\"Donnerstag/Freitag kein Menü\",\"Extras undatiert und ohne Preis, daher nicht als Tagesgerichte übernommen\"],\"items\":[{\"date\":\"2026-12-21\",\"name\":\"Chana Masala Quinoa Bowl mit Lemon Tahini Dip\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo (Lassi & Lunch): €13,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Chana Masala Quinoa Bowl mit Lemon Tahini Dip\",\"confidence\":\"medium\"},{\"date\":\"2026-12-21\",\"name\":\"Tofu Tikka Masala Veggie Curry\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":11.5,\"included_items\":[],\"extra_costs\":[\"Lunch Combo (Lassi & Lunch): €13,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Tofu Tikka Masala Veggie Curry Special € 11,50\",\"confidence\":\"high\"},{\"date\":\"2026-12-21\",\"name\":\"Dal Tadka mit roten Linsen\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo (Lassi & Lunch): €13,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Dal Tadka mit roten Linsen\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Tandoori Style Veggie Lasagne mit Salat\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo (Lassi & Lunch): €13,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Tandoori Style Veggie Lasagne mit Salat\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Fruchtiges Chana Veggie Curry\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo (Lassi & Lunch): €13,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Fruchtiges Chana Veggie Curry\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Toor Dal mit Sambar Kürbis\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo (Lassi & Lunch): €13,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Toor Dal mit Sambar Kürbis\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Kerala Veggie Biryani mit Raita\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo (Lassi & Lunch): €13,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Kerala Veggie Biryani mit Raita\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Süßkartoffel Paprika Masala Curry\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo (Lassi & Lunch): €13,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Süßkartoffel Paprika Masala Curry\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Protein Power Chili sin Carne\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":11.5,\"included_items\":[],\"extra_costs\":[\"Lunch Combo (Lassi & Lunch): €13,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Protein Power Chili sin Carne Special €11,50\",\"confidence\":\"high\"}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGfm6ZMgqUCV8NWMDmKq",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 2502,
+     "output_tokens": 2014,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "hab4d658e98a3a27e1554444b5120c4910f8d80db",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T11:27:44+00:00",
    "gesendet_am": "2026-12-22T11:15:42+00:00",
    "lokal": "karmafood",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_011T4WFDfUfvsYkPttac75x4",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
@@ -869,17 +1406,54 @@
    "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren",
-   "zuletzt_genutzt": "2026-12-22T11:21:49+00:00"
+   "zuletzt_genutzt": "2026-12-22T11:45:21+00:00"
   },
   "b1e44e62525a5d4b5ebf599f6ee18653db65247ad47321e8d5ba814f08f46b92": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"not_published\",\"period\":\"2026-12-21 bis 2026-12-25\",\"notes\":\"Die übergebene Startseite lia.coffee enthält nur Catering-, Sponsions- und Kaffeeprodukte sowie Links zu den Wochenmenü-Seiten der Filialen (z. B. /pages/lia-coffee-1020#weekly-menu für WU Wien). Der Inhalt dieser Wochenmenü-Seiten wurde nicht übergeben. Es sind keine datierten Mittagsgerichte, Tagessuppen, Salate oder Nachspeisen für die Woche belegt. Die Catering-Produkte sind keine Tagesmenüs und wurden nicht übernommen.\",\"warnings\":[\"Wochenmenü-Seite der Filiale WU Wien (lia-coffee-1020) nicht in den Quellen enthalten\",\"Catering- und Shopprodukte wurden bewusst nicht als Mittagsmenü erfasst\"],\"items\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGgRSyk1Z5CNKtQHkmUV",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 19044,
+     "output_tokens": 345,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "hb1e44e62525a5d4b5ebf599f6ee18653db65247a",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T11:25:22+00:00",
    "gesendet_am": "2026-12-22T11:22:30+00:00",
    "lokal": "lia",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01EVCLjKUvWaSd5qgqYcAxAj",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
@@ -934,17 +1508,68 @@
    "workflow": "WU Lunch – Speisepläne aktualisieren",
    "zuletzt_genutzt": "2026-12-22T11:21:55+00:00"
   },
-  "c65fe74681708f48cc022295d386c337e2e5fffb98a53321a9d8441c15db9d03": {
-   "custom_id": "hc65fe74681708f48cc022295d386c337e2e5fffb",
+  "bffb3f75a05f52b572181a9494542b256c5266a37ddc883a2df23abbc269b4f2": {
+   "custom_id": "hbffb3f75a05f52b572181a9494542b256c5266a3",
    "fehler_vorher": null,
+   "gesendet_am": "2026-12-22T11:46:01+00:00",
+   "lokal": "baschly",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "html_ai",
+   "stapel": "msgbatch_018CbcAxV2jPFsr9Qd3avEzY",
+   "status": "offen",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
+  "c65fe74681708f48cc022295d386c337e2e5fffb98a53321a9d8441c15db9d03": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"found\",\"period\":\"2026-12-21 bis 2026-12-24\",\"notes\":\"Die Seite zeigt Mittagsmenüs für Montag bis Mittwoch (21.12.–23.12.2026). Donnerstag ist als Feiertag gekennzeichnet, Freitag fehlt. Preise, Portionen und Nährwerte sind in der Quelle nicht angegeben. Das Datum 24.12.26 im Zeitraum wird als Zeitraumende gelesen, Donnerstag trägt jedoch die Kennzeichnung Feiertag.\",\"warnings\":[\"Keine Preise in der Quelle angegeben\",\"Donnerstag 24.12. als Feiertag gekennzeichnet, kein Angebot\",\"Freitag 25.12. nicht aufgeführt\",\"Allergenkürzel stammen aus der Quelle, die Zuordnung ist je Gericht direkt angegeben\"],\"items\":[{\"date\":\"2026-12-21\",\"name\":\"Geschmorte Rinderbrust mit Apfelrotkraut und Kartoffelgratin\",\"category\":\"Regulär\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[],\"allergens\":[\"A\",\"G\",\"L\",\"M\",\"O\"],\"energy_kcal\":null,\"source_url\":\"https://www.dascampus.at/dc-mittagsmenues\",\"evidence_excerpt\":\"Geschmorte Rinderbrust mit Apfelrotkraut und Kartoffelgratin AGLMO\",\"confidence\":\"high\"},{\"date\":\"2026-12-21\",\"name\":\"Geröstete Knödel mit Ei und Bergkäse, dazu grüner Salat\",\"category\":\"Regulär\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[],\"allergens\":[\"A\",\"C\",\"G\",\"L\",\"O\"],\"energy_kcal\":null,\"source_url\":\"https://www.dascampus.at/dc-mittagsmenues\",\"evidence_excerpt\":\"Geröstete Knödel mit Ei und Bergkäse, dazu grüner Salat ACGLO\",\"confidence\":\"high\"},{\"date\":\"2026-12-22\",\"name\":\"Paprika-Huhn mit Sauerrahm und Butternockerln\",\"category\":\"Regulär\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[],\"allergens\":[\"A\",\"C\",\"G\",\"L\",\"O\"],\"energy_kcal\":null,\"source_url\":\"https://www.dascampus.at/dc-mittagsmenues\",\"evidence_excerpt\":\"Paprika-Huhn mit Sauerrahm und Butternockerln ACGLO\",\"confidence\":\"high\"},{\"date\":\"2026-12-22\",\"name\":\"Gebackenes Sellerieschnitzel in Winterpanade mit Sauce Tartare\",\"category\":\"Regulär\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[],\"allergens\":[\"A\",\"C\",\"G\",\"L\",\"O\"],\"energy_kcal\":null,\"source_url\":\"https://www.dascampus.at/dc-mittagsmenues\",\"evidence_excerpt\":\"Gebackenes Sellerieschnitzel in Winterpanade mit Sauce Tartare ACGLO\",\"confidence\":\"high\"},{\"date\":\"2026-12-23\",\"name\":\"Champignon-Schnitzel vom Schwein mit Erbsenreis\",\"category\":\"Regulär\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[],\"allergens\":[\"G\",\"L\",\"M\",\"O\"],\"energy_kcal\":null,\"source_url\":\"https://www.dascampus.at/dc-mittagsmenues\",\"evidence_excerpt\":\"Champignon-Schnitzel vom Schwein mit Erbsenreis GLMO\",\"confidence\":\"high\"},{\"date\":\"2026-12-23\",\"name\":\"Überbackene Spinat-Frischkäse Canneloni\",\"category\":\"Regulär\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[],\"allergens\":[\"A\",\"C\",\"G\",\"L\",\"O\"],\"energy_kcal\":null,\"source_url\":\"https://www.dascampus.at/dc-mittagsmenues\",\"evidence_excerpt\":\"Überbackene Spinat-Frischkäse Canneloni ACGLO\",\"confidence\":\"high\"}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGfiXGpEtfcus2PWGM3X",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 1750,
+     "output_tokens": 1453,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
+   "custom_id": "hc65fe74681708f48cc022295d386c337e2e5fffb",
+   "fehler": null,
+   "fehler_vorher": null,
+   "fertig_am": "2026-12-22T11:28:30+00:00",
+   "genutzt_tag": "2026-12-22",
    "gesendet_am": "2026-12-22T11:15:01+00:00",
    "lokal": "campus",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01EMUiHfkGmnEbBGU9pKKhtc",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
-   "workflow": "WU Lunch – Speisepläne aktualisieren"
+   "workflow": "WU Lunch – Speisepläne aktualisieren",
+   "zuletzt_genutzt": "2026-12-22T11:45:57+00:00"
   },
   "cb4bb80ff87f0d087a8f7086d9188f9eed9f4fe03b2e69c31797b2d8ff475e5c": {
    "antwort": {
@@ -1047,14 +1672,51 @@
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "d29344512ee0ba79979b10155b8fc624d0c25dbb92b5351bd59027063abf443c": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"reviewed_restaurants\":[\"karmafood\"],\"issues\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGgHoNrxQiC85yRiK44J",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 1322,
+     "inference_geo": "global",
+     "input_tokens": 3286,
+     "output_tokens": 28,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "hd29344512ee0ba79979b10155b8fc624d0c25dbb",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T11:23:49+00:00",
    "gesendet_am": "2026-12-22T11:22:33+00:00",
    "lokal": "karmafood",
    "modell": "claude-sonnet-5-5",
    "schritt": "menu_sanity",
    "stapel": "msgbatch_01L3pNVmia47XF2Sych8ggTh",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
@@ -1108,16 +1770,55 @@
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "f1a581a5b7ee8b6817ec98fd1fdc866e272020e1682f0363a36912e5388bd0b4": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"found\",\"period\":\"2026-12-21 bis 2026-12-25\",\"notes\":\"Montag bis Mittwoch (21.–23.12.2026) enthalten Menüdaten. Donnerstag (24.12.) und Freitag (25.12.) zeigen nur den Hinweis auf die Weihnachtspause (geschlossen 24. Dezember bis 4. Jänner), daher keine Gerichte. Suppen und Haussalat stehen unter 'Vorspeisen' mit Tarif Klein 3,90 / Groß 5,90 (gilt für die Kategorie). Hauptspeisen: Klein 7,50 / Groß 11,90. Dessert 2,90. Preise wurden pro Portion als getrennte Einträge erfasst.\",\"warnings\":[\"Donnerstag 2026-12-24 und Freitag 2026-12-25: Weihnachtspause, keine Gerichte veröffentlicht.\",\"Haussalat steht in der Kategorie Vorspeisen mit Klein/Groß-Tarif; ein eigener Salatpreis ist nicht separat ausgewiesen, Tarif der Vorspeisen-Kategorie übernommen.\",\"Dessert des Tages: Name des Desserts nicht angegeben; Preis 2,90 laut Kategorie-Kopf.\",\"Allergen-Kürzel mit Beilage: Angaben stehen in der Zeile der Beilage und wurden dem Gericht zugeordnet. Marokkanische Karfiol-Pfanne mit Bulgur ohne Allergenangabe.\",\"Kürbiscremesuppe, Karotten-Ingwercremesuppe, Paprika Suppe sind als glutenfrei/Veggie markiert; Allergen G angegeben.\",\"Keine expliziten Menükombinationen auf den Tabs belegt; Wahlmöglichkeit nur über Klein/Groß-Tarif.\"],\"items\":[{\"date\":\"2026-12-21\",\"name\":\"Kürbiscremesuppe\",\"category\":\"Suppe\",\"portion\":\"klein\",\"price_eur\":3.9,\"included_items\":[],\"extra_costs\":[],\"allergens\":[\"G\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"Kürbiscremesuppe ... KLEIN €3.90 / GROSS €5.90\",\"confidence\":\"high\"},{\"date\":\"2026-12-21\",\"name\":\"Kürbiscremesuppe\",\"category\":\"Suppe\",\"portion\":\"groß\",\"price_eur\":5.9,\"included_items\":[],\"extra_costs\":[],\"allergens\":[\"G\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"Kürbiscremesuppe ... KLEIN €3.90 / GROSS €5.90\",\"confidence\":\"high\"},{\"date\":\"2026-12-21\",\"name\":\"Haussalat\",\"category\":\"Salat\",\"portion\":\"klein\",\"price_eur\":3.9,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"Haussalat ... Vorspeisen KLEIN €3.90\",\"confidence\":\"medium\"},{\"date\":\"2026-12-21\",\"name\":\"Haussalat\",\"category\":\"Salat\",\"portion\":\"groß\",\"price_eur\":5.9,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"Haussalat ... Vorspeisen GROSS €5.90\",\"confidence\":\"medium\"},{\"date\":\"2026-12-21\",\"name\":\"Ofenfrische Lasagne Bolognese mit herzhaftem Fleischragout, Mozzarella\",\"category\":\"Hauptgericht\",\"portion\":\"klein\",\"price_eur\":7.5,\"included_items\":[\"frischer Blattsalat\"],\"extra_costs\":[],\"allergens\":[\"A\",\"C\",\"G\",\"L\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"mit frischem Blattsalat (A, C, G, L)\",\"confidence\":\"high\"},{\"date\":\"2026-12-21\",\"name\":\"Ofenfrische Lasagne Bolognese mit herzhaftem Fleischragout, Mozzarella\",\"category\":\"Hauptgericht\",\"portion\":\"groß\",\"price_eur\":11.9,\"included_items\":[\"frischer Blattsalat\"],\"extra_costs\":[],\"allergens\":[\"A\",\"C\",\"G\",\"L\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"mit frischem Blattsalat (A, C, G, L)\",\"confidence\":\"high\"},{\"date\":\"2026-12-21\",\"name\":\"Geschmortes Rindsgulasch in Paprikasauce mit Sauerrahm Dip\",\"category\":\"Hauptgericht\",\"portion\":\"klein\",\"price_eur\":7.5,\"included_items\":[\"Spätzle\"],\"extra_costs\":[],\"allergens\":[\"G\",\"O\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"mit Spätzle (G, O)\",\"confidence\":\"high\"},{\"date\":\"2026-12-21\",\"name\":\"Geschmortes Rindsgulasch in Paprikasauce mit Sauerrahm Dip\",\"category\":\"Hauptgericht\",\"portion\":\"groß\",\"price_eur\":11.9,\"included_items\":[\"Spätzle\"],\"extra_costs\":[],\"allergens\":[\"G\",\"O\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"mit Spätzle (G, O)\",\"confidence\":\"high\"},{\"date\":\"2026-12-21\",\"name\":\"Gnocchi Pomodoro mit Burrata Stückchen\",\"category\":\"Hauptgericht\",\"portion\":\"klein\",\"price_eur\":7.5,\"included_items\":[\"frischer Blattsalat\"],\"extra_costs\":[],\"allergens\":[\"A\",\"C\",\"G\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"mit frischem Blattsalat (A, C, G)\",\"confidence\":\"high\"},{\"date\":\"2026-12-21\",\"name\":\"Gnocchi Pomodoro mit Burrata Stückchen\",\"category\":\"Hauptgericht\",\"portion\":\"groß\",\"price_eur\":11.9,\"included_items\":[\"frischer Blattsalat\"],\"extra_costs\":[],\"allergens\":[\"A\",\"C\",\"G\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"mit frischem Blattsalat (A, C, G)\",\"confidence\":\"high\"},{\"date\":\"2026-12-21\",\"name\":\"Grünes Thai-Kokos-Curry mit Süßkartoffeln & Wokgemüse\",\"category\":\"Hauptgericht\",\"portion\":\"klein\",\"price_eur\":7.5,\"included_items\":[\"Basmatireis\"],\"extra_costs\":[],\"allergens\":[\"G\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"mit Basmatireis (G)\",\"confidence\":\"high\"},{\"date\":\"2026-12-21\",\"name\":\"Grünes Thai-Kokos-Curry mit Süßkartoffeln & Wokgemüse\",\"category\":\"Hauptgericht\",\"portion\":\"groß\",\"price_eur\":11.9,\"included_items\":[\"Basmatireis\"],\"extra_costs\":[],\"allergens\":[\"G\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"mit Basmatireis (G)\",\"confidence\":\"high\"},{\"date\":\"2026-12-21\",\"name\":\"Dessert des Tages\",\"category\":\"Nachspeise\",\"portion\":null,\"price_eur\":2.9,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"Dessert des Tages €2.90\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Karotten-Ingwercremesuppe\",\"category\":\"Suppe\",\"portion\":\"klein\",\"price_eur\":3.9,\"included_items\":[],\"extra_costs\":[],\"allergens\":[\"G\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"Karotten-Ingwercremesuppe ... KLEIN €3.90\",\"confidence\":\"high\"},{\"date\":\"2026-12-22\",\"name\":\"Karotten-Ingwercremesuppe\",\"category\":\"Suppe\",\"portion\":\"groß\",\"price_eur\":5.9,\"included_items\":[],\"extra_costs\":[],\"allergens\":[\"G\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"Karotten-Ingwercremesuppe ... GROSS €5.90\",\"confidence\":\"high\"},{\"date\":\"2026-12-22\",\"name\":\"Haussalat\",\"category\":\"Salat\",\"portion\":\"klein\",\"price_eur\":3.9,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"Haussalat ... KLEIN €3.90\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Haussalat\",\"category\":\"Salat\",\"portion\":\"groß\",\"price_eur\":5.9,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"Haussalat ... GROSS €5.90\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Faschierter Braten mit Bratensaft, Kartoffelpüree & Bratensaft\",\"category\":\"Hauptgericht\",\"portion\":\"klein\",\"price_eur\":7.5,\"included_items\":[],\"extra_costs\":[],\"allergens\":[\"A\",\"C\",\"F\",\"G\",\"L\",\"M\",\"N\",\"O\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"mit Kartoffelpüree (A, C, F, G, L, M, N, O)\",\"confidence\":\"high\"},{\"date\":\"2026-12-22\",\"name\":\"Faschierter Braten mit Bratensaft, Kartoffelpüree & Bratensaft\",\"category\":\"Hauptgericht\",\"portion\":\"groß\",\"price_eur\":11.9,\"included_items\":[],\"extra_costs\":[],\"allergens\":[\"A\",\"C\",\"F\",\"G\",\"L\",\"M\",\"N\",\"O\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"mit Kartoffelpüree (A, C, F, G, L, M, N, O)\",\"confidence\":\"high\"},{\"date\":\"2026-12-22\",\"name\":\"Indisches Butter Chicken in cremiger Cashewsauce mit Joghurt-Dip\",\"category\":\"Hauptgericht\",\"portion\":\"klein\",\"price_eur\":7.5,\"included_items\":[\"Basmatireis\"],\"extra_costs\":[],\"allergens\":[\"G\",\"H\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"mit Basmatireis (G, H)\",\"confidence\":\"high\"},{\"date\":\"2026-12-22\",\"name\":\"Indisches Butter Chicken in cremiger Cashewsauce mit Joghurt-Dip\",\"category\":\"Hauptgericht\",\"portion\":\"groß\",\"price_eur\":11.9,\"included_items\":[\"Basmatireis\"],\"extra_costs\":[],\"allergens\":[\"G\",\"H\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"mit Basmatireis (G, H)\",\"confidence\":\"high\"},{\"date\":\"2026-12-22\",\"name\":\"Cremiges Pilzgeschnetzeltes mit Kräuterreis\",\"category\":\"Hauptgericht\",\"portion\":\"klein\",\"price_eur\":7.5,\"included_items\":[\"Langkornreis\"],\"extra_costs\":[],\"allergens\":[\"M\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"mit Langkornreis (M)\",\"confidence\":\"high\"},{\"date\":\"2026-12-22\",\"name\":\"Cremiges Pilzgeschnetzeltes mit Kräuterreis\",\"category\":\"Hauptgericht\",\"portion\":\"groß\",\"price_eur\":11.9,\"included_items\":[\"Langkornreis\"],\"extra_costs\":[],\"allergens\":[\"M\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"mit Langkornreis (M)\",\"confidence\":\"high\"},{\"date\":\"2026-12-22\",\"name\":\"Kürbis-Ricotta-Gratin aus dem Ofen\",\"category\":\"Hauptgericht\",\"portion\":\"klein\",\"price_eur\":7.5,\"included_items\":[\"frischer Blattsalat\"],\"extra_costs\":[],\"allergens\":[\"G\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"mit frischem Blattsalat (G)\",\"confidence\":\"high\"},{\"date\":\"2026-12-22\",\"name\":\"Kürbis-Ricotta-Gratin aus dem Ofen\",\"category\":\"Hauptgericht\",\"portion\":\"groß\",\"price_eur\":11.9,\"included_items\":[\"frischer Blattsalat\"],\"extra_costs\":[],\"allergens\":[\"G\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"mit frischem Blattsalat (G)\",\"confidence\":\"high\"},{\"date\":\"2026-12-22\",\"name\":\"Dessert des Tages\",\"category\":\"Nachspeise\",\"portion\":null,\"price_eur\":2.9,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"Dessert des Tages €2.90\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Paprika Suppe\",\"category\":\"Suppe\",\"portion\":\"klein\",\"price_eur\":3.9,\"included_items\":[],\"extra_costs\":[],\"allergens\":[\"G\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"Paprika Suppe ... KLEIN €3.90\",\"confidence\":\"high\"},{\"date\":\"2026-12-23\",\"name\":\"Paprika Suppe\",\"category\":\"Suppe\",\"portion\":\"groß\",\"price_eur\":5.9,\"included_items\":[],\"extra_costs\":[],\"allergens\":[\"G\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"Paprika Suppe ... GROSS €5.90\",\"confidence\":\"high\"},{\"date\":\"2026-12-23\",\"name\":\"Haussalat\",\"category\":\"Salat\",\"portion\":\"klein\",\"price_eur\":3.9,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"Haussalat ... KLEIN €3.90\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Haussalat\",\"category\":\"Salat\",\"portion\":\"groß\",\"price_eur\":5.9,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"Haussalat ... GROSS €5.90\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Chili Con Carne mit Faschiertem & Guacamole Dip\",\"category\":\"Hauptgericht\",\"portion\":\"klein\",\"price_eur\":7.5,\"included_items\":[\"Langkornreis\"],\"extra_costs\":[],\"allergens\":[\"L\",\"M\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"mit Langkornreis (L, M)\",\"confidence\":\"high\"},{\"date\":\"2026-12-23\",\"name\":\"Chili Con Carne mit Faschiertem & Guacamole Dip\",\"category\":\"Hauptgericht\",\"portion\":\"groß\",\"price_eur\":11.9,\"included_items\":[\"Langkornreis\"],\"extra_costs\":[],\"allergens\":[\"L\",\"M\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"mit Langkornreis (L, M)\",\"confidence\":\"high\"},{\"date\":\"2026-12-23\",\"name\":\"Alt Wiener Schinkenfleckerl mit überbackenem Käse\",\"category\":\"Hauptgericht\",\"portion\":\"klein\",\"price_eur\":7.5,\"included_items\":[\"frischer Blattsalat\"],\"extra_costs\":[],\"allergens\":[\"A\",\"C\",\"G\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"mit frischem Blattsalat (A, C, G)\",\"confidence\":\"high\"},{\"date\":\"2026-12-23\",\"name\":\"Alt Wiener Schinkenfleckerl mit überbackenem Käse\",\"category\":\"Hauptgericht\",\"portion\":\"groß\",\"price_eur\":11.9,\"included_items\":[\"frischer Blattsalat\"],\"extra_costs\":[],\"allergens\":[\"A\",\"C\",\"G\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"mit frischem Blattsalat (A, C, G)\",\"confidence\":\"high\"},{\"date\":\"2026-12-23\",\"name\":\"Cremiges Brokkoli-Kokoscurry mit gerösteten Erdnüssen\",\"category\":\"Hauptgericht\",\"portion\":\"klein\",\"price_eur\":7.5,\"included_items\":[\"Basmatireis\"],\"extra_costs\":[],\"allergens\":[\"E\",\"F\",\"N\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"mit Basmatireis (E, F, N)\",\"confidence\":\"high\"},{\"date\":\"2026-12-23\",\"name\":\"Cremiges Brokkoli-Kokoscurry mit gerösteten Erdnüssen\",\"category\":\"Hauptgericht\",\"portion\":\"groß\",\"price_eur\":11.9,\"included_items\":[\"Basmatireis\"],\"extra_costs\":[],\"allergens\":[\"E\",\"F\",\"N\"],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"mit Basmatireis (E, F, N)\",\"confidence\":\"high\"},{\"date\":\"2026-12-23\",\"name\":\"Marokanische Karfiol-Pfanne mit Joghurt-Knoblauch Sauce\",\"category\":\"Hauptgericht\",\"portion\":\"klein\",\"price_eur\":7.5,\"included_items\":[\"Bulgur\"],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"mit Bulgur\",\"confidence\":\"high\"},{\"date\":\"2026-12-23\",\"name\":\"Marokanische Karfiol-Pfanne mit Joghurt-Knoblauch Sauce\",\"category\":\"Hauptgericht\",\"portion\":\"groß\",\"price_eur\":11.9,\"included_items\":[\"Bulgur\"],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"mit Bulgur\",\"confidence\":\"high\"},{\"date\":\"2026-12-23\",\"name\":\"Dessert des Tages\",\"category\":\"Nachspeise\",\"portion\":null,\"price_eur\":2.9,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://topfdeckel.at/wochenmenu\",\"evidence_excerpt\":\"Dessert des Tages €2.90\",\"confidence\":\"medium\"}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGgbomvcJEUbruvoA7sK",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 48437,
+     "output_tokens": 7086,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "hf1a581a5b7ee8b6817ec98fd1fdc866e272020e1",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T11:27:44+00:00",
+   "genutzt_tag": "2026-12-22",
    "gesendet_am": "2026-12-22T11:14:54+00:00",
    "lokal": "topfdeckel",
    "modell": "claude-sonnet-5-5",
    "schritt": "topf_browser",
    "stapel": "msgbatch_01GV8V3FYh9G6JcnvzcuAHzX",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
-   "workflow": "WU Lunch – Speisepläne aktualisieren"
+   "workflow": "WU Lunch – Speisepläne aktualisieren",
+   "zuletzt_genutzt": "2026-12-22T11:45:54+00:00"
   },
   "f7d697a48df93a22638bf048e80bc36987f8ae1956828eb859204ee840225c51": {
    "antwort": {
@@ -1444,13 +2145,64 @@
    "gesendet_am": "2026-12-22T11:18:00+00:00",
    "minuten": 1.8,
    "stapel": "msgbatch_01SjTkZEyF2FHuT6KfgAZsem"
+  },
+  {
+   "anfragen": 3,
+   "fertig_am": "2026-12-22T11:27:44+00:00",
+   "gesendet_am": "2026-12-22T11:15:42+00:00",
+   "minuten": 12.0,
+   "stapel": "msgbatch_011T4WFDfUfvsYkPttac75x4"
+  },
+  {
+   "anfragen": 7,
+   "fertig_am": "2026-12-22T11:28:30+00:00",
+   "gesendet_am": "2026-12-22T11:15:01+00:00",
+   "minuten": 13.5,
+   "stapel": "msgbatch_01EMUiHfkGmnEbBGU9pKKhtc"
+  },
+  {
+   "anfragen": 2,
+   "fertig_am": "2026-12-22T11:25:22+00:00",
+   "gesendet_am": "2026-12-22T11:22:30+00:00",
+   "minuten": 2.9,
+   "stapel": "msgbatch_01EVCLjKUvWaSd5qgqYcAxAj"
+  },
+  {
+   "anfragen": 1,
+   "fertig_am": "2026-12-22T11:27:44+00:00",
+   "gesendet_am": "2026-12-22T11:14:54+00:00",
+   "minuten": 12.8,
+   "stapel": "msgbatch_01GV8V3FYh9G6JcnvzcuAHzX"
+  },
+  {
+   "anfragen": 1,
+   "fertig_am": "2026-12-22T11:23:49+00:00",
+   "gesendet_am": "2026-12-22T11:22:33+00:00",
+   "minuten": 1.3,
+   "stapel": "msgbatch_01L3pNVmia47XF2Sych8ggTh"
+  },
+  {
+   "anfragen": 2,
+   "fertig_am": "2026-12-22T11:23:47+00:00",
+   "gesendet_am": "2026-12-22T11:18:36+00:00",
+   "minuten": 5.2,
+   "stapel": "msgbatch_01QvXJ5H9vukFE7CkW81M7ht"
+  },
+  {
+   "anfragen": 1,
+   "fertig_am": "2026-12-22T11:23:47+00:00",
+   "gesendet_am": "2026-12-22T11:21:49+00:00",
+   "minuten": 2.0,
+   "stapel": "msgbatch_01TEZnFxDpsLVPFf6XWUvWaG"
   }
  ],
  "stapel": {
   "msgbatch_011T4WFDfUfvsYkPttac75x4": {
    "anzahl": 3,
+   "dauer_min": 12.0,
+   "fertig_am": "2026-12-22T11:27:44+00:00",
    "gesendet_am": "2026-12-22T11:15:42+00:00",
-   "status": "offen"
+   "status": "fertig"
   },
   "msgbatch_017RxGGab9NerLcEKA4PRdSX": {
    "anzahl": 1,
@@ -1458,6 +2210,16 @@
    "fertig_am": "2026-12-22T11:15:51+00:00",
    "gesendet_am": "2026-12-22T11:14:18+00:00",
    "status": "fertig"
+  },
+  "msgbatch_018CbcAxV2jPFsr9Qd3avEzY": {
+   "anzahl": 3,
+   "gesendet_am": "2026-12-22T11:46:01+00:00",
+   "status": "offen"
+  },
+  "msgbatch_0193bJAFAoYd6RnSextD44RE": {
+   "anzahl": 1,
+   "gesendet_am": "2026-12-22T11:46:04+00:00",
+   "status": "offen"
   },
   "msgbatch_01DDGxxHq4j2ZoATaE6NSdtQ": {
    "anzahl": 9,
@@ -1475,13 +2237,17 @@
   },
   "msgbatch_01EMUiHfkGmnEbBGU9pKKhtc": {
    "anzahl": 7,
+   "dauer_min": 13.5,
+   "fertig_am": "2026-12-22T11:28:30+00:00",
    "gesendet_am": "2026-12-22T11:15:01+00:00",
-   "status": "offen"
+   "status": "fertig"
   },
   "msgbatch_01EVCLjKUvWaSd5qgqYcAxAj": {
    "anzahl": 2,
+   "dauer_min": 2.9,
+   "fertig_am": "2026-12-22T11:25:22+00:00",
    "gesendet_am": "2026-12-22T11:22:30+00:00",
-   "status": "offen"
+   "status": "fertig"
   },
   "msgbatch_01FgPHrxZL6GXfGA3PyHdDQH": {
    "anzahl": 2,
@@ -1492,13 +2258,17 @@
   },
   "msgbatch_01GV8V3FYh9G6JcnvzcuAHzX": {
    "anzahl": 1,
+   "dauer_min": 12.8,
+   "fertig_am": "2026-12-22T11:27:44+00:00",
    "gesendet_am": "2026-12-22T11:14:54+00:00",
-   "status": "offen"
+   "status": "fertig"
   },
   "msgbatch_01L3pNVmia47XF2Sych8ggTh": {
    "anzahl": 1,
+   "dauer_min": 1.3,
+   "fertig_am": "2026-12-22T11:23:49+00:00",
    "gesendet_am": "2026-12-22T11:22:33+00:00",
-   "status": "offen"
+   "status": "fertig"
   },
   "msgbatch_01LrDmdjjBtto3XX1qS2Nq97": {
    "anzahl": 2,
@@ -1507,10 +2277,17 @@
    "gesendet_am": "2026-12-22T11:15:45+00:00",
    "status": "fertig"
   },
+  "msgbatch_01QNZ5xaP5pULZi8svJmmwAY": {
+   "anzahl": 1,
+   "gesendet_am": "2026-12-22T11:45:22+00:00",
+   "status": "offen"
+  },
   "msgbatch_01QvXJ5H9vukFE7CkW81M7ht": {
    "anzahl": 2,
+   "dauer_min": 5.2,
+   "fertig_am": "2026-12-22T11:23:47+00:00",
    "gesendet_am": "2026-12-22T11:18:36+00:00",
-   "status": "offen"
+   "status": "fertig"
   },
   "msgbatch_01SjTkZEyF2FHuT6KfgAZsem": {
    "anzahl": 1,
@@ -1521,8 +2298,10 @@
   },
   "msgbatch_01TEZnFxDpsLVPFf6XWUvWaG": {
    "anzahl": 1,
+   "dauer_min": 2.0,
+   "fertig_am": "2026-12-22T11:23:47+00:00",
    "gesendet_am": "2026-12-22T11:21:49+00:00",
-   "status": "offen"
+   "status": "fertig"
   }
  },
  "version": 1,
@@ -1551,11 +2330,19 @@
    "anzahl": 1,
    "tag": "2026-12-22"
   },
+  "eingabe|2bd28b9e836dd1243e0d0db7526f32a1f7b609ed319db31dfaf2e69d9350507a": {
+   "anzahl": 1,
+   "tag": "2026-12-22"
+  },
   "eingabe|30fb010f980738e94e6e8d1248e39955cacef7158936e57c4c0eeb4626aa8e88": {
    "anzahl": 1,
    "tag": "2026-12-22"
   },
   "eingabe|484ce60724504e6cd453e8e40bfa929c7508b78349d80285b5142a11dc06b205": {
+   "anzahl": 1,
+   "tag": "2026-12-22"
+  },
+  "eingabe|48e7f557429d0c5614b3a0757a51823b4bb24e522d10a7971ee5b16e8bbca63a": {
    "anzahl": 1,
    "tag": "2026-12-22"
   },
@@ -1587,6 +2374,10 @@
    "anzahl": 1,
    "tag": "2026-12-22"
   },
+  "eingabe|9a5ecb866a834db60762aee50c6e9e36d2be3a6562b0e9598e87dfd019d1200f": {
+   "anzahl": 1,
+   "tag": "2026-12-22"
+  },
   "eingabe|a951ec6a0c060e2f0da3fdf70165dfd8e26754f20d2a78c0a48c81e4f2e69b36": {
    "anzahl": 1,
    "tag": "2026-12-22"
@@ -1607,6 +2398,10 @@
    "anzahl": 1,
    "tag": "2026-12-22"
   },
+  "eingabe|bffb3f75a05f52b572181a9494542b256c5266a37ddc883a2df23abbc269b4f2": {
+   "anzahl": 1,
+   "tag": "2026-12-22"
+  },
   "eingabe|c65fe74681708f48cc022295d386c337e2e5fffb98a53321a9d8441c15db9d03": {
    "anzahl": 1,
    "tag": "2026-12-22"
@@ -1624,6 +2419,10 @@
    "tag": "2026-12-22"
   },
   "eingabe|menu_sanity|menu-sanity-v2-word-forms-and-courses|gruenehuette|2026-12-21|a4bbfcd19706dfb0c1ea01b784c4e8b2ded37e288304676ce91b1fe1bcf26425": {
+   "anzahl": 1,
+   "tag": "2026-12-22"
+  },
+  "eingabe|menu_sanity|menu-sanity-v2-word-forms-and-courses|karmafood|2026-12-21|174788a14bd0ad4322d60b2df59000c65e31601afb2ee6ae99678acfcbaf26f7": {
    "anzahl": 1,
    "tag": "2026-12-22"
   },
@@ -1688,7 +2487,7 @@
    "tag": "2026-12-22"
   },
   "platz|html_ai/baschly": {
-   "anzahl": 4,
+   "anzahl": 5,
    "tag": "2026-12-22"
   },
   "platz|html_ai/campus": {
@@ -1704,11 +2503,11 @@
    "tag": "2026-12-22"
   },
   "platz|html_ai/karmafood": {
-   "anzahl": 2,
+   "anzahl": 3,
    "tag": "2026-12-22"
   },
   "platz|html_ai/lia": {
-   "anzahl": 4,
+   "anzahl": 5,
    "tag": "2026-12-22"
   },
   "platz|html_ai/losteria": {
@@ -1716,7 +2515,7 @@
    "tag": "2026-12-22"
   },
   "platz|mensa_ai/mensa": {
-   "anzahl": 3,
+   "anzahl": 4,
    "tag": "2026-12-22"
   },
   "platz|menu_sanity/campus": {
@@ -1736,7 +2535,7 @@
    "tag": "2026-12-22"
   },
   "platz|menu_sanity/karmafood": {
-   "anzahl": 4,
+   "anzahl": 5,
    "tag": "2026-12-22"
   },
   "platz|menu_sanity/lia": {

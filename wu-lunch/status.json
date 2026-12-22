@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-22T12:21:39+01:00",
+  "checked_at": "2026-12-22T12:45:07+01:00",
   "week_start": "2026-12-21",
   "week_end": "2026-12-25",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "review_pending",
-      "last_success": "2026-12-22T12:21:51+01:00",
-      "checked_at": "2026-12-22T12:21:51+01:00",
+      "last_success": "2026-12-22T12:45:23+01:00",
+      "checked_at": "2026-12-22T12:45:23+01:00",
       "consecutive_failures": 0,
       "content_sha256": null,
       "source_image": null,
@@ -17,9 +17,9 @@
       "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/karmafood: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
     },
     "finn": {
-      "state": "ok",
+      "state": "cached",
       "last_success": "2026-12-22T12:21:51+01:00",
-      "checked_at": "2026-12-22T12:21:51+01:00",
+      "checked_at": "2026-12-22T12:45:23+01:00",
       "consecutive_failures": 0,
       "content_sha256": "6d4abfded03cb6c93def07cab89bd04123695ef973089aaea86fe7d6de57a339",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw52.jpg?v=1797772258",
@@ -29,7 +29,7 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-22T12:21:39+01:00",
+      "last_success": "2026-12-22T12:45:07+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
@@ -41,7 +41,7 @@
       "content_sha256": null
     },
     "glashaus": {
-      "state": "ok",
+      "state": "cached",
       "last_success": "2026-12-22T12:21:39+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
@@ -58,7 +58,7 @@
       "state": "error",
       "error": "ValueError: Baschly: Wochenabschnitt fehlt – möglicherweise Seitendesign geändert",
       "last_success": "2026-12-16T07:00:59+01:00",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "content_sha256": "b85f60c68be2ceef958a6cf2f421c70563c5cc56cf1941989b543dfdf09aca20",
       "shown_week": "2026-12-14"
     },
@@ -71,7 +71,7 @@
     },
     "topfdeckel": {
       "state": "ok_browser",
-      "last_success": "2026-12-22T12:22:21+01:00",
+      "last_success": "2026-12-22T12:45:52+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
         "2026-12-21": "49091c45ab1d053bf55b10a9951ab68202d5322011be617f55a0d8e4111187c6",
@@ -86,16 +86,14 @@
       "last_success": "2026-12-22T12:17:47+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": "3d89d6e72fad8392805410914ed167df8c6782e00d6873ed995f1b2640f350e0",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "content_sha256": "3d89d6e72fad8392805410914ed167df8c6782e00d6873ed995f1b2640f350e0"
     },
     "lia": {
-      "state": "cached",
-      "last_success": "2026-12-22T12:17:47+01:00",
+      "state": "ok",
+      "last_success": "2026-12-22T12:45:07+01:00",
       "consecutive_failures": 0,
       "parser_version": 4,
-      "content_sha256": null,
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "content_sha256": "9c4c3f5fb593a229826638229cc98031b88d212e1c5bae469d760bd2f02d1155"
     }
   },
   "problems": [
@@ -115,30 +113,30 @@
       "error": "Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
     },
     "campus": {
-      "last_checked": "2026-12-17T10:31:08+01:00",
+      "last_checked": "2026-12-22T12:45:54+01:00",
       "review_version": "complete-v4-row-evidence",
-      "review_week_start": "2026-12-14",
-      "source_fingerprint": "d59ac473e5e6d41284c03b8a6769aa2e8737ed448fdb074ff89ddc5771569acf",
+      "review_week_start": "2026-12-21",
+      "source_fingerprint": "0892142d4e5f7d78d74568b505e1b4d9702b21f0eeefce27c1dde9e71bea81c6",
       "model": "claude-sonnet-5-5",
       "action": "review_only",
       "repairs": 0,
       "error": null
     },
     "glashaus": {
-      "last_checked": "2026-12-12T23:36:56+01:00",
+      "last_checked": "2026-12-22T12:45:54+01:00",
       "review_version": "complete-v4-row-evidence",
-      "review_week_start": "2026-12-14",
-      "source_fingerprint": "baadac145ebb5ade7d55cf453f96a557070ff67e0d9c5cc24b92c996e9b383a2",
+      "review_week_start": "2026-12-21",
+      "source_fingerprint": "c444631fd29891ae85bb84914655d9f9e84359a55e9434d3067b9a6538c8500f",
       "model": "claude-sonnet-5-5",
       "action": "review_only",
       "repairs": 0,
       "error": null
     },
     "gruenehuette": {
-      "last_checked": "2026-12-12T23:36:56+01:00",
+      "last_checked": "2026-12-22T12:45:54+01:00",
       "review_version": "complete-v4-row-evidence",
-      "review_week_start": "2026-12-14",
-      "source_fingerprint": "52147501741683cc4d90b18254d6bfc2217e86246fe53ba7bff68e33cdabedb9",
+      "review_week_start": "2026-12-21",
+      "source_fingerprint": "3d89d6e72fad8392805410914ed167df8c6782e00d6873ed995f1b2640f350e0",
       "model": "claude-sonnet-5-5",
       "action": "review_only",
       "repairs": 0,
@@ -155,9 +153,9 @@
       "error": "Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
     },
     "losteria": {
-      "last_checked": "2026-12-17T10:31:08+01:00",
+      "last_checked": "2026-12-22T12:45:54+01:00",
       "review_version": "complete-v4-row-evidence",
-      "review_week_start": "2026-12-14",
+      "review_week_start": "2026-12-21",
       "source_fingerprint": null,
       "model": "claude-sonnet-5-5",
       "action": "review_only",
@@ -176,35 +174,26 @@
     }
   },
   "topf_luna_audit": {
-    "state": "waiting_batch",
+    "state": "review_needed",
     "model": "claude-sonnet-5-5",
-    "fingerprint": "5dc350c49db01276e94b69e1812db79b9968bf228a708e00277d55d44a6f0f85",
-    "checked_at": "2026-12-17T07:01:39+01:00",
-    "validation_issues": [
-      "Über 55 Gerichte: Ausgabe gekürzt/verdächtig"
-    ],
-    "ai_only_examples": {
-      "2026-12-15": [
-        "süsskartoffel-cashew tikka masala in cremiger kokossauce",
-        "thai larb-salat mit faschiertem, kräutermix & limetten-dressing",
-        "kürbis- feta pfanne mit couscous"
-      ]
-    },
+    "fingerprint": "9e6fc75817888286a621c7af9e485446d01f910c8fa11172df5839f61429cf3e",
+    "checked_at": "2026-12-22T12:45:54+01:00",
+    "validation_issues": [],
+    "ai_only_examples": {},
     "warnings": [
-      "Keine Menükombinationen (z.B. Suppe + Hauptspeise) im Tab-Inhalt belegt.",
-      "Haussalat hat keinen eigenen Preis; der Preis stammt aus der Kopfzeile des Abschnitts Vorspeisen (klein 3,90 / groß 5,90). Die Zuordnung ist wahrscheinlich, aber nicht ausdrücklich belegt.",
-      "Dessert des Tages ohne konkrete Bezeichnung (nur Veggie-Hinweis). Der Preis 2,90 stammt aus der Abschnittskopfzeile.",
-      "Thai Larb-Salat: Optionale Beilage Basmatireis mit Allergenkennzeichen D (Fisch laut Legende) – ungewöhnlich, Aufpreis nicht angegeben.",
-      "Backhendl (Di), Fajita Chicken (Mi) und Hamshuka (Do): Beilage bzw. Allergene teilweise nicht angegeben (Backhendl ohne Beilage, Fajita und Hamshuka ohne Allergenkennzeichnung)."
+      "Donnerstag 2026-12-24 und Freitag 2026-12-25: Weihnachtspause, keine Gerichte veröffentlicht.",
+      "Haussalat steht in der Kategorie Vorspeisen mit Klein/Groß-Tarif; ein eigener Salatpreis ist nicht separat ausgewiesen, Tarif der Vorspeisen-Kategorie übernommen.",
+      "Dessert des Tages: Name des Desserts nicht angegeben; Preis 2,90 laut Kategorie-Kopf.",
+      "Allergen-Kürzel mit Beilage: Angaben stehen in der Zeile der Beilage und wurden dem Gericht zugeordnet. Marokkanische Karfiol-Pfanne mit Bulgur ohne Allergenangabe.",
+      "Kürbiscremesuppe, Karotten-Ingwercremesuppe, Paprika Suppe sind als glutenfrei/Veggie markiert; Allergen G angegeben."
     ],
     "usage": {
       "model": "claude-sonnet-5-5",
-      "input_tokens": 68154,
-      "output_tokens": 12604,
+      "input_tokens": 48437,
+      "output_tokens": 7086,
       "cache_read_input_tokens": 2443,
       "cache_creation_input_tokens": 0
-    },
-    "note": "topf_browser/topfdeckel: Claude-Stapel läuft (seit 2026-12-22T11:14:54+00:00)"
+    }
   },
   "mensa_luna_audit": {
     "checked_at": "2026-12-16T21:47:26+01:00",
