@@ -516,10 +516,19 @@ def fetch_finn(monday, *, key, previous, now=None):
     # Claude-Stapel liegen (sonst je Runde ein Lauf Wartezeit).
     extras_payload = finn_extras_payload(ai, image, image_url)
 
+    # Wartet dieselbe Bildversion nur noch auf die Freigabeprüfung (menu_sanity, Claude-Stapel), haben die
+    # Lesungen ihre eigene Prüfung schon bestanden: dann auch an Folgetagen wiederverwenden statt neu zu
+    # bezahlen und einen weiteren Lauf zu warten (16.12.2026: Freigabe kam abends, nächster Lauf erst am
+    # Folgetag – die Lesungen galten nicht mehr, Finn fehlte einen weiteren Tag).
+    # Die Freigabeprüfung löscht content_sha256; welche Bildversion gelesen wurde, steht in "gelesen_sha256".
+    reuse = (previous.get("state") == "review_pending" and previous.get("gelesen_sha256") == sha and
+             previous.get("review_version") == FINN_REVIEW_VERSION and
+             previous.get("review_week_start") == monday.isoformat())
+
     def reading(variant, model, request):
         # Gleiche Anfrage, bewusst getrennte Lesungen: "variante" hält sie im Stapel auseinander.
         def call():
-            with ai.claude_ai.kontext(schritt="finn_ai", lokal="finn", variante=variant):
+            with ai.claude_ai.kontext(schritt="finn_ai", lokal="finn", variante=variant, ueber_tage=reuse):
                 return ai.call_model(key, model, request)[0]
         return call
     first, second, extra_a, extra_b = ai.claude_ai.collect_pending([
@@ -610,7 +619,7 @@ def run(today, *, karma_only=False):
             src["validUntil"] = restaurant["validUntil"]
             source_states[ident] = {
                 "state": "ok", "last_success": now, "checked_at": now,
-                "consecutive_failures": 0, "content_sha256": digest,
+                "consecutive_failures": 0, "content_sha256": digest, "gelesen_sha256": digest,
                 "source_image": source_url if ident == "finn" else None,
                 "review_version": FINN_REVIEW_VERSION if ident == "finn" else None,
                 "review_week_start": monday.isoformat(),

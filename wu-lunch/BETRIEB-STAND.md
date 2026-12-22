@@ -16,13 +16,11 @@ Leseübung mittwochs). Wird bei Bedarf aktualisiert. Stand: 16.12.2026 abends (�
 - Finn und Lia verlangen eine Browser-Bestätigung – nicht umgehen, nur vermerken.
 
 ## Offene Pull Requests (Zusammenführen nur nach ausdrücklicher Freigabe des Eigentümers)
-- #174 Import-Check 16.12. (Finn-Lesungen über Tageswechsel behalten) – wartet auf Freigabe.
-- #175 Leseübung 16.12. (zweispaltige Karten, umbrochene Gerichtnamen, Quellen Golden Pub/Woodfire) – wartet auf Freigabe.
-  Hinweis: #174 ändert diese Datei ebenfalls; bei Konflikt diese Fassung (master) behalten und nur Neues ergänzen.
-- Import-Check 17.12. (Finn: harmlose Hinweise der Bildlesung zu Jahr/Allergenen/Energiewerten sperrten die Woche; OX: „Tortellini“ galt als Dessert) – wartet auf Freigabe.
-- Ältere offene PRs (#168, #151, #2, #1) stammen nicht aus diesen Läufen.
+- #209 (App-Links im Fuß, Entwurf) und #210 (Meet to eat: tägliches Aufräumen, SQL) – warten auf Freigabe.
+- #168, #2 und #1 sind überholt; Schließen ist dem Eigentümer vorgeschlagen.
 
 ## Zuletzt zusammengeführt
+- 22.12. (Freigabe des Eigentümers „Alle neun zusammenführen“): #151, #174, #175, #176, #178, #207, #208, #211, #213.
 - #143, #145, #146 (Leser, Leseübung), #157 (Baschly, Im Turm, Sellerieschnitzel),
   #163 (alle Claude-Aufrufe als Message Batch, Kostenbuch wu-lunch/data/metrics/api_kosten.csv,
   Tagesdeckel Freigabeprüfung 2× je Karte und Tag), #169 (Topf & Deckel werktags täglich neu lesen), #171 (In's Haas Aussetzer, Finn-Hinweise, Baschly neu lesen; 15.12.).
