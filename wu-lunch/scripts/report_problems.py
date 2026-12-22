@@ -8,7 +8,8 @@ Ist die Störung weg, wird das Issue geschlossen.
 
 E-Mail an den Betreiber (Wunsch vom 22.12.2026: rund 87 Mails in zehn Tagen, fast alle nach einer Stunde erledigt):
 Das Issue entsteht sofort, aber ohne Erwähnung und damit ohne Mail. Erst wenn es 24 Stunden offen ist, wird der
-Betreiber einmal erwähnt; dabei steht "failed" im Titel, weil sein Postfach andere GitHub-Mails aussortiert.
+Betreiber einmal erwähnt; der Titel beginnt dann mit "Dauerstörung", weil sein
+Postfach nur GitHub-Mails mit diesem Wort (und Sicherheitswarnungen) im Posteingang lässt.
 Sofort gemeldet wird nur, was schon einen Tag dauert: stehender WU-Import und abgelaufener Claude-Stapel.
 
 Aufruf:  python wu-lunch/scripts/report_problems.py --scope wu|wels [--dry-run]
@@ -42,6 +43,7 @@ WELS_DATA = ROOT / "wu-lunch-app/preview/wels/menus.json"
 LABEL = "import-stoerung"
 OWNER = "phoenixvie"
 MELDEN_NACH = timedelta(hours=24)
+ALARM = "Dauerstörung"  # Kennwort des Gmail-Filters: nur mit ihm ändern
 SOFORT = ("wels:wu-import-steht", "wu:claude-stapel", "wels:claude-stapel")  # dauern bei der Meldung schon einen Tag
 NETWORK = ("OSError", "ConnectionError", "Timeout", "HTTPError", "ReadTimeout", "ConnectTimeout", "SSLError",
            "ChunkedEncodingError", "TooManyRedirects")
@@ -167,7 +169,7 @@ def marker(key):
 
 
 def issue_title(problem, alarm=False):
-    return f"Import-Störung{' (failed)' if alarm else ''}: {problem['name']} ({problem['place']})"
+    return f"{ALARM if alarm else 'Import-Störung'}: {problem['name']} ({problem['place']})"
 
 
 def issue_body(key, problem):
@@ -201,7 +203,7 @@ def api(method, path, fields=None):
 
 def alerted(issue):
     """Wurde der Betreiber zu diesem Issue schon per Mail verständigt? (Bis 22.12.2026 stand die Erwähnung im Text.)"""
-    return "(failed)" in (issue.get("title") or "") or f"@{OWNER}" in (issue.get("body") or "")
+    return ALARM in (issue.get("title") or "") or f"@{OWNER}" in (issue.get("body") or "")
 
 
 def overdue(issue, now):
@@ -248,10 +250,10 @@ def sync(problems, scope, run=api, dry_run=False, now=None):
                 path = f"issues/{issue['number']}"
                 if alerted(issue):
                     # Wer erwähnt wurde, bekommt auch das Schließen per Mail: kein zusätzlicher Kommentar, und ohne
-                    # "failed" im Titel bleibt diese Mail aus dem Posteingang.
+                    # das Kennwort im Titel bleibt diese Mail aus dem Posteingang.
                     title = issue.get("title") or ""
-                    if "(failed)" in title:
-                        run("PATCH", path, {"title": title.replace(" (failed)", "")})
+                    if ALARM in title:
+                        run("PATCH", path, {"title": title.replace(ALARM, "Import-Störung")})
                 else:
                     run("POST", path + "/comments", {"body": "Die Karte wird wieder gelesen – Störung behoben."})
                 run("PATCH", path, {"state": "closed"})

@@ -107,7 +107,7 @@ class ReportProblemsTests(unittest.TestCase):
         old = FakeGitHub([issue])
         report.sync(problems, "wels", run=old, now=at("2026-12-23T11:01:00+01:00"))
         self.assertEqual([call[:2] for call in old.calls[1:]], [("PATCH", "issues/7"), ("POST", "issues/7/comments")])
-        self.assertEqual(old.calls[1][2], {"title": "Import-Störung (failed): OX (Wels)"})  # Betreff der Mail
+        self.assertEqual(old.calls[1][2], {"title": "Dauerstörung: OX (Wels)"})  # Betreff der Mail
         self.assertIn("@phoenixvie", old.calls[2][2]["body"])
         # Scheitert die Erwähnung, gilt die Störung nicht als gemeldet.
         class NoComments(FakeGitHub):
@@ -120,8 +120,8 @@ class ReportProblemsTests(unittest.TestCase):
         with self.assertRaises(report.subprocess.CalledProcessError):
             report.sync(problems, "wels", run=lost, now=at("2026-12-23T11:01:00+01:00"))
         self.assertEqual(lost.calls[-1][2], {"title": "Import-Störung: OX (Wels)"})
-        # Danach keine zweite Mail; beim Schließen kein Kommentar und kein "failed" mehr im Titel.
-        told = {**issue, "title": "Import-Störung (failed): OX (Wels)"}
+        # Danach keine zweite Mail; beim Schließen kein Kommentar und kein Kennwort mehr im Titel.
+        told = {**issue, "title": "Dauerstörung: OX (Wels)"}
         again = FakeGitHub([told])
         report.sync(problems, "wels", run=again, now=at("2026-12-26T11:01:00+01:00"))
         self.assertEqual([call[0] for call in again.calls], ["GET"])
@@ -154,7 +154,7 @@ class ReportProblemsTests(unittest.TestCase):
         body = next(call[2] for call in github.calls if call[:2] == ("POST", "issues"))["body"]
         self.assertIn("Der gesamte WU-Import steht", body)
         self.assertIn("@phoenixvie", body)  # dauert schon über einen Tag: sofort melden
-        self.assertIn("(failed)", next(call[2] for call in github.calls if call[:2] == ("POST", "issues"))["title"])
+        self.assertIn("Dauerstörung", next(call[2] for call in github.calls if call[:2] == ("POST", "issues"))["title"])
         # Der WU-Lauf lässt das Issue in Ruhe, der Wels-Lauf schließt es, sobald wieder importiert wird.
         issue = [{"number": 9, "body": body}]
         self.assertEqual(report.sync({}, "wu", run=FakeGitHub(issue)), ([], []))
