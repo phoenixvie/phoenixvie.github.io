@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-22T12:11:35+01:00",
+  "checked_at": "2026-12-22T12:15:18+01:00",
   "week_start": "2026-12-21",
   "week_end": "2026-12-25",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "review_pending",
-      "last_success": "2026-12-22T12:11:49+01:00",
-      "checked_at": "2026-12-22T12:11:49+01:00",
+      "last_success": "2026-12-22T12:15:26+01:00",
+      "checked_at": "2026-12-22T12:15:26+01:00",
       "consecutive_failures": 0,
       "content_sha256": null,
       "source_image": null,
@@ -19,7 +19,7 @@
     "finn": {
       "state": "ok",
       "last_success": "2026-12-17T10:31:02+01:00",
-      "checked_at": "2026-12-22T12:11:49+01:00",
+      "checked_at": "2026-12-22T12:15:26+01:00",
       "consecutive_failures": 0,
       "content_sha256": "aa84af92d943568fef6be51e0217009b141b106d4ec80456fec504a87f605903",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
@@ -30,40 +30,40 @@
     },
     "omakueche": {
       "state": "review_pending",
-      "last_success": "2026-12-22T12:11:35+01:00",
+      "last_success": "2026-12-22T12:15:18+01:00",
       "consecutive_failures": 0,
-      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/omakueche: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf",
+      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/omakueche: Claude-Stapel läuft (seit 2026-12-22T11:15:04+00:00)",
       "content_sha256": null
     },
     "mensa": {
       "state": "review_pending",
-      "last_success": "2026-12-22T12:11:35+01:00",
+      "last_success": "2026-12-22T12:15:18+01:00",
       "consecutive_failures": 0,
       "parser_version": "ai-pdf-10-english-soup",
       "content_sha256": null,
-      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/mensa: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/mensa: Claude-Stapel läuft (seit 2026-12-22T11:15:04+00:00)"
     },
     "glashaus": {
       "state": "review_pending",
-      "last_success": "2026-12-22T12:11:35+01:00",
+      "last_success": "2026-12-22T12:15:18+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
       "content_sha256": null,
-      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/glashaus: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/glashaus: Claude-Stapel läuft (seit 2026-12-22T11:15:04+00:00)"
     },
     "campus": {
       "state": "review_pending",
-      "last_success": "2026-12-22T12:11:35+01:00",
+      "last_success": "2026-12-22T12:15:18+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
       "content_sha256": null,
-      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/campus: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/campus: Claude-Stapel läuft (seit 2026-12-22T11:15:04+00:00)"
     },
     "baschly": {
       "state": "error",
       "error": "ValueError: Baschly: Wochenabschnitt fehlt – möglicherweise Seitendesign geändert",
       "last_success": "2026-12-16T07:00:59+01:00",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "content_sha256": "b85f60c68be2ceef958a6cf2f421c70563c5cc56cf1941989b543dfdf09aca20",
       "shown_week": "2026-12-14"
     },
@@ -73,37 +73,31 @@
       "consecutive_failures": 0,
       "parser_version": null,
       "content_sha256": null,
-      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/losteria: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/losteria: Claude-Stapel läuft (seit 2026-12-22T11:15:04+00:00)"
     },
     "topfdeckel": {
       "state": "review_pending",
-      "last_success": "2026-12-22T12:12:20+01:00",
+      "last_success": "2026-12-22T12:15:18+01:00",
       "consecutive_failures": 0,
-      "day_sha256": {
-        "2026-12-21": "49091c45ab1d053bf55b10a9951ab68202d5322011be617f55a0d8e4111187c6",
-        "2026-12-22": "ad3192cafef4692551e768360965dc3798b7d0bb9c4fd396139178d97207669d",
-        "2026-12-23": "1c81f0436200294d80dbb2bb69fd00d860279b88c9186c61310732a84ab391b3",
-        "2026-12-24": "2a0440b6db588ebf39a4d364851a6cd46c5fa2989b0560659248b039c37516c1",
-        "2026-12-25": "0ac63a8fd8eb30b225a21ef27f5438ec838d7c602cab424f0f7d070f3276fb67"
-      },
+      "parser_version": null,
       "content_sha256": null,
       "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/topfdeckel: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
     },
     "gruenehuette": {
       "state": "review_pending",
-      "last_success": "2026-12-22T12:11:35+01:00",
+      "last_success": "2026-12-22T12:15:18+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
       "content_sha256": null,
-      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/gruenehuette: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/gruenehuette: Claude-Stapel läuft (seit 2026-12-22T11:15:04+00:00)"
     },
     "lia": {
       "state": "review_pending",
-      "last_success": "2026-12-22T12:11:35+01:00",
+      "last_success": "2026-12-22T12:15:18+01:00",
       "consecutive_failures": 0,
       "parser_version": 4,
       "content_sha256": null,
-      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/lia: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/lia: Claude-Stapel läuft (seit 2026-12-22T11:15:04+00:00)"
     }
   },
   "problems": [
@@ -257,8 +251,9 @@
     "lia 2026-12-21: Preis fehlt: Pasta al Pollo mit Parmesan",
     "lia 2026-12-21: Preis fehlt: Pasta Puttanesca mit Parmesan",
     "lia 2026-12-22: Preis fehlt: Gemüse-Curry (v) mit Buchweizen und gebackenem Karfiol",
-    "lia 2026-12-22: Preis fehlt: Rinderbraten mit Rotkraut und Kartoffeln"
+    "lia 2026-12-22: Preis fehlt: Rinderbraten mit Rotkraut und Kartoffeln",
+    "topfdeckel 2026-12-21: kein Menü vorhanden"
   ],
-  "quality_warning_count": 8,
+  "quality_warning_count": 9,
   "next_run": "Wachlauf Fr-Nacht bis Mo-Abend (Sa/So je 3x, Mo vormittags alle 15 Minuten, solange Menüs fehlen), sonst nach GitHub-Zeitplan (Europe/Vienna)"
 }
