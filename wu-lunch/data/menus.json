@@ -2,7 +2,7 @@
   "weekStart": "2026-12-21",
   "weekEnd": "2026-12-25",
   "timezone": "Europe/Vienna",
-  "checkedAt": "2026-12-22T12:48:43+01:00",
+  "checkedAt": "2026-12-22T12:52:27+01:00",
   "origin": "Originalquellen; Mensa KW45 direkt aus frisch heruntergeladener PDF geprüft (nicht durch bisherigen PDF-Parser)",
   "sources": [
     {
@@ -54,10 +54,10 @@
       "id": "karmafood",
       "name": "Karma Food Messe/Prater",
       "url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
-      "status": "empty",
+      "status": "verified",
       "note": "Wochenmenü der Wiener Standorte; Messe/Prater, Ausstellungsstraße 63",
-      "validFrom": null,
-      "validUntil": null
+      "validFrom": "2026-12-21",
+      "validUntil": "2026-12-25"
     },
     {
       "id": "topfdeckel",
@@ -569,17 +569,137 @@
       "monogram": "KF",
       "url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
       "note": "HTML-Tageskarte + unabhängiger Original-PDF-Tarifabgleich",
-      "status": "empty",
+      "status": "verified",
       "days": {
-        "2026-12-21": [],
-        "2026-12-22": [],
-        "2026-12-23": [],
+        "2026-12-21": [
+          {
+            "name": "Chana Masala Quinoa Bowl mit Lemon Tahini Dip",
+            "price": 10.5,
+            "category": "Hauptgericht",
+            "diet": "vegan",
+            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
+            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-vegan-Lunch-Wien-KW52.pdf?v=1797763121",
+            "source_sha256": "ac693b408ba682a054b5474e4a3ded1eb1786e135a9542fe0d3234f235abec3d"
+          },
+          {
+            "name": "Tofu Tikka Masala Veggie Curry",
+            "price": 11.5,
+            "category": "Special",
+            "diet": "vegan",
+            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
+            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-vegan-Lunch-Wien-KW52.pdf?v=1797763121",
+            "source_sha256": "ac693b408ba682a054b5474e4a3ded1eb1786e135a9542fe0d3234f235abec3d"
+          },
+          {
+            "name": "Dal Tadka mit roten Linsen",
+            "price": 10.5,
+            "category": "Hauptgericht",
+            "diet": "vegan",
+            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
+            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-vegan-Lunch-Wien-KW52.pdf?v=1797763121",
+            "source_sha256": "ac693b408ba682a054b5474e4a3ded1eb1786e135a9542fe0d3234f235abec3d"
+          }
+        ],
+        "2026-12-22": [
+          {
+            "name": "Tandoori Style Veggie Lasagne mit Salat",
+            "price": 10.5,
+            "category": "Hauptgericht",
+            "diet": "veggie",
+            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
+            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-vegan-Lunch-Wien-KW52.pdf?v=1797763121",
+            "source_sha256": "ac693b408ba682a054b5474e4a3ded1eb1786e135a9542fe0d3234f235abec3d"
+          },
+          {
+            "name": "Fruchtiges Chana Veggie Curry",
+            "price": 10.5,
+            "category": "Hauptgericht",
+            "diet": "vegan",
+            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
+            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-vegan-Lunch-Wien-KW52.pdf?v=1797763121",
+            "source_sha256": "ac693b408ba682a054b5474e4a3ded1eb1786e135a9542fe0d3234f235abec3d"
+          },
+          {
+            "name": "Toor Dal mit Sambar Kürbis",
+            "price": 10.5,
+            "category": "Hauptgericht",
+            "diet": "vegan",
+            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
+            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-vegan-Lunch-Wien-KW52.pdf?v=1797763121",
+            "source_sha256": "ac693b408ba682a054b5474e4a3ded1eb1786e135a9542fe0d3234f235abec3d"
+          }
+        ],
+        "2026-12-23": [
+          {
+            "name": "Kerala Veggie Biryani mit Raita",
+            "price": 10.5,
+            "category": "Hauptgericht",
+            "diet": "vegan",
+            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
+            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-vegan-Lunch-Wien-KW52.pdf?v=1797763121",
+            "source_sha256": "ac693b408ba682a054b5474e4a3ded1eb1786e135a9542fe0d3234f235abec3d"
+          },
+          {
+            "name": "Süßkartoffel Paprika Masala Curry",
+            "price": 10.5,
+            "category": "Hauptgericht",
+            "diet": "vegan",
+            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
+            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-vegan-Lunch-Wien-KW52.pdf?v=1797763121",
+            "source_sha256": "ac693b408ba682a054b5474e4a3ded1eb1786e135a9542fe0d3234f235abec3d"
+          },
+          {
+            "name": "Protein Power Chili sin Carne",
+            "price": 11.5,
+            "category": "Special",
+            "diet": "vegan",
+            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
+            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-vegan-Lunch-Wien-KW52.pdf?v=1797763121",
+            "source_sha256": "ac693b408ba682a054b5474e4a3ded1eb1786e135a9542fe0d3234f235abec3d"
+          }
+        ],
         "2026-12-24": [],
         "2026-12-25": []
       },
       "seasonal": [],
-      "validFrom": null,
-      "validUntil": null
+      "validFrom": "2026-12-21",
+      "validUntil": "2026-12-25"
     },
     {
       "id": "topfdeckel",
@@ -987,7 +1107,7 @@
         "2026-12-24": [],
         "2026-12-25": []
       },
-      "browser_verified_at": "2026-12-22T12:45:52+01:00"
+      "browser_verified_at": "2026-12-22T12:53:10+01:00"
     },
     {
       "id": "omakueche",

@@ -12,14 +12,14 @@
   "result": {
     "status": "found",
     "period": "2026-12-21 bis 2026-12-25",
-    "notes": "PDF KW 52 (Kopfzeile 21.12.2026-24.12.2026). Im Bild sind Montag bis Mittwoch belegt, Donnerstag und Freitag sind eine graue Fläche mit Weihnachtsbaum ohne Angebot. Die Layout-Messung ordnet Krautfleckerl und Hühnerschnitzel auch Donnerstag und Freitag zu, das widerspricht dem Bild; erfasst sind nur Montag bis Mittwoch. Der Soup Deal gilt laut Tagesaushang (Tarif 4,25), Pasta & Co hat einen Tarif, der für alle belegten Tage gilt.",
+    "notes": "PDF KW 52 (Kopfzeile 21.12.2026-24.12.2026). Im Bild sind Montag bis Mittwoch belegt. Donnerstag und Freitag sind eine graue Fläche mit Weihnachtsbaum ohne Angebot. Die Layout-Messung ordnet Krautfleckerl und Hühnerschnitzel auch Donnerstag und Freitag zu. Das widerspricht dem Bild, erfasst sind daher nur Montag bis Mittwoch. Pasta & Co gilt als gemeinsame Zeile für alle belegten Tage mit Tarif aus der linken Spalte. Smart Menü ist als bedingtes Wochenangebot einmal erfasst.",
     "warnings": [
       "Donnerstag/Freitag: Die Messung ordnet dort Zellen zu, im PDF-Bild ist dort eine graue Fläche mit Weihnachtsbaum ohne Angebot. Nicht erfasst.",
       "Soup Deal: Preis 4,25 EUR, konkrete Suppe nur 'laut Tagesaushang'.",
       "Pasta & Co: Preise stammen aus der linken Tarifspalte und sind nach Bildposition zugeordnet (7,90 Pasta, 8,20 Gnocchi, 1,50 Bolognese-Aufpreis, 8,20 Spezialpasta).",
       "Smart Menü: bedingtes Wochenangebot um 7,60 EUR, keinem einzelnen Hauptgericht zugeordnet.",
       "Tagessuppe: kein Preis im PDF, daher null.",
-      "Allergene im PDF nicht ausgewiesen.",
+      "Allergene und Nährwerte im PDF nicht ausgewiesen.",
       "American Hot Dog: nur Montag; Dienstag und Mittwoch XXX (kein Angebot, nicht erfasst)."
     ],
     "items": [
@@ -34,8 +34,8 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Tagesuppe Klare Gemüsesuppe | Einlage",
-        "confidence": "medium"
+        "evidence_excerpt": "Tagesuppe Montag: Klare Gemüsesuppe | Einlage",
+        "confidence": "high"
       },
       {
         "date": "2026-12-22",
@@ -48,8 +48,8 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Tagesuppe ... Kräutercremesuppe",
-        "confidence": "medium"
+        "evidence_excerpt": "Tagesuppe Dienstag: Kräutercremesuppe",
+        "confidence": "high"
       },
       {
         "date": "2026-12-23",
@@ -62,8 +62,8 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Tagesuppe ... Klare Gemüsesuppe | Einlage",
-        "confidence": "medium"
+        "evidence_excerpt": "Tagesuppe Mittwoch: Klare Gemüsesuppe | Einlage",
+        "confidence": "high"
       },
       {
         "date": "2026-12-21",
@@ -77,7 +77,7 @@
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
         "evidence_excerpt": "Soup Deal € 4,25 laut Tagesaushang",
-        "confidence": "medium"
+        "confidence": "high"
       },
       {
         "date": "2026-12-22",
@@ -91,7 +91,7 @@
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
         "evidence_excerpt": "Soup Deal € 4,25 laut Tagesaushang",
-        "confidence": "medium"
+        "confidence": "high"
       },
       {
         "date": "2026-12-23",
@@ -105,7 +105,7 @@
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
         "evidence_excerpt": "Soup Deal € 4,25 laut Tagesaushang",
-        "confidence": "medium"
+        "confidence": "high"
       },
       {
         "date": "2026-12-21",
@@ -204,8 +204,8 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "€ 7,90 Hausgemachte Pasta; wahlweise Tomatensauce oder Pesto; € 1,50 Aufpreis Rinder Bolognese",
-        "confidence": "medium"
+        "evidence_excerpt": "Pasta & Co € 7,90 Hausgemachte Pasta; wahlweise Tomatensauce oder Pesto; € 1,50 Aufpreis Rinder Bolognese",
+        "confidence": "high"
       },
       {
         "date": "2026-12-21",
@@ -221,7 +221,7 @@
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
         "evidence_excerpt": "€ 8,20 Hausgemachte Gnocchi; wahlweise Tomatensauce oder Pesto",
-        "confidence": "medium"
+        "confidence": "high"
       },
       {
         "date": "2026-12-21",
@@ -235,7 +235,7 @@
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
         "evidence_excerpt": "€ 8,20 Spezialpasta lt. Tagesaushang",
-        "confidence": "medium"
+        "confidence": "high"
       },
       {
         "date": "2026-12-22",
@@ -250,8 +250,8 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Hausgemachte Pasta; wahlweise Tomatensauce oder Pesto; Aufpreis Rinder Bolognese (Tarif links € 7,90)",
-        "confidence": "medium"
+        "evidence_excerpt": "Pasta & Co € 7,90 Hausgemachte Pasta; wahlweise Tomatensauce oder Pesto; Aufpreis Rinder Bolognese",
+        "confidence": "high"
       },
       {
         "date": "2026-12-22",
@@ -266,8 +266,8 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Hausgemachte Gnocchi; wahlweise Tomatensauce oder Pesto (Tarif links € 8,20)",
-        "confidence": "medium"
+        "evidence_excerpt": "€ 8,20 Hausgemachte Gnocchi; wahlweise Tomatensauce oder Pesto",
+        "confidence": "high"
       },
       {
         "date": "2026-12-22",
@@ -280,8 +280,8 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Spezialpasta lt. Tagesaushang (Tarif links € 8,20)",
-        "confidence": "medium"
+        "evidence_excerpt": "€ 8,20 Spezialpasta lt. Tagesaushang",
+        "confidence": "high"
       },
       {
         "date": "2026-12-23",
@@ -296,8 +296,8 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Hausgemachte Pasta; wahlweise Tomatensauce oder Pesto; Aufpreis Rinder Bolognese (Tarif links € 7,90)",
-        "confidence": "medium"
+        "evidence_excerpt": "Pasta & Co € 7,90 Hausgemachte Pasta; wahlweise Tomatensauce oder Pesto; Aufpreis Rinder Bolognese",
+        "confidence": "high"
       },
       {
         "date": "2026-12-23",
@@ -312,8 +312,8 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Hausgemachte Gnocchi; wahlweise Tomatensauce oder Pesto (Tarif links € 8,20)",
-        "confidence": "medium"
+        "evidence_excerpt": "€ 8,20 Hausgemachte Gnocchi; wahlweise Tomatensauce oder Pesto",
+        "confidence": "high"
       },
       {
         "date": "2026-12-23",
@@ -326,8 +326,8 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Spezialpasta lt. Tagesaushang (Tarif links € 8,20)",
-        "confidence": "medium"
+        "evidence_excerpt": "€ 8,20 Spezialpasta lt. Tagesaushang",
+        "confidence": "high"
       },
       {
         "date": "2026-12-21",
@@ -344,68 +344,31 @@
         "confidence": "high"
       },
       {
-        "date": "2026-12-21",
+        "date": null,
         "name": "Smart Menü: Deal des Tages + Suppe + Beilagensalat",
         "category": "Menüoption",
         "portion": null,
         "price_eur": 7.6,
-        "included_items": [
-          "Suppe",
-          "Beilagensalat"
-        ],
+        "included_items": [],
         "extra_costs": [],
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
         "evidence_excerpt": "Mach den Deal des Tages jetzt zum Smart Menü! + Suppe + Beilagensalat um nur € 7,60",
-        "confidence": "medium"
-      },
-      {
-        "date": "2026-12-22",
-        "name": "Smart Menü: Deal des Tages + Suppe + Beilagensalat",
-        "category": "Menüoption",
-        "portion": null,
-        "price_eur": 7.6,
-        "included_items": [
-          "Suppe",
-          "Beilagensalat"
-        ],
-        "extra_costs": [],
-        "allergens": [],
-        "energy_kcal": null,
-        "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Mach den Deal des Tages jetzt zum Smart Menü! + Suppe + Beilagensalat um nur € 7,60",
-        "confidence": "medium"
-      },
-      {
-        "date": "2026-12-23",
-        "name": "Smart Menü: Deal des Tages + Suppe + Beilagensalat",
-        "category": "Menüoption",
-        "portion": null,
-        "price_eur": 7.6,
-        "included_items": [
-          "Suppe",
-          "Beilagensalat"
-        ],
-        "extra_costs": [],
-        "allergens": [],
-        "energy_kcal": null,
-        "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Mach den Deal des Tages jetzt zum Smart Menü! + Suppe + Beilagensalat um nur € 7,60",
-        "confidence": "medium"
+        "confidence": "high"
       }
     ]
   },
   "usage": {
     "model": "claude-sonnet-5-5",
-    "input_tokens": 6098,
-    "output_tokens": 5313,
+    "input_tokens": 5933,
+    "output_tokens": 5605,
     "cache_read_input_tokens": 7150,
     "cache_creation_input_tokens": 0
   },
-  "origin_run_id": "51049098350",
+  "origin_run_id": "51050280199",
   "extraction_version": "pdf-layout-v3-merged-groups",
   "attempted_validator_version": "ai-pdf-10-english-soup",
-  "corrections": 2,
-  "last_rejection": "Mensa: KI-Status unclear; Warnungen: [\"Donnerstag/Freitag: Die Messung ordnet dort Zellen zu, im PDF-Bild ist dort eine graue Fläche mit Weihnachtsbaum ohne Angebot. Nicht erfasst.\", \"Soup Deal: Preis 4,25 EUR, Inhalt nur 'laut Tagesaushang'. Es gibt kein konkretes Gericht.\", \"Pasta & Co: Die Preise der linken Tarifspalte (7,90 Pasta, 8,20 Gnocchi, 1,50 Bolognese-Aufpreis, 8,20 Spezialpasta) sind nach Bildposition zugeordnet.\", \"Smar"
+  "corrections": 3,
+  "last_rejection": "Mensa: unsichere Gerichtzuordnung (confidence=medium; übernommen wird nur 'high'. Steht die Zeile eindeutig so im PDF, mit wörtlichem Zitat als high angeben; sonst aus items entfernen und unter warnings nennen) [2026-12-21 · Tagessuppe · Klare Gemüsesuppe | Einlage]; Mensa: unsichere Gerichtzuordnung (confidence=medium; übernommen wird nur 'high'. Steht die Zeile eindeutig so im PDF, mit wörtlichem Zitat als high angeben; sonst aus items entfernen und unter warnings nennen) [2026-12-22 · Tagessu"
 }
