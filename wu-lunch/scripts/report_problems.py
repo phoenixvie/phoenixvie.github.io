@@ -84,6 +84,10 @@ def wu_problems(status, data, now=None):
                 continue
             if missing_since_week_start(row.get("days") or {}, now):
                 source = status.get("sources", {}).get(row.get("id"), {})
+                # 22.12.2026: Beim Wochenwechsel an einem Dienstag warteten alle Karten nur auf den nächsten Lauf
+                # und lösten elf Meldungen aus. Hängt der Stapel, meldet das batch_problems.
+                if source.get("state") == "review_pending" or "Claude-Stapel" in str(source.get("note") or ""):
+                    continue
                 found[key] = {"name": row.get("name") or row.get("id"), "place": "WU", "url": urls.get(row.get("id")) or "",
                               "message": str(source.get("note") or source.get("error") or "keine Karte gelesen"),
                               "detail": SILENT}

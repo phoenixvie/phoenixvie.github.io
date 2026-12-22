@@ -93,6 +93,15 @@ class ReportProblemsTests(unittest.TestCase):
                          [("POST", "issues/7/comments"), ("PATCH", "issues/7")])
         self.assertEqual(recovered.calls[-1][2], {"state": "closed"})
 
+    def test_card_waiting_for_the_claude_batch_is_no_problem(self):
+        now = datetime.fromisoformat("2026-12-22T12:12:00+01:00")
+        empty = {"2026-12-21": [], "2026-12-22": []}
+        data = {"weekStart": "2026-12-21", "restaurants": [{"id": i, "name": i, "days": empty} for i in ("mensa", "finn", "lia")]}
+        status = {"sources": {"mensa": {"state": "review_pending", "note": "Freigabeprüfung läuft"},
+                              "finn": {"state": "ok", "note": "KI-Lesung wartet auf den Claude-Stapel"},
+                              "lia": {"state": "not_published"}}}
+        self.assertEqual(list(report.wu_problems(status, data, now)), ["wu:lia"])
+
     def test_standstill_of_the_whole_wu_import_is_reported_once_and_closed(self):
         now = datetime.fromisoformat("2026-12-18T14:00:00+01:00")
         self.assertEqual(report.wu_standstill({"checked_at": "2026-12-17T17:30:00+01:00"}, now), {})  # normale Nacht
