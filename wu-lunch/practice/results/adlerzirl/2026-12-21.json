@@ -1,5 +1,27 @@
 {
- "ai": null,
+ "ai": {
+  "days": {
+   "2026-12-21": [
+    {
+     "name": "Gröstl mit Spiegelei",
+     "price": 12.8
+    }
+   ],
+   "2026-12-22": [
+    {
+     "name": "Bauern Cordon Bleu mit Pommes",
+     "price": 12.8
+    }
+   ],
+   "2026-12-23": [
+    {
+     "name": "Wiener Schnitzel vom Huhn mit Kartoffelsalat",
+     "price": 12.8
+    }
+   ]
+  },
+  "ok": true
+ },
  "detail": null,
  "generic": {
   "error": "ValueError: Ersatzleser: kein Beleg für die Woche (weder Zeitraum noch Tagesdatum)",
@@ -7,6 +29,6 @@
   "other_week": false
  },
  "id": "adlerzirl",
- "verdict": "beide_gescheitert",
+ "verdict": "nur_ki",
  "week": "2026-12-21"
 }
