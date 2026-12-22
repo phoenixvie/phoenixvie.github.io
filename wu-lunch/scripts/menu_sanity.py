@@ -282,6 +282,10 @@ def restore_published(candidate, published, week):
     blank['validFrom'] = blank['validUntil'] = None
     if 'seasonal' in candidate:
         blank['seasonal'] = copy.deepcopy((live or {}).get('seasonal', []))
+        # Die Saisonkarte (L'Osteria) gilt über Wochen; die schon freigegebene bleibt beim Wochenwechsel sichtbar.
+        # Mit "empty" verschwand sie am 22.12.2026, solange die Freigabe im Claude-Stapel lag, und kam nicht zurück.
+        if candidate.get('status') == 'seasonal' and blank['seasonal']:
+            blank['status'] = 'seasonal'
     return blank
 
 

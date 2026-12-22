@@ -1272,6 +1272,8 @@ def run(today):
                     problems.append(f"{ident}: Änderungsprüfung fehlgeschlagen: {str(exc)[:145]}")
                     should_check=False
         elif ident=="losteria" and restaurant(data,ident).get("seasonal") and prev_success:
+            # Saisonkarte vorhanden, Status beim Wochenwechsel verloren (22.12.2026): ohne neuen Abruf wiederherstellen.
+            restaurant(data,ident)["status"]=source(data,ident)["status"]="seasonal"
             try:should_check=(today-date.fromisoformat(prev_success[:10])).days>=14
             except ValueError:pass
         if not should_check:
