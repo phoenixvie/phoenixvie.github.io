@@ -23,6 +23,7 @@ import ipaddress
 import json
 import os
 import re
+import unicodedata
 import subprocess
 import sys
 import tempfile
@@ -731,7 +732,11 @@ VEGGIE_SCHNITZEL = re.compile(
 
 
 def meat_or_fish(name):
-    return MEAT_OR_FISH.search(VEGGIE_SCHNITZEL.sub(" ", name))
+    # 22.12.2026: "Tessa’s Cevapčići" (In's Haas, Dienstag) wurde nicht als Fleisch erkannt – wegen č/ć statt c;
+    # der ganze Tag blieb ohne Preise. Zusätzlich ohne Akzente prüfen (ü/ö bleiben in der ersten Prüfung erhalten).
+    name = VEGGIE_SCHNITZEL.sub(" ", name)
+    plain = "".join(c for c in unicodedata.normalize("NFKD", name) if not unicodedata.combining(c))
+    return MEAT_OR_FISH.search(name) or MEAT_OR_FISH.search(plain)
 
 
 def parse_inshaas(text, monday):
@@ -770,6 +775,14 @@ def parse_inshaas(text, monday):
     result = {}
     for day, names in days.items():
         if not names:
+            continue
+        # 22.12.2026 (Weihnachtswoche): Statt der drei Gerichte steht dreimal derselbe Satz da ("Heute Mittag
+        # à la carte!", "… wünscht Ihnen einen schönen Feiertag!"). Das ist ein Hinweis – einmal, ohne Preis und
+        # ohne Tagessuppe.
+        unique = list(dict.fromkeys(names))
+        if len(unique) == 1 and (len(names) > 1 or CLOSED.search(unique[0])
+                                 or re.search(r"[àa]\s*la\s*carte|wünsch", unique[0], re.I)):
+            result[day] = [dish(unique[0], None, priceLabel=" ")]
             continue
         # Die Karte nennt Preise nur je Speisenart. Zugeordnet wird nur das bisher
         # durchgängige Muster "Fleisch/Fisch – vegetarisch – Salat"; weicht ein Tag

@@ -266,6 +266,9 @@ def parse_glashaus(raw,monday):
         picks=[]
         for ln in blocks.get(name,[]):
             if tidy(ln).lower() in {"feiertag","regulär","vegan","vegetarisch"}:continue
+            # 22.12.2026: Am leeren Freitag (Feiertag) landete der Wix-Seitenrand "bottom of page" mit
+            # 14,90 € als Gericht. Seitenränder und Bedienelemente sind nie Gerichte.
+            if re.fullmatch(r"(?:top|bottom) of page|scroll(?: to top)?|nach oben",tidy(ln),re.I):continue
             if re.fullmatch(r"[ACDEFGHLMNOPR,\s]{1,30}",ln,re.I):continue
             if len(ln)<8:continue
             if ln not in picks:picks.append(ln)
@@ -287,8 +290,15 @@ def parse_baschly(raw,monday,meat=False):
     lines=html_lines(raw); txt="\n".join(lines)
     m=re.search(r"(?:Das\s+)?Angebot (?:dieser|der) Woche",txt,re.I)
     if not m: raise ValueError("Baschly: Wochenabschnitt fehlt – möglicherweise Seitendesign geändert")
-    blocks=day_blocks(txt[m.end():].splitlines())
+    # 22.12.2026: Statt eines Gerichts steht ein Hinweis beim Tag ("Dienstag !!Inventur!!", "!!Kosher-Pop-Up!!"),
+    # teils in derselben Zeile wie der Wochentag. Der Hinweis ist kein Gericht zu 9,50 €, erklärt aber den Tag.
+    week_lines=[]
+    for ln in txt[m.end():].splitlines():
+        head=re.match(r"^\s*(Montag|Dienstag|Mittwoch|Donnerstag|Freitag)\s+(\S.*)$",ln)
+        week_lines.extend([head.group(1),head.group(2)] if head else [ln])
+    blocks=day_blocks(week_lines)
     result=blank_days(monday)
+    notices={}
     # Shopify-Header können mehrere Tausend Zeichen lang sein. Nicht nur den Anfang prüfen.
     cost=euros(txt)
     if cost is None: raise ValueError("Baschly: Produktpreis fehlt")
@@ -300,6 +310,10 @@ def parse_baschly(raw,monday,meat=False):
             if re.search(r"^(beilage|mit kleinem salat|mit suppe|take away|in den warenkorb|ändern|zum hier)",line,re.I):
                 break
             if re.fullmatch(r"[ACDEFGHLMNOPR,\s]{1,35}",line,re.I):continue
+            remark=re.fullmatch(r"!+\s*([^!]{3,60}?)\s*!+",line)
+            if remark:
+                notices.setdefault(d.isoformat(),tidy(remark.group(1)))
+                continue
             if line.lower().startswith(("tagessuppe:", "tagessuppe :")):
                 soup_name=tidy(line.split(":",1)[1])
                 continue
@@ -317,13 +331,20 @@ def parse_baschly(raw,monday,meat=False):
             result[d.isoformat()]=[make_item(options[0],cost,"Fleisch" if meat else "Veggie",
                 "meat" if meat else "veggie","Mit Tagessuppe oder kleinem Salat",
                 included_soup=soup_name, included_choices=["Tagessuppe","kleiner Salat"])]
-    if sum(len(v) for v in result.values())<4: raise ValueError("Baschly: weniger als vier Wochentage")
+        elif d.isoformat() in notices:
+            notice=make_item(notices[d.isoformat()],None,"Hinweis","unknown","Kein Lunch Special laut Baschly")
+            notice["priceLabel"]=" "  # kein "X €" für einen Hinweis
+            result[d.isoformat()]=[notice]
+    dish_days=sum(any(x["category"]!="Hinweis" for x in v) for v in result.values())
+    # Ein vom Lokal selbst erklärter Tag (Inventur, Pop-Up) zählt mit; ohne jedes Gericht bleibt es ein Lesefehler.
+    if dish_days<1 or sum(bool(v) for v in result.values())<4: raise ValueError("Baschly: weniger als vier Wochentage")
     # Wenn die Quelle Tagessuppen nennt, müssen sie vollständig ankommen.
     if re.search(r"Tagessuppe\s*:",txt,re.I):
-        missing=[d for d,items in result.items() if items and not items[0].get("included_soup")]
+        dishes={d:[x for x in items if x["category"]!="Hinweis"] for d,items in result.items()}
+        missing=[d for d,items in dishes.items() if items and not items[0].get("included_soup")]
         # Fehlt die Suppe an einzelnen Tagen, bleibt nur die Suppenangabe weg; fehlt sie überall, obwohl die
         # Seite Suppen nennt, wurde die Karte falsch gelesen.
-        if missing and len(missing)==sum(bool(items) for items in result.values()):
+        if missing and len(missing)==sum(bool(items) for items in dishes.values()):
             raise ValueError(f"Baschly: Tagessuppen fehlen für {missing}")
     return result
 
@@ -733,10 +754,13 @@ def parse_gruenehuette(raw,monday):
             day=(monday+timedelta(days=current)).isoformat()
             # Feiertag: "GROSSE SPEISEKARTE" statt Tagesteller (8.12.2026) ist ein Hinweis,
             # kein Gericht; er bekommt weder den Tagestellerpreis noch die Suppe dazu.
-            if re.fullmatch(r"(?:(?:gro(?:ss|ß)e\s+)?speisekarte|[àa]\s*la\s*carte|geschlossen|ruhetag|feiertag)\W*",content,re.I):
+            # 22.12.2026: Der Hinweis trägt auch Zusatztext ("A LA CARTE ( geöffnet bis 15:30 )",
+            # "FEIERTAG geschlossen") – er ist trotzdem kein Tagesteller zu 13,50/14,50 €.
+            if re.match(r"(?:(?:gro(?:ss|ß)e\s+)?speisekarte|[àa]\s*la\s*carte|geschlossen|ruhetag|feiertag)(?![\wäöüß])",content,re.I):
                 if not out[day]:
+                    label=tidy(re.sub(r"\(\s*(.*?)\s*\)",r"(\1)",content))
                     notice=make_item("Große Speisekarte (kein Tagesteller)" if "speisekarte" in content.casefold()
-                                     else content.capitalize() if content.isupper() else content,
+                                     else label.capitalize() if label.isupper() else label,
                                      None,"Hinweis","unknown","")
                     notice["priceLabel"]=" "  # kein "X €" für einen Hinweis
                     out[day].append(notice)
@@ -1322,7 +1346,9 @@ def run(today):
                     raise ValueError("Baschly: Karte seit der Vorwoche unverändert; kein gültiger Wochenplan")
                 veg=parse_baschly(raws[0],monday)
                 meat=parse_baschly(raws[1],monday,True)
-                days={d:veg[d]+meat[d] for d in veg}
+                # Derselbe Tageshinweis (z. B. "Inventur") steht auf beiden Seiten: nur einmal zeigen.
+                days={d:veg[d]+[x for x in meat[d] if not (x["category"]=="Hinweis" and
+                       x["name"] in [y["name"] for y in veg[d]])] for d in veg}
                 candidate_quality_gate(ident,restaurant(data,ident).get("days",{}),days)
                 preserve_verified_prices(restaurant(data,"baschly").get("days",{}),days)
                 apply_result(data,"baschly",days,"undated")
