@@ -129,7 +129,7 @@ class SecondListTests(unittest.TestCase):
         labels = [row['name'] for row in wels.RESTAURANTS]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(len(labels), len(set(labels)))
-        self.assertEqual(len(ids), 14)
+        self.assertEqual(len(ids), 13)  # 14 Lokale, BILLA seit 13.12.2026 pausiert (PAUSED)
         self.assertEqual(labels, sorted(labels, key=lambda name: name.replace("'", '').casefold()))
 
     def test_imturm_one_price_covers_soup_main_salad_and_dessert(self):
@@ -708,8 +708,9 @@ class SafetyTests(unittest.TestCase):
         self.assertEqual([row['id'] for row in first['restaurants']], [row['id'] for row in wels.RESTAURANTS])
         self.assertEqual(by_id(first)['naschmarkt']['import']['state'], 'ok')
         self.assertEqual(len(by_id(first)['inshaas']['days']['2026-11-18']), 4)
-        self.assertEqual(by_id(first)['billa']['import']['state'], 'error')      # nicht erreichbar: bleibt leer
-        self.assertEqual(by_id(first)['billa']['days']['2026-11-17'], [])
+        self.assertEqual(by_id(first)['dokkhun']['import']['state'], 'error')    # nicht erreichbar: bleibt leer
+        self.assertEqual(by_id(first)['dokkhun']['days']['2026-11-17'], [])
+        self.assertNotIn('billa', by_id(first))  # BILLA bis zur Zustimmung nicht angezeigt (13.12.2026)
         # Zweiter Lauf: Naschmarkt fällt aus – der gute Stand derselben Woche bleibt stehen.
         second = self.build(first, {url['inshaas']: pages[url['inshaas']]}, datetime(2026, 11, 17, 11, tzinfo=wels.TZ))
         self.assertEqual(by_id(second)['naschmarkt']['days'], by_id(first)['naschmarkt']['days'])

@@ -77,10 +77,6 @@ RESTAURANTS = [
      "phone": "+43 7242 252670", "email": "office@dok-khun-thai.at",
      "hours": ["Dienstag bis Samstag 11:30–14:30 und 17:30–22:00 Uhr", "Küche 11:30–14:00 und 17:30–21:00 Uhr",
                "Sonntag und Montag geschlossen"], "brandColor": "#c0842b"},
-    # Welche BILLA-PLUS-Filiale gemeint ist, ist nicht bekannt – daher ohne Adresse und Kartenpunkt.
-    {"id": "billa", "name": "BILLA PLUS Marktküche", "restaurantType": "Marktküche",
-     "url": "https://www.billa.at/unsere-maerkte/billa-plus/marktkueche",
-     "hours": ["Mittagsmenü Montag bis Freitag 11:00–14:00 Uhr"], "brandColor": "#d8a400"},
     # Ergänzt am 17.11.2026 (zweite Liste des Betreibers).
     {"id": "denns", "name": "Denns BioMarkt Bistro", "restaurantType": "Bio-Bistro",
      "url": "https://www.denns-biomarkt.at/wels-malvenstr-5/mittagsgerichte/",
@@ -140,6 +136,16 @@ RESTAURANTS = [
                "Warme Küche 11:30–14:00 und 17:00–21:30 Uhr"], "brandColor": "#d9534f"},
 ]
 # In der Liste alphabetisch, damit man ein Restaurant schnell findet.
+# Vorerst nicht angezeigt (Entscheidung des Betreibers vom 13.12.2026): Die Geschäftsbedingungen von BILLA behalten
+# alle Rechte an den Inhalten der Webseite vor, die Quelle ist ein gestaltetes Plakat, und ein Plan gilt für viele
+# Märkte, ohne dass jede Marktküche das Menü anbietet. Erst nach Zustimmung von REWE/BILLA wieder in RESTAURANTS
+# aufnehmen; der Leser (parse_billa) bleibt dafür samt Tests erhalten.
+PAUSED = [
+    # Welche BILLA-PLUS-Filiale gemeint ist, ist nicht bekannt – daher ohne Adresse und Kartenpunkt.
+    {"id": "billa", "name": "BILLA PLUS Marktküche", "restaurantType": "Marktküche",
+     "url": "https://www.billa.at/unsere-maerkte/billa-plus/marktkueche",
+     "hours": ["Mittagsmenü Montag bis Freitag 11:00–14:00 Uhr"], "brandColor": "#d8a400"},
+]
 RESTAURANTS.sort(key=lambda row: row["name"].replace("'", "").casefold())
 
 # Abruf-Adresse, wo sie von der für Menschen gedachten Seite (url) abweicht.
