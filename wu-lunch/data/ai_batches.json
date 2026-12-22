@@ -153,6 +153,18 @@
    "workflow": "WU Lunch – Speisepläne aktualisieren",
    "zuletzt_genutzt": "2026-12-22T11:21:55+00:00"
   },
+  "0ee993088dc97870017f980e42c1b60c261d47b55c28b638ba8691f992dc3c62": {
+   "custom_id": "h0ee993088dc97870017f980e42c1b60c261d47b5",
+   "fehler_vorher": null,
+   "gesendet_am": "2026-12-22T12:23:42+00:00",
+   "lokal": "baschly",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "html_ai",
+   "stapel": "msgbatch_01LgjtRKm9QK1P7nwpzFCLyf",
+   "status": "offen",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
   "1969efddc2d1840136f14481feb1a2c33df56c149d779a996ababf405afab054": {
    "antwort": {
     "container": null,
@@ -508,6 +520,18 @@
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren",
    "zuletzt_genutzt": "2026-12-22T11:48:27+00:00"
+  },
+  "338eaab1adbe554b303dd56ed37ca9951e18af4b19070ee237d1ce1f8262b29b": {
+   "custom_id": "h338eaab1adbe554b303dd56ed37ca9951e18af4b",
+   "fehler_vorher": null,
+   "gesendet_am": "2026-12-22T12:23:42+00:00",
+   "lokal": "lia",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "html_ai",
+   "stapel": "msgbatch_01LgjtRKm9QK1P7nwpzFCLyf",
+   "status": "offen",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "382de7cd7d00540fb7f20f22d72252aa2c32b6d94c164142736a6ad3cb26615c": {
    "antwort": {
@@ -959,14 +983,51 @@
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "65107590143d9cc0b9aa09d7f8ef9fb5b3654f8318d0f29aeba84ad210b94f8d": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"not_published\",\"period\":\"2026-12-21 bis 2026-12-25\",\"notes\":\"Die übergebenen Quellen (shop.baschly.com/password) enthalten nur eine Winterpausen-/Schließungsmitteilung des Onlineshops. Es sind keine Tagesmenüs, Gerichte, Suppen, Salate, Nachspeisen oder Preise für die Woche 21.–25.12.2026 lesbar.\",\"warnings\":[\"Keine Mittagsmenü-Daten in den Quellen vorhanden\",\"Onlineshop pausiert bis 4. Jänner 2027\",\"Beide übergebenen Quellen sind identisch\"],\"items\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGieLeqJhLeuuR95N1vi",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 1333,
+     "output_tokens": 236,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h65107590143d9cc0b9aa09d7f8ef9fb5b3654f83",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T11:54:43+00:00",
    "gesendet_am": "2026-12-22T11:53:16+00:00",
    "lokal": "baschly",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01U95qrHGqizgFKZyD5gLMin",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
@@ -1224,14 +1285,51 @@
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "8786375861d0de8856d2f56103802c9c284504a37f195ccc2ab705c1b150ee5b": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"not_published\",\"period\":\"2026-12-21 bis 2026-12-25\",\"notes\":\"Die übergebenen Quellen (shop.baschly.com/password) enthalten nur eine Winterpause-Mitteilung des Onlineshops und keinerlei Mittagsmenü, Gerichte oder Preise für die Woche 21.–25.12.2026.\",\"warnings\":[\"Keine Gerichte, Preise oder Tagesmenüs in den Quellen gefunden.\",\"Beide übergebenen Quellen sind inhaltlich identische Passwortseiten mit unterschiedlichem SHA256.\"],\"items\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGiFpy34DMBGwYH3MnXb",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 1333,
+     "output_tokens": 217,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h8786375861d0de8856d2f56103802c9c284504a3",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T12:01:48+00:00",
    "gesendet_am": "2026-12-22T11:48:28+00:00",
    "lokal": "baschly",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01HGjukNuDH78coPBWEyQq1d",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
@@ -1385,14 +1483,51 @@
    "zuletzt_genutzt": "2026-12-22T11:18:38+00:00"
   },
   "90617fb760dc7f703d5ea3e98851823a8d2ffb83cfc3e89b88984cd97b2f287a": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"not_published\",\"period\":\"2026-12-21 bis 2026-12-25\",\"notes\":\"Die übergebene Quelle ist nur die Startseite lia.coffee. Sie enthält Catering-, Sponsions- und Kaffeeprodukte sowie einen Verweis auf Wochenmenü-Unterseiten (u. a. LIA Coffee WU Wien unter /pages/lia-coffee-1020#weekly-menu). Der Inhalt dieser Unterseiten wurde nicht mitgeliefert. Es sind keine datierten Mittagsgerichte für die Woche 21.–25.12.2026 lesbar. Catering-Produkte und Shop-Artikel sind keine Tagesmenüs und werden nicht übernommen.\",\"warnings\":[\"Wochenmenü der Filiale WU-Campus nur verlinkt, nicht geladen\",\"Keine Tagesgerichte, Suppen, Salate oder Nachspeisen mit Datum in der Quelle\"],\"items\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGifcFDuavAqA1h3uC97",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 19040,
+     "output_tokens": 350,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h90617fb760dc7f703d5ea3e98851823a8d2ffb83",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T11:54:43+00:00",
    "gesendet_am": "2026-12-22T11:53:16+00:00",
    "lokal": "lia",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01U95qrHGqizgFKZyD5gLMin",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
@@ -1851,14 +1986,51 @@
    "zuletzt_genutzt": "2026-12-22T11:48:24+00:00"
   },
   "c7779e25e1d643981242ffeb321cc6261e4b254b10adbe07afb383334b907ed5": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"found\",\"period\":\"2026-12-21 bis 2026-12-23\",\"notes\":\"Seite zeigt 'Karma Food 21.12-23.12'; Mo-Mi Gerichte vorhanden. Donnerstag/Freitag: Feiertagspause, keine Gerichte. Lunch Combo €13,50 (Lassi & Lunch) ist ein allgemeiner Tarif ohne eindeutige Gerichtszuordnung; nur bei Specials ist ein Einzelpreis belegt. Extras ohne Preis nicht als datierte Speisen erfasst.\",\"warnings\":[\"Do/Fr: kein Angebot (Happy Holidays, Rückkehr am 07. Jänner)\",\"Preise für Gerichte ohne Special-Angabe nicht belegt\",\"Lunch Combo 13,50 € nicht eindeutig einem Gericht zugeordnet\",\"Datum der Wochentage aus Titel 21.12-23.12 abgeleitet\"],\"items\":[{\"date\":\"2026-12-21\",\"name\":\"Chana Masala Quinoa Bowl mit Lemon Tahini Dip\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo (Lassi & Lunch) €13,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Chana Masala Quinoa Bowl mit Lemon Tahini Dip\",\"confidence\":\"medium\"},{\"date\":\"2026-12-21\",\"name\":\"Tofu Tikka Masala Veggie Curry\",\"category\":\"Special\",\"portion\":null,\"price_eur\":11.5,\"included_items\":[],\"extra_costs\":[\"Lunch Combo (Lassi & Lunch) €13,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Tofu Tikka Masala Veggie Curry Special € 11,50\",\"confidence\":\"high\"},{\"date\":\"2026-12-21\",\"name\":\"Dal Tadka mit roten Linsen\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo (Lassi & Lunch) €13,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Dal Tadka mit roten Linsen\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Tandoori Style Veggie Lasagne mit Salat\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo (Lassi & Lunch) €13,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Tandoori Style Veggie Lasagne mit Salat\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Fruchtiges Chana Veggie Curry\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo (Lassi & Lunch) €13,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Fruchtiges Chana Veggie Curry\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Toor Dal mit Sambar Kürbis\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo (Lassi & Lunch) €13,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Toor Dal mit Sambar Kürbis\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Kerala Veggie Biryani mit Raita\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo (Lassi & Lunch) €13,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Kerala Veggie Biryani mit Raita\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Süßkartoffel Paprika Masala Curry\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo (Lassi & Lunch) €13,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Süßkartoffel Paprika Masala Curry\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Protein Power Chili sin Carne\",\"category\":\"Special\",\"portion\":null,\"price_eur\":11.5,\"included_items\":[],\"extra_costs\":[\"Lunch Combo (Lassi & Lunch) €13,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Protein Power Chili sin Carne Special €11,50\",\"confidence\":\"high\"}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGieLbN7Ds3NWZk4KiHi",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 2509,
+     "output_tokens": 2021,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "hc7779e25e1d643981242ffeb321cc6261e4b254b",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T11:54:43+00:00",
    "gesendet_am": "2026-12-22T11:53:16+00:00",
    "lokal": "karmafood",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01U95qrHGqizgFKZyD5gLMin",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
@@ -1963,14 +2135,51 @@
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "d1dc25008c852cacfe47e31abb3c1d6ba10d2f3e9e2adc7b845c556387ca0953": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"not_published\",\"period\":null,\"notes\":\"Die übergebene Startseite lia.coffee enthält nur Catering-, Sponsions- und Kaffeeprodukte sowie Links zu den Wochenmenü-Unterseiten der Lia-Standorte. Ein konkretes Mittagsmenü für 2026-12-21 bis 2026-12-25 ist nicht enthalten. Die Unterseite der WU-Filiale (/pages/lia-coffee-1020#weekly-menu) wurde nicht übergeben.\",\"warnings\":[\"Wochenmenü der Filiale WU Wien (lia-coffee-1020) nicht in den Quellen enthalten\",\"Catering- und Shopprodukte sind keine Tagesmenüs und wurden nicht übernommen\"],\"items\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGjAinw2Mr2qanZvk6ea",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 19044,
+     "output_tokens": 278,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "hd1dc25008c852cacfe47e31abb3c1d6ba10d2f3e",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T12:01:48+00:00",
    "gesendet_am": "2026-12-22T11:48:28+00:00",
    "lokal": "lia",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01HGjukNuDH78coPBWEyQq1d",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
@@ -2073,14 +2282,51 @@
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "edf787fe8cd88bf05f1e6ed56ec30359eaee0544b850cce7d5316b929823ff64": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"found\",\"period\":\"2026-12-21 bis 2026-12-23\",\"notes\":\"Die Seite zeigt das Wochenmenü 'Karma Food 21.12-23.12' mit Gerichten für Montag bis Mittwoch. Donnerstag und Freitag sind Feiertagspause. Die Preise stehen nur bei den Specials; Lunch Combo 13,50 € (Lassi & Lunch) ist ein Kombipreis und wurde nicht einzelnen Gerichten zugeordnet. Extras ohne Datum und Preis wurden nicht übernommen.\",\"warnings\":[\"Nur bei den Specials (Tofu Tikka Masala, Protein Power Chili) ist ein Einzelpreis belegt; bei allen anderen Gerichten ist price_eur=null.\",\"Lunch Combo €13,50 gilt als Menügesamtpreis (Lassi & Lunch) und ist nicht als Einzelpreis erfasst.\",\"Donnerstag und Freitag: keine Gerichte (Happy Holidays, Pause bis 07. Jänner).\",\"Extras (Samosas, Sweets & Mango Lassi, Kashmiri Chili Crisp, Masala Chai) sind weder datiert noch bepreist und nicht erfasst.\"],\"items\":[{\"date\":\"2026-12-21\",\"name\":\"Chana Masala Quinoa Bowl mit Lemon Tahini Dip\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo €13,50 (Lassi & Lunch)\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Chana Masala Quinoa Bowl mit Lemon Tahini Dip\",\"confidence\":\"medium\"},{\"date\":\"2026-12-21\",\"name\":\"Tofu Tikka Masala Veggie Curry\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":11.5,\"included_items\":[],\"extra_costs\":[\"Lunch Combo €13,50 (Lassi & Lunch)\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Tofu Tikka Masala Veggie Curry Special € 11,50\",\"confidence\":\"high\"},{\"date\":\"2026-12-21\",\"name\":\"Dal Tadka mit roten Linsen\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo €13,50 (Lassi & Lunch)\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Dal Tadka mit roten Linsen\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Tandoori Style Veggie Lasagne mit Salat\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo €13,50 (Lassi & Lunch)\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Tandoori Style Veggie Lasagne mit Salat\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Fruchtiges Chana Veggie Curry\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo €13,50 (Lassi & Lunch)\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Fruchtiges Chana Veggie Curry\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Toor Dal mit Sambar Kürbis\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo €13,50 (Lassi & Lunch)\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Toor Dal mit Sambar Kürbis\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Kerala Veggie Biryani mit Raita\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo €13,50 (Lassi & Lunch)\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Kerala Veggie Biryani mit Raita\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Süßkartoffel Paprika Masala Curry\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[\"Lunch Combo €13,50 (Lassi & Lunch)\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Süßkartoffel Paprika Masala Curry\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Protein Power Chili sin Carne\",\"category\":\"Hauptgericht\",\"portion\":null,\"price_eur\":11.5,\"included_items\":[],\"extra_costs\":[\"Lunch Combo €13,50 (Lassi & Lunch)\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://karmafood.at/pages/wochenmenu-karma-food-wien\",\"evidence_excerpt\":\"Protein Power Chili sin Carne Special €11,50\",\"confidence\":\"high\"}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGiFq2kkxsLT1pT81hU7",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 2500,
+     "output_tokens": 2143,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "hedf787fe8cd88bf05f1e6ed56ec30359eaee0544",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T12:01:48+00:00",
    "gesendet_am": "2026-12-22T11:48:28+00:00",
    "lokal": "karmafood",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01HGjukNuDH78coPBWEyQq1d",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
@@ -2185,6 +2431,18 @@
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren",
    "zuletzt_genutzt": "2026-12-22T11:18:38+00:00"
+  },
+  "f9f770200bc77b0f200d04f5e292ca0dcff5dbd6d7b1e66f48c90da608a98567": {
+   "custom_id": "hf9f770200bc77b0f200d04f5e292ca0dcff5dbd6",
+   "fehler_vorher": null,
+   "gesendet_am": "2026-12-22T12:23:42+00:00",
+   "lokal": "karmafood",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "html_ai",
+   "stapel": "msgbatch_01LgjtRKm9QK1P7nwpzFCLyf",
+   "status": "offen",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
   }
  },
  "dauer": [
@@ -2537,6 +2795,20 @@
    "gesendet_am": "2026-12-22T11:48:58+00:00",
    "minuten": 1.1,
    "stapel": "msgbatch_01Xg8TAdSc2rBUvhswmoZ6AV"
+  },
+  {
+   "anfragen": 3,
+   "fertig_am": "2026-12-22T12:01:48+00:00",
+   "gesendet_am": "2026-12-22T11:48:28+00:00",
+   "minuten": 13.3,
+   "stapel": "msgbatch_01HGjukNuDH78coPBWEyQq1d"
+  },
+  {
+   "anfragen": 3,
+   "fertig_am": "2026-12-22T11:54:43+00:00",
+   "gesendet_am": "2026-12-22T11:53:16+00:00",
+   "minuten": 1.5,
+   "stapel": "msgbatch_01U95qrHGqizgFKZyD5gLMin"
   }
  ],
  "stapel": {
@@ -2612,8 +2884,10 @@
   },
   "msgbatch_01HGjukNuDH78coPBWEyQq1d": {
    "anzahl": 3,
+   "dauer_min": 13.3,
+   "fertig_am": "2026-12-22T12:01:48+00:00",
    "gesendet_am": "2026-12-22T11:48:28+00:00",
-   "status": "offen"
+   "status": "fertig"
   },
   "msgbatch_01L3pNVmia47XF2Sych8ggTh": {
    "anzahl": 1,
@@ -2621,6 +2895,11 @@
    "fertig_am": "2026-12-22T11:23:49+00:00",
    "gesendet_am": "2026-12-22T11:22:33+00:00",
    "status": "fertig"
+  },
+  "msgbatch_01LgjtRKm9QK1P7nwpzFCLyf": {
+   "anzahl": 3,
+   "gesendet_am": "2026-12-22T12:23:42+00:00",
+   "status": "offen"
   },
   "msgbatch_01LrDmdjjBtto3XX1qS2Nq97": {
    "anzahl": 2,
@@ -2659,8 +2938,10 @@
   },
   "msgbatch_01U95qrHGqizgFKZyD5gLMin": {
    "anzahl": 3,
+   "dauer_min": 1.5,
+   "fertig_am": "2026-12-22T11:54:43+00:00",
    "gesendet_am": "2026-12-22T11:53:16+00:00",
-   "status": "offen"
+   "status": "fertig"
   },
   "msgbatch_01Xg8TAdSc2rBUvhswmoZ6AV": {
    "anzahl": 1,
@@ -2684,6 +2965,10 @@
    "anzahl": 1,
    "tag": "2026-12-22"
   },
+  "eingabe|0ee993088dc97870017f980e42c1b60c261d47b55c28b638ba8691f992dc3c62": {
+   "anzahl": 1,
+   "tag": "2026-12-22"
+  },
   "eingabe|1cffc0cd1d3235a93676aea5137208b354e789a8a0d1abc3d8aba2d54e2589a2": {
    "anzahl": 1,
    "tag": "2026-12-22"
@@ -2701,6 +2986,10 @@
    "tag": "2026-12-22"
   },
   "eingabe|30fb010f980738e94e6e8d1248e39955cacef7158936e57c4c0eeb4626aa8e88": {
+   "anzahl": 1,
+   "tag": "2026-12-22"
+  },
+  "eingabe|338eaab1adbe554b303dd56ed37ca9951e18af4b19070ee237d1ce1f8262b29b": {
    "anzahl": 1,
    "tag": "2026-12-22"
   },
@@ -2796,6 +3085,10 @@
    "anzahl": 1,
    "tag": "2026-12-22"
   },
+  "eingabe|f9f770200bc77b0f200d04f5e292ca0dcff5dbd6d7b1e66f48c90da608a98567": {
+   "anzahl": 1,
+   "tag": "2026-12-22"
+  },
   "eingabe|menu_sanity|menu-sanity-v2-word-forms-and-courses|campus|2026-12-21|16258ed87ecf4c46a630f02c029ae6fa8dd50f5094666097a6aff31022fb5566": {
    "anzahl": 1,
    "tag": "2026-12-22"
@@ -2881,7 +3174,7 @@
    "tag": "2026-12-22"
   },
   "platz|html_ai/baschly": {
-   "anzahl": 7,
+   "anzahl": 8,
    "tag": "2026-12-22"
   },
   "platz|html_ai/campus": {
@@ -2897,11 +3190,11 @@
    "tag": "2026-12-22"
   },
   "platz|html_ai/karmafood": {
-   "anzahl": 5,
+   "anzahl": 6,
    "tag": "2026-12-22"
   },
   "platz|html_ai/lia": {
-   "anzahl": 7,
+   "anzahl": 8,
    "tag": "2026-12-22"
   },
   "platz|html_ai/losteria": {
