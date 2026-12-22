@@ -3,7 +3,11 @@ import importlib.util
 import json
 from datetime import date
 from pathlib import Path
+import sys
 import unittest
+
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from live_daten import braucht_live_daten
 
 ROOT=Path(__file__).resolve().parents[1]
 def load(name,path):
@@ -107,6 +111,7 @@ class SideAndPriceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"widersprechen"):
             new.verify_finn_weekly_extras(first,second,SOURCE)
 
+    @braucht_live_daten
     def test_finn_soup_not_included_without_claim(self):
         # Prüft nur die feste Regel an den veröffentlichten Daten: Suppe/Salat ist nie im Hauptgericht enthalten.
         # Bis 17.12.2026 verlangte der Test hier auch Suppe/Salat 3,50 € in den Live-Daten. Fehlten die

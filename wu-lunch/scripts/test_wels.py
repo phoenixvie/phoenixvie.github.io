@@ -11,6 +11,7 @@ import unittest
 from unittest import mock
 
 import update_wels as wels
+from live_daten import braucht_live_daten
 
 FIXTURES = Path(__file__).resolve().parent / 'fixtures' / 'wels'
 MONDAY = date(2026, 11, 16)
@@ -724,6 +725,7 @@ class SafetyTests(unittest.TestCase):
         self.assertTrue(all(not rows for row in fresh['restaurants'] for rows in row['days'].values()))
         self.assertEqual(sorted(fresh['restaurants'][0]['days'])[0], '2026-11-23')
 
+    @braucht_live_daten
     def test_published_file_is_valid_for_the_app(self):
         data = json.loads(wels.OUTPUT.read_text(encoding='utf-8'))
         self.assertRegex(data['weekStart'], r'^\d{4}-\d{2}-\d{2}$')

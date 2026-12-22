@@ -10,6 +10,7 @@ import unittest
 
 import fallen
 import kopier_waechter
+from live_daten import braucht_live_daten
 
 WURZEL = pathlib.Path(__file__).resolve().parents[2]
 SPUREN = [fallen.FALLE["name"], fallen.FALLE["id"], *[n for n, _ in fallen.FALLE["gerichte"]]]
@@ -21,6 +22,7 @@ class FallenTest(unittest.TestCase):
         self.assertEqual(fallen.abweichungen(), [])
         self.assertEqual(fallen.SEITE.exists(), fallen.FALLEN_AN)
 
+    @braucht_live_daten
     def test_daten_von_webseite_und_app_enthalten_die_falle_nie(self):
         dateien = [WURZEL / "wu-lunch/data/menus.json", WURZEL / "wu-lunch/data.js", WURZEL / "wu-lunch/data/restaurant-contact.json",
                    WURZEL / "sitemap.xml", WURZEL / "wu-lunch/index.html", WURZEL / "wu-lunch/admin.html",
