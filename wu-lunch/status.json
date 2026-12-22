@@ -1,109 +1,106 @@
 {
-  "checked_at": "2026-12-16T07:00:59+01:00",
-  "week_start": "2026-12-14",
-  "week_end": "2026-12-18",
+  "checked_at": "2026-12-22T12:21:39+01:00",
+  "week_start": "2026-12-21",
+  "week_end": "2026-12-25",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "review_pending",
-      "last_success": "2026-12-16T07:01:02+01:00",
-      "checked_at": "2026-12-16T07:01:02+01:00",
+      "last_success": "2026-12-22T12:21:51+01:00",
+      "checked_at": "2026-12-22T12:21:51+01:00",
       "consecutive_failures": 0,
       "content_sha256": null,
       "source_image": null,
       "review_version": null,
-      "review_week_start": "2026-12-14",
-      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-vegan-KW-51.pdf?v=1797325901",
+      "review_week_start": "2026-12-21",
+      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-vegan-Lunch-Wien-KW52.pdf?v=1797763121",
       "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/karmafood: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
     },
     "finn": {
-      "state": "review_pending",
-      "last_success": "2026-12-15T14:48:38+01:00",
-      "checked_at": "2026-12-16T07:01:02+01:00",
+      "state": "ok",
+      "last_success": "2026-12-22T12:21:51+01:00",
+      "checked_at": "2026-12-22T12:21:51+01:00",
       "consecutive_failures": 0,
-      "content_sha256": null,
-      "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw51.jpg?v=1797177120",
+      "content_sha256": "6d4abfded03cb6c93def07cab89bd04123695ef973089aaea86fe7d6de57a339",
+      "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw52.jpg?v=1797772258",
       "review_version": "image-v2-year-warning",
-      "review_week_start": "2026-12-14",
-      "source_pdf": null,
-      "note": "KI-Lesung wartet auf den Claude-Stapel"
+      "review_week_start": "2026-12-21",
+      "source_pdf": null
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-16T07:00:59+01:00",
+      "last_success": "2026-12-22T12:21:39+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
     "mensa": {
       "state": "cached",
-      "last_success": "2026-12-14T13:59:34+01:00",
+      "last_success": "2026-12-22T12:17:47+01:00",
       "consecutive_failures": 0,
       "parser_version": "ai-pdf-10-english-soup",
-      "content_sha256": "de0e443eafe1602ad75147da2a5250e32837be4bfb04b3ebbfc895015e062dcf",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "content_sha256": null
     },
     "glashaus": {
-      "state": "cached",
-      "last_success": "2026-12-14T20:50:17+01:00",
+      "state": "ok",
+      "last_success": "2026-12-22T12:21:39+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": "d31d47f4386f21d1cfc147abed9bee75d8d54e89d0d2f33d8160f0fc35f6c883",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "content_sha256": "c444631fd29891ae85bb84914655d9f9e84359a55e9434d3067b9a6538c8500f"
     },
     "campus": {
       "state": "cached",
-      "last_success": "2026-12-14T13:49:46+01:00",
-      "consecutive_failures": 1,
+      "last_success": "2026-12-22T12:17:47+01:00",
+      "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": "d59ac473e5e6d41284c03b8a6769aa2e8737ed448fdb074ff89ddc5771569acf"
+      "content_sha256": "0892142d4e5f7d78d74568b505e1b4d9702b21f0eeefce27c1dde9e71bea81c6"
     },
     "baschly": {
-      "state": "ok",
+      "state": "error",
+      "error": "ValueError: Baschly: Wochenabschnitt fehlt – möglicherweise Seitendesign geändert",
       "last_success": "2026-12-16T07:00:59+01:00",
-      "consecutive_failures": 0,
-      "parser_version": 2,
+      "consecutive_failures": 4,
       "content_sha256": "b85f60c68be2ceef958a6cf2f421c70563c5cc56cf1941989b543dfdf09aca20",
       "shown_week": "2026-12-14"
     },
     "losteria": {
       "state": "cached",
-      "last_success": "2026-12-04T05:24:12+01:00",
+      "last_success": "2026-12-22T12:11:35+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
       "content_sha256": null
     },
     "topfdeckel": {
-      "state": "review_pending",
-      "last_success": "2026-12-16T07:01:39+01:00",
+      "state": "ok_browser",
+      "last_success": "2026-12-22T12:22:21+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
-        "2026-12-14": "d334740da7542f153c82d4ff5310ebc67053ff661b6d8649fdc8bcb230307463",
-        "2026-12-15": "6b1136317f90716f1d6b58fde5197a53b9bca0e1c4ef04ac8f899e31ca3f9174",
-        "2026-12-16": "47799d9de0066326893b24a80b883d08733aba5aa21ec07e2ca9f1bbacafc7bc",
-        "2026-12-17": "c646557ffccf875eb6d8091ad5bac35d26c2d1c3ccd450072c57da0ed7f2b527",
-        "2026-12-18": "9fae49d557214b39c484f7c4990fe86eb5745eae11fc8e6abc0584f5736e8ac4"
-      },
-      "content_sha256": null,
-      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/topfdeckel: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+        "2026-12-21": "49091c45ab1d053bf55b10a9951ab68202d5322011be617f55a0d8e4111187c6",
+        "2026-12-22": "ad3192cafef4692551e768360965dc3798b7d0bb9c4fd396139178d97207669d",
+        "2026-12-23": "1c81f0436200294d80dbb2bb69fd00d860279b88c9186c61310732a84ab391b3",
+        "2026-12-24": "2a0440b6db588ebf39a4d364851a6cd46c5fa2989b0560659248b039c37516c1",
+        "2026-12-25": "0ac63a8fd8eb30b225a21ef27f5438ec838d7c602cab424f0f7d070f3276fb67"
+      }
     },
     "gruenehuette": {
       "state": "cached",
-      "last_success": "2026-12-14T13:56:06+01:00",
+      "last_success": "2026-12-22T12:17:47+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": "52147501741683cc4d90b18254d6bfc2217e86246fe53ba7bff68e33cdabedb9",
+      "content_sha256": "3d89d6e72fad8392805410914ed167df8c6782e00d6873ed995f1b2640f350e0",
       "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "lia": {
       "state": "cached",
-      "last_success": "2026-12-14T13:56:06+01:00",
+      "last_success": "2026-12-22T12:17:47+01:00",
       "consecutive_failures": 0,
       "parser_version": 4,
-      "content_sha256": "085320c143910bc6f10850498f3b262b262ed6771eb13b8adc337538923b34cf",
+      "content_sha256": null,
       "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     }
   },
-  "problems": [],
+  "problems": [
+    "baschly: ValueError: Baschly: Wochenabschnitt fehlt – möglicherweise Seitendesign geändert"
+  ],
   "schedule_url": "update-policy.json",
   "format_version": 1,
   "ai_repair": {
@@ -118,14 +115,14 @@
       "error": "Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
     },
     "campus": {
-      "last_checked": "2026-12-14T05:31:05+01:00",
+      "last_checked": "2026-12-17T10:31:08+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-14",
-      "source_fingerprint": null,
+      "source_fingerprint": "d59ac473e5e6d41284c03b8a6769aa2e8737ed448fdb074ff89ddc5771569acf",
       "model": "claude-sonnet-5-5",
-      "action": "failed_no_changes",
+      "action": "review_only",
       "repairs": 0,
-      "error": "Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
+      "error": null
     },
     "glashaus": {
       "last_checked": "2026-12-12T23:36:56+01:00",
@@ -158,7 +155,7 @@
       "error": "Claude API HTTP 401: Anthropic-Schlüssel abgelaufen – neuen Schlüssel ins Secret ANTHROPIC_API_KEY eintragen"
     },
     "losteria": {
-      "last_checked": "2026-12-15T07:01:15+01:00",
+      "last_checked": "2026-12-17T10:31:08+01:00",
       "review_version": "complete-v4-row-evidence",
       "review_week_start": "2026-12-14",
       "source_fingerprint": null,
@@ -181,30 +178,36 @@
   "topf_luna_audit": {
     "state": "waiting_batch",
     "model": "claude-sonnet-5-5",
-    "fingerprint": "5ee28db3c06ca3e3fca5eb4e3e03eec54cf6ce01c0e7cd610bf4c7bb64f83b81",
-    "checked_at": "2026-12-14T14:01:06+01:00",
+    "fingerprint": "5dc350c49db01276e94b69e1812db79b9968bf228a708e00277d55d44a6f0f85",
+    "checked_at": "2026-12-17T07:01:39+01:00",
     "validation_issues": [
       "Über 55 Gerichte: Ausgabe gekürzt/verdächtig"
     ],
-    "ai_only_examples": {},
+    "ai_only_examples": {
+      "2026-12-15": [
+        "süsskartoffel-cashew tikka masala in cremiger kokossauce",
+        "thai larb-salat mit faschiertem, kräutermix & limetten-dressing",
+        "kürbis- feta pfanne mit couscous"
+      ]
+    },
     "warnings": [
-      "Keine Menükombinationen oder Kombipreise auf den Tabs sichtbar.",
-      "Haussalat hat keinen eigenen Preis; der Vorspeisen-Tarif (klein 3,90 / groß 5,90) steht nur im Abschnittskopf und wurde als Abschnittstarif übernommen.",
-      "Dessert des Tages ohne konkrete Bezeichnung; der Preis 2,90 steht im Abschnittskopf.",
-      "Beilagen ohne Allergenangabe (Bulgur, Langkornreis & Blattsalat bei Chicken Fajita) bleiben ohne Allergene; bei Backhendl Streifen ist keine Beilage angegeben (Salat steht im Namen).",
-      "Allergenangaben in Klammern beziehen sich auf das Gericht inkl. Beilage; bei Suppen sind 'Veggie'/'Glutenfrei'-Labels sichtbar, Allergen G (Milch) wird aber trotzdem genannt."
+      "Keine Menükombinationen (z.B. Suppe + Hauptspeise) im Tab-Inhalt belegt.",
+      "Haussalat hat keinen eigenen Preis; der Preis stammt aus der Kopfzeile des Abschnitts Vorspeisen (klein 3,90 / groß 5,90). Die Zuordnung ist wahrscheinlich, aber nicht ausdrücklich belegt.",
+      "Dessert des Tages ohne konkrete Bezeichnung (nur Veggie-Hinweis). Der Preis 2,90 stammt aus der Abschnittskopfzeile.",
+      "Thai Larb-Salat: Optionale Beilage Basmatireis mit Allergenkennzeichen D (Fisch laut Legende) – ungewöhnlich, Aufpreis nicht angegeben.",
+      "Backhendl (Di), Fajita Chicken (Mi) und Hamshuka (Do): Beilage bzw. Allergene teilweise nicht angegeben (Backhendl ohne Beilage, Fajita und Hamshuka ohne Allergenkennzeichnung)."
     ],
     "usage": {
       "model": "claude-sonnet-5-5",
-      "input_tokens": 67935,
-      "output_tokens": 12479,
+      "input_tokens": 68154,
+      "output_tokens": 12604,
       "cache_read_input_tokens": 2443,
       "cache_creation_input_tokens": 0
     },
-    "note": "topf_browser/topfdeckel: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+    "note": "topf_browser/topfdeckel: Claude-Stapel läuft (seit 2026-12-22T11:14:54+00:00)"
   },
   "mensa_luna_audit": {
-    "checked_at": "2026-12-15T14:48:36+01:00",
+    "checked_at": "2026-12-16T21:47:26+01:00",
     "source_sha256": "de0e443eafe1602ad75147da2a5250e32837be4bfb04b3ebbfc895015e062dcf",
     "source_url": "https://www.wumensa.at/menuplan-deutsch/",
     "week_start": "2026-12-14",
@@ -222,40 +225,30 @@
     }
   },
   "topf_week_mains": {
-    "week": "2026-12-14",
+    "week": "2026-12-21",
     "mains": [
-      "backhendl streifen mit erdäpfel vogerlsalat gerösteten kürbiskernen",
-      "fajita chicken mit safranreis zitronen joghurt",
-      "griechisches moussaka aus dem ofen mit fleischragout schmormelanzani",
-      "halloumi pfanne mit mediterranem schmorgemüse joghurt kräuter dip",
-      "hamshuka mit cremigem hummus salat",
-      "indisches cashew beef in cremiger kormasauce",
-      "karfiolcurry in aromatischer mandel kokossauce mit süsskartoffeln",
-      "käsespätzle aus dem ofen mit geriebenem bergkäse",
-      "kürbis feta lasagne mit bechamelsauce",
-      "kürbis feta pfanne mit couscous",
-      "mediterrane hühnerpfanne mit ofengemüse getrockneten tomaten joghurt zitronen dip",
-      "mexikanisches süsskartoffel chili sin carne mit guacamole dip",
-      "mozzarella spätzle auflauf mit getrockneten tomaten",
-      "paprikahühnchen in cremiger rahmsauce",
-      "quesadillas mit faschiertem geschmolzenem cheddar sour cream dip",
-      "rindsgeschnetzeltes in cremiger pilzrahmsauce",
-      "süsskartoffel cashew tikka masala in cremiger kokossauce vegan",
-      "waldpilzgulasch in rahmsauce",
-      "zartes kalbsrahmgulasch in paprika oberssauce mit sauerrahm dip"
+      "alt wiener schinkenfleckerl mit überbackenem käse",
+      "chili con carne mit faschiertem guacamole dip",
+      "cremiges brokkoli kokoscurry mit gerösteten erdnüssen",
+      "cremiges pilzgeschnetzeltes mit kräuterreis",
+      "faschierter braten mit bratensaft kartoffelpüree bratensaft",
+      "geschmortes rindsgulasch in paprikasauce mit sauerrahm dip",
+      "gnocchi pomodoro mit burrata stückchen",
+      "grünes thai kokos curry mit süsskartoffeln wokgemüse",
+      "indisches butter chicken in cremiger cashewsauce mit joghurt dip",
+      "kürbis ricotta gratin aus dem ofen",
+      "marokanische karfiol pfanne mit joghurt knoblauch sauce",
+      "ofenfrische lasagne bolognese mit herzhaftem fleischragout mozzarella"
     ]
   },
   "quality_warnings": [
-    "finn 2026-12-14: kein Menü vorhanden",
-    "finn 2026-12-15: kein Menü vorhanden",
-    "finn 2026-12-16: kein Menü vorhanden",
-    "lia 2026-12-14: Preis fehlt: Hühnergeschnetzeltes mit Gemüse und Tomatensauce",
-    "lia 2026-12-14: Preis fehlt: Käsespätzle mit grünem Salat",
-    "lia 2026-12-15: Preis fehlt: Rindsragout mit Butterspätzle und Sauerrahm",
-    "lia 2026-12-15: Preis fehlt: Kürbis-Kichererbsen-Eintopf mit Reis",
-    "lia 2026-12-16: Preis fehlt: Lasagne al forno mit Parmesan und Tomatensauce",
-    "lia 2026-12-16: Preis fehlt: Mozzarella-Lasagne mit Parmesan und Tomatensauce"
+    "baschly 2026-12-21: kein Menü vorhanden",
+    "baschly 2026-12-22: kein Menü vorhanden",
+    "lia 2026-12-21: Preis fehlt: Pasta al Pollo mit Parmesan",
+    "lia 2026-12-21: Preis fehlt: Pasta Puttanesca mit Parmesan",
+    "lia 2026-12-22: Preis fehlt: Gemüse-Curry (v) mit Buchweizen und gebackenem Karfiol",
+    "lia 2026-12-22: Preis fehlt: Rinderbraten mit Rotkraut und Kartoffeln"
   ],
-  "quality_warning_count": 9,
+  "quality_warning_count": 6,
   "next_run": "Wachlauf Fr-Nacht bis Mo-Abend (Sa/So je 3x, Mo vormittags alle 15 Minuten, solange Menüs fehlen), sonst nach GitHub-Zeitplan (Europe/Vienna)"
 }

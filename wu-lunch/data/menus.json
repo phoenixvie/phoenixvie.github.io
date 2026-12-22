@@ -1,24 +1,24 @@
 {
-  "weekStart": "2026-12-14",
-  "weekEnd": "2026-12-18",
+  "weekStart": "2026-12-21",
+  "weekEnd": "2026-12-25",
   "timezone": "Europe/Vienna",
-  "checkedAt": "2026-12-16T07:00:59+01:00",
+  "checkedAt": "2026-12-22T12:21:39+01:00",
   "origin": "Originalquellen; Mensa KW45 direkt aus frisch heruntergeladener PDF geprüft (nicht durch bisherigen PDF-Parser)",
   "sources": [
     {
       "id": "mensa",
       "name": "WU Mensa",
       "url": "https://www.wumensa.at/menuplan-deutsch/",
-      "status": "ai_checked",
+      "status": "verified",
       "note": "Original PDF KW45 direkt als Dokument gelesen, SHA256 9dd2156f00184a29c8419dbb87fc6e16d578ad6d9f7ca4417bcc6118410b94b9",
-      "validFrom": "2026-12-14",
-      "validUntil": "2026-12-18"
+      "validFrom": "2026-12-21",
+      "validUntil": "2026-12-24"
     },
     {
       "id": "baschly",
       "name": "Baschly",
       "url": "https://shop.baschly.com/collections/lunch-special",
-      "status": "undated",
+      "status": "empty",
       "note": "",
       "validFrom": null,
       "validUntil": null
@@ -27,10 +27,10 @@
       "id": "finn",
       "name": "Finn",
       "url": "https://finn.wien/blogs/news/mittagsmenu",
-      "status": "empty",
+      "status": "ai_crosschecked",
       "note": "Original-Wochenkarte als Bild; automatischer Bildimport nur nach aktueller Wochenprüfung",
-      "validFrom": null,
-      "validUntil": null
+      "validFrom": "2026-12-21",
+      "validUntil": "2026-12-25"
     },
     {
       "id": "lia",
@@ -38,8 +38,8 @@
       "url": "https://lia.coffee/",
       "status": "verified",
       "note": "",
-      "validFrom": "2026-12-14",
-      "validUntil": "2026-12-18"
+      "validFrom": "2026-12-21",
+      "validUntil": "2026-12-25"
     },
     {
       "id": "campus",
@@ -47,17 +47,17 @@
       "url": "https://www.dascampus.at/dc-mittagsmenues",
       "status": "verified",
       "note": "",
-      "validFrom": "2026-12-14",
-      "validUntil": "2026-12-17"
+      "validFrom": "2026-12-21",
+      "validUntil": "2026-12-24"
     },
     {
       "id": "karmafood",
       "name": "Karma Food Messe/Prater",
       "url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
-      "status": "verified",
+      "status": "empty",
       "note": "Wochenmenü der Wiener Standorte; Messe/Prater, Ausstellungsstraße 63",
-      "validFrom": "2026-12-14",
-      "validUntil": "2026-12-18"
+      "validFrom": null,
+      "validUntil": null
     },
     {
       "id": "topfdeckel",
@@ -65,8 +65,8 @@
       "url": "https://topfdeckel.at/wochenmenu",
       "status": "verified",
       "note": "",
-      "validFrom": "2026-12-14",
-      "validUntil": "2026-12-18"
+      "validFrom": "2026-12-21",
+      "validUntil": "2026-12-25"
     },
     {
       "id": "omakueche",
@@ -83,8 +83,8 @@
       "url": "https://www.zurgruenenhuette.com/mittags-menu",
       "status": "verified",
       "note": "",
-      "validFrom": "2026-12-14",
-      "validUntil": "2026-12-18"
+      "validFrom": "2026-12-21",
+      "validUntil": "2026-12-25"
     },
     {
       "id": "glashaus",
@@ -92,14 +92,14 @@
       "url": "https://www.dasglashaus.at/menues",
       "status": "verified",
       "note": "",
-      "validFrom": "2026-12-14",
-      "validUntil": "2026-12-18"
+      "validFrom": "2026-12-21",
+      "validUntil": "2026-12-25"
     },
     {
       "id": "losteria",
       "name": "L'Osteria",
       "url": "https://losteria.net/at/menue/menu-della-casa/",
-      "status": "seasonal",
+      "status": "empty",
       "note": "",
       "validFrom": null,
       "validUntil": null
@@ -111,12 +111,12 @@
       "name": "WU Mensa",
       "monogram": "WU",
       "url": "https://www.wumensa.at/menuplan-deutsch/",
-      "status": "ai_checked",
+      "status": "verified",
       "note": "KI-PDF-Auswertung; Datums-, Text- und Schema-Prüfung bestanden",
-      "validFrom": "2026-12-14",
-      "validUntil": "2026-12-18",
+      "validFrom": "2026-12-21",
+      "validUntil": "2026-12-24",
       "days": {
-        "2026-12-14": [
+        "2026-12-21": [
           {
             "name": "Klare Gemüsesuppe Einlage",
             "price": null,
@@ -124,288 +124,73 @@
             "diet": "unknown",
             "description": "",
             "allergens": [],
-            "energy_kcal": null,
             "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Tagesuppe Klare Gemüsesuppe | Einlage",
-            "ai_confidence": "high",
-            "details_unpublished": false
+            "included_choices": []
           },
           {
-            "name": "Soup Deal: laut Tagesaushang",
-            "price": 4.25,
-            "category": "Soup Deal",
-            "diet": "unknown",
-            "description": "",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Soup Deal € 4,25 laut Tagesaushang",
-            "ai_confidence": "high",
-            "details_unpublished": true
-          },
-          {
-            "name": "Gratinierte Käsespätzle",
+            "name": "Eiernockerl Schnittlauch",
             "price": 5.8,
             "category": "Powered by plants / Veggie",
             "diet": "veggie",
-            "description": "Inklusive: Schnittlauch, Röstzwiebel",
+            "description": "",
             "allergens": [],
-            "energy_kcal": null,
             "included_soup": null,
-            "included_choices": [
-              "Schnittlauch",
-              "Röstzwiebel"
-            ],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Montag Veggie: Gratinierte Käsespätzle | Schnittlauch | Röstzwiebel € 5,80",
-            "ai_confidence": "high",
-            "details_unpublished": false
+            "included_choices": []
           },
           {
-            "name": "Chicken Tikka Masala",
+            "name": "Tandoori Hühnerkeule Gemüsereis",
             "price": 6.4,
             "category": "Meaty",
             "diet": "meat",
-            "description": "Inklusive: Basmatireis",
+            "description": "",
             "allergens": [],
-            "energy_kcal": null,
             "included_soup": null,
-            "included_choices": [
-              "Basmatireis"
-            ],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Montag Meaty: Chicken Tikka Masala | Basmatireis € 6,40",
-            "ai_confidence": "high",
-            "details_unpublished": false
+            "included_choices": []
           },
           {
-            "name": "Smart Menü: Deal des Tages + Suppe + Beilagensalat",
-            "price": 7.6,
-            "category": "Menüoption",
-            "diet": "unknown",
-            "description": "Zusatzkosten: Gesamtpreis Smart Menü € 7,60",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Mach den Deal des Tages jetzt zum Smart Menü! + Suppe + Beilagensalat um nur € 7,60",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Create your own... Bowl oder Wrap oder Salad",
-            "price": 7.9,
-            "category": "Bowls & Co",
-            "diet": "unknown",
-            "description": "Zusatzkosten: Special Topping € 2,00, Fleisch Topping € 2,50, Salad Deal € 4,25",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Bowls & Co Create your own...Bowl | Wrap | Salad € 7,90 Special Topping € 2,00 | Fleisch Topping € 2,50 Salad Deal € 4,25",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Hausgemachte Pasta, wahlweise Tomatensauce oder Pesto",
-            "price": 7.9,
-            "category": "Pasta & Co",
-            "diet": "unknown",
-            "description": "Zusatzkosten: Rinder Bolognese Aufpreis € 1,50",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "€ 7,90 Hausgemachte Pasta wahlweise Tomatensauce oder Pesto Rinder Bolognese Aufpreis € 1,50",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Hausgemachte Gnocchi, wahlweise Tomatensauce oder Pesto",
-            "price": 8.2,
-            "category": "Pasta & Co",
-            "diet": "unknown",
-            "description": "Zusatzkosten: Rinder Bolognese Aufpreis € 1,50",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "€ 8,20 Hausgemachte Gnocchi wahlweise Tomatensauce oder Pesto Rinder Bolognese Aufpreis € 1,50",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Riesen Bosna Bratwurst im Brötchen",
-            "price": 9.8,
+            "name": "Stück € Toppings nach Wahl VORBEHALTEN!",
+            "price": 3.9,
             "category": "Global & Grill",
             "diet": "unknown",
-            "description": "Inklusive: Senf, Ketchup, Zwiebel, Bosna-Gewürz, Dukatenchips",
+            "description": "",
             "allergens": [],
-            "energy_kcal": null,
             "included_soup": null,
-            "included_choices": [
-              "Senf",
-              "Ketchup",
-              "Zwiebel",
-              "Bosna-Gewürz",
-              "Dukatenchips"
-            ],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Riesen Bosna | Bratwurst im Brötchen | Senf, Ketchup, Zwiebel, Bosna-Gewürz | Dukatenchips € 9,80",
-            "ai_confidence": "high",
-            "details_unpublished": false
+            "included_choices": []
           }
         ],
-        "2026-12-15": [
+        "2026-12-22": [
           {
-            "name": "Knoblauchcremesuppe",
+            "name": "Kräutercremesuppe",
             "price": null,
             "category": "Tagessuppe",
             "diet": "unknown",
             "description": "",
             "allergens": [],
-            "energy_kcal": null,
             "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Tagesuppe Knoblauchcremesuppe",
-            "ai_confidence": "high",
-            "details_unpublished": false
+            "included_choices": []
           },
           {
-            "name": "Soup Deal: laut Tagesaushang",
-            "price": 4.25,
-            "category": "Soup Deal",
-            "diet": "unknown",
-            "description": "",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Soup Deal € 4,25 laut Tagesaushang",
-            "ai_confidence": "high",
-            "details_unpublished": true
-          },
-          {
-            "name": "Tortilla mit Gemüsefülle",
+            "name": "Orientalische Cous Cous & Linsen-Laibchen Chili Erdäpfel Dip",
             "price": 6.3,
             "category": "Powered by plants / Veggie",
             "diet": "veggie",
-            "description": "Inklusive: Chilireis",
+            "description": "",
             "allergens": [],
-            "energy_kcal": null,
             "included_soup": null,
-            "included_choices": [
-              "Chilireis"
-            ],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Dienstag Veggie: Tortilla mit Gemüsefülle | Chilireis € 6,30",
-            "ai_confidence": "high",
-            "details_unpublished": false
+            "included_choices": []
           },
           {
-            "name": "Käsekrainer Pommes",
+            "name": "Chicken Teriyaki Basmatireis",
             "price": 5.8,
             "category": "Meaty",
             "diet": "meat",
-            "description": "Inklusive: Zwiebelsenf",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [
-              "Zwiebelsenf"
-            ],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Dienstag Meaty: Käsekrainer | Pommes | Zwiebelsenf € 5,80",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Smart Menü: Deal des Tages + Suppe + Beilagensalat",
-            "price": 7.6,
-            "category": "Menüoption",
-            "diet": "unknown",
-            "description": "Zusatzkosten: Gesamtpreis Smart Menü € 7,60",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Mach den Deal des Tages jetzt zum Smart Menü! + Suppe + Beilagensalat um nur € 7,60",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Create your own... Bowl oder Wrap oder Salad",
-            "price": 7.9,
-            "category": "Bowls & Co",
-            "diet": "unknown",
-            "description": "Zusatzkosten: Special Topping € 2,00, Fleisch Topping € 2,50, Salad Deal € 4,25",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Bowls & Co Create your own...Bowl | Wrap | Salad € 7,90 Special Topping € 2,00 | Fleisch Topping € 2,50 Salad Deal € 4,25",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Hausgemachte Pasta, wahlweise Tomatensauce oder Pesto",
-            "price": 7.9,
-            "category": "Pasta & Co",
-            "diet": "unknown",
-            "description": "Zusatzkosten: Rinder Bolognese Aufpreis € 1,50",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "€ 7,90 Hausgemachte Pasta wahlweise Tomatensauce oder Pesto Rinder Bolognese Aufpreis € 1,50",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Hausgemachte Gnocchi, wahlweise Tomatensauce oder Pesto",
-            "price": 8.2,
-            "category": "Pasta & Co",
-            "diet": "unknown",
-            "description": "Zusatzkosten: Rinder Bolognese Aufpreis € 1,50",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "€ 8,20 Hausgemachte Gnocchi wahlweise Tomatensauce oder Pesto Rinder Bolognese Aufpreis € 1,50",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Gebratene Eiernudeln mit Gemüse, Tofu oder Hühnerfleisch, Teriyaki oder Currysauce",
-            "price": 9.8,
-            "category": "Global & Grill",
-            "diet": "unknown",
             "description": "",
             "allergens": [],
-            "energy_kcal": null,
             "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Gebratene Eiernudeln mit Gemüse | Tofu oder Hühnerfleisch | Teriyaki oder Currysauce € 9,80",
-            "ai_confidence": "high",
-            "details_unpublished": false
+            "included_choices": []
           }
         ],
-        "2026-12-16": [
+        "2026-12-23": [
           {
             "name": "Klare Gemüsesuppe Einlage",
             "price": null,
@@ -413,422 +198,32 @@
             "diet": "unknown",
             "description": "",
             "allergens": [],
-            "energy_kcal": null,
             "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Tagesuppe Klare Gemüsesuppe | Einlage",
-            "ai_confidence": "high",
-            "details_unpublished": false
+            "included_choices": []
           },
           {
-            "name": "Soup Deal: laut Tagesaushang",
-            "price": 4.25,
-            "category": "Soup Deal",
-            "diet": "unknown",
-            "description": "",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Soup Deal € 4,25 laut Tagesaushang",
-            "ai_confidence": "high",
-            "details_unpublished": true
-          },
-          {
-            "name": "Indisches Gemüse Masala",
+            "name": "Wiener Krautfleckerl Knoblauch-Sojajoghurt (vegan)",
             "price": 6.3,
             "category": "Powered by plants / Veggie",
             "diet": "veggie",
-            "description": "Inklusive: Limonen-Reis",
+            "description": "",
             "allergens": [],
-            "energy_kcal": null,
             "included_soup": null,
-            "included_choices": [
-              "Limonen-Reis"
-            ],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Mittwoch Veggie: Indisches Gemüse Masala | Limonen-Reis € 6,30",
-            "ai_confidence": "high",
-            "details_unpublished": false
+            "included_choices": []
           },
           {
-            "name": "Gebackenes Hühnerschnitzel",
+            "name": "Gebackenes Hühnerschnitzel Petersilkartoffel",
             "price": 5.8,
             "category": "Meaty",
             "diet": "meat",
-            "description": "Inklusive: Petersilkartoffel",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [
-              "Petersilkartoffel"
-            ],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Mittwoch Meaty: Gebackenes Hühnerschnitzel | Petersilkartoffel € 5,80",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Smart Menü: Deal des Tages + Suppe + Beilagensalat",
-            "price": 7.6,
-            "category": "Menüoption",
-            "diet": "unknown",
-            "description": "Zusatzkosten: Gesamtpreis Smart Menü € 7,60",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Mach den Deal des Tages jetzt zum Smart Menü! + Suppe + Beilagensalat um nur € 7,60",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Create your own... Bowl oder Wrap oder Salad",
-            "price": 7.9,
-            "category": "Bowls & Co",
-            "diet": "unknown",
-            "description": "Zusatzkosten: Special Topping € 2,00, Fleisch Topping € 2,50, Salad Deal € 4,25",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Bowls & Co Create your own...Bowl | Wrap | Salad € 7,90 Special Topping € 2,00 | Fleisch Topping € 2,50 Salad Deal € 4,25",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Hausgemachte Pasta, wahlweise Tomatensauce oder Pesto",
-            "price": 7.9,
-            "category": "Pasta & Co",
-            "diet": "unknown",
-            "description": "Zusatzkosten: Rinder Bolognese Aufpreis € 1,50",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "€ 7,90 Hausgemachte Pasta wahlweise Tomatensauce oder Pesto Rinder Bolognese Aufpreis € 1,50",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Hausgemachte Gnocchi, wahlweise Tomatensauce oder Pesto",
-            "price": 8.2,
-            "category": "Pasta & Co",
-            "diet": "unknown",
-            "description": "Zusatzkosten: Rinder Bolognese Aufpreis € 1,50",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "€ 8,20 Hausgemachte Gnocchi wahlweise Tomatensauce oder Pesto Rinder Bolognese Aufpreis € 1,50",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Bao Buns Pulled Pork oder Planted Pulled BBQ",
-            "price": 9.8,
-            "category": "Global & Grill",
-            "diet": "unknown",
             "description": "",
             "allergens": [],
-            "energy_kcal": null,
             "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Bao Buns Pulled Pork oder Planted Pulled BBQ € 9,80",
-            "ai_confidence": "high",
-            "details_unpublished": false
+            "included_choices": []
           }
         ],
-        "2026-12-17": [
-          {
-            "name": "Kartoffelcremesuppe",
-            "price": null,
-            "category": "Tagessuppe",
-            "diet": "unknown",
-            "description": "",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Tagesuppe Kartoffelcremesuppe",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Soup Deal: laut Tagesaushang",
-            "price": 4.25,
-            "category": "Soup Deal",
-            "diet": "unknown",
-            "description": "",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Soup Deal € 4,25 laut Tagesaushang",
-            "ai_confidence": "high",
-            "details_unpublished": true
-          },
-          {
-            "name": "Frühlingsrolle",
-            "price": 5.8,
-            "category": "Powered by plants / Veggie",
-            "diet": "veggie",
-            "description": "Inklusive: asiatischer Gemüsereis, Teriyakisauce",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [
-              "asiatischer Gemüsereis",
-              "Teriyakisauce"
-            ],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Donnerstag Veggie: Frühlingsrolle | asiatischer Gemüsereis | Teriyakisauce € 5,80",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Schweinsgulasch",
-            "price": 6.4,
-            "category": "Meaty",
-            "diet": "meat",
-            "description": "Inklusive: Teigwaren, Sauerrahm",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [
-              "Teigwaren",
-              "Sauerrahm"
-            ],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Donnerstag Meaty: Schweinsgulasch | Teigwaren| Sauerrahm € 6,40",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Smart Menü: Deal des Tages + Suppe + Beilagensalat",
-            "price": 7.6,
-            "category": "Menüoption",
-            "diet": "unknown",
-            "description": "Zusatzkosten: Gesamtpreis Smart Menü € 7,60",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Mach den Deal des Tages jetzt zum Smart Menü! + Suppe + Beilagensalat um nur € 7,60",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Create your own... Bowl oder Wrap oder Salad",
-            "price": 7.9,
-            "category": "Bowls & Co",
-            "diet": "unknown",
-            "description": "Zusatzkosten: Special Topping € 2,00, Fleisch Topping € 2,50, Salad Deal € 4,25",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Bowls & Co Create your own...Bowl | Wrap | Salad € 7,90 Special Topping € 2,00 | Fleisch Topping € 2,50 Salad Deal € 4,25",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Hausgemachte Pasta, wahlweise Tomatensauce oder Pesto",
-            "price": 7.9,
-            "category": "Pasta & Co",
-            "diet": "unknown",
-            "description": "Zusatzkosten: Rinder Bolognese Aufpreis € 1,50",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "€ 7,90 Hausgemachte Pasta wahlweise Tomatensauce oder Pesto Rinder Bolognese Aufpreis € 1,50",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Hausgemachte Gnocchi, wahlweise Tomatensauce oder Pesto",
-            "price": 8.2,
-            "category": "Pasta & Co",
-            "diet": "unknown",
-            "description": "Zusatzkosten: Rinder Bolognese Aufpreis € 1,50",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "€ 8,20 Hausgemachte Gnocchi wahlweise Tomatensauce oder Pesto Rinder Bolognese Aufpreis € 1,50",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Mensa Burger Pommes Beef oder Planted 'Crispy Chicken style'",
-            "price": 9.8,
-            "category": "Global & Grill",
-            "diet": "unknown",
-            "description": "",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Mensa Burger | Pommes Beef oder Planted 'Crispy Chicken style' € 9,80",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          }
-        ],
-        "2026-12-18": [
-          {
-            "name": "Klare Gemüsesuppe Einlage",
-            "price": null,
-            "category": "Tagessuppe",
-            "diet": "unknown",
-            "description": "",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Tagesuppe Klare Gemüsesuppe | Einlage",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Soup Deal: laut Tagesaushang",
-            "price": 4.25,
-            "category": "Soup Deal",
-            "diet": "unknown",
-            "description": "",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Soup Deal € 4,25 laut Tagesaushang",
-            "ai_confidence": "high",
-            "details_unpublished": true
-          },
-          {
-            "name": "Spaghetti Tomatensauce NO MEAT balls",
-            "price": 5.8,
-            "category": "Powered by plants / Veggie",
-            "diet": "veggie",
-            "description": "",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Freitag Veggie: Spaghetti | Tomatensauce | NO MEAT balls € 5,80",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Gebackener Seelachs",
-            "price": 6.4,
-            "category": "Meaty",
-            "diet": "meat",
-            "description": "Inklusive: Petersil-Erdäpfel, Sc. Tartare",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [
-              "Petersil-Erdäpfel",
-              "Sc. Tartare"
-            ],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Freitag Meaty: Gebackener Seelachs | Petersil-Erdäpfel | Sc. Tartare € 6,40",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Smart Menü: Deal des Tages + Suppe + Beilagensalat",
-            "price": 7.6,
-            "category": "Menüoption",
-            "diet": "unknown",
-            "description": "Zusatzkosten: Gesamtpreis Smart Menü € 7,60",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Mach den Deal des Tages jetzt zum Smart Menü! + Suppe + Beilagensalat um nur € 7,60",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Create your own... Bowl oder Wrap oder Salad",
-            "price": 7.9,
-            "category": "Bowls & Co",
-            "diet": "unknown",
-            "description": "Zusatzkosten: Special Topping € 2,00, Fleisch Topping € 2,50, Salad Deal € 4,25",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Bowls & Co Create your own...Bowl | Wrap | Salad € 7,90 Special Topping € 2,00 | Fleisch Topping € 2,50 Salad Deal € 4,25",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Hausgemachte Pasta, wahlweise Tomatensauce oder Pesto",
-            "price": 7.9,
-            "category": "Pasta & Co",
-            "diet": "unknown",
-            "description": "Zusatzkosten: Rinder Bolognese Aufpreis € 1,50",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "€ 7,90 Hausgemachte Pasta wahlweise Tomatensauce oder Pesto Rinder Bolognese Aufpreis € 1,50",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Hausgemachte Gnocchi, wahlweise Tomatensauce oder Pesto",
-            "price": 8.2,
-            "category": "Pasta & Co",
-            "diet": "unknown",
-            "description": "Zusatzkosten: Rinder Bolognese Aufpreis € 1,50",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "€ 8,20 Hausgemachte Gnocchi wahlweise Tomatensauce oder Pesto Rinder Bolognese Aufpreis € 1,50",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          },
-          {
-            "name": "Food Waste Day",
-            "price": null,
-            "category": "Global & Grill",
-            "diet": "unknown",
-            "description": "",
-            "allergens": [],
-            "energy_kcal": null,
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-            "evidence_excerpt": "Global & Grill ... Food Waste Day",
-            "ai_confidence": "high",
-            "details_unpublished": false
-          }
-        ]
+        "2026-12-24": [],
+        "2026-12-25": []
       }
     },
     {
@@ -836,151 +231,16 @@
       "name": "Baschly",
       "monogram": "BA",
       "url": "https://shop.baschly.com/collections/lunch-special",
-      "status": "undated",
+      "status": "empty",
       "note": "",
       "validFrom": null,
       "validUntil": null,
       "days": {
-        "2026-12-14": [
-          {
-            "name": "Knackiger Gemüse-Wok mit Jasminreis, Frühlingsrollen und Sweet-Chili-Sauce",
-            "price": 9.5,
-            "category": "Veggie",
-            "diet": "veggie",
-            "description": "Mit Tagessuppe oder kleinem Salat",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [
-              "Tagessuppe",
-              "kleiner Salat"
-            ]
-          },
-          {
-            "name": "Butter Chicken Masala mit Basmatireis",
-            "price": 9.5,
-            "category": "Fleisch",
-            "diet": "meat",
-            "description": "Mit Tagessuppe oder kleinem Salat",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [
-              "Tagessuppe",
-              "kleiner Salat"
-            ]
-          }
-        ],
-        "2026-12-15": [
-          {
-            "name": "Ofen Süßkartoffel mit gegrilltem Gemüse, Parmesan und Joghurt-Kräutersoße mit Rukola Salat",
-            "price": 9.5,
-            "category": "Veggie",
-            "diet": "veggie",
-            "description": "Mit Tagessuppe oder kleinem Salat",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [
-              "Tagessuppe",
-              "kleiner Salat"
-            ]
-          },
-          {
-            "name": "Hühnerschnitzel und Preiselbeeren mit Kartoffel Salat",
-            "price": 9.5,
-            "category": "Fleisch",
-            "diet": "meat",
-            "description": "Mit Tagessuppe oder kleinem Salat",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [
-              "Tagessuppe",
-              "kleiner Salat"
-            ]
-          }
-        ],
-        "2026-12-16": [
-          {
-            "name": "Thai Kokos Gemüse Curry mit Basmatireis",
-            "price": 9.5,
-            "category": "Veggie",
-            "diet": "veggie",
-            "description": "Mit Tagessuppe oder kleinem Salat",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [
-              "Tagessuppe",
-              "kleiner Salat"
-            ]
-          },
-          {
-            "name": "Crispy Chicken mit gebratenem Eierreis",
-            "price": 9.5,
-            "category": "Fleisch",
-            "diet": "meat",
-            "description": "Mit Tagessuppe oder kleinem Salat",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [
-              "Tagessuppe",
-              "kleiner Salat"
-            ]
-          }
-        ],
-        "2026-12-17": [
-          {
-            "name": "Linsen Gemüse Curry mit Basmatireis",
-            "price": 9.5,
-            "category": "Veggie",
-            "diet": "veggie",
-            "description": "Mit Tagessuppe oder kleinem Salat",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [
-              "Tagessuppe",
-              "kleiner Salat"
-            ]
-          },
-          {
-            "name": "Chicken Manchurian mit Basmatireis",
-            "price": 9.5,
-            "category": "Fleisch",
-            "diet": "meat",
-            "description": "Mit Tagessuppe oder kleinem Salat",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [
-              "Tagessuppe",
-              "kleiner Salat"
-            ]
-          }
-        ],
-        "2026-12-18": [
-          {
-            "name": "Falafel-Bowl mit Reis, Hummus, frischem Salat & Gemüse",
-            "price": 9.5,
-            "category": "Veggie",
-            "diet": "veggie",
-            "description": "Mit Tagessuppe oder kleinem Salat",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [
-              "Tagessuppe",
-              "kleiner Salat"
-            ]
-          },
-          {
-            "name": "Tandoori Chicken Tikka Masala mit Basmatireis",
-            "price": 9.5,
-            "category": "Fleisch",
-            "diet": "meat",
-            "description": "Mit Tagessuppe oder kleinem Salat",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [
-              "Tagessuppe",
-              "kleiner Salat"
-            ]
-          }
-        ]
+        "2026-12-21": [],
+        "2026-12-22": [],
+        "2026-12-23": [],
+        "2026-12-24": [],
+        "2026-12-25": []
       }
     },
     {
@@ -989,17 +249,98 @@
       "monogram": "FI",
       "url": "https://finn.wien/blogs/news/mittagsmenu",
       "note": "Wochenbild, Wochenkennzeichnung und zwei KI-Modellprüfungen",
-      "status": "empty",
+      "status": "ai_crosschecked",
       "days": {
-        "2026-12-14": [],
-        "2026-12-15": [],
-        "2026-12-16": [],
-        "2026-12-17": [],
-        "2026-12-18": []
+        "2026-12-21": [
+          {
+            "name": "Pasta Puttanesca mit Parmesan",
+            "price": 10.0,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw52.jpg?v=1797772258",
+            "evidence_excerpt": "VEGGIE Pasta Puttanesca mit Parmesan ACGLO",
+            "ai_confidence": "two-model-agreement"
+          },
+          {
+            "name": "Pasta al Pollo mit Parmesan",
+            "price": 10.0,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw52.jpg?v=1797772258",
+            "evidence_excerpt": "FLEISCH Pasta al Pollo mit Parmesan ACGLO",
+            "ai_confidence": "two-model-agreement"
+          }
+        ],
+        "2026-12-22": [
+          {
+            "name": "Pflanzliches Schnitzel mit Kartoffelpüree",
+            "price": 10.0,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw52.jpg?v=1797772258",
+            "evidence_excerpt": "VEGGIE Pflanzliches Schnitzel mit Kartoffelpüree FGLO",
+            "ai_confidence": "two-model-agreement"
+          },
+          {
+            "name": "Gegrillte Hühnerbrust mit Gemüse-Couscous",
+            "price": 10.0,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw52.jpg?v=1797772258",
+            "evidence_excerpt": "FLEISCH Gegrillte Hühnerbrust mit Gemüse-Couscous AL",
+            "ai_confidence": "two-model-agreement"
+          }
+        ],
+        "2026-12-23": [
+          {
+            "name": "Pflanzlicher Fisch mit Kartoffelpüree",
+            "price": 10.0,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw52.jpg?v=1797772258",
+            "evidence_excerpt": "VEGGIE Pflanzlicher Fisch mit Kartoffelpüree ACDG",
+            "ai_confidence": "two-model-agreement"
+          },
+          {
+            "name": "Gebackener Seelachs mit Kartoffelpüree",
+            "price": 10.0,
+            "category": "Fisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw52.jpg?v=1797772258",
+            "evidence_excerpt": "FISCH Gebackener Seelachs mit Kartoffelpüree ACDG",
+            "ai_confidence": "two-model-agreement"
+          }
+        ],
+        "2026-12-24": [],
+        "2026-12-25": []
       },
       "seasonal": [],
-      "validFrom": null,
-      "validUntil": null
+      "validFrom": "2026-12-21",
+      "validUntil": "2026-12-25"
     },
     {
       "id": "lia",
@@ -1008,17 +349,20 @@
       "url": "https://lia.coffee/",
       "status": "verified",
       "note": "",
-      "validFrom": "2026-12-14",
-      "validUntil": "2026-12-18",
+      "validFrom": "2026-12-21",
+      "validUntil": "2026-12-25",
       "days": {
-        "2026-12-14": [
+        "2026-12-21": [
           {
-            "name": "Hühnergeschnetzeltes mit Gemüse und Tomatensauce",
+            "name": "Pasta al Pollo mit Parmesan",
             "price": null,
             "category": "Hauptgericht",
             "diet": "meat",
             "description": "Suppe oder Salat auf Wunsch; Preis nicht bestätigt; AG-Sticker -1,00 €",
             "allergens": [
+              "A",
+              "C",
+              "G",
               "L",
               "O"
             ],
@@ -1026,7 +370,7 @@
             "included_choices": []
           },
           {
-            "name": "Käsespätzle mit grünem Salat",
+            "name": "Pasta Puttanesca mit Parmesan",
             "price": null,
             "category": "Hauptgericht",
             "diet": "veggie",
@@ -1042,9 +386,41 @@
             "included_choices": []
           }
         ],
-        "2026-12-15": [
+        "2026-12-22": [
           {
-            "name": "Rindsragout mit Butterspätzle und Sauerrahm",
+            "name": "Gemüse-Curry (v) mit Buchweizen und gebackenem Karfiol",
+            "price": null,
+            "category": "Hauptgericht",
+            "diet": "veggie",
+            "description": "Suppe oder Salat auf Wunsch; Preis nicht bestätigt; AG-Sticker -1,00 €",
+            "allergens": [
+              "A",
+              "C",
+              "L"
+            ],
+            "included_soup": null,
+            "included_choices": []
+          },
+          {
+            "name": "Rinderbraten mit Rotkraut und Kartoffeln",
+            "price": null,
+            "category": "Hauptgericht",
+            "diet": "meat",
+            "description": "Suppe oder Salat auf Wunsch; Preis nicht bestätigt; AG-Sticker -1,00 €",
+            "allergens": [
+              "A",
+              "G",
+              "L",
+              "M",
+              "O"
+            ],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
+        "2026-12-23": [
+          {
+            "name": "Gebackener Seelachs mit Kartoffelpüree",
             "price": null,
             "category": "Hauptgericht",
             "diet": "meat",
@@ -1052,112 +428,51 @@
             "allergens": [
               "A",
               "C",
-              "G",
-              "L"
+              "D",
+              "G"
             ],
             "included_soup": null,
             "included_choices": []
           },
           {
-            "name": "Kürbis-Kichererbsen-Eintopf mit Reis",
-            "price": null,
-            "category": "Hauptgericht",
-            "diet": "veggie",
-            "description": "Suppe oder Salat auf Wunsch; Preis nicht bestätigt; AG-Sticker -1,00 €",
-            "allergens": [
-              "L"
-            ],
-            "included_soup": null,
-            "included_choices": []
-          }
-        ],
-        "2026-12-16": [
-          {
-            "name": "Lasagne al forno mit Parmesan und Tomatensauce",
-            "price": null,
-            "category": "Hauptgericht",
-            "diet": "meat",
-            "description": "Suppe oder Salat auf Wunsch; Preis nicht bestätigt; AG-Sticker -1,00 €",
-            "allergens": [
-              "A",
-              "G",
-              "L",
-              "O"
-            ],
-            "included_soup": null,
-            "included_choices": []
-          },
-          {
-            "name": "Mozzarella-Lasagne mit Parmesan und Tomatensauce",
+            "name": "Spinatknödel mit Tomatensauce",
             "price": null,
             "category": "Hauptgericht",
             "diet": "veggie",
             "description": "Suppe oder Salat auf Wunsch; Preis nicht bestätigt; AG-Sticker -1,00 €",
             "allergens": [
               "A",
-              "G",
-              "L",
-              "O"
+              "C",
+              "G"
             ],
             "included_soup": null,
             "included_choices": []
           }
         ],
-        "2026-12-17": [
+        "2026-12-24": [
           {
-            "name": "Paprika mit Reis-Rindfleischfüllung auf Tomatensauce",
+            "name": "Geschlossen",
             "price": null,
-            "category": "Hauptgericht",
-            "diet": "meat",
-            "description": "Suppe oder Salat auf Wunsch; Preis nicht bestätigt; AG-Sticker -1,00 €",
-            "allergens": [
-              "L",
-              "O"
-            ],
+            "category": "Hinweis",
+            "diet": "unknown",
+            "description": "",
+            "allergens": [],
             "included_soup": null,
-            "included_choices": []
-          },
-          {
-            "name": "Rote-Linsen-Dal mit Reis",
-            "price": null,
-            "category": "Hauptgericht",
-            "diet": "veggie",
-            "description": "Suppe oder Salat auf Wunsch; Preis nicht bestätigt; AG-Sticker -1,00 €",
-            "allergens": [
-              "L"
-            ],
-            "included_soup": null,
-            "included_choices": []
+            "included_choices": [],
+            "priceLabel": " "
           }
         ],
-        "2026-12-18": [
+        "2026-12-25": [
           {
-            "name": "Rindfleisch-Gemüse-Wok mit Reis",
+            "name": "Feiertag",
             "price": null,
-            "category": "Hauptgericht",
-            "diet": "meat",
-            "description": "Suppe oder Salat auf Wunsch; Preis nicht bestätigt; AG-Sticker -1,00 €",
-            "allergens": [
-              "F",
-              "L",
-              "O"
-            ],
+            "category": "Hinweis",
+            "diet": "unknown",
+            "description": "",
+            "allergens": [],
             "included_soup": null,
-            "included_choices": []
-          },
-          {
-            "name": "Tofu-Gemüse-Wok mit Reis",
-            "price": null,
-            "category": "Hauptgericht",
-            "diet": "veggie",
-            "description": "Suppe oder Salat auf Wunsch; Preis nicht bestätigt; AG-Sticker -1,00 €",
-            "allergens": [
-              "F",
-              "L",
-              "O"
-            ],
-            "included_soup": null,
-            "included_choices": []
+            "included_choices": [],
+            "priceLabel": " "
           }
         ]
       }
@@ -1169,12 +484,12 @@
       "url": "https://www.dascampus.at/dc-mittagsmenues",
       "status": "verified",
       "note": "",
-      "validFrom": "2026-12-14",
-      "validUntil": "2026-12-17",
+      "validFrom": "2026-12-21",
+      "validUntil": "2026-12-24",
       "days": {
-        "2026-12-14": [
+        "2026-12-21": [
           {
-            "name": "Ofenfrischer Schweinsbraten mit Knödel und Krautsalat",
+            "name": "Geschmorte Rinderbrust mit Apfelrotkraut und Kartoffelgratin",
             "price": 13.9,
             "category": "Menü mit Fleisch",
             "diet": "meat",
@@ -1185,7 +500,7 @@
             "price_source": "admin_tariff"
           },
           {
-            "name": "Hausgemachte Käsespätzle mit Röstzwiebeln",
+            "name": "Geröstete Knödel mit Ei und Bergkäse, dazu grüner Salat",
             "price": 12.9,
             "category": "Vegetarisches Menü",
             "diet": "veggie",
@@ -1196,9 +511,9 @@
             "price_source": "admin_tariff"
           }
         ],
-        "2026-12-15": [
+        "2026-12-22": [
           {
-            "name": "Gegrillter Zander mit Paprikagemüse und Bratkartoffeln",
+            "name": "Paprika-Huhn mit Sauerrahm und Butternockerln",
             "price": 13.9,
             "category": "Menü mit Fleisch",
             "diet": "meat",
@@ -1209,7 +524,7 @@
             "price_source": "admin_tariff"
           },
           {
-            "name": "Kürbis-Gnocchi in Kürbissauce mit Grana",
+            "name": "Gebackenes Sellerieschnitzel in Winterpanade mit Sauce Tartare",
             "price": 12.9,
             "category": "Vegetarisches Menü",
             "diet": "veggie",
@@ -1220,9 +535,9 @@
             "price_source": "admin_tariff"
           }
         ],
-        "2026-12-16": [
+        "2026-12-23": [
           {
-            "name": "Gebackene Hühnerkeule mit Kartoffelsalat",
+            "name": "Champignon-Schnitzel vom Schwein mit Erbsenreis",
             "price": 13.9,
             "category": "Menü mit Fleisch",
             "diet": "meat",
@@ -1233,7 +548,7 @@
             "price_source": "admin_tariff"
           },
           {
-            "name": "Spinatstrudel mit Kräutersauce",
+            "name": "Überbackene Spinat-Frischkäse Canneloni",
             "price": 12.9,
             "category": "Vegetarisches Menü",
             "diet": "veggie",
@@ -1244,31 +559,8 @@
             "price_source": "admin_tariff"
           }
         ],
-        "2026-12-17": [
-          {
-            "name": "Gekochtes Rindfleisch mit Kartoffeln und Semmelkren",
-            "price": 13.9,
-            "category": "Menü mit Fleisch",
-            "diet": "meat",
-            "description": "",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "price_source": "admin_tariff"
-          },
-          {
-            "name": "Gebratener Eierreis mit Gemüse und Knoblauchsauce",
-            "price": 12.9,
-            "category": "Vegetarisches Menü",
-            "diet": "veggie",
-            "description": "",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "price_source": "admin_tariff"
-          }
-        ],
-        "2026-12-18": []
+        "2026-12-24": [],
+        "2026-12-25": []
       }
     },
     {
@@ -1277,217 +569,17 @@
       "monogram": "KF",
       "url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
       "note": "HTML-Tageskarte + unabhängiger Original-PDF-Tarifabgleich",
-      "status": "verified",
+      "status": "empty",
       "days": {
-        "2026-12-14": [
-          {
-            "name": "Orientalische Couscous Bowl mit Harissa Dip",
-            "price": 10.5,
-            "category": "Hauptgericht",
-            "diet": "vegan",
-            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
-            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "730257a997974f3fc60229917a38ca6127f6a76c9314174411e757a92823fcaa"
-          },
-          {
-            "name": "Tofu Mango Coconut Veggie Curry",
-            "price": 11.5,
-            "category": "Special",
-            "diet": "vegan",
-            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
-            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "730257a997974f3fc60229917a38ca6127f6a76c9314174411e757a92823fcaa"
-          },
-          {
-            "name": "Dal Makhni mit veganer Butter",
-            "price": 10.5,
-            "category": "Hauptgericht",
-            "diet": "vegan",
-            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
-            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "730257a997974f3fc60229917a38ca6127f6a76c9314174411e757a92823fcaa"
-          }
-        ],
-        "2026-12-15": [
-          {
-            "name": "Veggie Bolognese Lasagne mit Salat",
-            "price": 10.5,
-            "category": "Hauptgericht",
-            "diet": "veggie",
-            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
-            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "730257a997974f3fc60229917a38ca6127f6a76c9314174411e757a92823fcaa"
-          },
-          {
-            "name": "Vegetarisches Butter Gemüse Curry",
-            "price": 10.5,
-            "category": "Hauptgericht",
-            "diet": "vegan",
-            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
-            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "730257a997974f3fc60229917a38ca6127f6a76c9314174411e757a92823fcaa"
-          },
-          {
-            "name": "Dal mit Punjabi Gewürz Tadka",
-            "price": 10.5,
-            "category": "Hauptgericht",
-            "diet": "vegan",
-            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
-            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "730257a997974f3fc60229917a38ca6127f6a76c9314174411e757a92823fcaa"
-          }
-        ],
-        "2026-12-16": [
-          {
-            "name": "Kaffir Lime Kokos Biryani mit Raita",
-            "price": 10.5,
-            "category": "Hauptgericht",
-            "diet": "vegan",
-            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
-            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "730257a997974f3fc60229917a38ca6127f6a76c9314174411e757a92823fcaa"
-          },
-          {
-            "name": "Vindaloo Veggie Curry",
-            "price": 10.5,
-            "category": "Hauptgericht",
-            "diet": "vegan",
-            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
-            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "730257a997974f3fc60229917a38ca6127f6a76c9314174411e757a92823fcaa"
-          },
-          {
-            "name": "Veggie (M)eatballs mit Parmesan",
-            "price": 11.5,
-            "category": "Special",
-            "diet": "vegan",
-            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
-            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "730257a997974f3fc60229917a38ca6127f6a76c9314174411e757a92823fcaa"
-          }
-        ],
-        "2026-12-17": [
-          {
-            "name": "White Bean Pesto Lasagne mit Salat",
-            "price": 10.5,
-            "category": "Hauptgericht",
-            "diet": "veggie",
-            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
-            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "730257a997974f3fc60229917a38ca6127f6a76c9314174411e757a92823fcaa"
-          },
-          {
-            "name": "Kashmiri Kokos Süßkartoffel Curry",
-            "price": 10.5,
-            "category": "Hauptgericht",
-            "diet": "vegan",
-            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
-            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "730257a997974f3fc60229917a38ca6127f6a76c9314174411e757a92823fcaa"
-          },
-          {
-            "name": "South Indian Dal mit Kürbis",
-            "price": 10.5,
-            "category": "Hauptgericht",
-            "diet": "vegan",
-            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
-            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "730257a997974f3fc60229917a38ca6127f6a76c9314174411e757a92823fcaa"
-          }
-        ],
-        "2026-12-18": [
-          {
-            "name": "Bean Power Biryani mit Röstzwiebel",
-            "price": 10.5,
-            "category": "Hauptgericht",
-            "diet": "vegan",
-            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
-            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "730257a997974f3fc60229917a38ca6127f6a76c9314174411e757a92823fcaa"
-          },
-          {
-            "name": "Gelbes Thai Veggie Curry",
-            "price": 10.5,
-            "category": "Hauptgericht",
-            "diet": "vegan",
-            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
-            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "730257a997974f3fc60229917a38ca6127f6a76c9314174411e757a92823fcaa"
-          },
-          {
-            "name": "Green Palak Dal",
-            "price": 10.5,
-            "category": "Hauptgericht",
-            "diet": "vegan",
-            "description": "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich.",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://karmafood.at/pages/wochenmenu-karma-food-wien",
-            "price_source": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-veganer-Lunch-Kw51.pdf?v=1797002987",
-            "source_sha256": "730257a997974f3fc60229917a38ca6127f6a76c9314174411e757a92823fcaa"
-          }
-        ]
+        "2026-12-21": [],
+        "2026-12-22": [],
+        "2026-12-23": [],
+        "2026-12-24": [],
+        "2026-12-25": []
       },
       "seasonal": [],
-      "validFrom": "2026-12-14",
-      "validUntil": "2026-12-18"
+      "validFrom": null,
+      "validUntil": null
     },
     {
       "id": "topfdeckel",
@@ -1496,10 +588,272 @@
       "url": "https://topfdeckel.at/wochenmenu",
       "status": "verified",
       "note": "Alle fünf Wochentage über echte Browser-Tabs der offiziellen Wochenmenü-Seite geprüft.",
-      "validFrom": "2026-12-14",
-      "validUntil": "2026-12-18",
+      "validFrom": "2026-12-21",
+      "validUntil": "2026-12-25",
       "days": {
-        "2026-12-14": [
+        "2026-12-21": [
+          {
+            "name": "Kürbiscremesuppe",
+            "price": 3.9,
+            "category": "Suppe",
+            "diet": "unknown",
+            "description": "Vorspeise, separat erhältlich; klein / groß",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_small": 3.9,
+            "price_large": 5.9,
+            "source_url": "https://topfdeckel.at/wochenmenu",
+            "source_day": "2026-12-21",
+            "source_sha256": "49091c45ab1d053bf55b10a9951ab68202d5322011be617f55a0d8e4111187c6"
+          },
+          {
+            "name": "Haussalat",
+            "price": 3.9,
+            "category": "Salat",
+            "diet": "veggie",
+            "description": "Vorspeise, separat erhältlich; klein / groß",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_small": 3.9,
+            "price_large": 5.9,
+            "source_url": "https://topfdeckel.at/wochenmenu",
+            "source_day": "2026-12-21",
+            "source_sha256": "49091c45ab1d053bf55b10a9951ab68202d5322011be617f55a0d8e4111187c6"
+          },
+          {
+            "name": "Ofenfrische Lasagne Bolognese mit herzhaftem Fleischragout, Mozzarella",
+            "price": 7.5,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Preis klein / groß",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_small": 7.5,
+            "price_large": 11.9,
+            "source_url": "https://topfdeckel.at/wochenmenu",
+            "source_day": "2026-12-21",
+            "source_sha256": "49091c45ab1d053bf55b10a9951ab68202d5322011be617f55a0d8e4111187c6"
+          },
+          {
+            "name": "Geschmortes Rindsgulasch in Paprikasauce mit Sauerrahm Dip",
+            "price": 7.5,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Preis klein / groß",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_small": 7.5,
+            "price_large": 11.9,
+            "source_url": "https://topfdeckel.at/wochenmenu",
+            "source_day": "2026-12-21",
+            "source_sha256": "49091c45ab1d053bf55b10a9951ab68202d5322011be617f55a0d8e4111187c6"
+          },
+          {
+            "name": "Gnocchi Pomodoro mit Burrata Stückchen",
+            "price": 7.5,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Preis klein / groß",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_small": 7.5,
+            "price_large": 11.9,
+            "source_url": "https://topfdeckel.at/wochenmenu",
+            "source_day": "2026-12-21",
+            "source_sha256": "49091c45ab1d053bf55b10a9951ab68202d5322011be617f55a0d8e4111187c6"
+          },
+          {
+            "name": "Grünes Thai-Kokos-Curry mit Süßkartoffeln & Wokgemüse",
+            "price": 7.5,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Preis klein / groß",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_small": 7.5,
+            "price_large": 11.9,
+            "source_url": "https://topfdeckel.at/wochenmenu",
+            "source_day": "2026-12-21",
+            "source_sha256": "49091c45ab1d053bf55b10a9951ab68202d5322011be617f55a0d8e4111187c6"
+          },
+          {
+            "name": "Dessert des Tages",
+            "price": 2.9,
+            "category": "Nachspeise",
+            "diet": "unknown",
+            "description": "Separat erhältlich",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://topfdeckel.at/wochenmenu",
+            "source_day": "2026-12-21",
+            "source_sha256": "49091c45ab1d053bf55b10a9951ab68202d5322011be617f55a0d8e4111187c6"
+          },
+          {
+            "name": "Light Lunch Kombi: kleines Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
+            "price": 9.5,
+            "category": "Menükombo",
+            "diet": "unknown",
+            "description": "Eine Option zum kleinen Hauptgericht wählbar",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://topfdeckel.at/wochenmenu",
+            "source_day": "2026-12-21",
+            "source_sha256": "49091c45ab1d053bf55b10a9951ab68202d5322011be617f55a0d8e4111187c6"
+          },
+          {
+            "name": "Big Lunch Kombi: großes Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
+            "price": 13.9,
+            "category": "Menükombo",
+            "diet": "unknown",
+            "description": "Eine Option zum großen Hauptgericht wählbar",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://topfdeckel.at/wochenmenu",
+            "source_day": "2026-12-21",
+            "source_sha256": "49091c45ab1d053bf55b10a9951ab68202d5322011be617f55a0d8e4111187c6"
+          }
+        ],
+        "2026-12-22": [
+          {
+            "name": "Karotten-Ingwercremesuppe",
+            "price": 3.9,
+            "category": "Suppe",
+            "diet": "unknown",
+            "description": "Vorspeise, separat erhältlich; klein / groß",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_small": 3.9,
+            "price_large": 5.9,
+            "source_url": "https://topfdeckel.at/wochenmenu",
+            "source_day": "2026-12-22",
+            "source_sha256": "ad3192cafef4692551e768360965dc3798b7d0bb9c4fd396139178d97207669d"
+          },
+          {
+            "name": "Haussalat",
+            "price": 3.9,
+            "category": "Salat",
+            "diet": "veggie",
+            "description": "Vorspeise, separat erhältlich; klein / groß",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_small": 3.9,
+            "price_large": 5.9,
+            "source_url": "https://topfdeckel.at/wochenmenu",
+            "source_day": "2026-12-22",
+            "source_sha256": "ad3192cafef4692551e768360965dc3798b7d0bb9c4fd396139178d97207669d"
+          },
+          {
+            "name": "Faschierter Braten mit Bratensaft, Kartoffelpüree",
+            "price": 7.5,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Preis klein / groß",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_small": 7.5,
+            "price_large": 11.9,
+            "source_url": "https://topfdeckel.at/wochenmenu",
+            "source_day": "2026-12-22",
+            "source_sha256": "ad3192cafef4692551e768360965dc3798b7d0bb9c4fd396139178d97207669d"
+          },
+          {
+            "name": "Indisches Butter Chicken in cremiger Cashewsauce mit Joghurt-Dip",
+            "price": 7.5,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Preis klein / groß",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_small": 7.5,
+            "price_large": 11.9,
+            "source_url": "https://topfdeckel.at/wochenmenu",
+            "source_day": "2026-12-22",
+            "source_sha256": "ad3192cafef4692551e768360965dc3798b7d0bb9c4fd396139178d97207669d"
+          },
+          {
+            "name": "Cremiges Pilzgeschnetzeltes mit Kräuterreis",
+            "price": 7.5,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Preis klein / groß",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_small": 7.5,
+            "price_large": 11.9,
+            "source_url": "https://topfdeckel.at/wochenmenu",
+            "source_day": "2026-12-22",
+            "source_sha256": "ad3192cafef4692551e768360965dc3798b7d0bb9c4fd396139178d97207669d"
+          },
+          {
+            "name": "Kürbis-Ricotta-Gratin aus dem Ofen",
+            "price": 7.5,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Preis klein / groß",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "price_small": 7.5,
+            "price_large": 11.9,
+            "source_url": "https://topfdeckel.at/wochenmenu",
+            "source_day": "2026-12-22",
+            "source_sha256": "ad3192cafef4692551e768360965dc3798b7d0bb9c4fd396139178d97207669d"
+          },
+          {
+            "name": "Dessert des Tages",
+            "price": 2.9,
+            "category": "Nachspeise",
+            "diet": "unknown",
+            "description": "Separat erhältlich",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://topfdeckel.at/wochenmenu",
+            "source_day": "2026-12-22",
+            "source_sha256": "ad3192cafef4692551e768360965dc3798b7d0bb9c4fd396139178d97207669d"
+          },
+          {
+            "name": "Light Lunch Kombi: kleines Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
+            "price": 9.5,
+            "category": "Menükombo",
+            "diet": "unknown",
+            "description": "Eine Option zum kleinen Hauptgericht wählbar",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://topfdeckel.at/wochenmenu",
+            "source_day": "2026-12-22",
+            "source_sha256": "ad3192cafef4692551e768360965dc3798b7d0bb9c4fd396139178d97207669d"
+          },
+          {
+            "name": "Big Lunch Kombi: großes Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
+            "price": 13.9,
+            "category": "Menükombo",
+            "diet": "unknown",
+            "description": "Eine Option zum großen Hauptgericht wählbar",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://topfdeckel.at/wochenmenu",
+            "source_day": "2026-12-22",
+            "source_sha256": "ad3192cafef4692551e768360965dc3798b7d0bb9c4fd396139178d97207669d"
+          }
+        ],
+        "2026-12-23": [
           {
             "name": "Paprika Suppe",
             "price": 3.9,
@@ -1512,8 +866,8 @@
             "price_small": 3.9,
             "price_large": 5.9,
             "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-14",
-            "source_sha256": "0d170c493e18ee517edd2ef5f202c8c8578f4c6a3ee68d0b0b4d8e2e0005d28d"
+            "source_day": "2026-12-23",
+            "source_sha256": "1c81f0436200294d80dbb2bb69fd00d860279b88c9186c61310732a84ab391b3"
           },
           {
             "name": "Haussalat",
@@ -1527,11 +881,11 @@
             "price_small": 3.9,
             "price_large": 5.9,
             "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-14",
-            "source_sha256": "0d170c493e18ee517edd2ef5f202c8c8578f4c6a3ee68d0b0b4d8e2e0005d28d"
+            "source_day": "2026-12-23",
+            "source_sha256": "1c81f0436200294d80dbb2bb69fd00d860279b88c9186c61310732a84ab391b3"
           },
           {
-            "name": "Quesadillas mit Faschiertem, geschmolzenem Cheddar & Sour Cream Dip",
+            "name": "Chili Con Carne mit Faschiertem & Guacamole Dip",
             "price": 7.5,
             "category": "Hauptgericht",
             "diet": "unknown",
@@ -1542,11 +896,11 @@
             "price_small": 7.5,
             "price_large": 11.9,
             "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-14",
-            "source_sha256": "0d170c493e18ee517edd2ef5f202c8c8578f4c6a3ee68d0b0b4d8e2e0005d28d"
+            "source_day": "2026-12-23",
+            "source_sha256": "1c81f0436200294d80dbb2bb69fd00d860279b88c9186c61310732a84ab391b3"
           },
           {
-            "name": "Paprikahühnchen in cremiger Rahmsauce",
+            "name": "Alt Wiener Schinkenfleckerl mit überbackenem Käse",
             "price": 7.5,
             "category": "Hauptgericht",
             "diet": "unknown",
@@ -1557,11 +911,11 @@
             "price_small": 7.5,
             "price_large": 11.9,
             "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-14",
-            "source_sha256": "0d170c493e18ee517edd2ef5f202c8c8578f4c6a3ee68d0b0b4d8e2e0005d28d"
+            "source_day": "2026-12-23",
+            "source_sha256": "1c81f0436200294d80dbb2bb69fd00d860279b88c9186c61310732a84ab391b3"
           },
           {
-            "name": "Mozzarella-Spätzle Auflauf mit getrockneten Tomaten",
+            "name": "Cremiges Brokkoli-Kokoscurry mit gerösteten Erdnüssen",
             "price": 7.5,
             "category": "Hauptgericht",
             "diet": "unknown",
@@ -1572,11 +926,11 @@
             "price_small": 7.5,
             "price_large": 11.9,
             "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-14",
-            "source_sha256": "0d170c493e18ee517edd2ef5f202c8c8578f4c6a3ee68d0b0b4d8e2e0005d28d"
+            "source_day": "2026-12-23",
+            "source_sha256": "1c81f0436200294d80dbb2bb69fd00d860279b88c9186c61310732a84ab391b3"
           },
           {
-            "name": "Mexikanisches Süßkartoffel-Chili sin Carne mit Guacamole Dip",
+            "name": "Marokanische Karfiol-Pfanne mit Joghurt-Knoblauch Sauce",
             "price": 7.5,
             "category": "Hauptgericht",
             "diet": "unknown",
@@ -1587,8 +941,8 @@
             "price_small": 7.5,
             "price_large": 11.9,
             "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-14",
-            "source_sha256": "0d170c493e18ee517edd2ef5f202c8c8578f4c6a3ee68d0b0b4d8e2e0005d28d"
+            "source_day": "2026-12-23",
+            "source_sha256": "1c81f0436200294d80dbb2bb69fd00d860279b88c9186c61310732a84ab391b3"
           },
           {
             "name": "Dessert des Tages",
@@ -1600,8 +954,8 @@
             "included_soup": null,
             "included_choices": [],
             "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-14",
-            "source_sha256": "0d170c493e18ee517edd2ef5f202c8c8578f4c6a3ee68d0b0b4d8e2e0005d28d"
+            "source_day": "2026-12-23",
+            "source_sha256": "1c81f0436200294d80dbb2bb69fd00d860279b88c9186c61310732a84ab391b3"
           },
           {
             "name": "Light Lunch Kombi: kleines Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
@@ -1613,8 +967,8 @@
             "included_soup": null,
             "included_choices": [],
             "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-14",
-            "source_sha256": "0d170c493e18ee517edd2ef5f202c8c8578f4c6a3ee68d0b0b4d8e2e0005d28d"
+            "source_day": "2026-12-23",
+            "source_sha256": "1c81f0436200294d80dbb2bb69fd00d860279b88c9186c61310732a84ab391b3"
           },
           {
             "name": "Big Lunch Kombi: großes Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
@@ -1626,521 +980,14 @@
             "included_soup": null,
             "included_choices": [],
             "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-14",
-            "source_sha256": "0d170c493e18ee517edd2ef5f202c8c8578f4c6a3ee68d0b0b4d8e2e0005d28d"
+            "source_day": "2026-12-23",
+            "source_sha256": "1c81f0436200294d80dbb2bb69fd00d860279b88c9186c61310732a84ab391b3"
           }
         ],
-        "2026-12-15": [
-          {
-            "name": "Karottencremesuppe",
-            "price": 3.9,
-            "category": "Suppe",
-            "diet": "unknown",
-            "description": "Vorspeise, separat erhältlich; klein / groß",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "price_small": 3.9,
-            "price_large": 5.9,
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-15",
-            "source_sha256": "6e6c2cfb8684edfcdf74e0e7698f13a4d1a3fcfd8b6416e3cb1239df50193e28"
-          },
-          {
-            "name": "Haussalat",
-            "price": 3.9,
-            "category": "Salat",
-            "diet": "veggie",
-            "description": "Vorspeise, separat erhältlich; klein / groß",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "price_small": 3.9,
-            "price_large": 5.9,
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-15",
-            "source_sha256": "6e6c2cfb8684edfcdf74e0e7698f13a4d1a3fcfd8b6416e3cb1239df50193e28"
-          },
-          {
-            "name": "Indisches Cashew Beef in cremiger Kormasauce",
-            "price": 7.5,
-            "category": "Hauptgericht",
-            "diet": "unknown",
-            "description": "Preis klein / groß",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "price_small": 7.5,
-            "price_large": 11.9,
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-15",
-            "source_sha256": "6e6c2cfb8684edfcdf74e0e7698f13a4d1a3fcfd8b6416e3cb1239df50193e28"
-          },
-          {
-            "name": "Backhendl Streifen mit Erdäpfel-Vogerlsalat & gerösteten Kürbiskernen",
-            "price": 7.5,
-            "category": "Hauptgericht",
-            "diet": "unknown",
-            "description": "Preis klein / groß",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "price_small": 7.5,
-            "price_large": 11.9,
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-15",
-            "source_sha256": "6e6c2cfb8684edfcdf74e0e7698f13a4d1a3fcfd8b6416e3cb1239df50193e28"
-          },
-          {
-            "name": "Süßkartoffel-Cashew Tikka Masala in cremiger Kokossauce (vegan)",
-            "price": 7.5,
-            "category": "Hauptgericht",
-            "diet": "unknown",
-            "description": "Preis klein / groß",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "price_small": 7.5,
-            "price_large": 11.9,
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-15",
-            "source_sha256": "6e6c2cfb8684edfcdf74e0e7698f13a4d1a3fcfd8b6416e3cb1239df50193e28"
-          },
-          {
-            "name": "Kürbis-Feta Pfanne mit Couscous",
-            "price": 7.5,
-            "category": "Hauptgericht",
-            "diet": "unknown",
-            "description": "Preis klein / groß",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "price_small": 7.5,
-            "price_large": 11.9,
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-15",
-            "source_sha256": "6e6c2cfb8684edfcdf74e0e7698f13a4d1a3fcfd8b6416e3cb1239df50193e28"
-          },
-          {
-            "name": "Dessert des Tages",
-            "price": 2.9,
-            "category": "Nachspeise",
-            "diet": "unknown",
-            "description": "Separat erhältlich",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-15",
-            "source_sha256": "6e6c2cfb8684edfcdf74e0e7698f13a4d1a3fcfd8b6416e3cb1239df50193e28"
-          },
-          {
-            "name": "Light Lunch Kombi: kleines Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
-            "price": 9.5,
-            "category": "Menükombo",
-            "diet": "unknown",
-            "description": "Eine Option zum kleinen Hauptgericht wählbar",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-15",
-            "source_sha256": "6e6c2cfb8684edfcdf74e0e7698f13a4d1a3fcfd8b6416e3cb1239df50193e28"
-          },
-          {
-            "name": "Big Lunch Kombi: großes Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
-            "price": 13.9,
-            "category": "Menükombo",
-            "diet": "unknown",
-            "description": "Eine Option zum großen Hauptgericht wählbar",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-15",
-            "source_sha256": "6e6c2cfb8684edfcdf74e0e7698f13a4d1a3fcfd8b6416e3cb1239df50193e28"
-          }
-        ],
-        "2026-12-16": [
-          {
-            "name": "Karfiolsuppe",
-            "price": 3.9,
-            "category": "Suppe",
-            "diet": "unknown",
-            "description": "Vorspeise, separat erhältlich; klein / groß",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "price_small": 3.9,
-            "price_large": 5.9,
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-16",
-            "source_sha256": "46517a9614fa22859157935678aa17bf7d099bc437c745317c72f91ba4b384b6"
-          },
-          {
-            "name": "Haussalat",
-            "price": 3.9,
-            "category": "Salat",
-            "diet": "veggie",
-            "description": "Vorspeise, separat erhältlich; klein / groß",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "price_small": 3.9,
-            "price_large": 5.9,
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-16",
-            "source_sha256": "46517a9614fa22859157935678aa17bf7d099bc437c745317c72f91ba4b384b6"
-          },
-          {
-            "name": "Zartes Kalbsrahmgulasch in Paprika-Oberssauce mit Sauerrahm Dip",
-            "price": 7.5,
-            "category": "Hauptgericht",
-            "diet": "unknown",
-            "description": "Preis klein / groß",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "price_small": 7.5,
-            "price_large": 11.9,
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-16",
-            "source_sha256": "46517a9614fa22859157935678aa17bf7d099bc437c745317c72f91ba4b384b6"
-          },
-          {
-            "name": "Chicken Fajita Pfanne mit Safranreis & Zitronen Joghurt",
-            "price": 7.5,
-            "category": "Hauptgericht",
-            "diet": "unknown",
-            "description": "Preis klein / groß",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "price_small": 7.5,
-            "price_large": 11.9,
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-16",
-            "source_sha256": "46517a9614fa22859157935678aa17bf7d099bc437c745317c72f91ba4b384b6"
-          },
-          {
-            "name": "Halloumi Pfanne mit mediterranem Schmorgemüse, Joghurt-Kräuter Dip",
-            "price": 7.5,
-            "category": "Hauptgericht",
-            "diet": "unknown",
-            "description": "Preis klein / groß",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "price_small": 7.5,
-            "price_large": 11.9,
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-16",
-            "source_sha256": "46517a9614fa22859157935678aa17bf7d099bc437c745317c72f91ba4b384b6"
-          },
-          {
-            "name": "Käsespätzle aus dem Ofen mit geriebenem Bergkäse",
-            "price": 7.5,
-            "category": "Hauptgericht",
-            "diet": "unknown",
-            "description": "Preis klein / groß",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "price_small": 7.5,
-            "price_large": 11.9,
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-16",
-            "source_sha256": "46517a9614fa22859157935678aa17bf7d099bc437c745317c72f91ba4b384b6"
-          },
-          {
-            "name": "Dessert des Tages",
-            "price": 2.9,
-            "category": "Nachspeise",
-            "diet": "unknown",
-            "description": "Separat erhältlich",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-16",
-            "source_sha256": "46517a9614fa22859157935678aa17bf7d099bc437c745317c72f91ba4b384b6"
-          },
-          {
-            "name": "Light Lunch Kombi: kleines Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
-            "price": 9.5,
-            "category": "Menükombo",
-            "diet": "unknown",
-            "description": "Eine Option zum kleinen Hauptgericht wählbar",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-16",
-            "source_sha256": "46517a9614fa22859157935678aa17bf7d099bc437c745317c72f91ba4b384b6"
-          },
-          {
-            "name": "Big Lunch Kombi: großes Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
-            "price": 13.9,
-            "category": "Menükombo",
-            "diet": "unknown",
-            "description": "Eine Option zum großen Hauptgericht wählbar",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-16",
-            "source_sha256": "46517a9614fa22859157935678aa17bf7d099bc437c745317c72f91ba4b384b6"
-          }
-        ],
-        "2026-12-17": [
-          {
-            "name": "Weißwein-Brokkoli Suppe",
-            "price": 3.9,
-            "category": "Suppe",
-            "diet": "unknown",
-            "description": "Vorspeise, separat erhältlich; klein / groß",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "price_small": 3.9,
-            "price_large": 5.9,
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-17",
-            "source_sha256": "828b1ac5d0f56394a3fad7513f5774b03933c550cbcdf3f1120f19422d81db8c"
-          },
-          {
-            "name": "Haussalat",
-            "price": 3.9,
-            "category": "Salat",
-            "diet": "veggie",
-            "description": "Vorspeise, separat erhältlich; klein / groß",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "price_small": 3.9,
-            "price_large": 5.9,
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-17",
-            "source_sha256": "828b1ac5d0f56394a3fad7513f5774b03933c550cbcdf3f1120f19422d81db8c"
-          },
-          {
-            "name": "Rindsgeschnetzeltes in cremiger Pilzrahmsauce",
-            "price": 7.5,
-            "category": "Hauptgericht",
-            "diet": "unknown",
-            "description": "Preis klein / groß",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "price_small": 7.5,
-            "price_large": 11.9,
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-17",
-            "source_sha256": "828b1ac5d0f56394a3fad7513f5774b03933c550cbcdf3f1120f19422d81db8c"
-          },
-          {
-            "name": "Hamshuka mit cremigem Hummus & Salat",
-            "price": 7.5,
-            "category": "Hauptgericht",
-            "diet": "unknown",
-            "description": "Preis klein / groß",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "price_small": 7.5,
-            "price_large": 11.9,
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-17",
-            "source_sha256": "828b1ac5d0f56394a3fad7513f5774b03933c550cbcdf3f1120f19422d81db8c"
-          },
-          {
-            "name": "Kürbis-Feta Lasagne mit Bechamelsauce",
-            "price": 7.5,
-            "category": "Hauptgericht",
-            "diet": "unknown",
-            "description": "Preis klein / groß",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "price_small": 7.5,
-            "price_large": 11.9,
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-17",
-            "source_sha256": "828b1ac5d0f56394a3fad7513f5774b03933c550cbcdf3f1120f19422d81db8c"
-          },
-          {
-            "name": "Karfiolcurry in aromatischer Mandel-Kokossauce mit Süßkartoffeln",
-            "price": 7.5,
-            "category": "Hauptgericht",
-            "diet": "unknown",
-            "description": "Preis klein / groß",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "price_small": 7.5,
-            "price_large": 11.9,
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-17",
-            "source_sha256": "828b1ac5d0f56394a3fad7513f5774b03933c550cbcdf3f1120f19422d81db8c"
-          },
-          {
-            "name": "Dessert des Tages",
-            "price": 2.9,
-            "category": "Nachspeise",
-            "diet": "unknown",
-            "description": "Separat erhältlich",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-17",
-            "source_sha256": "828b1ac5d0f56394a3fad7513f5774b03933c550cbcdf3f1120f19422d81db8c"
-          },
-          {
-            "name": "Light Lunch Kombi: kleines Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
-            "price": 9.5,
-            "category": "Menükombo",
-            "diet": "unknown",
-            "description": "Eine Option zum kleinen Hauptgericht wählbar",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-17",
-            "source_sha256": "828b1ac5d0f56394a3fad7513f5774b03933c550cbcdf3f1120f19422d81db8c"
-          },
-          {
-            "name": "Big Lunch Kombi: großes Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
-            "price": 13.9,
-            "category": "Menükombo",
-            "diet": "unknown",
-            "description": "Eine Option zum großen Hauptgericht wählbar",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-17",
-            "source_sha256": "828b1ac5d0f56394a3fad7513f5774b03933c550cbcdf3f1120f19422d81db8c"
-          }
-        ],
-        "2026-12-18": [
-          {
-            "name": "Erdäpfelcremesuppe",
-            "price": 3.9,
-            "category": "Suppe",
-            "diet": "unknown",
-            "description": "Vorspeise, separat erhältlich; klein / groß",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "price_small": 3.9,
-            "price_large": 5.9,
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-18",
-            "source_sha256": "0287759afe7ad56a04b3b6f822dc7e4cd9d126d0c6a457d19d7c4f9dfbac1989"
-          },
-          {
-            "name": "Haussalat",
-            "price": 3.9,
-            "category": "Salat",
-            "diet": "veggie",
-            "description": "Vorspeise, separat erhältlich; klein / groß",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "price_small": 3.9,
-            "price_large": 5.9,
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-18",
-            "source_sha256": "0287759afe7ad56a04b3b6f822dc7e4cd9d126d0c6a457d19d7c4f9dfbac1989"
-          },
-          {
-            "name": "Griechisches Moussaka aus dem Ofen mit Fleischragout, Schmormelanzani",
-            "price": 7.5,
-            "category": "Hauptgericht",
-            "diet": "unknown",
-            "description": "Preis klein / groß",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "price_small": 7.5,
-            "price_large": 11.9,
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-18",
-            "source_sha256": "0287759afe7ad56a04b3b6f822dc7e4cd9d126d0c6a457d19d7c4f9dfbac1989"
-          },
-          {
-            "name": "Mediterrane Hühnerpfanne mit Ofengemüse, getrockneten Tomaten & Joghurt-Zitronen-Dip",
-            "price": 7.5,
-            "category": "Hauptgericht",
-            "diet": "unknown",
-            "description": "Preis klein / groß",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "price_small": 7.5,
-            "price_large": 11.9,
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-18",
-            "source_sha256": "0287759afe7ad56a04b3b6f822dc7e4cd9d126d0c6a457d19d7c4f9dfbac1989"
-          },
-          {
-            "name": "Waldpilzgulasch in Rahmsauce",
-            "price": 7.5,
-            "category": "Hauptgericht",
-            "diet": "unknown",
-            "description": "Preis klein / groß",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "price_small": 7.5,
-            "price_large": 11.9,
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-18",
-            "source_sha256": "0287759afe7ad56a04b3b6f822dc7e4cd9d126d0c6a457d19d7c4f9dfbac1989"
-          },
-          {
-            "name": "Dessert des Tages",
-            "price": 2.9,
-            "category": "Nachspeise",
-            "diet": "unknown",
-            "description": "Separat erhältlich",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-18",
-            "source_sha256": "0287759afe7ad56a04b3b6f822dc7e4cd9d126d0c6a457d19d7c4f9dfbac1989"
-          },
-          {
-            "name": "Light Lunch Kombi: kleines Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
-            "price": 9.5,
-            "category": "Menükombo",
-            "diet": "unknown",
-            "description": "Eine Option zum kleinen Hauptgericht wählbar",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-18",
-            "source_sha256": "0287759afe7ad56a04b3b6f822dc7e4cd9d126d0c6a457d19d7c4f9dfbac1989"
-          },
-          {
-            "name": "Big Lunch Kombi: großes Hauptgericht + kleine Suppe/Salat, Getränk oder Dessert",
-            "price": 13.9,
-            "category": "Menükombo",
-            "diet": "unknown",
-            "description": "Eine Option zum großen Hauptgericht wählbar",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [],
-            "source_url": "https://topfdeckel.at/wochenmenu",
-            "source_day": "2026-12-18",
-            "source_sha256": "0287759afe7ad56a04b3b6f822dc7e4cd9d126d0c6a457d19d7c4f9dfbac1989"
-          }
-        ]
+        "2026-12-24": [],
+        "2026-12-25": []
       },
-      "browser_verified_at": "2026-12-15T06:08:36+01:00"
+      "browser_verified_at": "2026-12-22T12:22:21+01:00"
     },
     {
       "id": "omakueche",
@@ -2152,7 +999,7 @@
       "validFrom": null,
       "validUntil": null,
       "days": {
-        "2026-12-14": [
+        "2026-12-21": [
           {
             "name": "All-you-can-eat-Buffet (Erwachsene)",
             "price": 10.9,
@@ -2164,7 +1011,7 @@
             "included_choices": []
           }
         ],
-        "2026-12-15": [
+        "2026-12-22": [
           {
             "name": "All-you-can-eat-Buffet (Erwachsene)",
             "price": 10.9,
@@ -2176,7 +1023,7 @@
             "included_choices": []
           }
         ],
-        "2026-12-16": [
+        "2026-12-23": [
           {
             "name": "All-you-can-eat-Buffet (Erwachsene)",
             "price": 10.9,
@@ -2188,7 +1035,7 @@
             "included_choices": []
           }
         ],
-        "2026-12-17": [
+        "2026-12-24": [
           {
             "name": "All-you-can-eat-Buffet (Erwachsene)",
             "price": 10.9,
@@ -2200,7 +1047,7 @@
             "included_choices": []
           }
         ],
-        "2026-12-18": [
+        "2026-12-25": [
           {
             "name": "Chinesisches All-you-can-eat-Buffet (Erwachsene)",
             "price": 10.9,
@@ -2221,12 +1068,12 @@
       "url": "https://www.zurgruenenhuette.com/mittags-menu",
       "status": "verified",
       "note": "",
-      "validFrom": "2026-12-14",
-      "validUntil": "2026-12-18",
+      "validFrom": "2026-12-21",
+      "validUntil": "2026-12-25",
       "days": {
-        "2026-12-14": [
+        "2026-12-21": [
           {
-            "name": "Blunzengröstel mit frischem Majoran, Erdäpfel, Senf und Kren dazu Krautsalat",
+            "name": "Surschnitzel vom Schwein mit Erdäpfelsalat",
             "price": 13.5,
             "category": "Tagesteller",
             "diet": "unknown",
@@ -2236,7 +1083,7 @@
             "included_choices": []
           },
           {
-            "name": "Karfiol gebacken mit Sc.Tartare, Petersilerdäpfel und Salat",
+            "name": "“Wiener Krautfleckerl” mit buntem Blattsalat",
             "price": 13.5,
             "category": "Vegetarisch",
             "diet": "veggie",
@@ -2246,7 +1093,7 @@
             "included_choices": []
           },
           {
-            "name": "Suppen zur Auswahl: Frittatensuppe, Griessnockerlsuppe, Leberknödelsuppe oder, Gemüsecremesuppe mit Limette und Ingwer",
+            "name": "Suppen zur Auswahl: Frittatensuppe, Griessnockerlsuppe, Leberknödelsuppe oder, Kürbissuppe mit Kürbiskernen und Kürbisöl",
             "price": 2.0,
             "category": "Suppe (Aufpreis)",
             "diet": "unknown",
@@ -2256,9 +1103,9 @@
             "included_choices": []
           }
         ],
-        "2026-12-15": [
+        "2026-12-22": [
           {
-            "name": "Schweinsgulasch nach Esterhazy Art mit Kapern, Gemüse und Sauerrahm dazu Rosmarin-Erdäpfelpuffer",
+            "name": "Schweinsbraten mit Erdäpfelknödel, Bratensaftl und Gabelkraut",
             "price": 13.5,
             "category": "Tagesteller",
             "diet": "unknown",
@@ -2268,7 +1115,7 @@
             "included_choices": []
           },
           {
-            "name": "Kürbis-Reisbällchen auf Paradeisersosse, Basilikumpesto und Blattsalat",
+            "name": "Gemüsestrudel mit Couscous, Kräuterrahmsosse, Brokkoli und Petersilerdäpfel",
             "price": 13.5,
             "category": "Vegetarisch",
             "diet": "veggie",
@@ -2278,7 +1125,7 @@
             "included_choices": []
           },
           {
-            "name": "Suppen zur Auswahl: Frittatensuppe, Griessnockerlsuppe, Leberknödelsuppe oder, Gemüsecremesuppe mit Limette und Ingwer",
+            "name": "Suppen zur Auswahl: Frittatensuppe, Griessnockerlsuppe, Leberknödelsuppe oder, Kürbissuppe mit Kürbiskernen und Kürbisöl",
             "price": 2.0,
             "category": "Suppe (Aufpreis)",
             "diet": "unknown",
@@ -2288,9 +1135,9 @@
             "included_choices": []
           }
         ],
-        "2026-12-16": [
+        "2026-12-23": [
           {
-            "name": "Halbes Brathendl mit Semmelfülle, Bratensaftl und Gurkenrahmsalat",
+            "name": "Champignonschnitzel mit Erbsenreis und Salat",
             "price": 13.5,
             "category": "Tagesteller",
             "diet": "unknown",
@@ -2300,7 +1147,7 @@
             "included_choices": []
           },
           {
-            "name": "Eiernockerl mit Bio-Ei gebraten, frischem Schnittlauch und bunter Blattsalat",
+            "name": "Feine Gemüsequiche mit Salatgarnitur",
             "price": 13.5,
             "category": "Vegetarisch",
             "diet": "veggie",
@@ -2310,7 +1157,7 @@
             "included_choices": []
           },
           {
-            "name": "Suppen zur Auswahl: Frittatensuppe, Griessnockerlsuppe, Leberknödelsuppe oder, Gemüsecremesuppe mit Limette und Ingwer",
+            "name": "Suppen zur Auswahl: Frittatensuppe, Griessnockerlsuppe, Leberknödelsuppe oder, Kürbissuppe mit Kürbiskernen und Kürbisöl",
             "price": 2.0,
             "category": "Suppe (Aufpreis)",
             "diet": "unknown",
@@ -2320,58 +1167,30 @@
             "included_choices": []
           }
         ],
-        "2026-12-17": [
+        "2026-12-24": [
           {
-            "name": "Fleischspieß vom Grill mit Speck, Zwiebel, Würstel, Bratsaftl und Gemüsereis",
-            "price": 13.5,
-            "category": "Tagesteller",
+            "name": "A LA CARTE (geöffnet bis 15:30)",
+            "price": null,
+            "category": "Hinweis",
             "diet": "unknown",
-            "description": "Suppe optional +2,00 €",
+            "description": "",
             "allergens": [],
             "included_soup": null,
-            "included_choices": []
-          },
-          {
-            "name": "Süßerdäpfel-Frittata aus dem Ofen mit Jungspinat und Blattsalat",
-            "price": 13.5,
-            "category": "Vegetarisch",
-            "diet": "veggie",
-            "description": "Suppe optional +2,00 €",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": []
-          },
-          {
-            "name": "Suppen zur Auswahl: Frittatensuppe, Griessnockerlsuppe, Leberknödelsuppe oder, Gemüsecremesuppe mit Limette und Ingwer",
-            "price": 2.0,
-            "category": "Suppe (Aufpreis)",
-            "diet": "unknown",
-            "description": "Optional zum Tagesteller; +2,00 €, kein eigener Hauptgerichtpreis",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": []
+            "included_choices": [],
+            "priceLabel": " "
           }
         ],
-        "2026-12-18": [
+        "2026-12-25": [
           {
-            "name": "Frischer Kabeljau gebacken mit Mayonnaisesalat",
-            "price": 14.5,
-            "category": "Tagesteller",
+            "name": "FEIERTAG geschlossen",
+            "price": null,
+            "category": "Hinweis",
             "diet": "unknown",
-            "description": "Suppe optional +2,00 €",
+            "description": "",
             "allergens": [],
             "included_soup": null,
-            "included_choices": []
-          },
-          {
-            "name": "Suppen zur Auswahl: Frittatensuppe, Griessnockerlsuppe, Leberknödelsuppe oder, Gemüsecremesuppe mit Limette und Ingwer",
-            "price": 2.0,
-            "category": "Suppe (Aufpreis)",
-            "diet": "unknown",
-            "description": "Optional zum Tagesteller; +2,00 €, kein eigener Hauptgerichtpreis",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": []
+            "included_choices": [],
+            "priceLabel": " "
           }
         ]
       }
@@ -2383,12 +1202,12 @@
       "url": "https://www.dasglashaus.at/menues",
       "status": "verified",
       "note": "",
-      "validFrom": "2026-12-14",
-      "validUntil": "2026-12-18",
+      "validFrom": "2026-12-21",
+      "validUntil": "2026-12-25",
       "days": {
-        "2026-12-14": [
+        "2026-12-21": [
           {
-            "name": "Spinat-Feta Quiche",
+            "name": "Eiernockerl mit grünem Salat",
             "price": 14.9,
             "category": "Vegetarisch",
             "diet": "veggie",
@@ -2396,12 +1215,11 @@
             "allergens": [],
             "included_soup": null,
             "included_choices": [
-              "Suppe",
-              "Salat"
+              "Suppe"
             ]
           },
           {
-            "name": "Zürcher Geschnetzeltes mit Basmatireis",
+            "name": "Hühnercurry mit Basmatireis",
             "price": 15.9,
             "category": "Fisch / Fleisch",
             "diet": "meat",
@@ -2414,9 +1232,9 @@
             ]
           }
         ],
-        "2026-12-15": [
+        "2026-12-22": [
           {
-            "name": "Rote-Linsen-Dal mit Naanbrot",
+            "name": "Kürbis-Ravioli",
             "price": 14.9,
             "category": "Vegetarisch",
             "diet": "veggie",
@@ -2429,7 +1247,7 @@
             ]
           },
           {
-            "name": "Paprikahendl mit Butternockerl",
+            "name": "Putenbrustrolle mit Zwetschken und Walnüssen, dazu Erdäpfel-Sellerie-Püree",
             "price": 15.9,
             "category": "Fisch / Fleisch",
             "diet": "meat",
@@ -2442,9 +1260,9 @@
             ]
           }
         ],
-        "2026-12-16": [
+        "2026-12-23": [
           {
-            "name": "Erdäpfel-Kürbis Strudel mit Kürbiskerndip",
+            "name": "Spinat-Feta Knödel mit Butter und Grana",
             "price": 14.9,
             "category": "Vegetarisch",
             "diet": "veggie",
@@ -2457,7 +1275,7 @@
             ]
           },
           {
-            "name": "Cordon Bleu mit Glashaus Fries",
+            "name": "Schweinschnitzel mit Erdäpfelsalat",
             "price": 15.9,
             "category": "Fisch / Fleisch",
             "diet": "meat",
@@ -2470,62 +1288,8 @@
             ]
           }
         ],
-        "2026-12-17": [
-          {
-            "name": "Süßkartoffelcurry mit Basmatireis",
-            "price": 14.9,
-            "category": "Vegetarisch",
-            "diet": "veggie",
-            "description": "Mit Suppe oder Salat",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [
-              "Suppe",
-              "Salat"
-            ]
-          },
-          {
-            "name": "Faschierte Laibchen mit Erdäpfelpüree",
-            "price": 15.9,
-            "category": "Fisch / Fleisch",
-            "diet": "meat",
-            "description": "Mit Suppe oder Salat",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [
-              "Suppe",
-              "Salat"
-            ]
-          }
-        ],
-        "2026-12-18": [
-          {
-            "name": "Veggie-Masala mit Basmatireis",
-            "price": 14.9,
-            "category": "Vegetarisch",
-            "diet": "veggie",
-            "description": "Mit Suppe oder Salat",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [
-              "Suppe",
-              "Salat"
-            ]
-          },
-          {
-            "name": "Schweinsfilet im Speckmantel mit Erdäpfelgratin",
-            "price": 15.9,
-            "category": "Fisch / Fleisch",
-            "diet": "meat",
-            "description": "Mit Suppe oder Salat",
-            "allergens": [],
-            "included_soup": null,
-            "included_choices": [
-              "Suppe",
-              "Salat"
-            ]
-          }
-        ]
+        "2026-12-24": [],
+        "2026-12-25": []
       }
     },
     {
@@ -2533,16 +1297,16 @@
       "name": "L'Osteria",
       "monogram": "LO",
       "url": "https://losteria.net/at/menue/menu-della-casa/",
-      "status": "seasonal",
+      "status": "empty",
       "note": "",
       "validFrom": null,
       "validUntil": null,
       "days": {
-        "2026-12-14": [],
-        "2026-12-15": [],
-        "2026-12-16": [],
-        "2026-12-17": [],
-        "2026-12-18": []
+        "2026-12-21": [],
+        "2026-12-22": [],
+        "2026-12-23": [],
+        "2026-12-24": [],
+        "2026-12-25": []
       },
       "seasonal": [
         {

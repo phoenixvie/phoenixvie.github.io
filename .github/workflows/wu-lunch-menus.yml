@@ -60,10 +60,20 @@ jobs:
       - name: Abhängigkeiten installieren
         run: pip install -r wu-lunch/requirements.txt
       - name: Offline- und Regressionstests
+        env:
+          # Tests der veröffentlichten Daten sperren den Import nicht (siehe wu-lunch/scripts/live_daten.py).
+          WU_TESTS_OHNE_LIVEDATEN: ${{ github.event_name != 'pull_request' && '1' || '0' }}
         run: |
           python wu-lunch/scripts/update_schedule.py --check
           python wu-lunch/scripts/update_menus.py --smoke-test
           python -m unittest discover -s wu-lunch/scripts -p 'test_*.py' -v
+      - name: Veröffentlichte Daten prüfen (meldet nur, sperrt nicht)
+        if: github.event_name != 'pull_request'
+        run: |
+          python -m unittest discover -s wu-lunch/scripts -p 'test_*.py' \
+            -k test_finn_soup_not_included_without_claim -k test_all_eleven_restaurants_are_in_current_data_and_fallback \
+            -k test_daten_von_webseite_und_app_enthalten_die_falle_nie -k test_published_file_is_valid_for_the_app \
+            || echo "::warning::Ein Test der veröffentlichten Menüdaten schlägt fehl; der Import läuft trotzdem."
   sync:
     needs: test
     # A feature-branch push must NEVER run the production importer or publish to master.

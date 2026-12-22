@@ -23,6 +23,7 @@ import ipaddress
 import json
 import os
 import re
+import unicodedata
 import subprocess
 import sys
 import tempfile
@@ -38,6 +39,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "wu-lunch-app/preview/wels/menus.json"
 TZ = ZoneInfo("Europe/Vienna")
 # Offene Kennung mit Kontakt-Link wie im Hauptimport; robots.txt wird vor jedem Abruf beachtet (robots_check.py).
+import abruf_schutz  # noqa: E402
 from robots_check import USER_AGENT, RobotsBlocked, RobotsUnreachable, ensure_allowed  # noqa: E402
 MONTHS = {name: number for number, name in enumerate(
     ("januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober",
@@ -77,10 +79,6 @@ RESTAURANTS = [
      "phone": "+43 7242 252670", "email": "office@dok-khun-thai.at",
      "hours": ["Dienstag bis Samstag 11:30–14:30 und 17:30–22:00 Uhr", "Küche 11:30–14:00 und 17:30–21:00 Uhr",
                "Sonntag und Montag geschlossen"], "brandColor": "#c0842b"},
-    # Welche BILLA-PLUS-Filiale gemeint ist, ist nicht bekannt – daher ohne Adresse und Kartenpunkt.
-    {"id": "billa", "name": "BILLA PLUS Marktküche", "restaurantType": "Marktküche",
-     "url": "https://www.billa.at/unsere-maerkte/billa-plus/marktkueche",
-     "hours": ["Mittagsmenü Montag bis Freitag 11:00–14:00 Uhr"], "brandColor": "#d8a400"},
     # Ergänzt am 17.11.2026 (zweite Liste des Betreibers).
     {"id": "denns", "name": "Denns BioMarkt Bistro", "restaurantType": "Bio-Bistro",
      "url": "https://www.denns-biomarkt.at/wels-malvenstr-5/mittagsgerichte/",
@@ -140,6 +138,16 @@ RESTAURANTS = [
                "Warme Küche 11:30–14:00 und 17:00–21:30 Uhr"], "brandColor": "#d9534f"},
 ]
 # In der Liste alphabetisch, damit man ein Restaurant schnell findet.
+# Vorerst nicht angezeigt (Entscheidung des Betreibers vom 13.12.2026): Die Geschäftsbedingungen von BILLA behalten
+# alle Rechte an den Inhalten der Webseite vor, die Quelle ist ein gestaltetes Plakat, und ein Plan gilt für viele
+# Märkte, ohne dass jede Marktküche das Menü anbietet. Erst nach Zustimmung von REWE/BILLA wieder in RESTAURANTS
+# aufnehmen; der Leser (parse_billa) bleibt dafür samt Tests erhalten.
+PAUSED = [
+    # Welche BILLA-PLUS-Filiale gemeint ist, ist nicht bekannt – daher ohne Adresse und Kartenpunkt.
+    {"id": "billa", "name": "BILLA PLUS Marktküche", "restaurantType": "Marktküche",
+     "url": "https://www.billa.at/unsere-maerkte/billa-plus/marktkueche",
+     "hours": ["Mittagsmenü Montag bis Freitag 11:00–14:00 Uhr"], "brandColor": "#d8a400"},
+]
 RESTAURANTS.sort(key=lambda row: row["name"].replace("'", "").casefold())
 
 # Abruf-Adresse, wo sie von der für Menschen gedachten Seite (url) abweicht.
@@ -275,6 +283,10 @@ def dish(name, price=None, **extra):
 # 14.12.2026: auch "Geschlossene Gesellschaft." (Im Turm, Mittwoch KW 51: stand mit 13,40 € in der App).
 CLOSED = re.compile(r"\b(geschlossen|geschlossene\s+gesellschaft|ruhetag|betriebsurlaub|urlaub|kein mittagsmenü|"
                     r"feiertag(?:e|s)?)\b", re.I)
+# 21.12.2026: Am 24./25.12. stand statt eines Gerichts nur ein Gruß ("Wir wünschen Ihnen frohe Weihnachten!" bei OX,
+# "Wir wünschen Frohe Weihnachten" bei Im Turm) – in der App mit 13,90 € bzw. 13,40 €. Grüße sind Hinweise ohne Preis.
+GREETING = re.compile(r"\b(frohe(?:s)?\s+(?:weihnacht(?:en|sfest)|fest|festtage|feiertage|neues\s+jahr)|"
+                      r"schöne\s+(?:feiertage|festtage|weihnachten)|guten\s+rutsch|wir\s+wünschen)\b", re.I)
 
 
 # ---------------------------------------------------------------------------
@@ -310,6 +322,11 @@ LABEL = re.compile(r"(vorspeise|hauptspeise|nachspeise|dessert|suppe|menü\s*\d?
 PRICE_ONLY = re.compile(r"(?:€\s*" + PRICE + r"|" + PRICE + r"\s*€)")
 PRICE_LEAD = re.compile(r"€\s*" + PRICE + r"(?=\s*(?:\(|$))")
 PRICE_END = re.compile(r"\s*(?:€\s*" + PRICE + r"|" + PRICE + r"\s*€)\s*$")
+
+
+# Ein Gericht endet nie auf Bindewort, Verhältniswort oder Artikel: Die nächste Zeile setzt es fort ("Naturschnitzerl vom" /
+# "Steirerschwein, Serviettenknödel", "Gebackener Blumenkohl auf" / "Gemüsebouquet" – Leseübung 16.12.2026).
+OPEN_END = re.compile(r"(?:[,-]|\s(?:und|mit|oder|vom|von|auf|in|im|an|am|aus|zum|zur|nach|der|die|das|dem|den|des))$")
 
 
 def _day_heading(line):
@@ -384,18 +401,32 @@ def _dish_before_heading(rows, run):
     return out
 
 
+def _day_runs(marks, pairs):
+    """Tagesüberschriften in aufsteigende Folgen teilen; pairs=True: derselbe Tag darf zweimal hintereinander kommen."""
+    runs, run = [], []
+    for mark in marks:
+        twice = pairs and run and mark[1] == run[-1][1] and not (len(run) >= 2 and run[-2][1] == mark[1])
+        if run and ((mark[1] <= run[-1][1] and not twice) or mark[0] - run[-1][0] > 30):
+            runs.append(run)
+            run = []
+        run.append(mark)
+    runs.append(run)
+    return runs
+
+
 def generic_week(text, monday, _reordered=False):
     """Wochenkarte aus beliebigem Seitentext: {ISO-Datum: [Gericht, …]} – nur mit Beleg für die gesuchte Woche."""
     rows = lines_of(text)
     marks = [(index, *heading) for index, line in enumerate(rows) if (heading := _day_heading(line))]
     # Erste aufsteigende Folge von mindestens drei Tagen (Seiten enthalten die Karte oft doppelt oder mehrere Wochen).
-    runs, run = [], []
-    for mark in marks:
-        if run and (mark[1] <= run[-1][1] or mark[0] - run[-1][0] > 30):
-            runs.append(run)
-            run = []
-        run.append(mark)
-    runs.append(run)
+    # Dieselbe Überschrift direkt noch einmal ("Montag", "Montag") ist eine weitere Menülinie desselben Tages, wenn das
+    # bei mindestens zwei Tagen so ist: Zweispaltige PDFs liefern die Spalten Tag für Tag abwechselnd (Leseübung
+    # 16.12.2026: Menü 1 / Menü 2, je Tag eine Überschrift). Ein einzelnes doppeltes "Mo" (Öffnungszeiten "Mo. - Sa."
+    # über der Karte) beginnt dagegen wie bisher eine neue Folge.
+    runs = []
+    for run in _day_runs(marks, pairs=True):
+        repeated = {a[1] for a, b in zip(run, run[1:]) if a[1] == b[1]}
+        runs.extend([run] if len(repeated) >= 2 else _day_runs(run, pairs=False))
     run = next((candidate for candidate in runs if len(candidate) >= 3), None)
     if not run:
         raise ValueError("Ersatzleser: keine Folge von Wochentagen gefunden")
@@ -436,7 +467,12 @@ def generic_week(text, monday, _reordered=False):
     blocks = [run]
     for following in runs[runs.index(run) + 1:]:
         last = blocks[-1][-1][0]
-        if ({mark[1] for mark in following} != {mark[1] for mark in run} or following[0][0] - last > 30
+        # Auch nur ein Teil der Tage (zweispaltige PDFs: "Do, Fr" der zweiten Spalte kommen erst hinter "Fr" der ersten),
+        # aber nur, wenn die Folge schon Tage doppelt nennt – also erkennbar mehrere Menülinien hat.
+        days_here, days_run = {mark[1] for mark in following}, {mark[1] for mark in run}
+        repeated = len(run) > len(days_run)
+        if (not (days_here == days_run or (repeated and len(days_here) >= 2 and days_here <= days_run))
+                or following[0][0] - last > 30
                 or week_proof(" ".join(rows[last + 1:following[0][0]]), monday) is False):
             break
         blocks.append(following)
@@ -517,7 +553,7 @@ def generic_week(text, monday, _reordered=False):
             previous = entries[-1] if entries and not separated else None
             separated = False
             if (previous and len(name) >= 3 and not NOT_A_DISH.search(name) and len(previous["name"]) + len(name) <= 240
-                    and (previous["name"].count("(") > previous["name"].count(")") or previous["name"].endswith((",", "-", " und", " mit"))
+                    and (previous["name"].count("(") > previous["name"].count(")") or OPEN_END.search(previous["name"])
                          or name[0].islower())):
                 previous["name"] = clean(previous["name"] + " " + name)
                 if price is not None and previous["price"] is None:
@@ -731,7 +767,11 @@ VEGGIE_SCHNITZEL = re.compile(
 
 
 def meat_or_fish(name):
-    return MEAT_OR_FISH.search(VEGGIE_SCHNITZEL.sub(" ", name))
+    # 22.12.2026: "Tessa’s Cevapčići" (In's Haas, Dienstag) wurde nicht als Fleisch erkannt – wegen č/ć statt c;
+    # der ganze Tag blieb ohne Preise. Zusätzlich ohne Akzente prüfen (ü/ö bleiben in der ersten Prüfung erhalten).
+    name = VEGGIE_SCHNITZEL.sub(" ", name)
+    plain = "".join(c for c in unicodedata.normalize("NFKD", name) if not unicodedata.combining(c))
+    return MEAT_OR_FISH.search(name) or MEAT_OR_FISH.search(plain)
 
 
 def parse_inshaas(text, monday):
@@ -770,6 +810,14 @@ def parse_inshaas(text, monday):
     result = {}
     for day, names in days.items():
         if not names:
+            continue
+        # 22.12.2026 (Weihnachtswoche): Statt der drei Gerichte steht dreimal derselbe Satz da ("Heute Mittag
+        # à la carte!", "… wünscht Ihnen einen schönen Feiertag!"). Das ist ein Hinweis – einmal, ohne Preis und
+        # ohne Tagessuppe.
+        unique = list(dict.fromkeys(names))
+        if len(unique) == 1 and (len(names) > 1 or CLOSED.search(unique[0])
+                                 or re.search(r"[àa]\s*la\s*carte|wünsch", unique[0], re.I)):
+            result[day] = [dish(unique[0], None, priceLabel=" ")]
             continue
         # Die Karte nennt Preise nur je Speisenart. Zugeordnet wird nur das bisher
         # durchgängige Muster "Fleisch/Fisch – vegetarisch – Salat"; weicht ein Tag
@@ -1118,14 +1166,22 @@ def parse_hannibal(text, monday):
 
 def parse_lalina(text, monday):
     rows = lines_of(text)
-    header = re.compile(r"Mittagslunch\s+(\d{1,2})\.\s*[-–]\s*(\d{1,2})\.\s*([A-Za-zäöü]+)\s+(\d{4})")
+    # 21.12.2026: "Mittagslunch 22.-25.Dezember" ohne Jahreszahl – der Leser nahm den nächsten Block mit Jahr
+    # (15.-18.12.) und meldete "zeigt die Woche ab 2026-12-15". Fehlt das Jahr, gilt das der gesuchten Woche
+    # (über den Jahreswechsel das nächstliegende); der Wochenbeleg bleibt Tag und Monat im Kopf.
+    header = re.compile(r"Mittagslunch\s+(\d{1,2})\.\s*[-–]\s*(\d{1,2})\.\s*([A-Za-zäöü]+)(?:\s+(\d{4}))?")
     marks = [index for index, line in enumerate(rows) if header.match(line)]
     if not marks:
         raise ValueError("La lina: kein Mittagslunch gefunden")
     first = header.match(rows[marks[0]])
     if first.group(3).lower() not in MONTHS:
         raise ValueError("La lina: Monat nicht lesbar")
-    start = date(int(first.group(4)), MONTHS[first.group(3).lower()], int(first.group(1)))
+    month = MONTHS[first.group(3).lower()]
+    if first.group(4):
+        year = int(first.group(4))
+    else:
+        year = monday.year + (1 if month - monday.month < -6 else -1 if month - monday.month > 6 else 0)
+    start = date(year, month, int(first.group(1)))
     if start not in week_dates(monday):
         raise NotThisWeek(f"La lina zeigt die Woche ab {start.isoformat()}")
     cost = re.search(r"€\s*" + PRICE, "\n".join(rows[:marks[0]]))
@@ -1137,13 +1193,16 @@ def parse_lalina(text, monday):
         label = re.match(r"Vegetarisches Wochengericht\s*[:\-–]\s*(.*)", line)
         if label and not veggie:
             veggie = label.group(1) or (block[index + 1] if index + 1 < len(block) else "")
-        if line in upper and index + 1 < len(block):
+        # 21.12.2026: Wochentage auch in normaler Schreibung ("Dienstag" statt "DIENSTAG").
+        if line.strip().upper() in upper and index + 1 < len(block):
             name = re.sub(r"\s*/\s*Vegetarisches Wochengericht", "", block[index + 1])
-            entries = [dish(name, price)]
+            # 21.12.2026: "a la carte" (Weihnachtswoche) ist kein Mittagsmenü, sondern ein Hinweis ohne Preis.
+            notice = CLOSED.search(name) or re.fullmatch(r"(?i)[àa]\s*la\s*carte\.?", name.strip())
+            entries = [dish(name, None, priceLabel=" ") if notice else dish(name, price)]
             # 8.12.2026: "Feiertag- a la carte" – an einem Feiertag gibt es kein Wochengericht.
-            if veggie and not CLOSED.search(name):
+            if veggie and not notice:
                 entries.append(dish(veggie, price, description="Vegetarisches Wochengericht"))
-            days[(monday + timedelta(days=upper[line])).isoformat()] = entries
+            days[(monday + timedelta(days=upper[line.strip().upper()])).isoformat()] = entries
     return days
 
 
@@ -1155,7 +1214,8 @@ def parse_lalina(text, monday):
 # Suppe nur "Minestrone" und die Nachspeise "Marmorkuchen" – der Leser hielt beides für das Ende der Karte und
 # verlor Donnerstag und Freitag, ohne einen Fehler zu melden.
 OX_STARTER = re.compile(r"suppe|salat|minestrone|consomm|bouillon|brühe|gazpacho|bisque", re.I)
-OX_DESSERT = re.compile(r"kuchen|torte|mousse|pudding|dessert|tiramisu|parfait|panna cotta|brownie|muffin|"
+# torten?\b statt torte: "Tortellini „Ricotta“" (KW 51/2026) ist ein Hauptgericht, kein Dessert.
+OX_DESSERT = re.compile(r"kuchen|torten?\b|mousse|pudding|dessert|tiramisu|parfait|panna cotta|brownie|muffin|"
                         r"(?:karotten|schoko|nuss|topfen|mohn|apfel)schnitte", re.I)
 
 
@@ -1503,16 +1563,13 @@ def public_web_url(url):
 
 
 def http_get(url, max_bytes=12_000_000):
-    import requests
-    if not public_web_url(url):
-        raise ValueError("Unzulässiges Abrufziel: " + str(url)[:80])
-    ensure_allowed(url)   # verbietet die robots.txt den Abruf: RobotsBlocked, das Lokal gilt als nicht abrufbar
-    with requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=40, stream=True) as response:
+    def pruefe(ziel):   # für die Adresse selbst und jede Weiterleitung, jeweils bevor sie aufgerufen wird
+        if not public_web_url(ziel):
+            raise ValueError("Unzulässiges Abrufziel: " + str(ziel)[:80])
+        ensure_allowed(ziel)   # verbietet die robots.txt den Abruf: RobotsBlocked, das Lokal gilt als nicht abrufbar
+
+    with abruf_schutz.hole(url, pruefe=pruefe, headers={"User-Agent": USER_AGENT}, timeout=40, stream=True) as response:
         response.raise_for_status()
-        if not public_web_url(response.url):   # Weiterleitung auf ein unzulässiges Ziel: Inhalt nicht lesen
-            raise ValueError("Unzulässiges Weiterleitungsziel")
-        if response.url != url:
-            ensure_allowed(response.url)   # Weiterleitung auf einen anderen Pfad oder Host: auch dort robots.txt
         body = bytearray()
         for chunk in response.iter_content(65536):
             body.extend(chunk)
@@ -1594,7 +1651,7 @@ def check(days, monday):
                 raise ValueError(f"HTML-Zeichen im Gerichttext am {day}: {row['name'][:60]!r}")
             if row.get("price") is not None and not 2 <= row["price"] <= 45:
                 raise ValueError(f"unplausibler Preis am {day}: {row['price']}")
-            if CLOSED.search(row["name"]):
+            if CLOSED.search(row["name"]) or GREETING.search(row["name"]):
                 # "Restaurant geschlossen." ist ein Hinweis, kein Gericht: ohne Preis anzeigen
                 # (Im Turm, KW 48/2026: geschlossen, in der App stand daneben "13,40 €").
                 row["price"], row["priceLabel"] = None, " "

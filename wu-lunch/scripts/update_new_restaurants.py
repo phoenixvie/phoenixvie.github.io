@@ -81,7 +81,8 @@ def karma_pdf_prices(pdf_bytes):
     return regular, special, text
 
 
-KARMA_CLOSED = re.compile(r"\b(?:feiertag|geschlossen|ruhetag|betriebsurlaub|closed|holiday)\b", re.I)
+# 22.12.2026 (KW 52): "Happy Holidays!" und "Am 07. Jänner sind wieder wieder für euch da!" wurden als Gerichte zu 10,50 € gelesen.
+KARMA_CLOSED = re.compile(r"\b(?:feiertage?|geschlossen|ruhetag|betriebsurlaub|closed|holidays?|(?:für|fuer) (?:euch|sie) da)\b", re.I)
 
 
 def parse_karma_html(raw, monday):
@@ -166,13 +167,17 @@ def fetch_karma(monday):
     pdf = legacy.safe_get(pdf_url, 6_000_000)
     regular, special, pdf_text = karma_pdf_prices(pdf)
     validate_karma_pdf_matches(days, pdf_text)
+    # Fingerabdruck aus den gelesenen Gerichten und der PDF, nicht aus dem rohen HTML: Shopify liefert bei jedem Abruf
+    # leicht anderes HTML. Am 22.12.2026 passte deshalb das Ergebnis der Freigabeprüfung (Claude-Stapel, erst im
+    # nächsten Lauf fertig) nie zur neu gelesenen, gleichen Karte – Karma Food wäre nie freigegeben worden.
+    digest = hashlib.sha256(json.dumps(days, sort_keys=True, ensure_ascii=False).encode() + pdf).hexdigest()
     for items in days.values():
         for item in items:
             item["price"] = special if item.pop("is_special") else regular
             item["price_source"] = pdf_url
-            item["source_sha256"] = hashlib.sha256(raw + pdf).hexdigest()
+            item["source_sha256"] = digest
             item["description"] = "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich."
-    return days, hashlib.sha256(raw + pdf).hexdigest(), pdf_url
+    return days, digest, pdf_url
 
 
 def select_finn_image(html, monday):
@@ -231,15 +236,24 @@ def validate_finn_pair(first, second, monday, img_url):
         benign_year = lambda w: (bool(re.search(r"\bjahr(?:es(?:zahl|angabe))?\b", w)) and
                                  any(x in w for x in ("nicht angegeben", "fehlt", "nicht genannt", "keine jahreszahl",
                                                       "keine jahresangabe", "nicht sichtbar", "nicht erkennbar",
-                                                      "nicht ersichtlich", "nicht gedruckt", "nicht vorhanden")) and
+                                                      "nicht ersichtlich", "nicht gedruckt", "nicht vorhanden",
+                                                      # 17.12.2026 (Finn KW 51): "Im Bild ist kein Jahr sichtbar",
+                                                      # "Das Jahr ist im Bild nicht lesbar".
+                                                      "kein jahr", "nicht lesbar", "nicht abgedruckt")) and
                                  not any(x in w for x in ("unklar", "widerspruch", "abweich", "preis", "unlesbar", "nicht überein")))
+        # 17.12.2026 (Finn KW 51): "Allergenkürzel im Bild nicht übernommen …", "Energiewerte nicht angegeben".
+        # Allergene und Energiewerte übernimmt der Code ohnehin nicht (siehe unten: allergens=[]); ein Hinweis
+        # dazu ist kein Zweifel an Gericht, Tag oder Preis.
+        benign_meta = lambda w: (any(x in w for x in ("allergen", "energiewert", "kcal", "kalorien", "nährwert")) and
+                                 not any(x in w for x in ("unklar", "widerspruch", "abweich", "preis", "unlesbar",
+                                                          "nicht überein", "datum", "gericht fehlt", "fehlt ein")))
         # Hinweis, dass der gedruckte Kombipreis ("Hauptgericht mit Suppe € 11,00") bewusst nicht als Gerichtpreis
         # gilt: Das ist die gewünschte Lesart, kein Zweifel. Die Zusatzangebote prüft eine eigene Doppellesung.
         benign_combo = lambda w: (any(x in w for x in ("mit suppe", "kombi", "menüpreis", "suppe/salat")) and
                                   any(x in w for x in ("nicht als preis", "nicht als gerichtpreis", "nicht als hauptgerichtpreis",
                                                        "nicht verwendet", "nicht übernommen", "nicht erfasst")) and
                                   not any(x in w for x in ("unklar", "widerspruch", "abweich", "unlesbar", "nicht überein", "fehlt")))
-        benign = lambda w: benign_year(w) or benign_combo(w)
+        benign = lambda w: benign_year(w) or benign_combo(w) or benign_meta(w)
         # Ein ausdrücklich als geschlossen genannter Tag ist kein Lesefehler.
         closed = lambda w: (any(x in w for x in ("geschlossen", "feiertag", "ruhetag", "kein mittagsmen")) and
                             not any(x in w for x in ("unklar", "widerspruch", "abweich", "preis", "unlesbar", "nicht überein")))
@@ -318,6 +332,37 @@ def resolve_finn_three_reads(first, second, third, monday, image_url):
     raise ValueError("Finn: drei Bildanalysen widersprechen sich; keine Veröffentlichung")
 
 
+FINN_EXTRAS_DOUBT = ("unklar", "unsicher", "widersprech", "widerspruch", "unlesbar", "schwer lesbar", "kaum lesbar",
+                     "abweich", "nicht überein", "verdeckt", "abgeschnitten", "geschätzt", "vermut", "möglicherweise",
+                     "nicht eindeutig", "vorwoche", "andere woche", "datum")
+
+
+def finn_extras_warning_harmless(warning):
+    """Hinweise der Zusatz-Lesung nach Thema freigeben (Import-Check 18.12.2026).
+
+    Am 17.12.2026 lasen beide Zusatz-Lesungen Suppe/Salat 3,50 € und Hauptgericht mit Suppe 11,00 € gleich und
+    richtig, trugen aber Hinweise wie „Keine Nachspeisen auf dem Wochenbild“, „Allergene laut Tagesaushang“ oder
+    „Sorte des Salats nicht angegeben“ – damit fielen die Zusatzangebote die ganze Woche weg. Frei sind nur Themen,
+    die der Code ohnehin nicht übernimmt (Nachspeise fehlt, Allergene/Energiewerte, Sorte/Bezeichnung, Jahr);
+    ein Zweifelswort sperrt weiterhin. Die Preise selbst sichert die Übereinstimmung beider Lesungen.
+    """
+    w = normal(warning)
+    if not w:
+        return True
+    if any(x in w for x in FINN_EXTRAS_DOUBT):
+        return False
+    year = "jahr" in w and any(x in w for x in ("nicht angegeben", "nicht sichtbar", "nicht gedruckt", "nicht ersichtlich",
+                                                "kein jahr", "keine jahreszahl", "nicht lesbar", "nicht abgedruckt"))
+    if "lesbar" in w and not year:
+        return False
+    no_dessert = (any(x in w for x in ("nachspeise", "dessert")) and
+                  any(x in w for x in ("keine", "nicht beworben", "nicht angeboten", "nicht vorhanden")))
+    meta = any(x in w for x in ("allergen", "energiewert", "kcal", "kalorien", "nährwert"))
+    label = (any(x in w for x in ("sorte", "bezeichnung")) and
+             any(x in w for x in ("nicht angegeben", "nicht genannt", "vorgegeben", "nicht näher")))
+    return year or no_dessert or meta or label
+
+
 def verify_finn_weekly_extras(first, second, image_url):
     """Validate a separate image scan for menu sides and combo prices."""
     aliases = {
@@ -329,7 +374,7 @@ def verify_finn_weekly_extras(first, second, image_url):
         "nachspeise": "Nachspeise",
     }
     def extract(result):
-        if result.get("status") != "found" or result.get("warnings"):
+        if result.get("status") != "found" or not all(map(finn_extras_warning_harmless, result.get("warnings") or [])):
             raise ValueError("Finn: Zusatzpreise nicht klar lesbar")
         prices={}
         for row in result.get("items") or []:
@@ -341,7 +386,12 @@ def verify_finn_weekly_extras(first, second, image_url):
             amount=row.get("price_eur")
             if isinstance(amount, bool) or not isinstance(amount,(int,float)) or not 0.5 <= amount <= 30:
                 raise ValueError("Finn: fehlender Zusatzpreis")
-            if name in prices or len(row.get("evidence_excerpt") or "") < 8 or row.get("included_items"):
+            included=[normal(x) for x in row.get("included_items") or []]
+            # Der Kombipreis "Hauptgericht mit Suppe" enthält die Suppe schon dem Namen nach (17.12.2026: beide
+            # Lesungen nannten included_items ["Suppe"]); alles andere bleibt gesperrt.
+            if name == "Hauptgericht mit Suppe" and all(x in ("suppe", "tagessuppe") for x in included):
+                included=[]
+            if name in prices or len(row.get("evidence_excerpt") or "") < 8 or included:
                 raise ValueError("Finn: doppelter/unbelegter Menüpreis")
             prices[name]=round(float(amount),2)
         if not prices:

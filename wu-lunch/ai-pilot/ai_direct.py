@@ -353,7 +353,8 @@ def html_report(report):
     .overflow{overflow-x:auto}ul{margin:7px 0;padding-left:20px}code{font-size:12px}
     .pill{display:inline-block;border-radius:10px;background:#eef1f5;padding:2px 8px}
     """
-    out=["<!doctype html><html lang='de'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>",
+    out=["<!doctype html><html lang='de'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
+         "<meta name='tdm-reservation' content='1'><meta name='tdm-policy' content='https://wufood.at/wu-lunch/impressum.html#nutzung'>",
          "<title>WU Lunch – separater KI-Test</title><style>"+css+"</style><main>",
          "<h1>WU Lunch – KI-Direktanalyse (Test)</h1>",
          "<p class='intro'><strong>Nur Testdaten.</strong> Diese Ergebnisse ändern die produktive Webseite nicht. "

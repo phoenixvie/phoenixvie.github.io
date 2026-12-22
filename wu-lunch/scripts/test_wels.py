@@ -11,6 +11,7 @@ import unittest
 from unittest import mock
 
 import update_wels as wels
+from live_daten import braucht_live_daten
 
 FIXTURES = Path(__file__).resolve().parent / 'fixtures' / 'wels'
 MONDAY = date(2026, 11, 16)
@@ -129,7 +130,7 @@ class SecondListTests(unittest.TestCase):
         labels = [row['name'] for row in wels.RESTAURANTS]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(len(labels), len(set(labels)))
-        self.assertEqual(len(ids), 14)
+        self.assertEqual(len(ids), 13)  # 14 Lokale, BILLA seit 13.12.2026 pausiert (PAUSED)
         self.assertEqual(labels, sorted(labels, key=lambda name: name.replace("'", '').casefold()))
 
     def test_imturm_one_price_covers_soup_main_salad_and_dessert(self):
@@ -295,6 +296,24 @@ class SecondListTests(unittest.TestCase):
         days = wels.generic_week(after, week)
         self.assertEqual(names(days['2026-12-07']), ['Schweinesteak mit Polenta'])
         self.assertEqual(names(days['2026-12-11']), ['Fischfilet mit Erdäpfeln'])
+
+    def test_fallback_reader_reads_two_columns_that_alternate_day_by_day(self):
+        # Leseübung 16.12.2026: zweispaltiges PDF, Menü 1 / Menü 2 je Tag abwechselnd, Do/Fr der zweiten Spalte zuletzt.
+        week = date(2026, 12, 14)
+        card = ("WOCHENMENÜ KW 51\nMontag\nRindsuppe mit Frittaten\nMontag\nKnödel mit Ei und\nBlattsalat\n"
+                "Dienstag\nSchweinskotelett mit Pilzsauce\nDienstag\nPasta mit Gemüse\nMittwoch\nHirschravioli mit Rotkraut\n"
+                "Mittwoch\nLinsenlasagne mit Salat\nDonnerstag\nFaschierte Laibchen mit Püree\nFreitag\nZanderfilet auf\n"
+                "Gemüserisotto\nDonnerstag\nSpinatravioli mit Bergkäse\nFreitag\nKartoffelrösti mit Schafkäse\n")
+        days = wels.generic_week(card, week)
+        self.assertEqual(names(days['2026-12-14']), ['Rindsuppe mit Frittaten', 'Knödel mit Ei und Blattsalat'])
+        self.assertEqual(names(days['2026-12-17']), ['Faschierte Laibchen mit Püree', 'Spinatravioli mit Bergkäse'])
+        self.assertEqual(names(days['2026-12-18']), ['Zanderfilet auf Gemüserisotto', 'Kartoffelrösti mit Schafkäse'])
+        # Ein einzelnes doppeltes "Mo" (Öffnungszeiten über der Karte) bleibt eine eigene Folge; der Wochenbeleg muss
+        # weiter direkt über den Tagen stehen.
+        hours = "Mo. - Sa. 11 - 23 Uhr\n" + "\n".join(f"Zeile {n}" for n in range(14)) + "\n"
+        single = hours + card.replace("WOCHENMENÜ KW 51\n", "WOCHENMENÜ KW 50\n")
+        with self.assertRaises(wels.NotThisWeek):
+            wels.generic_week(single, week)
 
     def test_fallback_steps_in_when_the_own_reader_fails_and_never_replaces_a_good_state(self):
         now = datetime(2026, 11, 23, 9, 0, tzinfo=wels.TZ)
@@ -708,8 +727,9 @@ class SafetyTests(unittest.TestCase):
         self.assertEqual([row['id'] for row in first['restaurants']], [row['id'] for row in wels.RESTAURANTS])
         self.assertEqual(by_id(first)['naschmarkt']['import']['state'], 'ok')
         self.assertEqual(len(by_id(first)['inshaas']['days']['2026-11-18']), 4)
-        self.assertEqual(by_id(first)['billa']['import']['state'], 'error')      # nicht erreichbar: bleibt leer
-        self.assertEqual(by_id(first)['billa']['days']['2026-11-17'], [])
+        self.assertEqual(by_id(first)['dokkhun']['import']['state'], 'error')    # nicht erreichbar: bleibt leer
+        self.assertEqual(by_id(first)['dokkhun']['days']['2026-11-17'], [])
+        self.assertNotIn('billa', by_id(first))  # BILLA bis zur Zustimmung nicht angezeigt (13.12.2026)
         # Zweiter Lauf: Naschmarkt fällt aus – der gute Stand derselben Woche bleibt stehen.
         second = self.build(first, {url['inshaas']: pages[url['inshaas']]}, datetime(2026, 11, 17, 11, tzinfo=wels.TZ))
         self.assertEqual(by_id(second)['naschmarkt']['days'], by_id(first)['naschmarkt']['days'])
@@ -723,6 +743,7 @@ class SafetyTests(unittest.TestCase):
         self.assertTrue(all(not rows for row in fresh['restaurants'] for rows in row['days'].values()))
         self.assertEqual(sorted(fresh['restaurants'][0]['days'])[0], '2026-11-23')
 
+    @braucht_live_daten
     def test_published_file_is_valid_for_the_app(self):
         data = json.loads(wels.OUTPUT.read_text(encoding='utf-8'))
         self.assertRegex(data['weekStart'], r'^\d{4}-\d{2}-\d{2}$')

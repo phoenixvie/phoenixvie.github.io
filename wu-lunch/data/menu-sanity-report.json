@@ -1,32 +1,43 @@
 {
   "version": "menu-sanity-v2-word-forms-and-courses",
   "model": "claude-sonnet-5-5",
-  "week_start": "2026-12-14",
-  "checked_at": "2026-12-16T06:01:50.259940+00:00",
-  "cleanup": [],
+  "week_start": "2026-12-21",
+  "checked_at": "2026-12-22T11:22:33.191502+00:00",
+  "cleanup": [
+    {
+      "restaurant": "topfdeckel",
+      "day": "2026-12-22",
+      "index": 2,
+      "name": "Faschierter Braten mit Bratensaft, Kartoffelpüree & Bratensaft",
+      "rule": "redundant_inclusions"
+    },
+    {
+      "restaurant": "glashaus",
+      "day": "2026-12-21",
+      "index": 0,
+      "name": "Eiernockerl mit grünem Salat",
+      "rule": "redundant_inclusions"
+    }
+  ],
   "issues": [],
   "state": "partial",
   "reviewed": {
-    "mensa": "b59e0375b525c19a7c7185aa86b1fe1789d5df27e4b9d5949239c248082d2e9c",
-    "baschly": "66fe0622043b7f01c6107e3887773413a7ca63b59cbe8de5008a38ff64e6989a",
-    "finn": "e84291b3606daca6b5f4c65da87187890188b880e91732a9bd7f6f82e0b1202a",
-    "lia": "03ce12b9758c0176aa2ba6fc5751afc92998917c903c93c31eefc56391874b3a",
-    "campus": "31bec6cfd8d45f5e20a8e2ca24d919a0c8b16c22ae5a40956b9e4c815b115ba1",
+    "mensa": "96b77b5288d8b4ae17960ca3565e82cf5b9778c7a219ef88e59cf1ffbf1d9144",
+    "baschly": "712837fff4529df6948093fac411f5761df41ebfeb5e365019695da1e045e4c9",
+    "finn": "a3cb69d7c62570198476dc656e57930a8f710d5cd4cdd8289b11001c46a00c7b",
+    "lia": "51fda45cdff36edf7dc3e590489fd5123858b3dbbd8817eac156f8c10ca0ed8d",
+    "campus": "16258ed87ecf4c46a630f02c029ae6fa8dd50f5094666097a6aff31022fb5566",
     "karmafood": "8388b89acd11ccbbc1335ca3873854808a4045e8bfbabbd3ce3900473b4c0dca",
-    "topfdeckel": "7dcf34185da1080a86e355a5639f06d4e404f736d30096a282bd299ba56cf6ab",
-    "omakueche": "eacb983bd3d3dea1f8afbe6264b21b9d83061306753a20908135fe6f334c7a7b",
-    "gruenehuette": "6f9425b82480fa74119915e251515ab2f1c7f02d9e67c7e7da9092d8da5a6aee",
-    "losteria": "d71adb36b3a84dbae094ead5372e49c79009950f387b9c2b32d316014b8f6e28",
-    "glashaus": "43a9775ae8c7cfb10d9a4a4b071333078e17c421d14e8e645a1b1b4d5c5eb2de"
+    "topfdeckel": "6d5bc537dcf68c5c5efb8327ed238f8fa305911ecbac054a490bba2b7d6650af",
+    "omakueche": "71c4a11f7a3e334169407dc08b38ed9a09c11857829e38a9c57330893eb17f8d",
+    "gruenehuette": "a4bbfcd19706dfb0c1ea01b784c4e8b2ded37e288304676ce91b1fe1bcf26425",
+    "losteria": "ad05f22b8a860dd2469e9e8868df0814b905262c9fc018a97db2f5c202a2b1c2",
+    "glashaus": "30ab2aa41ea8da1b914790408508f4b742f6b4273a7dfe364aa08e3f1f1ad030"
   },
   "waiting": {
     "karmafood": {
-      "candidate_digest": "184ddbd287d77524fd0c7f8592d25df04fb8ac518f1d60b14be5dc6ed2967041",
+      "candidate_digest": "69d50964fcc85ef336065478b1551cdb2499d295a89179a7e1da032fe765ba2e",
       "note": "menu_sanity/karmafood: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
-    },
-    "topfdeckel": {
-      "candidate_digest": "4a9b39e2c2451aa9fd2d929e84570a9c98d4787adeaf6852205fe89bbbbfdd4f",
-      "note": "menu_sanity/topfdeckel: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
     }
   }
 }
