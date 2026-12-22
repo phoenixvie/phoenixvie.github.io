@@ -1,14 +1,14 @@
 {
-  "checked_at": "2026-12-22T15:26:15+01:00",
+  "checked_at": "2026-12-22T18:36:33+01:00",
   "week_start": "2026-12-21",
   "model": "claude-sonnet-5-5",
   "api_calls": 1,
   "results": [
     {
       "restaurant": "karmafood",
-      "action": "waiting_batch",
+      "action": "failed_no_changes",
       "repairs": [],
-      "note": "html_ai/karmafood: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "error": "html_ai/karmafood: Tagesgrenze von 8 Stapel-Anfragen erreicht (Eingabe ändert sich ständig)"
     },
     {
       "restaurant": "mensa",
