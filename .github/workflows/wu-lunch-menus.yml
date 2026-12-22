@@ -334,7 +334,9 @@ jobs:
               print('::warning::Freigabe zurückgehalten (bisheriger Stand bleibt online): '+', '.join(held))
           failed=[name for name in ('mensa','finn') if status.get('sources',{}).get(name,{}).get('state')=='error']
           if failed:
-              raise SystemExit('Quellenprüfung fehlgeschlagen: '+', '.join(failed)+' – Details in wu-lunch/status.json')
+              # Kein roter Lauf (= sofort eine Mail): Der bisherige Stand bleibt online, und eine anhaltende
+              # Störung meldet report_problems.py nach 24 Stunden.
+              print('::warning::Quellenprüfung fehlgeschlagen: '+', '.join(failed)+' – Details in wu-lunch/status.json')
           PY
       - name: Taktgeber für pünktliche Importe sicherstellen
         # Jeder von GitHub tatsächlich gestartete Zeitplan-Lauf prüft, ob der

@@ -93,6 +93,47 @@ class ReportProblemsTests(unittest.TestCase):
                          [("POST", "issues/7/comments"), ("PATCH", "issues/7")])
         self.assertEqual(recovered.calls[-1][2], {"state": "closed"})
 
+    def test_owner_is_mentioned_once_and_only_after_24_hours(self):
+        problems = report.wels_problems(wels("error", "ValueError: OX: keine Tage erkannt"))
+        github = FakeGitHub()
+        report.sync(problems, "wels", run=github)
+        fields = next(call[2] for call in github.calls if call[:2] == ("POST", "issues"))
+        self.assertNotIn("@", fields["body"].replace("import-stoerung", ""))              # neu: keine Mail
+        issue = {"number": 7, "title": fields["title"], "body": fields["body"], "created_at": "2026-12-22T10:00:00Z"}
+        at = lambda text: datetime.fromisoformat(text)
+        young = FakeGitHub([issue])
+        report.sync(problems, "wels", run=young, now=at("2026-12-23T10:59:00+01:00"))      # 23:59 Stunden
+        self.assertEqual([call[0] for call in young.calls], ["GET"])
+        old = FakeGitHub([issue])
+        report.sync(problems, "wels", run=old, now=at("2026-12-23T11:01:00+01:00"))
+        self.assertEqual([call[:2] for call in old.calls[1:]], [("PATCH", "issues/7"), ("POST", "issues/7/comments")])
+        self.assertEqual(old.calls[1][2], {"title": "Import-Störung (failed): OX (Wels)"})  # Betreff der Mail
+        self.assertIn("@phoenixvie", old.calls[2][2]["body"])
+        # Scheitert die Erwähnung, gilt die Störung nicht als gemeldet.
+        class NoComments(FakeGitHub):
+            def __call__(self, method, path, fields=None):
+                result = super().__call__(method, path, fields)
+                if path.endswith("/comments"):
+                    raise report.subprocess.CalledProcessError(1, "gh")
+                return result
+        lost = NoComments([issue])
+        with self.assertRaises(report.subprocess.CalledProcessError):
+            report.sync(problems, "wels", run=lost, now=at("2026-12-23T11:01:00+01:00"))
+        self.assertEqual(lost.calls[-1][2], {"title": "Import-Störung: OX (Wels)"})
+        # Danach keine zweite Mail; beim Schließen kein Kommentar und kein "failed" mehr im Titel.
+        told = {**issue, "title": "Import-Störung (failed): OX (Wels)"}
+        again = FakeGitHub([told])
+        report.sync(problems, "wels", run=again, now=at("2026-12-26T11:01:00+01:00"))
+        self.assertEqual([call[0] for call in again.calls], ["GET"])
+        done = FakeGitHub([told])
+        self.assertEqual(report.sync({}, "wels", run=done), ([], ["wels:ox"]))
+        self.assertEqual(done.calls[1:], [("PATCH", "issues/7", {"title": "Import-Störung: OX (Wels)"}),
+                                          ("PATCH", "issues/7", {"state": "closed"})])
+        # Alte Issues mit Erwähnung im Text gelten als gemeldet.
+        legacy = FakeGitHub([{**issue, "body": issue["body"] + " @phoenixvie"}])
+        report.sync(problems, "wels", run=legacy, now=at("2026-12-26T11:01:00+01:00"))
+        self.assertEqual([call[0] for call in legacy.calls], ["GET"])
+
     def test_card_waiting_for_the_claude_batch_is_no_problem(self):
         now = datetime.fromisoformat("2026-12-22T12:12:00+01:00")
         empty = {"2026-12-21": [], "2026-12-22": []}
@@ -112,6 +153,8 @@ class ReportProblemsTests(unittest.TestCase):
         report.sync(problems, "wels", run=github)
         body = next(call[2] for call in github.calls if call[:2] == ("POST", "issues"))["body"]
         self.assertIn("Der gesamte WU-Import steht", body)
+        self.assertIn("@phoenixvie", body)  # dauert schon über einen Tag: sofort melden
+        self.assertIn("(failed)", next(call[2] for call in github.calls if call[:2] == ("POST", "issues"))["title"])
         # Der WU-Lauf lässt das Issue in Ruhe, der Wels-Lauf schließt es, sobald wieder importiert wird.
         issue = [{"number": 9, "body": body}]
         self.assertEqual(report.sync({}, "wu", run=FakeGitHub(issue)), ([], []))
