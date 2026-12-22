@@ -1213,7 +1213,8 @@ def parse_lalina(text, monday):
 # Suppe nur "Minestrone" und die Nachspeise "Marmorkuchen" – der Leser hielt beides für das Ende der Karte und
 # verlor Donnerstag und Freitag, ohne einen Fehler zu melden.
 OX_STARTER = re.compile(r"suppe|salat|minestrone|consomm|bouillon|brühe|gazpacho|bisque", re.I)
-OX_DESSERT = re.compile(r"kuchen|torte|mousse|pudding|dessert|tiramisu|parfait|panna cotta|brownie|muffin|"
+# torten?\b statt torte: "Tortellini „Ricotta“" (KW 51/2026) ist ein Hauptgericht, kein Dessert.
+OX_DESSERT = re.compile(r"kuchen|torten?\b|mousse|pudding|dessert|tiramisu|parfait|panna cotta|brownie|muffin|"
                         r"(?:karotten|schoko|nuss|topfen|mohn|apfel)schnitte", re.I)
 
 
