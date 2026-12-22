@@ -61,7 +61,7 @@
    "status": "fertig",
    "variante": "zusatz-1",
    "workflow": "WU Lunch – Speisepläne aktualisieren",
-   "zuletzt_genutzt": "2026-12-22T11:18:04+00:00"
+   "zuletzt_genutzt": "2026-12-22T11:21:55+00:00"
   },
   "08b81edb8a691d2c0132cad8e64116982f76506bf7dfb7a9ce6dac9cda3395c8": {
    "antwort": {
@@ -112,7 +112,7 @@
    "status": "fertig",
    "variante": "zusatz-2",
    "workflow": "WU Lunch – Speisepläne aktualisieren",
-   "zuletzt_genutzt": "2026-12-22T11:18:04+00:00"
+   "zuletzt_genutzt": "2026-12-22T11:21:55+00:00"
   },
   "1969efddc2d1840136f14481feb1a2c33df56c149d779a996ababf405afab054": {
    "antwort": {
@@ -185,6 +185,18 @@
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_011T4WFDfUfvsYkPttac75x4",
+   "status": "offen",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
+  "296229fbd48762f7c43f4b927988ef35e0b9e8c4d1bf8b9902dc8abb87d96a48": {
+   "custom_id": "h296229fbd48762f7c43f4b927988ef35e0b9e8c4",
+   "fehler_vorher": null,
+   "gesendet_am": "2026-12-22T11:21:49+00:00",
+   "lokal": "mensa",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "mensa_ai",
+   "stapel": "msgbatch_01TEZnFxDpsLVPFf6XWUvWaG",
    "status": "offen",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
@@ -488,7 +500,7 @@
    "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren",
-   "zuletzt_genutzt": "2026-12-22T11:17:59+00:00"
+   "zuletzt_genutzt": "2026-12-22T11:21:49+00:00"
   },
   "620eaaad6e0d54e02007da55905aaff74111215b0c28ea3426fba2ac1631527a": {
    "custom_id": "h620eaaad6e0d54e02007da55905aaff74111215b",
@@ -566,16 +578,55 @@
    "zuletzt_genutzt": "2026-12-22T11:18:38+00:00"
   },
   "7f8956602404f0032d48aca1b422bd9df22bbc497b481e783961b7f52f7eef3d": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"reviewed_restaurants\":[\"finn\"],\"issues\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGfyxW3C7vUw9CVsE5YF",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 1322,
+     "inference_geo": "global",
+     "input_tokens": 1399,
+     "output_tokens": 26,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h7f8956602404f0032d48aca1b422bd9df22bbc49",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T11:19:48+00:00",
+   "genutzt_tag": "2026-12-22",
    "gesendet_am": "2026-12-22T11:18:39+00:00",
    "lokal": "finn",
    "modell": "claude-sonnet-5-5",
    "schritt": "menu_sanity",
    "stapel": "msgbatch_01FgPHrxZL6GXfGA3PyHdDQH",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
-   "workflow": "WU Lunch – Speisepläne aktualisieren"
+   "workflow": "WU Lunch – Speisepläne aktualisieren",
+   "zuletzt_genutzt": "2026-12-22T11:22:33+00:00"
   },
   "8587a04062459b74ad5c20a63273c7d16307c6b8ce4a8b3275f9bcd368cb3b7e": {
    "antwort": {
@@ -623,6 +674,18 @@
    "schritt": "menu_sanity",
    "stapel": "msgbatch_01DDGxxHq4j2ZoATaE6NSdtQ",
    "status": "fertig",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
+  "8e1bbfdae7baeaf540d7956b2446e5b79e3123a209300636d74994e01bdea62e": {
+   "custom_id": "h8e1bbfdae7baeaf540d7956b2446e5b79e3123a2",
+   "fehler_vorher": null,
+   "gesendet_am": "2026-12-22T11:22:30+00:00",
+   "lokal": "baschly",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "html_ai",
+   "stapel": "msgbatch_01EVCLjKUvWaSd5qgqYcAxAj",
+   "status": "offen",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
@@ -738,7 +801,7 @@
    "status": "fertig",
    "variante": "lesung-2",
    "workflow": "WU Lunch – Speisepläne aktualisieren",
-   "zuletzt_genutzt": "2026-12-22T11:18:04+00:00"
+   "zuletzt_genutzt": "2026-12-22T11:21:55+00:00"
   },
   "ab4d658e98a3a27e1554444b5120c4910f8d80db9bd9306b36d1d0bf6f1712da": {
    "custom_id": "hab4d658e98a3a27e1554444b5120c4910f8d80db",
@@ -753,13 +816,69 @@
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "add9cde6dabc57611aa16d7876b89fceef14973e65b9dbd0523c495a8f9f9af8": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "signature": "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",
+      "thinking": "",
+      "type": "thinking"
+     },
+     {
+      "citations": null,
+      "text": "{\"status\":\"unclear\",\"period\":\"2026-12-21 bis 2026-12-25\",\"notes\":\"PDF KW 52, Kopfzeile 21.12.2026-24.12.2026. Im Bild sind Montag bis Mittwoch belegt, Donnerstag und Freitag sind grau mit Weihnachtsbaum ohne Angebot. Die Layout-Messung ordnet dem Wiener Krautfleckerl und dem Hühnerschnitzel zusätzlich Donnerstag und Freitag zu. Das widerspricht dem Bild, daher werden nur Montag bis Mittwoch erfasst. Soup Deal und Smart Menü sind je Tag Montag bis Mittwoch einzeln erfasst.\",\"warnings\":[\"Donnerstag/Freitag: Die Messung ordnet dort Zellen zu, im PDF-Bild ist dort eine graue Fläche mit Weihnachtsbaum ohne Angebot. Nicht erfasst.\",\"Soup Deal: Preis 4,25 EUR, Inhalt nur 'laut Tagesaushang'. Es gibt kein konkretes Gericht.\",\"Pasta & Co: Die Preise der linken Tarifspalte (7,90 Pasta, 8,20 Gnocchi, 1,50 Bolognese-Aufpreis, 8,20 Spezialpasta) sind nach Bildposition zugeordnet.\",\"Smart Menü: bedingtes Wochenangebot 'Deal des Tages + Suppe + Beilagensalat' um 7,60 EUR. Es wird keinem einzelnen Hauptgericht zugeordnet. Die Tagesdaten Montag bis Mittwoch folgen aus der Bannerzeile über den drei belegten Tagen.\",\"Allergene im PDF nicht ausgewiesen.\",\"American Hot Dog: nur Montag, Dienstag und Mittwoch XXX (kein Angebot).\"],\"items\":[{\"date\":\"2026-12-21\",\"name\":\"Klare Gemüsesuppe | Einlage\",\"category\":\"Tagessuppe\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Tagesuppe Klare Gemüsesuppe | Einlage\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Kräutercremesuppe\",\"category\":\"Tagessuppe\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Tagesuppe ... Kräutercremesuppe\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Klare Gemüsesuppe | Einlage\",\"category\":\"Tagessuppe\",\"portion\":null,\"price_eur\":null,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Tagesuppe ... Klare Gemüsesuppe | Einlage\",\"confidence\":\"medium\"},{\"date\":\"2026-12-21\",\"name\":\"Soup Deal (Inhalt laut Tagesaushang)\",\"category\":\"Soup Deal\",\"portion\":null,\"price_eur\":4.25,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Soup Deal € 4,25 laut Tagesaushang (Montag)\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Soup Deal (Inhalt laut Tagesaushang)\",\"category\":\"Soup Deal\",\"portion\":null,\"price_eur\":4.25,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Soup Deal € 4,25 laut Tagesaushang (Dienstag)\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Soup Deal (Inhalt laut Tagesaushang)\",\"category\":\"Soup Deal\",\"portion\":null,\"price_eur\":4.25,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Soup Deal € 4,25 laut Tagesaushang (Mittwoch)\",\"confidence\":\"medium\"},{\"date\":\"2026-12-21\",\"name\":\"Eiernockerl Schnittlauch\",\"category\":\"Powered by plants / Veggie\",\"portion\":null,\"price_eur\":5.8,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Eiernockerl | Schnittlauch € 5,80\",\"confidence\":\"high\"},{\"date\":\"2026-12-22\",\"name\":\"Orientalische Cous Cous & Linsen-Laibchen Chili Erdäpfel Dip\",\"category\":\"Powered by plants / Veggie\",\"portion\":null,\"price_eur\":6.3,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Orientalische Cous Cous & Linsen-Laibchen • Chili-Erdäpfel • Dip € 6,30\",\"confidence\":\"high\"},{\"date\":\"2026-12-23\",\"name\":\"Wiener Krautfleckerl Knoblauch-Sojajoghurt (vegan)\",\"category\":\"Powered by plants / Veggie\",\"portion\":null,\"price_eur\":6.3,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Wiener Krautfleckerl • Knoblauch-Sojajoghurt (vegan) € 6,30\",\"confidence\":\"high\"},{\"date\":\"2026-12-21\",\"name\":\"Tandoori Hühnerkeule Gemüsereis\",\"category\":\"Meaty\",\"portion\":null,\"price_eur\":6.4,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Tandoori Hühnerkeule • Gemüsereis € 6,40\",\"confidence\":\"high\"},{\"date\":\"2026-12-22\",\"name\":\"Chicken Teriyaki Basmatireis\",\"category\":\"Meaty\",\"portion\":null,\"price_eur\":5.8,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Chicken Teriyaki | Basmatireis € 5,80\",\"confidence\":\"high\"},{\"date\":\"2026-12-23\",\"name\":\"Gebackenes Hühnerschnitzel Petersilkartoffel\",\"category\":\"Meaty\",\"portion\":null,\"price_eur\":5.8,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Gebackenes Hühnerschnitzel | Petersilkartoffel € 5,80\",\"confidence\":\"high\"},{\"date\":\"2026-12-21\",\"name\":\"Hausgemachte Pasta, wahlweise Tomatensauce oder Pesto\",\"category\":\"Pasta & Co\",\"portion\":null,\"price_eur\":7.9,\"included_items\":[],\"extra_costs\":[\"Aufpreis Rinder Bolognese € 1,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"€ 7,90 Hausgemachte Pasta; wahlweise Tomatensauce oder Pesto; € 1,50 Aufpreis Rinder Bolognese (Mo)\",\"confidence\":\"medium\"},{\"date\":\"2026-12-21\",\"name\":\"Hausgemachte Gnocchi, wahlweise Tomatensauce oder Pesto\",\"category\":\"Pasta & Co\",\"portion\":null,\"price_eur\":8.2,\"included_items\":[],\"extra_costs\":[\"Aufpreis Rinder Bolognese € 1,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"€ 8,20 Hausgemachte Gnocchi; wahlweise Tomatensauce oder Pesto (Mo)\",\"confidence\":\"medium\"},{\"date\":\"2026-12-21\",\"name\":\"Spezialpasta lt. Tagesaushang\",\"category\":\"Pasta & Co\",\"portion\":null,\"price_eur\":8.2,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"€ 8,20 Spezialpasta lt. Tagesaushang\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Hausgemachte Pasta, wahlweise Tomatensauce oder Pesto\",\"category\":\"Pasta & Co\",\"portion\":null,\"price_eur\":7.9,\"included_items\":[],\"extra_costs\":[\"Aufpreis Rinder Bolognese € 1,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Hausgemachte Pasta; wahlweise Tomatensauce oder Pesto; Aufpreis Rinder Bolognese (Di, Tarifspalte links € 7,90)\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Hausgemachte Gnocchi, wahlweise Tomatensauce oder Pesto\",\"category\":\"Pasta & Co\",\"portion\":null,\"price_eur\":8.2,\"included_items\":[],\"extra_costs\":[\"Aufpreis Rinder Bolognese € 1,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Hausgemachte Gnocchi; wahlweise Tomatensauce oder Pesto (Di, Tarifspalte links € 8,20)\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Spezialpasta lt. Tagesaushang\",\"category\":\"Pasta & Co\",\"portion\":null,\"price_eur\":8.2,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Spezialpasta lt. Tagesaushang (Di, Tarifspalte links € 8,20)\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Hausgemachte Pasta, wahlweise Tomatensauce oder Pesto\",\"category\":\"Pasta & Co\",\"portion\":null,\"price_eur\":7.9,\"included_items\":[],\"extra_costs\":[\"Aufpreis Rinder Bolognese € 1,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Hausgemachte Pasta; wahlweise Tomatensauce oder Pesto; Aufpreis Rinder Bolognese (Mi, Tarifspalte links € 7,90)\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Hausgemachte Gnocchi, wahlweise Tomatensauce oder Pesto\",\"category\":\"Pasta & Co\",\"portion\":null,\"price_eur\":8.2,\"included_items\":[],\"extra_costs\":[\"Aufpreis Rinder Bolognese € 1,50\"],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Hausgemachte Gnocchi; wahlweise Tomatensauce oder Pesto (Mi, Tarifspalte links € 8,20)\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Spezialpasta lt. Tagesaushang\",\"category\":\"Pasta & Co\",\"portion\":null,\"price_eur\":8.2,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Spezialpasta lt. Tagesaushang (Mi, Tarifspalte links € 8,20)\",\"confidence\":\"medium\"},{\"date\":\"2026-12-21\",\"name\":\"American Hot Dog | Toppings nach Wahl\",\"category\":\"Global & Grill\",\"portion\":\"Stück\",\"price_eur\":3.9,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"American Hot Dog | Toppings nach Wahl Stück € 3,90\",\"confidence\":\"high\"},{\"date\":\"2026-12-21\",\"name\":\"Smart Menü: Deal des Tages + Suppe + Beilagensalat\",\"category\":\"Menüoption\",\"portion\":null,\"price_eur\":7.6,\"included_items\":[\"Suppe\",\"Beilagensalat\"],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Mach den Deal des Tages jetzt zum Smart Menü! + Suppe + Beilagensalat um nur € 7,60 (Montag)\",\"confidence\":\"medium\"},{\"date\":\"2026-12-22\",\"name\":\"Smart Menü: Deal des Tages + Suppe + Beilagensalat\",\"category\":\"Menüoption\",\"portion\":null,\"price_eur\":7.6,\"included_items\":[\"Suppe\",\"Beilagensalat\"],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Mach den Deal des Tages jetzt zum Smart Menü! + Suppe + Beilagensalat um nur € 7,60 (Dienstag)\",\"confidence\":\"medium\"},{\"date\":\"2026-12-23\",\"name\":\"Smart Menü: Deal des Tages + Suppe + Beilagensalat\",\"category\":\"Menüoption\",\"portion\":null,\"price_eur\":7.6,\"included_items\":[\"Suppe\",\"Beilagensalat\"],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://www.wumensa.at/menuplan-deutsch/\",\"evidence_excerpt\":\"Mach den Deal des Tages jetzt zum Smart Menü! + Suppe + Beilagensalat um nur € 7,60 (Mittwoch)\",\"confidence\":\"medium\"}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGfwNU6cbrnt9tgnEdT8",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 7150,
+     "inference_geo": "global",
+     "input_tokens": 4310,
+     "output_tokens": 6334,
+     "output_tokens_details": {
+      "thinking_tokens": 895
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "hadd9cde6dabc57611aa16d7876b89fceef14973e",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-22T11:19:49+00:00",
+   "genutzt_tag": "2026-12-22",
    "gesendet_am": "2026-12-22T11:18:00+00:00",
    "lokal": "mensa",
    "modell": "claude-sonnet-5-5",
    "schritt": "mensa_ai",
    "stapel": "msgbatch_01SjTkZEyF2FHuT6KfgAZsem",
+   "status": "fertig",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren",
+   "zuletzt_genutzt": "2026-12-22T11:21:49+00:00"
+  },
+  "b1e44e62525a5d4b5ebf599f6ee18653db65247ad47321e8d5ba814f08f46b92": {
+   "custom_id": "hb1e44e62525a5d4b5ebf599f6ee18653db65247a",
+   "fehler_vorher": null,
+   "gesendet_am": "2026-12-22T11:22:30+00:00",
+   "lokal": "lia",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "html_ai",
+   "stapel": "msgbatch_01EVCLjKUvWaSd5qgqYcAxAj",
    "status": "offen",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
@@ -813,7 +932,7 @@
    "status": "fertig",
    "variante": "lesung-1",
    "workflow": "WU Lunch – Speisepläne aktualisieren",
-   "zuletzt_genutzt": "2026-12-22T11:18:04+00:00"
+   "zuletzt_genutzt": "2026-12-22T11:21:55+00:00"
   },
   "c65fe74681708f48cc022295d386c337e2e5fffb98a53321a9d8441c15db9d03": {
    "custom_id": "hc65fe74681708f48cc022295d386c337e2e5fffb",
@@ -927,15 +1046,64 @@
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
-  "eac74f76efb6755b3f06d3882658d6d5324d6afe99b17ddb714718712c8fcae7": {
-   "custom_id": "heac74f76efb6755b3f06d3882658d6d5324d6afe",
+  "d29344512ee0ba79979b10155b8fc624d0c25dbb92b5351bd59027063abf443c": {
+   "custom_id": "hd29344512ee0ba79979b10155b8fc624d0c25dbb",
    "fehler_vorher": null,
+   "gesendet_am": "2026-12-22T11:22:33+00:00",
+   "lokal": "karmafood",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "menu_sanity",
+   "stapel": "msgbatch_01L3pNVmia47XF2Sych8ggTh",
+   "status": "offen",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
+  "eac74f76efb6755b3f06d3882658d6d5324d6afe99b17ddb714718712c8fcae7": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"reviewed_restaurants\":[\"karmafood\"],\"issues\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiGfyxUYqpphtGuGb6T47",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 1322,
+     "inference_geo": "global",
+     "input_tokens": 3275,
+     "output_tokens": 28,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
+   "custom_id": "heac74f76efb6755b3f06d3882658d6d5324d6afe",
+   "fehler": null,
+   "fehler_vorher": null,
+   "fertig_am": "2026-12-22T11:19:48+00:00",
    "gesendet_am": "2026-12-22T11:18:39+00:00",
    "lokal": "karmafood",
    "modell": "claude-sonnet-5-5",
    "schritt": "menu_sanity",
    "stapel": "msgbatch_01FgPHrxZL6GXfGA3PyHdDQH",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
@@ -1262,6 +1430,20 @@
    "gesendet_am": "2026-12-22T11:15:45+00:00",
    "minuten": 0.9,
    "stapel": "msgbatch_01LrDmdjjBtto3XX1qS2Nq97"
+  },
+  {
+   "anfragen": 2,
+   "fertig_am": "2026-12-22T11:19:48+00:00",
+   "gesendet_am": "2026-12-22T11:18:39+00:00",
+   "minuten": 1.2,
+   "stapel": "msgbatch_01FgPHrxZL6GXfGA3PyHdDQH"
+  },
+  {
+   "anfragen": 1,
+   "fertig_am": "2026-12-22T11:19:49+00:00",
+   "gesendet_am": "2026-12-22T11:18:00+00:00",
+   "minuten": 1.8,
+   "stapel": "msgbatch_01SjTkZEyF2FHuT6KfgAZsem"
   }
  ],
  "stapel": {
@@ -1296,14 +1478,26 @@
    "gesendet_am": "2026-12-22T11:15:01+00:00",
    "status": "offen"
   },
+  "msgbatch_01EVCLjKUvWaSd5qgqYcAxAj": {
+   "anzahl": 2,
+   "gesendet_am": "2026-12-22T11:22:30+00:00",
+   "status": "offen"
+  },
   "msgbatch_01FgPHrxZL6GXfGA3PyHdDQH": {
    "anzahl": 2,
+   "dauer_min": 1.2,
+   "fertig_am": "2026-12-22T11:19:48+00:00",
    "gesendet_am": "2026-12-22T11:18:39+00:00",
-   "status": "offen"
+   "status": "fertig"
   },
   "msgbatch_01GV8V3FYh9G6JcnvzcuAHzX": {
    "anzahl": 1,
    "gesendet_am": "2026-12-22T11:14:54+00:00",
+   "status": "offen"
+  },
+  "msgbatch_01L3pNVmia47XF2Sych8ggTh": {
+   "anzahl": 1,
+   "gesendet_am": "2026-12-22T11:22:33+00:00",
    "status": "offen"
   },
   "msgbatch_01LrDmdjjBtto3XX1qS2Nq97": {
@@ -1320,7 +1514,14 @@
   },
   "msgbatch_01SjTkZEyF2FHuT6KfgAZsem": {
    "anzahl": 1,
+   "dauer_min": 1.8,
+   "fertig_am": "2026-12-22T11:19:49+00:00",
    "gesendet_am": "2026-12-22T11:18:00+00:00",
+   "status": "fertig"
+  },
+  "msgbatch_01TEZnFxDpsLVPFf6XWUvWaG": {
+   "anzahl": 1,
+   "gesendet_am": "2026-12-22T11:21:49+00:00",
    "status": "offen"
   }
  },
@@ -1343,6 +1544,10 @@
    "tag": "2026-12-22"
   },
   "eingabe|280b4b2bf70555b86c1f9f48935784ea348c5e05c3835573cad5280deb43a5c9": {
+   "anzahl": 1,
+   "tag": "2026-12-22"
+  },
+  "eingabe|296229fbd48762f7c43f4b927988ef35e0b9e8c4d1bf8b9902dc8abb87d96a48": {
    "anzahl": 1,
    "tag": "2026-12-22"
   },
@@ -1374,6 +1579,10 @@
    "anzahl": 1,
    "tag": "2026-12-22"
   },
+  "eingabe|8e1bbfdae7baeaf540d7956b2446e5b79e3123a209300636d74994e01bdea62e": {
+   "anzahl": 1,
+   "tag": "2026-12-22"
+  },
   "eingabe|8e84b67e00efcd170657c1c6ddd2e04daab351d8ae984178da248272dce8c8fd": {
    "anzahl": 1,
    "tag": "2026-12-22"
@@ -1387,6 +1596,10 @@
    "tag": "2026-12-22"
   },
   "eingabe|add9cde6dabc57611aa16d7876b89fceef14973e65b9dbd0523c495a8f9f9af8": {
+   "anzahl": 1,
+   "tag": "2026-12-22"
+  },
+  "eingabe|b1e44e62525a5d4b5ebf599f6ee18653db65247ad47321e8d5ba814f08f46b92": {
    "anzahl": 1,
    "tag": "2026-12-22"
   },
@@ -1411,6 +1624,10 @@
    "tag": "2026-12-22"
   },
   "eingabe|menu_sanity|menu-sanity-v2-word-forms-and-courses|gruenehuette|2026-12-21|a4bbfcd19706dfb0c1ea01b784c4e8b2ded37e288304676ce91b1fe1bcf26425": {
+   "anzahl": 1,
+   "tag": "2026-12-22"
+  },
+  "eingabe|menu_sanity|menu-sanity-v2-word-forms-and-courses|karmafood|2026-12-21|69d50964fcc85ef336065478b1551cdb2499d295a89179a7e1da032fe765ba2e": {
    "anzahl": 1,
    "tag": "2026-12-22"
   },
@@ -1471,7 +1688,7 @@
    "tag": "2026-12-22"
   },
   "platz|html_ai/baschly": {
-   "anzahl": 3,
+   "anzahl": 4,
    "tag": "2026-12-22"
   },
   "platz|html_ai/campus": {
@@ -1491,7 +1708,7 @@
    "tag": "2026-12-22"
   },
   "platz|html_ai/lia": {
-   "anzahl": 3,
+   "anzahl": 4,
    "tag": "2026-12-22"
   },
   "platz|html_ai/losteria": {
@@ -1499,7 +1716,7 @@
    "tag": "2026-12-22"
   },
   "platz|mensa_ai/mensa": {
-   "anzahl": 2,
+   "anzahl": 3,
    "tag": "2026-12-22"
   },
   "platz|menu_sanity/campus": {
@@ -1519,7 +1736,7 @@
    "tag": "2026-12-22"
   },
   "platz|menu_sanity/karmafood": {
-   "anzahl": 3,
+   "anzahl": 4,
    "tag": "2026-12-22"
   },
   "platz|menu_sanity/lia": {

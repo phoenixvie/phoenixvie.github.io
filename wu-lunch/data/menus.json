@@ -2,7 +2,7 @@
   "weekStart": "2026-12-21",
   "weekEnd": "2026-12-25",
   "timezone": "Europe/Vienna",
-  "checkedAt": "2026-12-22T12:17:47+01:00",
+  "checkedAt": "2026-12-22T12:21:39+01:00",
   "origin": "Originalquellen; Mensa KW45 direkt aus frisch heruntergeladener PDF geprüft (nicht durch bisherigen PDF-Parser)",
   "sources": [
     {
@@ -27,10 +27,10 @@
       "id": "finn",
       "name": "Finn",
       "url": "https://finn.wien/blogs/news/mittagsmenu",
-      "status": "empty",
+      "status": "ai_crosschecked",
       "note": "Original-Wochenkarte als Bild; automatischer Bildimport nur nach aktueller Wochenprüfung",
-      "validFrom": null,
-      "validUntil": null
+      "validFrom": "2026-12-21",
+      "validUntil": "2026-12-25"
     },
     {
       "id": "lia",
@@ -249,17 +249,98 @@
       "monogram": "FI",
       "url": "https://finn.wien/blogs/news/mittagsmenu",
       "note": "Wochenbild, Wochenkennzeichnung und zwei KI-Modellprüfungen",
-      "status": "empty",
+      "status": "ai_crosschecked",
       "days": {
-        "2026-12-21": [],
-        "2026-12-22": [],
-        "2026-12-23": [],
+        "2026-12-21": [
+          {
+            "name": "Pasta Puttanesca mit Parmesan",
+            "price": 10.0,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw52.jpg?v=1797772258",
+            "evidence_excerpt": "VEGGIE Pasta Puttanesca mit Parmesan ACGLO",
+            "ai_confidence": "two-model-agreement"
+          },
+          {
+            "name": "Pasta al Pollo mit Parmesan",
+            "price": 10.0,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw52.jpg?v=1797772258",
+            "evidence_excerpt": "FLEISCH Pasta al Pollo mit Parmesan ACGLO",
+            "ai_confidence": "two-model-agreement"
+          }
+        ],
+        "2026-12-22": [
+          {
+            "name": "Pflanzliches Schnitzel mit Kartoffelpüree",
+            "price": 10.0,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw52.jpg?v=1797772258",
+            "evidence_excerpt": "VEGGIE Pflanzliches Schnitzel mit Kartoffelpüree FGLO",
+            "ai_confidence": "two-model-agreement"
+          },
+          {
+            "name": "Gegrillte Hühnerbrust mit Gemüse-Couscous",
+            "price": 10.0,
+            "category": "Fleisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw52.jpg?v=1797772258",
+            "evidence_excerpt": "FLEISCH Gegrillte Hühnerbrust mit Gemüse-Couscous AL",
+            "ai_confidence": "two-model-agreement"
+          }
+        ],
+        "2026-12-23": [
+          {
+            "name": "Pflanzlicher Fisch mit Kartoffelpüree",
+            "price": 10.0,
+            "category": "Veggie",
+            "diet": "veggie",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw52.jpg?v=1797772258",
+            "evidence_excerpt": "VEGGIE Pflanzlicher Fisch mit Kartoffelpüree ACDG",
+            "ai_confidence": "two-model-agreement"
+          },
+          {
+            "name": "Gebackener Seelachs mit Kartoffelpüree",
+            "price": 10.0,
+            "category": "Fisch",
+            "diet": "meat",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "source_url": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw52.jpg?v=1797772258",
+            "evidence_excerpt": "FISCH Gebackener Seelachs mit Kartoffelpüree ACDG",
+            "ai_confidence": "two-model-agreement"
+          }
+        ],
         "2026-12-24": [],
         "2026-12-25": []
       },
       "seasonal": [],
-      "validFrom": null,
-      "validUntil": null
+      "validFrom": "2026-12-21",
+      "validUntil": "2026-12-25"
     },
     {
       "id": "lia",
@@ -906,7 +987,7 @@
         "2026-12-24": [],
         "2026-12-25": []
       },
-      "browser_verified_at": "2026-12-22T12:18:29+01:00"
+      "browser_verified_at": "2026-12-22T12:22:21+01:00"
     },
     {
       "id": "omakueche",

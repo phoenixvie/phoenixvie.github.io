@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-22T12:17:47+01:00",
+  "checked_at": "2026-12-22T12:21:39+01:00",
   "week_start": "2026-12-21",
   "week_end": "2026-12-25",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "review_pending",
-      "last_success": "2026-12-22T12:18:01+01:00",
-      "checked_at": "2026-12-22T12:18:01+01:00",
+      "last_success": "2026-12-22T12:21:51+01:00",
+      "checked_at": "2026-12-22T12:21:51+01:00",
       "consecutive_failures": 0,
       "content_sha256": null,
       "source_image": null,
@@ -17,25 +17,24 @@
       "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/karmafood: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
     },
     "finn": {
-      "state": "review_pending",
-      "last_success": "2026-12-22T12:18:01+01:00",
-      "checked_at": "2026-12-22T12:18:01+01:00",
+      "state": "ok",
+      "last_success": "2026-12-22T12:21:51+01:00",
+      "checked_at": "2026-12-22T12:21:51+01:00",
       "consecutive_failures": 0,
-      "content_sha256": null,
+      "content_sha256": "6d4abfded03cb6c93def07cab89bd04123695ef973089aaea86fe7d6de57a339",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw52.jpg?v=1797772258",
       "review_version": "image-v2-year-warning",
       "review_week_start": "2026-12-21",
-      "source_pdf": null,
-      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/finn: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "source_pdf": null
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-22T12:17:47+01:00",
+      "last_success": "2026-12-22T12:21:39+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
     "mensa": {
-      "state": "ok",
+      "state": "cached",
       "last_success": "2026-12-22T12:17:47+01:00",
       "consecutive_failures": 0,
       "parser_version": "ai-pdf-10-english-soup",
@@ -43,13 +42,13 @@
     },
     "glashaus": {
       "state": "ok",
-      "last_success": "2026-12-22T12:17:47+01:00",
+      "last_success": "2026-12-22T12:21:39+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": null
+      "content_sha256": "c444631fd29891ae85bb84914655d9f9e84359a55e9434d3067b9a6538c8500f"
     },
     "campus": {
-      "state": "ok",
+      "state": "cached",
       "last_success": "2026-12-22T12:17:47+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
@@ -59,7 +58,7 @@
       "state": "error",
       "error": "ValueError: Baschly: Wochenabschnitt fehlt – möglicherweise Seitendesign geändert",
       "last_success": "2026-12-16T07:00:59+01:00",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "content_sha256": "b85f60c68be2ceef958a6cf2f421c70563c5cc56cf1941989b543dfdf09aca20",
       "shown_week": "2026-12-14"
     },
@@ -72,7 +71,7 @@
     },
     "topfdeckel": {
       "state": "ok_browser",
-      "last_success": "2026-12-22T12:18:29+01:00",
+      "last_success": "2026-12-22T12:22:21+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
         "2026-12-21": "49091c45ab1d053bf55b10a9951ab68202d5322011be617f55a0d8e4111187c6",
@@ -83,18 +82,20 @@
       }
     },
     "gruenehuette": {
-      "state": "ok",
+      "state": "cached",
       "last_success": "2026-12-22T12:17:47+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": "3d89d6e72fad8392805410914ed167df8c6782e00d6873ed995f1b2640f350e0"
+      "content_sha256": "3d89d6e72fad8392805410914ed167df8c6782e00d6873ed995f1b2640f350e0",
+      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "lia": {
-      "state": "ok",
+      "state": "cached",
       "last_success": "2026-12-22T12:17:47+01:00",
       "consecutive_failures": 0,
       "parser_version": 4,
-      "content_sha256": null
+      "content_sha256": null,
+      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     }
   },
   "problems": [
