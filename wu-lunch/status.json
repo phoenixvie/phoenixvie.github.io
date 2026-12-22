@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-22T13:44:30+01:00",
+  "checked_at": "2026-12-22T15:25:34+01:00",
   "week_start": "2026-12-21",
   "week_end": "2026-12-25",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "ok",
-      "last_success": "2026-12-22T13:44:38+01:00",
-      "checked_at": "2026-12-22T13:44:38+01:00",
+      "last_success": "2026-12-22T15:25:47+01:00",
+      "checked_at": "2026-12-22T15:25:47+01:00",
       "consecutive_failures": 0,
       "content_sha256": "ac693b408ba682a054b5474e4a3ded1eb1786e135a9542fe0d3234f235abec3d",
       "gelesen_sha256": "ac693b408ba682a054b5474e4a3ded1eb1786e135a9542fe0d3234f235abec3d",
@@ -19,7 +19,7 @@
     "finn": {
       "state": "cached",
       "last_success": "2026-12-22T12:21:51+01:00",
-      "checked_at": "2026-12-22T13:44:38+01:00",
+      "checked_at": "2026-12-22T15:25:47+01:00",
       "consecutive_failures": 0,
       "content_sha256": "6d4abfded03cb6c93def07cab89bd04123695ef973089aaea86fe7d6de57a339",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw52.jpg?v=1797772258",
@@ -29,17 +29,17 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-22T13:44:30+01:00",
+      "last_success": "2026-12-22T15:25:34+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
     "mensa": {
       "state": "error",
       "last_success": "2026-12-22T12:17:47+01:00",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "parser_version": "ai-pdf-10-english-soup",
       "content_sha256": null,
-      "error": "Mensa: diese PDF-Version letzter KI-Versuch vor 52 Minuten; nächster Versuch frühestens nach 60 Minuten"
+      "error": "Mensa: KI-Validierung: Eintrag 23: Tageszuordnung fehlt"
     },
     "glashaus": {
       "state": "cached",
@@ -59,7 +59,7 @@
       "state": "error",
       "error": "ValueError: Baschly: Wochenabschnitt fehlt – möglicherweise Seitendesign geändert",
       "last_success": "2026-12-16T07:00:59+01:00",
-      "consecutive_failures": 9,
+      "consecutive_failures": 10,
       "content_sha256": "b85f60c68be2ceef958a6cf2f421c70563c5cc56cf1941989b543dfdf09aca20",
       "shown_week": "2026-12-14"
     },
@@ -72,7 +72,7 @@
     },
     "topfdeckel": {
       "state": "ok_browser",
-      "last_success": "2026-12-22T13:45:07+01:00",
+      "last_success": "2026-12-22T15:26:15+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
         "2026-12-21": "49091c45ab1d053bf55b10a9951ab68202d5322011be617f55a0d8e4111187c6",
@@ -99,7 +99,7 @@
   },
   "problems": [
     "baschly: ValueError: Baschly: Wochenabschnitt fehlt – möglicherweise Seitendesign geändert",
-    "mensa: Mensa: diese PDF-Version letzter KI-Versuch vor 52 Minuten; nächster Versuch frühestens nach 60 Minuten"
+    "mensa: Mensa: KI-Validierung: Eintrag 23: Tageszuordnung fehlt"
   ],
   "schedule_url": "update-policy.json",
   "format_version": 1,
@@ -198,21 +198,21 @@
     }
   },
   "mensa_luna_audit": {
-    "checked_at": "2026-12-22T13:44:36+01:00",
+    "checked_at": "2026-12-22T15:25:40+01:00",
     "source_sha256": "6a114b139d436e483a0b1f1841d2346e83329c0de9e85b76da364855472f0310",
     "source_url": "https://www.wumensa.at/menuplan-deutsch/",
     "week_start": "2026-12-21",
     "version": "ai-pdf-10-english-soup",
-    "last_attempt_at": "2026-12-22T12:52:33+01:00",
+    "last_attempt_at": "2026-12-22T15:25:40+01:00",
     "state": "error",
-    "error": "Mensa: diese PDF-Version letzter KI-Versuch vor 52 Minuten; nächster Versuch frühestens nach 60 Minuten",
+    "error": "Mensa: KI-Validierung: Eintrag 23: Tageszuordnung fehlt",
     "last_success": "2026-12-14T13:56:21+01:00",
     "published_days_sha256": "619a2be0e402750fe8dd9af7c0dcf918d967924e9b1b4cd71ef5d013179f4359",
     "attempts": {
       "identity": "2026-12-21|ai-pdf-10-english-soup|6a114b139d436e483a0b1f1841d2346e83329c0de9e85b76da364855472f0310",
       "day": "2026-12-22",
-      "count": 1,
-      "last_at": "2026-12-22T12:52:34+01:00"
+      "count": 2,
+      "last_at": "2026-12-22T15:25:43+01:00"
     }
   },
   "topf_week_mains": {
