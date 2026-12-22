@@ -37,10 +37,12 @@ def _fetch_robots(robots_url, timeout):
     # Nur Standardbibliothek: der Baustein läuft auch in Workflows, die requests nicht installieren.
     import urllib.error
     import urllib.request
+    from abruf_schutz import pruefen, urllib_opener
+    pruefen(robots_url)
     request = urllib.request.Request(robots_url, headers={"User-Agent": USER_AGENT})
     seconds = sum(timeout) if isinstance(timeout, tuple) else timeout
     try:
-        with urllib.request.urlopen(request, timeout=seconds) as response:   # folgt bis zu 5 Weiterleitungen
+        with urllib_opener().open(request, timeout=seconds) as response:   # prüft jede Weiterleitung
             return response.status, response.read(MAX_ROBOTS_BYTES)
     except urllib.error.HTTPError as error:
         return error.code, b""
