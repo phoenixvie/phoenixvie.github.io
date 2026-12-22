@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-17T10:31:08+01:00",
-  "week_start": "2026-12-14",
+  "checked_at": "2026-12-22T12:12:22+01:00",
+  "week_start": "2026-12-21",
   "model": "claude-sonnet-5-5",
-  "api_calls": 4,
+  "api_calls": 7,
   "results": [
     {
       "restaurant": "lia",
@@ -12,28 +12,21 @@
     },
     {
       "restaurant": "campus",
-      "issues": [],
-      "action": "review_only",
+      "action": "waiting_batch",
       "repairs": [],
-      "validation_issues": [
-        "Keine Preise in der Quelle angegeben (price_eur=null).",
-        "Freitag 2026-12-18 nicht veröffentlicht.",
-        "Keine separaten Suppen, Salate oder Nachspeisen genannt."
-      ],
-      "ai_only_items": 0,
-      "parser_only_items": 0,
-      "ai_only_examples": [],
-      "parser_only_examples": [],
-      "source_hashes": {
-        "https://www.dascampus.at/dc-mittagsmenues": "a6664c4a507b6270571e8417c75227d16433de97a6745077d9ee4baa965baa3f"
-      },
-      "usage": {
-        "model": "claude-sonnet-5-5",
-        "input_tokens": 1763,
-        "output_tokens": 1714,
-        "cache_read_input_tokens": 2443,
-        "cache_creation_input_tokens": 0
-      }
+      "note": "html_ai/campus: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+    },
+    {
+      "restaurant": "glashaus",
+      "action": "waiting_batch",
+      "repairs": [],
+      "note": "html_ai/glashaus: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+    },
+    {
+      "restaurant": "gruenehuette",
+      "action": "waiting_batch",
+      "repairs": [],
+      "note": "html_ai/gruenehuette: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
     },
     {
       "restaurant": "baschly",
@@ -43,32 +36,35 @@
     },
     {
       "restaurant": "losteria",
-      "issues": [],
-      "action": "review_only",
+      "action": "waiting_batch",
       "repairs": [],
-      "validation_issues": [
-        "Saisonkarte ohne Gültigkeitszeitraum; keine Tagesmenüs für 14.-18.12.2026 belegt.",
-        "Allergene nur in verlinkter Allergenkarte (PDF), nicht ausgewertet."
+      "note": "html_ai/losteria: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+    },
+    {
+      "restaurant": "karmafood",
+      "action": "waiting_batch",
+      "repairs": [],
+      "note": "html_ai/karmafood: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+    },
+    {
+      "restaurant": "mensa",
+      "issues": [],
+      "action": "dedicated_pdf_ai",
+      "repairs": []
+    },
+    {
+      "restaurant": "topfdeckel",
+      "issues": [],
+      "action": "browser_import",
+      "repairs": []
+    },
+    {
+      "restaurant": "finn",
+      "issues": [
+        "missing_day"
       ],
-      "ai_only_items": 4,
-      "parser_only_items": 0,
-      "ai_only_examples": [
-        "None: crema di patate con tartufo",
-        "None: pizza bianca tacchino e cipolle tartufo di cielo",
-        "None: tagliatelle tartufo e funghi",
-        "None: tortina di mandorle"
-      ],
-      "parser_only_examples": [],
-      "source_hashes": {
-        "https://losteria.net/at/menue/menu-della-casa/": "8da008772d85e728825683e196b182e0b505fe13bc02de4444e333a640d0550f"
-      },
-      "usage": {
-        "model": "claude-sonnet-5-5",
-        "input_tokens": 1582,
-        "output_tokens": 1055,
-        "cache_read_input_tokens": 2443,
-        "cache_creation_input_tokens": 0
-      }
+      "action": "dedicated_image_ai",
+      "repairs": []
     },
     {
       "restaurant": "omakueche",
