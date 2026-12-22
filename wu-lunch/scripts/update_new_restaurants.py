@@ -81,7 +81,8 @@ def karma_pdf_prices(pdf_bytes):
     return regular, special, text
 
 
-KARMA_CLOSED = re.compile(r"\b(?:feiertag|geschlossen|ruhetag|betriebsurlaub|closed|holiday)\b", re.I)
+# 22.12.2026 (KW 52): "Happy Holidays!" und "Am 07. Jänner sind wieder wieder für euch da!" wurden als Gerichte zu 10,50 € gelesen.
+KARMA_CLOSED = re.compile(r"\b(?:feiertage?|geschlossen|ruhetag|betriebsurlaub|closed|holidays?|(?:für|fuer) (?:euch|sie) da)\b", re.I)
 
 
 def parse_karma_html(raw, monday):
@@ -166,13 +167,17 @@ def fetch_karma(monday):
     pdf = legacy.safe_get(pdf_url, 6_000_000)
     regular, special, pdf_text = karma_pdf_prices(pdf)
     validate_karma_pdf_matches(days, pdf_text)
+    # Fingerabdruck aus den gelesenen Gerichten und der PDF, nicht aus dem rohen HTML: Shopify liefert bei jedem Abruf
+    # leicht anderes HTML. Am 22.12.2026 passte deshalb das Ergebnis der Freigabeprüfung (Claude-Stapel, erst im
+    # nächsten Lauf fertig) nie zur neu gelesenen, gleichen Karte – Karma Food wäre nie freigegeben worden.
+    digest = hashlib.sha256(json.dumps(days, sort_keys=True, ensure_ascii=False).encode() + pdf).hexdigest()
     for items in days.values():
         for item in items:
             item["price"] = special if item.pop("is_special") else regular
             item["price_source"] = pdf_url
-            item["source_sha256"] = hashlib.sha256(raw + pdf).hexdigest()
+            item["source_sha256"] = digest
             item["description"] = "Preis laut offizieller Wochenmenü-PDF; Lunch-Combo mit Lassi separat erhältlich."
-    return days, hashlib.sha256(raw + pdf).hexdigest(), pdf_url
+    return days, digest, pdf_url
 
 
 def select_finn_image(html, monday):
