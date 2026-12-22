@@ -3,8 +3,13 @@
 
 Warum: Ein Lokal, dessen Karte sich nicht mehr lesen lässt, fiel bisher erst auf, wenn jemand in der App
 nachsah (Karma Food, Dok Khun und OX am 23.11.2026). Dieses Skript läuft nach jedem Import und sorgt dafür,
-dass für jede anhaltende Störung genau ein offenes Issue mit dem Etikett "import-stoerung" existiert –
-GitHub benachrichtigt den Betreiber per E-Mail. Ist die Störung weg, wird das Issue geschlossen.
+dass für jede anhaltende Störung genau ein offenes Issue mit dem Etikett "import-stoerung" existiert.
+Ist die Störung weg, wird das Issue geschlossen.
+
+E-Mail an den Betreiber (Wunsch vom 22.12.2026: rund 87 Mails in zehn Tagen, fast alle nach einer Stunde erledigt):
+Das Issue entsteht sofort, aber ohne Erwähnung und damit ohne Mail. Erst wenn es 24 Stunden offen ist, wird der
+Betreiber einmal erwähnt; dabei steht "failed" im Titel, weil sein Postfach andere GitHub-Mails aussortiert.
+Sofort gemeldet wird nur, was schon einen Tag dauert: stehender WU-Import und abgelaufener Claude-Stapel.
 
 Aufruf:  python wu-lunch/scripts/report_problems.py --scope wu|wels [--dry-run]
 
@@ -36,6 +41,8 @@ WU_DATA = ROOT / "wu-lunch/data/menus.json"
 WELS_DATA = ROOT / "wu-lunch-app/preview/wels/menus.json"
 LABEL = "import-stoerung"
 OWNER = "phoenixvie"
+MELDEN_NACH = timedelta(hours=24)
+SOFORT = ("wels:wu-import-steht", "wu:claude-stapel", "wels:claude-stapel")  # dauern bei der Meldung schon einen Tag
 NETWORK = ("OSError", "ConnectionError", "Timeout", "HTTPError", "ReadTimeout", "ConnectTimeout", "SSLError",
            "ChunkedEncodingError", "TooManyRedirects")
 
@@ -159,8 +166,8 @@ def marker(key):
     return f"<!-- import-stoerung:{key} -->"
 
 
-def issue_title(problem):
-    return f"Import-Störung: {problem['name']} ({problem['place']})"
+def issue_title(problem, alarm=False):
+    return f"Import-Störung{' (failed)' if alarm else ''}: {problem['name']} ({problem['place']})"
 
 
 def issue_body(key, problem):
@@ -177,7 +184,8 @@ def issue_body(key, problem):
         "**Was zu tun ist:** In einer Claude-Code-Sitzung schreiben: „Import-Störung beheben“. Die Karte wird dann mit",
         "der Webseite verglichen, der Leser angepasst und der Fall als Testfall hinterlegt, damit er nicht wiederkehrt.",
         "",
-        f"Dieses Issue schließt sich von selbst, sobald die Karte wieder gelesen wird. @{OWNER}",
+        "Dieses Issue schließt sich von selbst, sobald die Karte wieder gelesen wird."
+        + (f" @{OWNER}" if key in SOFORT else ""),
     ])
 
 
@@ -191,28 +199,62 @@ def api(method, path, fields=None):
     return json.loads(done) if done.strip() else None
 
 
-def sync(problems, scope, run=api, dry_run=False):
+def alerted(issue):
+    """Wurde der Betreiber zu diesem Issue schon per Mail verständigt? (Bis 22.12.2026 stand die Erwähnung im Text.)"""
+    return "(failed)" in (issue.get("title") or "") or f"@{OWNER}" in (issue.get("body") or "")
+
+
+def overdue(issue, now):
+    try:
+        return now - datetime.fromisoformat(str(issue.get("created_at")).replace("Z", "+00:00")) >= MELDEN_NACH
+    except ValueError:
+        return False
+
+
+def sync(problems, scope, run=api, dry_run=False, now=None):
     """Offene Issues an die aktuellen Störungen angleichen. Gibt (neu gemeldet, geschlossen) zurück."""
+    now = now or datetime.now(ZoneInfo("Europe/Vienna"))
     listed = run("GET", f"issues?labels={LABEL}&state=open&per_page=100") or []
     open_keys = {}
     for issue in listed:
         body = issue.get("body") or ""
         start = body.find("<!-- import-stoerung:")
         if start >= 0 and "pull_request" not in issue:
-            open_keys[body[start + 21:body.find(" -->", start)]] = issue["number"]
+            open_keys[body[start + 21:body.find(" -->", start)]] = issue
     created, closed = [], []
     for key, problem in problems.items():
         if key in open_keys:
+            issue = open_keys[key]
+            if not dry_run and not alerted(issue) and overdue(issue, now):
+                # Zuerst der Titel: Die Mail zur Erwähnung übernimmt ihn als Betreff.
+                run("PATCH", f"issues/{issue['number']}", {"title": issue_title(problem, alarm=True)})
+                try:
+                    run("POST", f"issues/{issue['number']}/comments",
+                        {"body": f"@{OWNER} Diese Störung dauert schon länger als 24 Stunden.\n\n"
+                                 f"- Meldung: `{problem['message'][:300]}`\n- Stand: {problem['detail']}"})
+                except subprocess.CalledProcessError:
+                    # Nicht gesendet: Titel zurück, damit der nächste Lauf es noch einmal versucht.
+                    run("PATCH", f"issues/{issue['number']}", {"title": issue_title(problem)})
+                    raise
             continue
         created.append(key)
         if not dry_run:
-            run("POST", "issues", {"title": issue_title(problem), "body": issue_body(key, problem), "labels[]": LABEL})
-    for key, number in open_keys.items():
+            run("POST", "issues", {"title": issue_title(problem, alarm=key in SOFORT), "body": issue_body(key, problem),
+                                   "labels[]": LABEL})
+    for key, issue in open_keys.items():
         if key.startswith(scope + ":") and key not in problems:
             closed.append(key)
             if not dry_run:
-                run("POST", f"issues/{number}/comments", {"body": "Die Karte wird wieder gelesen – Störung behoben."})
-                run("PATCH", f"issues/{number}", {"state": "closed"})
+                path = f"issues/{issue['number']}"
+                if alerted(issue):
+                    # Wer erwähnt wurde, bekommt auch das Schließen per Mail: kein zusätzlicher Kommentar, und ohne
+                    # "failed" im Titel bleibt diese Mail aus dem Posteingang.
+                    title = issue.get("title") or ""
+                    if "(failed)" in title:
+                        run("PATCH", path, {"title": title.replace(" (failed)", "")})
+                else:
+                    run("POST", path + "/comments", {"body": "Die Karte wird wieder gelesen – Störung behoben."})
+                run("PATCH", path, {"state": "closed"})
     return created, closed
 
 
