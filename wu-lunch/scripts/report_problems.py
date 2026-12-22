@@ -17,6 +17,8 @@ Gemeldet wird:
         die Karte wird still nicht erkannt (falsche Überschrift, zurückgehaltene Freigabe). Beides soll ein
         Mensch ansehen.
   WU    Freigabe zurückgehalten ("withheld").
+  WU    Import steht: status.json seit mehr als 26 Stunden nicht erneuert. Das prüft der Wels-Lauf, weil ein
+        Import, der gar nicht startet, sich nicht selbst melden kann (17. bis 22.12.2026).
   Beide: Claude-Stapel (Message Batch), der nicht innerhalb von 24 Stunden fertig wurde (ai_batches*.json).
 """
 import argparse
@@ -82,6 +84,10 @@ def wu_problems(status, data, now=None):
                 continue
             if missing_since_week_start(row.get("days") or {}, now):
                 source = status.get("sources", {}).get(row.get("id"), {})
+                # 22.12.2026: Beim Wochenwechsel an einem Dienstag warteten alle Karten nur auf den nächsten Lauf
+                # und lösten elf Meldungen aus. Hängt der Stapel, meldet das batch_problems.
+                if source.get("state") == "review_pending" or "Claude-Stapel" in str(source.get("note") or ""):
+                    continue
                 found[key] = {"name": row.get("name") or row.get("id"), "place": "WU", "url": urls.get(row.get("id")) or "",
                               "message": str(source.get("note") or source.get("error") or "keine Karte gelesen"),
                               "detail": SILENT}
@@ -131,6 +137,24 @@ def wels_problems(data, now=None):
     return found
 
 
+STILLSTAND_STUNDEN = 26  # längste normale Pause zwischen zwei Importen bisher: rund 21 Stunden
+
+
+def wu_standstill(status, now):
+    """WU-Import läuft gar nicht mehr. Schlüssel mit "wels:", damit nur der Wels-Lauf das Issue öffnet und schließt."""
+    try:
+        age = now - datetime.fromisoformat(str(status.get("checked_at")))
+    except (TypeError, ValueError):
+        return {}
+    if age <= timedelta(hours=STILLSTAND_STUNDEN):
+        return {}
+    return {"wels:wu-import-steht": {
+        "name": "gesamter WU-Import steht", "place": "WU", "url": "",
+        "message": f"letzter Import: {status.get('checked_at')}",
+        "detail": "Kein Lokal am WU Campus bekommt neue Menüs. Meist scheitert der Testjob des Workflows "
+                  "„WU Lunch – Speisepläne aktualisieren“; dann startet der Import nicht."}}
+
+
 def marker(key):
     return f"<!-- import-stoerung:{key} -->"
 
@@ -140,8 +164,10 @@ def issue_title(problem):
 
 
 def issue_body(key, problem):
+    standstill = key == "wels:wu-import-steht"
     return "\n".join([
         marker(key),
+        "**Der gesamte WU-Import steht.** wufood.at und die App zeigen alte Menüs." if standstill else
         f"Die Karte von **{problem['name']}** ({problem['place']}) lässt sich gerade nicht richtig lesen.",
         "",
         f"- Meldung: `{problem['message'][:300]}`",
@@ -204,6 +230,7 @@ def main(argv=None):
     else:
         problems = wels_problems(json.loads(WELS_DATA.read_text(encoding="utf-8")), now)
         problems.update(batch_problems([ROOT / "wu-lunch/data/ai_batches_wels.json"], "wels", now))
+        problems.update(wu_standstill(json.loads(WU_STATUS.read_text(encoding="utf-8")), now))
     print("Störungen:", ", ".join(f"{key} ({value['message'][:80]})" for key, value in problems.items()) or "keine")
     if not args.dry_run and problems:
         try:  # Etikett anlegen, falls es fehlt; ein vorhandenes ist kein Fehler

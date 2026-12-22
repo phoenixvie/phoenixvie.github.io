@@ -1,7 +1,9 @@
 """Störungsmeldung: genau ein Issue je anhaltender Störung, selbsttätiges Schließen, kein Lärm bei Netzfehlern."""
 import json
+import re
 import sys
 import unittest
+from datetime import datetime
 
 sys.dont_write_bytecode = True
 import report_problems as report
@@ -90,6 +92,40 @@ class ReportProblemsTests(unittest.TestCase):
         self.assertEqual([call[:2] for call in recovered.calls if call[0] != "GET"],
                          [("POST", "issues/7/comments"), ("PATCH", "issues/7")])
         self.assertEqual(recovered.calls[-1][2], {"state": "closed"})
+
+    def test_card_waiting_for_the_claude_batch_is_no_problem(self):
+        now = datetime.fromisoformat("2026-12-22T12:12:00+01:00")
+        empty = {"2026-12-21": [], "2026-12-22": []}
+        data = {"weekStart": "2026-12-21", "restaurants": [{"id": i, "name": i, "days": empty} for i in ("mensa", "finn", "lia")]}
+        status = {"sources": {"mensa": {"state": "review_pending", "note": "Freigabeprüfung läuft"},
+                              "finn": {"state": "ok", "note": "KI-Lesung wartet auf den Claude-Stapel"},
+                              "lia": {"state": "not_published"}}}
+        self.assertEqual(list(report.wu_problems(status, data, now)), ["wu:lia"])
+
+    def test_standstill_of_the_whole_wu_import_is_reported_once_and_closed(self):
+        now = datetime.fromisoformat("2026-12-18T14:00:00+01:00")
+        self.assertEqual(report.wu_standstill({"checked_at": "2026-12-17T17:30:00+01:00"}, now), {})  # normale Nacht
+        self.assertEqual(report.wu_standstill({}, now), {})
+        problems = report.wu_standstill({"checked_at": "2026-12-17T10:31:00+01:00"}, now)
+        self.assertEqual(list(problems), ["wels:wu-import-steht"])
+        github = FakeGitHub()
+        report.sync(problems, "wels", run=github)
+        body = next(call[2] for call in github.calls if call[:2] == ("POST", "issues"))["body"]
+        self.assertIn("Der gesamte WU-Import steht", body)
+        # Der WU-Lauf lässt das Issue in Ruhe, der Wels-Lauf schließt es, sobald wieder importiert wird.
+        issue = [{"number": 9, "body": body}]
+        self.assertEqual(report.sync({}, "wu", run=FakeGitHub(issue)), ([], []))
+        self.assertEqual(report.sync({}, "wels", run=FakeGitHub(issue)), ([], ["wels:wu-import-steht"]))
+
+    def test_data_tests_never_block_the_import(self):
+        folder = report.ROOT / "wu-lunch/scripts"
+        workflow = (report.ROOT / ".github/workflows/wu-lunch-menus.yml").read_text(encoding="utf-8")
+        self.assertIn("WU_TESTS_OHNE_LIVEDATEN", workflow)
+        marked = [name for path in folder.glob("test_*.py")
+                  for name in re.findall(r"@braucht_live_daten\n    def (\w+)", path.read_text(encoding="utf-8"))]
+        self.assertGreaterEqual(len(marked), 4)
+        for name in marked:  # jeder ausgenommene Test läuft im Workflow getrennt weiter
+            self.assertIn("-k " + name, workflow)
 
     def test_dry_run_changes_nothing(self):
         github = FakeGitHub([{"number": 8, "body": report.marker("wels:old")}])

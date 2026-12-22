@@ -3,12 +3,17 @@ import json
 from pathlib import Path
 import re
 import unittest
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from live_daten import braucht_live_daten
 
 ROOT=Path(__file__).resolve().parents[1]
 ORDER=["mensa","baschly","finn","lia","campus","karmafood","topfdeckel",
        "omakueche","gruenehuette","glashaus","losteria"]
 
 class FrontendLoadingTests(unittest.TestCase):
+    @braucht_live_daten
     def test_all_eleven_restaurants_are_in_current_data_and_fallback(self):
         data=json.loads((ROOT/"data"/"menus.json").read_text(encoding="utf-8"))
         js=(ROOT/"data.js").read_text(encoding="utf-8").strip()
