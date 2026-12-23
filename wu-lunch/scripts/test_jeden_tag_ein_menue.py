@@ -180,5 +180,19 @@ class BaschlyPause(unittest.TestCase):
         self.assertIsNone(self.names(date(2026, 12, 21), date(2026, 12, 23), b"<p>Wird bald er\xc3\xb6ffnet</p>"))
 
 
+class KarmaVegan(unittest.TestCase):
+    PDF = """FRIDAY\nVegetarisches\nButter Gemüse\nCurry\nVEGGIE · GF\nCURRY\nDal mit Punjabi\nGewürz Tadka\nVEGAN · GF\nDAL
+Veggie (M)eatballs\nmit Parmesan\nVEGGIE · (VEGAN OHNE TOPPING)\nSPECIAL\nGelbes Thai Veggie\nCurry\nVEGGIE\nCURRY
+Vindaloo Veggie\nCurry\nVEGAN · GF\nCURRY"""
+
+    def test_pdf_veggie_beats_website_vegan_but_never_the_other_way(self):
+        rows = [{"name": name, "diet": diet} for name, diet in (
+            ("Vegetarisches Butter Gemüse Curry", "vegan"), ("Dal mit Punjabi Gewürz Tadka", "vegan"),
+            ("Veggie (M)eatballs mit Parmesan", "vegan"), ("Gelbes Thai Veggie Curry", "vegan"),
+            ("Vindaloo Veggie Curry", "vegan"), ("Vindaloo Veggie Curry", "veggie"), ("Unbekanntes Gericht", "vegan"))]
+        new.cautious_karma_diets({"2026-12-15": rows}, self.PDF)
+        self.assertEqual([r["diet"] for r in rows], ["veggie", "vegan", "veggie", "veggie", "vegan", "veggie", "vegan"])
+
+
 if __name__ == "__main__":
     unittest.main()

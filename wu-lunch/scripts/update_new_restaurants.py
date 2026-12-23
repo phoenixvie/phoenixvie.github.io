@@ -161,12 +161,40 @@ def validate_karma_pdf_matches(days, pdf_text):
         raise ValueError(f"Karma Food: PDF und HTML weichen voneinander ab ({matches}/{len(entries)} Treffer)")
 
 
+def karma_pdf_diets(pdf_text):
+    """Gerichtblöcke der PDF mit ihrer Kennzeichnung: [(Wörter der Zeilen davor, "vegan" | "veggie")]."""
+    blocks, lines = [], []
+    for line in (x.strip() for x in pdf_text.splitlines()):
+        label = re.match(r"(VEGAN|VEGGIE)(?=$|\s)", line)
+        if label:
+            blocks.append((set(re.findall(r"\w+", normal(" ".join(lines[-4:])))), label.group(1).lower()))
+            lines = []
+        elif len(line) > 1:
+            lines.append(line)
+    return blocks
+
+
+def cautious_karma_diets(days, pdf_text):
+    """Sagt die PDF nur "VEGGIE", zeigen wir nie "vegan" – auch wenn die Webseite des Lokals es schreibt.
+
+    KW 51/2026: Webseite "Vegan", PDF "VEGGIE" bei Butter Gemüse Curry, Veggie (M)eatballs mit Parmesan ("VEGAN OHNE
+    TOPPING") und Gelbem Thai Curry. Bei widersprüchlichen Angaben des Lokals gilt die vorsichtigere.
+    """
+    blocks = karma_pdf_diets(pdf_text)
+    for item in (item for rows in days.values() for item in rows if item["diet"] == "vegan"):
+        words = set(re.findall(r"\w+", normal(item["name"])))
+        score, label = max(((len(words & block) / len(words), label) for block, label in blocks), default=(0, ""))
+        if score >= 0.75 and label == "veggie":
+            item["diet"] = "veggie"
+
+
 def fetch_karma(monday):
     raw = legacy.safe_get(KARMA_URL)
     days, pdf_url = parse_karma_html(raw, monday)
     pdf = legacy.safe_get(pdf_url, 6_000_000)
     regular, special, pdf_text = karma_pdf_prices(pdf)
     validate_karma_pdf_matches(days, pdf_text)
+    cautious_karma_diets(days, pdf_text)
     # Fingerabdruck aus den gelesenen Gerichten und der PDF, nicht aus dem rohen HTML: Shopify liefert bei jedem Abruf
     # leicht anderes HTML. Am 22.12.2026 passte deshalb das Ergebnis der Freigabeprüfung (Claude-Stapel, erst im
     # nächsten Lauf fertig) nie zur neu gelesenen, gleichen Karte – Karma Food wäre nie freigegeben worden.
