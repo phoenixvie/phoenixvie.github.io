@@ -31,9 +31,23 @@ test('manual editor preserves source details and saves explicit menu structure',
 test('editor fetches current data and offers all five weekdays even if the first restaurant is empty',async()=>{
   const html=await readFile(new URL('../../wu-lunch/admin.html',import.meta.url),'utf8');
   let selected=false,options=[];
-  const c={Date,Intl,LOCALE:'en-GB',currentMenu:null,fetch:async()=>({ok:true,json:async()=>({weekStart:'2026-11-09',restaurants:[{days:{}}]})}),api:async()=>({ok:true,json:async()=>[]}),menuDate:{value:'2026-11-12',replaceChildren:(...items)=>{options=items}},document:{createElement:()=>({})},renderSelectedMenu:()=>{selected=true}};vm.createContext(c);
+  const c={Date,Intl,LOCALE:'en-GB',currentMenu:null,fetch:async()=>({ok:true,json:async()=>({weekStart:'2026-11-09',restaurants:[{days:{}}]})}),api:async()=>({ok:true,json:async()=>[]}),menuEditor:{dataset:{}},menuDate:{value:'2026-11-12',replaceChildren:(...items)=>{options=items}},document:{createElement:()=>({})},renderSelectedMenu:()=>{selected=true}};vm.createContext(c);
   vm.runInContext(html.slice(html.indexOf('    async function loadMenuEditor('),html.indexOf('    function renderSelectedMenu(')),c);
   await c.loadMenuEditor();assert.equal(options.length,5);assert.equal(options[4].value,'2026-11-13');assert.match(options[4].textContent,/Friday/);assert.equal(c.menuDate.value,'2026-11-12');assert.equal(selected,true);
+  // Während des Ladens weitergearbeitet: Die Eingaben bleiben stehen.
+  selected=false;c.menuEditor.dataset.dirty='true';await c.loadMenuEditor();assert.equal(selected,false);
+});
+
+test('manual menus are saved for the restaurant and day the editor shows, and later edits stay unsaved',async()=>{
+  const html=await readFile(new URL('../../wu-lunch/admin.html',import.meta.url),'utf8');
+  const sent=[],notice={},c={editLanguage:'de',menuEdits:3,editorTarget:{week_start:'2026-12-21',restaurant_id:'mensa',menu_date:'2026-12-22'},dayOverrides:[],
+    menuRestaurant:{value:'finn'},menuDate:{value:'2026-12-23'},menuEditor:{children:[{}],dataset:{dirty:'true'}},readDraftDish:()=>({name:'Curry',price:9,price_small:null,price_large:null}),
+    document:{getElementById:()=>notice},text:(element,message,kind)=>{element.message=message;element.kind=kind;},
+    api:async(path,options)=>{sent.push(JSON.parse(options.body));if(c.typing)c.menuEdits++;return {ok:true};}};
+  vm.createContext(c);vm.runInContext(html.slice(html.indexOf('    async function saveMenu('),html.indexOf('    async function resetMenu(')),c);
+  c.typing=true;await c.saveMenu();assert.equal(notice.kind,'success');assert.equal(c.menuEditor.dataset.dirty,'true');
+  assert.deepEqual({...sent[0],dishes:sent[0].dishes.length},{week_start:'2026-12-21',restaurant_id:'mensa',menu_date:'2026-12-22',dishes:1});
+  c.typing=false;await c.saveMenu();assert.equal(c.menuEditor.dataset.dirty,'false');
 });
 
 test('admin lists Meet-to-eat sign-ups, deletes single names and notices a missing database permission',async()=>{
