@@ -77,14 +77,24 @@ class AbrufSchutzTests(unittest.TestCase):
     def test_browser_cannot_reach_own_services_with_or_without_proxy(self):
         rules = schutz.browser_optionen({})["args"][0]
         self.assertNotIn("proxy", schutz.browser_optionen({}))
-        proxy = schutz.browser_optionen({"HTTPS_PROXY": "http://proxy:1", "NO_PROXY": "localhost"})["proxy"]
-        self.assertEqual(proxy["server"], "http://proxy:1")
+        options = schutz.browser_optionen({"HTTPS_PROXY": "http://proxy:1", "NO_PROXY": "localhost"})
+        proxy = options["proxy"]
+        self.assertEqual(proxy["server"], f"http://{schutz.PROXY_NAME}:1")
+        self.assertTrue(options["args"][0].startswith(f"--host-resolver-rules=MAP {schutz.PROXY_NAME} proxy,MAP "))
         for name in schutz.GESPERRT:
             for pattern in (name, "*." + name):
                 self.assertIn(f"MAP {pattern} ~NOTFOUND", rules)
                 self.assertIn(pattern, proxy["bypass"].split(","))
+        for pattern in ("localhost", "127.*", "169.254.*", "192.168.*", "172.31.*", "[::1]"):
+            self.assertIn(f"MAP {pattern} ~NOTFOUND", rules)
         source = (Path(__file__).resolve().parent / "update_topf_browser.py").read_text(encoding="utf-8")
         self.assertEqual(source.count("chromium.launch("), source.count("**browser_optionen()"))
+
+    def test_browser_gets_only_what_it_needs_to_start(self):
+        umgebung = {"PATH": "/usr/bin", "HOME": "/home/x", "BEISPIEL_KEY": "geheim", "BEISPIEL_TOKEN": "geheim"}
+        self.assertEqual(schutz.browser_optionen(umgebung)["env"], {"PATH": "/usr/bin", "HOME": "/home/x"})
+        for name in schutz.BROWSER_UMGEBUNG:
+            self.assertNotRegex(name, "KEY|TOKEN|SECRET|PASS")
 
 
 if __name__ == "__main__":
