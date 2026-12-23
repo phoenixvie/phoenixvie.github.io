@@ -9,6 +9,7 @@ Ergebnis nur mit --live: wu-lunch/data/kopierschutz.json, Ende mit Code 3 bei ne
 Nicht eingeplant: erst nach dem Ja des Eigentümers zum Einschalten der Falle regelmäßig laufen lassen.
 Den Schlüssel setzt der Proxy der Claude-Umgebung (curl -u proxy:injected); kein Schlüssel im Code.
 """
+import time
 import datetime
 import json
 import pathlib
@@ -41,6 +42,8 @@ def eigen(host):
 def treffer(antwort, begriff):
     """Nur Treffer, deren Titel oder Beschreibung den Begriff wirklich enthält (Google liefert sonst ähnliche Seiten)."""
     t = (antwort.get("tasks") or [{}])[0]
+    if t.get("status_code") == 40102:  # „No Search Results“: gesucht und nichts gefunden, kein Fehler
+        return [], t.get("cost") or 0, None
     if t.get("status_code") != 20000:
         return None, t.get("cost") or 0, t.get("status_message")
     liste = []
@@ -53,8 +56,23 @@ def treffer(antwort, begriff):
     return liste, t.get("cost") or 0, None
 
 
-def google(begriff):
-    body = json.dumps([{"keyword": '"' + begriff + '"', "location_code": 2040, "language_code": "de", "depth": 20}])
+def google(begriff, warten=5):
+    """Bis zu drei Versuche; ab dem zweiten nur die erste Ergebnisseite (bei seltenen Wörtern gibt es keine zweite, dann meldet der Dienst
+    „partial results“ und die Suche fiele jede Woche aus; Erfahrung mittagsmenueheute.at 23.12.2026)."""
+    kosten = 0
+    for n, tiefe in enumerate((20, 10, 10)):
+        if n:
+            time.sleep(warten * n)
+        r = google_abfrage(begriff, tiefe)
+        t = (r.get("tasks") or [{}])[0]
+        kosten = t["cost"] = kosten + (t.get("cost") or 0)
+        if t.get("status_code") in (20000, 40102):
+            break
+    return r
+
+
+def google_abfrage(begriff, tiefe):
+    body = json.dumps([{"keyword": '"' + begriff + '"', "location_code": 2040, "language_code": "de", "depth": tiefe}])
     out = subprocess.run(["curl", "-sS", "--max-time", "120", "-u", "proxy:injected", "-H", "Content-Type: application/json",
                           "-X", "POST", "https://api.dataforseo.com/v3/serp/google/organic/live/regular", "-d", body],
                          capture_output=True, text=True, check=True).stdout
@@ -73,12 +91,13 @@ def main(argv):
     jetzt = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes")
     bekannt = {x["url"] for x in alt.get("funde", [])}
     stand = {"letzter_lauf": jetzt, "funde": alt.get("funde", []), "suchen": []}
-    neu, kosten = [], 0.0
+    neu, kosten, ausfall = [], 0.0, []
     for begriff in b:
         liste, k, fehler = treffer(google(begriff), begriff)
         kosten += k
         if liste is None:
             print(f"  Suche fehlgeschlagen ({begriff}): {fehler}")
+            ausfall.append(begriff)
             continue
         fremd = [x for x in liste if not eigen(x["host"])]
         stand["suchen"].append({"begriff": begriff, "treffer": len(liste), "fremd": [x["url"] for x in fremd], "am": jetzt})
@@ -92,7 +111,9 @@ def main(argv):
     print(f"Kopier-Wächter {jetzt}: Suchbegriffe {len(stand['suchen'])}, fremde Treffer gesamt {len(stand['funde'])}, neu {len(neu)}, Kosten {kosten:.4f} $")
     for f in neu:
         print(f"NEUER FUND: {f['url']} (Begriff „{f['begriff']}“) – Ablauf: wu-lunch/KOPIERSCHUTZ.md")
-    return 3 if neu else 0
+    for x in ausfall:
+        print(f"NICHT GEPRÜFT: Google-Suche „{x}“")
+    return 3 if neu else 1 if ausfall else 0  # 1 = etwas nicht geprüft, nie als „alles gut“ werten
 
 
 if __name__ == "__main__":

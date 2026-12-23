@@ -30,6 +30,7 @@ Gemeldet wird:
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 from datetime import datetime, timedelta
@@ -168,6 +169,13 @@ def wu_standstill(status, now):
                   "„WU Lunch – Speisepläne aktualisieren“; dann startet der Import nicht."}}
 
 
+def quote(text):
+    """Fehlertexte können Text der fremden Webseite enthalten: keine Formatierung, Links oder Erwähnungen daraus."""
+    text = re.sub(r"[`@<>\[\]]+", " ", str(text))
+    text = re.sub(r"(?i)https?://|www\.", "", text)
+    return " ".join(text.split())[:300]
+
+
 def marker(key):
     return f"<!-- import-stoerung:{key} -->"
 
@@ -183,7 +191,7 @@ def issue_body(key, problem):
         "**Der gesamte WU-Import steht.** wufood.at und die App zeigen alte Menüs." if standstill else
         f"Die Karte von **{problem['name']}** ({problem['place']}) lässt sich gerade nicht richtig lesen.",
         "",
-        f"- Meldung: `{problem['message'][:300]}`",
+        f"- Meldung: `{quote(problem['message'])}`",
         f"- Stand: {problem['detail']}",
         f"- Quelle: {problem['url']}" if problem["url"] else "- Quelle: siehe Importskript",
         "",
@@ -237,7 +245,7 @@ def sync(problems, scope, run=api, dry_run=False, now=None):
                 try:
                     run("POST", f"issues/{issue['number']}/comments",
                         {"body": f"@{OWNER} Diese Störung dauert schon länger als 24 Stunden.\n\n"
-                                 f"- Meldung: `{problem['message'][:300]}`\n- Stand: {problem['detail']}"})
+                                 f"- Meldung: `{quote(problem['message'])}`\n- Stand: {problem['detail']}"})
                 except subprocess.CalledProcessError:
                     # Nicht gesendet: Titel zurück, damit der nächste Lauf es noch einmal versucht.
                     run("PATCH", f"issues/{issue['number']}", {"title": issue_title(problem)})
