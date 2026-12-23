@@ -713,13 +713,19 @@ def run(today, model):
             # Eintrag aus der Zeit vor den begrenzten Wiederholungen: zählt als ein Versuch.
             audit["attempts"] = {"identity": ident, "day": now[:10], "count": 1,
                                  "last_at": prior["last_attempt_at"]}
+        # Diese PDF-Fassung wurde schon gelesen und hat alle Prüfungen bestanden, nur die Freigabeprüfung lief noch
+        # (menu_sanity, Claude-Stapel): Übernehmen kostet nichts und ist kein neuer Versuch. Die Pause von 60 Minuten
+        # hielt die fertige Karte sonst zurück und meldete eine Störung, die keine war (23.12.2026).
+        checked = cached_candidate(monday, pdf_source, model)
+        ready = bool(checked) and checked.get("validated_by") == REVIEW_VERSION
         permitted, reason = attempts.allowed(audit, ident, clock)
-        if not permitted:
+        if not permitted and not ready:
             raise ValueError("Mensa: diese PDF-Version " + reason)
         key = ai.claude_ai.api_key()
         if not key:
             raise ValueError("Mensa: " + ai.claude_ai.missing_key("Die Mensa-PDF-Auswertung"))
-        attempts.register(audit, ident, clock)
+        if not ready:
+            attempts.register(audit, ident, clock)
         audit.update(source_sha256=pdf_source["sha256"], source_url=pdf_source["url"],
                      week_start=monday.isoformat(), version=REVIEW_VERSION, last_attempt_at=now)
         with ai.claude_ai.kontext(schritt="mensa_ai", lokal="mensa"):
