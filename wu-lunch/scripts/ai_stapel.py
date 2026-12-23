@@ -22,6 +22,7 @@ Ohne ``CLAUDE_STAPEL=an`` (lokal, Tests, manueller KI-Pilot) geht jede Anfrage w
 API und landet trotzdem im Kostenbuch (batch=nein).
 
 Aufruf:  python3 ai_stapel.py summe [JJJJ-MM]      Monatssumme aus dem Kostenbuch
+         python3 ai_stapel.py folgelauf [MIN]     auf offene Stapel warten; Rückgabe 0 = Folgelauf nötig, 3 = nicht
          python3 ai_stapel.py probe               kleiner echter Probestapel (Haiku, < 0,01 $), misst die Dauer
 """
 from __future__ import annotations
@@ -497,7 +498,50 @@ def _probe():
     return 0 if info.get("status") == "fertig" else 1
 
 
+# Zusatzaudit ohne Einfluss auf die Veröffentlichung: Dafür lohnt kein eigener Folgelauf.
+OHNE_FOLGELAUF = {"html_ai"}
+
+
+def blocking_batches(data: dict) -> list[str]:
+    """Offene Stapel, auf deren Ergebnis eine Karte wartet (Lesung oder Freigabeprüfung)."""
+    needed = {entry.get("stapel") for entry in data.get("anfragen", {}).values()
+              if entry.get("status") == "offen" and entry.get("schritt") not in OHNE_FOLGELAUF}
+    return sorted(batch_id for batch_id, info in data.get("stapel", {}).items()
+                  if info.get("status") == "offen" and batch_id in needed)
+
+
+def follow_up(minutes: float, *, key: str, data: dict, client, sleep=time.sleep, clock=time.monotonic) -> bool:
+    """Wartet, bis die offenen Stapel fertig sind. True: Ein Folgelauf soll die Ergebnisse abholen.
+
+    Liest nur; Ergebnisse, Kosten und Zustand übernimmt der Folgelauf. Ist nach ``minutes`` noch etwas offen, lohnt
+    der Folgelauf trotzdem: Er wartet erneut (die Zahl der Folgeläufe begrenzt der Workflow).
+    """
+    waiting = blocking_batches(data)
+    if not waiting or not key:
+        return False
+    print("Warte auf Claude-Stapel: " + ", ".join(waiting), flush=True)
+    end = clock() + minutes * 60
+    while waiting and clock() < end:
+        sleep(20)
+        for batch_id in list(waiting):
+            try:
+                if getattr(client.messages.batches.retrieve(batch_id), "processing_status", None) == "ended":
+                    waiting.remove(batch_id)
+            except Exception as exc:  # Netzstörung: weiter warten
+                print(f"Stapel {batch_id}: Abfrage gescheitert ({type(exc).__name__})", flush=True)
+    print("Noch offen: " + ", ".join(waiting) if waiting else "Alle Stapel fertig", flush=True)
+    return True
+
+
 def main(argv):
+    if argv[:1] == ["folgelauf"]:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import claude_ai
+        probe = Store(state_path())
+        probe.key = claude_ai.api_key()
+        needed = blocking_batches(probe.data) and probe.key
+        return 0 if needed and follow_up(float(argv[1]) if len(argv) > 1 else 10, key=probe.key, data=probe.data,
+                                         client=probe.client()) else 3
     if len(argv) >= 1 and argv[0] == "summe":
         month = argv[1] if len(argv) > 1 else now_utc().strftime("%Y-%m")
         summary = month_summary(month)

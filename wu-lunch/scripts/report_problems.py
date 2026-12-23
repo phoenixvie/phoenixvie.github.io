@@ -78,6 +78,10 @@ def wu_problems(status, data, now=None):
             continue
         found["wu:" + key] = {"name": names.get(key) or key, "place": "WU", "url": urls.get(key) or "",
                               "message": message, "detail": detail}
+    for key, note in sorted((status.get("unreviewed") or {}).items()):
+        found.setdefault("wu:" + key, {
+            "name": names.get(key) or key, "place": "WU", "url": urls.get(key) or "", "message": str(note),
+            "detail": "Die Karte ist online, die KI-Zweitprüfung fehlt aber noch (sie wird in jedem Lauf nachgeholt)."})
     attempt = status.get("topf_browser_attempt") or {}
     if int(attempt.get("failures") or 0) >= 3 and "wu:topfdeckel" not in found:
         # Die Wochenkarte von Topf & Deckel liest ein Browser; dessen Fehlversuche stehen nicht bei den Quellen.
