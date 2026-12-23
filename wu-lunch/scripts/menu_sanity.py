@@ -481,6 +481,12 @@ def run(*, offline=False):
         restore_source(cleaned, fallback, week, restaurant['id'], cleaned['restaurants'][index])
         print(f"::warning::{restaurant['id']}: {WITHHELD_MARK} – bisheriger Stand bleibt online: "
               + '; '.join(entry['issues'])[:300], flush=True)
+    # Kennzeichen für Webseite und App ("Automatisch gelesen, noch nicht geprüft."): in jedem Lauf neu gesetzt, also
+    # weg, sobald die Zweitprüfung bestanden ist. Nicht Teil des Prüf-Fingerabdrucks (restaurant_digest).
+    for restaurant in cleaned['restaurants']:
+        restaurant.pop('unreviewed', None)
+        if restaurant['id'] in unreviewed:
+            restaurant['unreviewed'] = True
     report['reviewed'] = {**reviewed, **{ident: digest for ident, digest in digests.items()
                                          if ident not in withheld and ident not in waiting
                                          and ident not in unreviewed}}

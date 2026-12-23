@@ -51,6 +51,7 @@ class FreigabeAusfall(unittest.TestCase):
         self.assertEqual(sorted(report["unreviewed"]), ["finn", "mensa"])
         self.assertNotIn("withheld", report)
         self.assertEqual(report["reviewed"], {})
+        self.assertIs(by_id["finn"]["unreviewed"], True)     # Hinweis für Besucher
         found = report_problems.wu_problems(self.status(), data)
         self.assertIn("HTTP 401", found["wu:finn"]["message"])
         self.assertIn("ist online", found["wu:finn"]["detail"])
@@ -59,6 +60,7 @@ class FreigabeAusfall(unittest.TestCase):
         report, by_id, data = self.run_sanity(return_value=[])
         self.assertEqual(report["state"], "passed")
         self.assertIn("finn", report["reviewed"])
+        self.assertNotIn("unreviewed", by_id["finn"])
         self.assertNotIn("unreviewed", self.status())
         self.assertEqual(report_problems.wu_problems(self.status(), data), {})
 
@@ -69,12 +71,14 @@ class FreigabeAusfall(unittest.TestCase):
         report, by_id, _ = self.run_sanity(side_effect=review)
         self.assertEqual(by_id["finn"]["days"], {"2026-11-16": []})
         self.assertEqual(sorted(report["withheld"]), ["finn"])
+        self.assertNotIn("unreviewed", by_id["finn"])
         self.assertTrue(by_id["mensa"]["days"]["2026-11-16"])
 
     def test_outage_never_replaces_an_approved_card(self):
         self.live = self.helper.published(self.OLD)
         report, by_id, _ = self.run_sanity(side_effect=RuntimeError("HTTP 401"))
         self.assertEqual(by_id["finn"]["days"]["2026-11-16"], self.OLD)
+        self.assertNotIn("unreviewed", by_id["finn"])
         self.assertEqual(sorted(report["withheld"]), ["finn", "mensa"])
 
     def test_hard_finding_is_never_published(self):

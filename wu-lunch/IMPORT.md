@@ -125,7 +125,8 @@ und Tagesdeckel: `AI-REPAIR.md`.
 
 **Fällt die KI-Zweitprüfung aus** (Schlüssel, Guthaben, Störung, Stapel länger als 60 Minuten) und steht für ein
 Lokal in dieser Woche noch gar nichts online, erscheint die gelesene Karte trotzdem, sofern sie alle festen Prüfungen
-bestanden hat. Die Zweitprüfung wird in jedem Lauf nachgeholt; beanstandet sie die Karte, verschwindet diese wieder.
+bestanden hat, auf Webseite und in der App mit dem Hinweis „Automatisch gelesen, noch nicht geprüft.“ und Link zur Karte des Lokals
+(Feld `unreviewed` in `menus.json`, verschwindet nach bestandener Prüfung). Die Zweitprüfung wird in jedem Lauf nachgeholt; beanstandet sie die Karte, verschwindet diese wieder.
 Ein schon freigegebener Stand wird nie durch eine ungeprüfte Karte ersetzt. Karten, die nur die KI lesen kann
 (Finn-Bild), fehlen bei einem Ausfall weiterhin.
 

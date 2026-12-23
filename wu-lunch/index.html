@@ -137,6 +137,8 @@
     .price.empty{color:#bbb}
 
     .empty-row{padding:10px 0;color:#9a9a9a;font-size:13px}
+    .unchecked-note{padding:4px 0 8px;color:#6b6b6b;font-size:13px;line-height:1.5}
+    .unchecked-note .source-link{color:inherit;text-decoration:underline}
 
     .map-view{background:#fff;border:1px solid #ddd;border-radius:6px;padding:18px}
     .map-stage{position:relative;height:430px;border-radius:4px;overflow:hidden;background:#e9eef3;margin-bottom:0}
@@ -346,7 +348,7 @@ html,body,.page { background:#fff; }
     
   </div>
 
-  <script src="update-info.js?v=20261114-policy1"></script><script src="i18n.js?v=20261207-z1"></script><script src="data.js?v=5"></script>
+  <script src="update-info.js?v=20261114-policy1"></script><script src="i18n.js?v=20261223-hinweis1"></script><script src="data.js?v=5"></script>
   <script src="supabase-config.js?v=1"></script>
   <script>
   (async function initializeLunchPage() {
@@ -820,9 +822,12 @@ function mensaStations(raw){
       const dishRows=items.length ? items.map(item=>
         '<div class="menu-line"><span class="dish-text">'+renderMenuDishText(restaurant.id,item)+'</span><span class="dish-price">'+(item.priceDisplay!=null?escapeHtml(item.priceDisplay):(item.price==null?'':escapeHtml(formatPrice(item.price))))+'</span></div>'
       ).join('') : '<div class="empty-row">Noch nicht veröffentlicht</div>';
+      // Nur Kennzeichen der KI-Zweitprüfung; von Hand eingetragene Tage sind geprüft.
+      const unchecked=items.length&&restaurant.unreviewed===true&&!restaurant.manualDays?.[selectedDate]
+        ?'<div class="unchecked-note"><span>Automatisch gelesen, noch nicht geprüft.</span> <a class="source-link" href="'+escapeHtml(safeHttpUrl(restaurant.menuSourceUrl||restaurant.url))+'" target="_blank" rel="noopener noreferrer">Zur Karte des Lokals</a></div>':'';
       row.innerHTML='<div class="logo-cell"><div class="logo-box '+escapeHtml(brandClasses[restaurant.id]||'')+'" style="'+(safeColor(restaurant.brand_color)?'background:'+safeColor(restaurant.brand_color):'')+'" aria-label="'+escapeHtml(restaurant.name)+'">'+(restaurant.logo_url?'<img class="logo-image" src="'+escapeHtml(safeHttpUrl(restaurant.logo_url))+'" alt="">':escapeHtml(label))+'</div></div>'
        +'<div class="menu-cell"><div class="restaurant-title"><h3>'+escapeHtml(restaurant.name)+'</h3></div>'
-       +'<div class="menu-lines">'+dishRows+'</div>'
+       +'<div class="menu-lines">'+unchecked+dishRows+'</div>'
        +'<div class="restaurant-links"><a class="source-link" href="'+escapeHtml(safeHttpUrl(restaurant.url))+'" target="_blank" rel="noopener noreferrer">Zum Restaurant</a>'
        +'<a class="source-link" href="'+escapeHtml(googleMapsUrl(restaurant,locationInfo[restaurant.id]))+'" target="_blank" rel="noopener noreferrer">Google Maps</a></div></div>';
       return row;
