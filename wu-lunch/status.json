@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-23T10:45:05+01:00",
+  "checked_at": "2026-12-23T10:48:33+01:00",
   "week_start": "2026-12-21",
   "week_end": "2026-12-25",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "ok",
-      "last_success": "2026-12-23T10:45:19+01:00",
-      "checked_at": "2026-12-23T10:45:19+01:00",
+      "last_success": "2026-12-23T10:48:42+01:00",
+      "checked_at": "2026-12-23T10:48:42+01:00",
       "consecutive_failures": 0,
       "content_sha256": "ac693b408ba682a054b5474e4a3ded1eb1786e135a9542fe0d3234f235abec3d",
       "gelesen_sha256": "ac693b408ba682a054b5474e4a3ded1eb1786e135a9542fe0d3234f235abec3d",
@@ -19,7 +19,7 @@
     "finn": {
       "state": "cached",
       "last_success": "2026-12-22T12:21:51+01:00",
-      "checked_at": "2026-12-23T10:45:19+01:00",
+      "checked_at": "2026-12-23T10:48:42+01:00",
       "consecutive_failures": 0,
       "content_sha256": "6d4abfded03cb6c93def07cab89bd04123695ef973089aaea86fe7d6de57a339",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw52.jpg?v=1797772258",
@@ -29,25 +29,17 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-23T10:45:05+01:00",
+      "last_success": "2026-12-23T10:48:33+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
     "mensa": {
-      "state": "review_pending",
+      "state": "error",
       "last_success": "2026-12-23T10:45:17+01:00",
-      "consecutive_failures": 0,
+      "consecutive_failures": 1,
       "parser_version": "ai-pdf-11-short-week",
       "content_sha256": null,
-      "model": "claude-sonnet-5-5",
-      "usage": {
-        "model": "claude-sonnet-5-5",
-        "input_tokens": 5652,
-        "output_tokens": 5210,
-        "cache_read_input_tokens": 7390,
-        "cache_creation_input_tokens": 0
-      },
-      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/mensa: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "error": "Mensa: diese PDF-Version letzter KI-Versuch vor 3 Minuten; nächster Versuch frühestens nach 60 Minuten"
     },
     "glashaus": {
       "state": "cached",
@@ -65,7 +57,7 @@
     },
     "baschly": {
       "state": "ok",
-      "last_success": "2026-12-23T10:45:05+01:00",
+      "last_success": "2026-12-23T10:48:33+01:00",
       "consecutive_failures": 0,
       "parser_version": 2,
       "note": "Baschly meldet eine Pause",
@@ -80,7 +72,7 @@
     },
     "topfdeckel": {
       "state": "ok_browser",
-      "last_success": "2026-12-23T10:45:55+01:00",
+      "last_success": "2026-12-23T10:49:22+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
         "2026-12-21": "3483b42d736f268001f245479e361dd89d78121be249e430ba1f78d52f861a78",
@@ -107,7 +99,9 @@
       "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     }
   },
-  "problems": [],
+  "problems": [
+    "mensa: Mensa: diese PDF-Version letzter KI-Versuch vor 3 Minuten; nächster Versuch frühestens nach 60 Minuten"
+  ],
   "schedule_url": "update-policy.json",
   "format_version": 1,
   "ai_repair": {
@@ -209,14 +203,14 @@
     }
   },
   "mensa_luna_audit": {
-    "checked_at": "2026-12-23T10:45:11+01:00",
+    "checked_at": "2026-12-23T10:48:40+01:00",
     "source_sha256": "6a114b139d436e483a0b1f1841d2346e83329c0de9e85b76da364855472f0310",
     "source_url": "https://www.wumensa.at/menuplan-deutsch/",
     "week_start": "2026-12-21",
     "version": "ai-pdf-11-short-week",
     "last_attempt_at": "2026-12-23T10:45:11+01:00",
-    "state": "ok",
-    "error": null,
+    "state": "error",
+    "error": "Mensa: diese PDF-Version letzter KI-Versuch vor 3 Minuten; nächster Versuch frühestens nach 60 Minuten",
     "last_success": "2026-12-23T10:45:11+01:00",
     "published_days_sha256": "ec7fac3160d42daa9d266dd90a1cfad3639e6b54c0057c857538bfc43fef5b86",
     "attempts": {
