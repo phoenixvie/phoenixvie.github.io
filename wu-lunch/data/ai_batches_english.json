@@ -53,6 +53,17 @@
    "workflow": "WU Lunch – englische Menüs",
    "zuletzt_genutzt": "2026-12-22T12:24:36+00:00"
   },
+  "63870cb1e9ae00bac958a879f5865a063b647e36d74a947caeebcba1344fb2ff": {
+   "custom_id": "h63870cb1e9ae00bac958a879f5865a063b647e36",
+   "gesendet_am": "2026-12-23T09:50:12+00:00",
+   "lokal": "",
+   "modell": "claude-haiku-5-5",
+   "schritt": "uebersetzung",
+   "stapel": "msgbatch_01P55AfhiMmKn1ChY7zJWj2N",
+   "status": "offen",
+   "variante": "",
+   "workflow": "WU Lunch – englische Menüs"
+  },
   "7d223fdf47084864a59f426e1c01233a2c74230e3b1be71271228a9cf408c6b6": {
    "antwort": {
     "container": null,
@@ -264,15 +275,52 @@
    "zuletzt_genutzt": "2026-12-22T11:54:14+00:00"
   },
   "de6edd70b47177456f0d750683ef042ca96e2dcf7886511bec6e5874468992d2": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "text": "{\"items\":[{\"id\":0,\"english\":\"No lunch special according to Baschly\"},{\"id\":1,\"english\":\"Winter break – back again from 4 January\"}]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiJSpw6CYMLZ9JSBJi6cf",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 547,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 547,
+     "cache_read_input_tokens": 0,
+     "inference_geo": "global",
+     "input_tokens": 87,
+     "output_tokens": 56,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "hde6edd70b47177456f0d750683ef042ca96e2dcf",
+   "fehler": null,
+   "fertig_am": "2026-12-23T09:47:56+00:00",
+   "genutzt_tag": "2026-12-23",
    "gesendet_am": "2026-12-23T09:46:48+00:00",
    "lokal": "",
    "modell": "claude-haiku-5-5",
    "schritt": "uebersetzung",
    "stapel": "msgbatch_01DTpXZChMguLAd3sXwka7xw",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
-   "workflow": "WU Lunch – englische Menüs"
+   "workflow": "WU Lunch – englische Menüs",
+   "zuletzt_genutzt": "2026-12-23T09:50:11+00:00"
   },
   "e528decde61eacac1613a874c0c83e6e673f130c1e39a44bbe066e2c2102c351": {
    "antwort": {
@@ -435,13 +483,22 @@
    "gesendet_am": "2026-12-22T11:54:16+00:00",
    "minuten": 1.3,
    "stapel": "msgbatch_01Vgzzq5epEqwCZdeJDNyifw"
+  },
+  {
+   "anfragen": 1,
+   "fertig_am": "2026-12-23T09:47:56+00:00",
+   "gesendet_am": "2026-12-23T09:46:48+00:00",
+   "minuten": 1.1,
+   "stapel": "msgbatch_01DTpXZChMguLAd3sXwka7xw"
   }
  ],
  "stapel": {
   "msgbatch_01DTpXZChMguLAd3sXwka7xw": {
    "anzahl": 1,
+   "dauer_min": 1.1,
+   "fertig_am": "2026-12-23T09:47:56+00:00",
    "gesendet_am": "2026-12-23T09:46:48+00:00",
-   "status": "offen"
+   "status": "fertig"
   },
   "msgbatch_01LxhNiwHfJWAr17GA5eFRHx": {
    "anzahl": 2,
@@ -456,6 +513,11 @@
    "fertig_am": "2026-12-22T11:28:30+00:00",
    "gesendet_am": "2026-12-22T11:23:23+00:00",
    "status": "fertig"
+  },
+  "msgbatch_01P55AfhiMmKn1ChY7zJWj2N": {
+   "anzahl": 1,
+   "gesendet_am": "2026-12-23T09:50:12+00:00",
+   "status": "offen"
   },
   "msgbatch_01U8y3HsJqu3iiubgFvfNk31": {
    "anzahl": 2,
@@ -474,12 +536,16 @@
  },
  "version": 1,
  "versuche": {
+  "eingabe|63870cb1e9ae00bac958a879f5865a063b647e36d74a947caeebcba1344fb2ff": {
+   "anzahl": 1,
+   "tag": "2026-12-23"
+  },
   "eingabe|de6edd70b47177456f0d750683ef042ca96e2dcf7886511bec6e5874468992d2": {
    "anzahl": 1,
    "tag": "2026-12-23"
   },
   "platz|uebersetzung": {
-   "anzahl": 1,
+   "anzahl": 2,
    "tag": "2026-12-23"
   }
  }
