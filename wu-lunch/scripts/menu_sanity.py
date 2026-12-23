@@ -141,7 +141,7 @@ def row_issues(rows):
             continue
         # Spitzklammern gehören in keinen Gerichttext: als Tiefenschutz gar nicht erst veröffentlichen
         # (Webseite und App escapen zusätzlich).
-        if re.search(r'[<>]', name) or re.search(r'[<>]', str(row.get('description') or '')):
+        if re.search(r'[<>]', json.dumps(row, ensure_ascii=False)):
             issues.append(f'{index}: HTML statt Gerichttext')
         price = row.get('price_eur', row.get('price'))
         if price is not None and (isinstance(price, bool) or not isinstance(price, (int, float)) or not math.isfinite(price) or not 0 < price <= 150):
@@ -241,6 +241,12 @@ def review_with_luna(restaurants, week, key):
         claude_ai.discard_last('KI-Plausibilitätsprüfung unvollständig')
         raise ValueError('KI-Plausibilitätsprüfung unvollständig')
     return result['issues']
+
+
+# Kein Ausfall des Dienstes, sondern eine Antwort: Lehnt das Modell diese Karte ab, bleibt sie zurück. Abgeschnittene
+# oder leere Antworten sind dagegen technische Ausfälle (Regel „an jedem Werktag ein Menü“). Der Grund steht auch in
+# der Meldung des Tagesdeckels.
+NO_VERDICT = ('Antwort abgelehnt',)
 
 
 WITHHELD_MARK = 'Freigabe zurückgehalten'
@@ -412,7 +418,8 @@ def run(*, offline=False):
         for r in pending:
             if r['id'] in outages:
                 # Ungeprüfte neue Menüs gehen nicht live; beim nächsten Lauf wird erneut geprüft.
-                findings.setdefault(r['id'], {'issues': [], 'source': 'outage'})['issues'].append(
+                source = 'no_verdict' if any(text in outages[r['id']] for text in NO_VERDICT) else 'outage'
+                findings.setdefault(r['id'], {'issues': [], 'source': source})['issues'].append(
                     'Plausibilitätsprüfung nicht verfügbar: ' + outages[r['id']][:200])
     all_issues = unassigned + [text for entry in findings.values() for text in entry['issues']]
     report = {'version': VERSION, 'model': MODEL, 'week_start': week,

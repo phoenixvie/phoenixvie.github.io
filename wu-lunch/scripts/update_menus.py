@@ -163,8 +163,10 @@ def safe_get(url, max_size=4_000_000):
                         continue
                     r.raise_for_status()
                     body=bytearray()
+                    deadline=time.monotonic()+60   # Gesamtzeit; timeout gilt nur je Lesevorgang
                     for chunk in r.iter_content(chunk_size=65536):
                         body.extend(chunk)
+                        if time.monotonic()>deadline: raise ValueError("Abruf dauert zu lange")
                         if len(body)>max_size: raise ValueError("Datei über Größenlimit")
                     if not body: raise ValueError("Leere Antwort")
                     capture(u,bytes(body))
@@ -258,7 +260,7 @@ def parse_glashaus(raw,monday):
     if not p or not (p[0]<=monday<=p[1]):
         raise ValueError(f"Glashaus: Plan nicht für KW {monday}: {p}; Textanfang: {whole[:230]!r}")
     blocks=day_blocks(lines)
-    mt=re.search(r"Vegetarisch\s*€\s*(\d+[,\.]\d{2}).*?Fisch\s*&\s*Fleisch\s*€\s*(\d+[,\.]\d{2})",whole,re.I|re.S)
+    mt=re.search(r"Vegetarisch\s*€\s*(\d+[,\.]\d{2}).{0,300}?Fisch\s*&\s*Fleisch\s*€\s*(\d+[,\.]\d{2})",whole,re.I|re.S)
     costs=[float(c.replace(",",".")) for c in mt.groups()] if mt else [None,None]
     result=blank_days(monday)
     for d,name in weekday_dates(monday):
@@ -1200,6 +1202,31 @@ def validate_meal_components(data):
                     if not choices and r["id"] not in ("glashaus","baschly"):
                         raise ValueError(f"{r['id']} {day}: Inklusivleistung nicht strukturiert erfasst")
 
+def drop_invalid_restaurants(data,before,operations,previous,problems):
+    """Schlussprüfung je Lokal: Eine unstimmige Karte setzt nur dieses Lokal zurück, nie den ganzen Import."""
+    for index,row in enumerate(data["restaurants"]):
+        try:
+            validate_meal_components({"restaurants":[row]})
+            continue
+        except Exception as exc:
+            desc=f"{type(exc).__name__}: {str(exc)[:220]}"
+        ident=row["id"]
+        old=next(r for r in before["restaurants"] if r["id"]==ident)
+        try:
+            validate_meal_components({"restaurants":[old]})
+        except Exception:   # auch der alte Stand ist unstimmig: lieber leer als falsch
+            old={**old,"days":{day:[] for day in old.get("days",{})},"status":"empty","validFrom":None,"validUntil":None}
+        data["restaurants"][index]=old
+        for position,entry in enumerate(data["sources"]):
+            if entry["id"]==ident:
+                data["sources"][position]={**entry,**{k:old.get(k) for k in ("status","validFrom","validUntil")}}
+        meta=previous.get(ident,{})
+        operations[ident]={"state":"error","error":desc,"last_success":meta.get("last_success"),
+                           "consecutive_failures":meta.get("consecutive_failures",0)+1,
+                           **{k:meta[k] for k in ("content_sha256","shown_week","parser_version") if meta.get(k)}}
+        problems.append(f"{ident}: {desc}")
+        logging.warning("%s",problems[-1])
+
 def preserve_verified_prices(previous_days, new_days):
     """Never replace an independently documented same-day price with null.
     Both the dish name and ISO date must match exactly; no general price guesses.
@@ -1270,6 +1297,7 @@ def run(today):
     state=load_status()
     old_week=data.get("weekStart")
     reset_week(data,monday)
+    before=json.loads(json.dumps(data))   # Rückfallstand je Lokal für die Schlussprüfung
     problems=[]
     operations={}
     previous=state.get("sources",{})
@@ -1474,6 +1502,7 @@ def run(today):
             if ident not in ("losteria","omakueche") and sum(len(v) for v in r.get("days",{}).values())==0:
                 r["status"]="empty";source(data,ident)["status"]="empty"
             logging.warning("%s",problems[-1])
+    drop_invalid_restaurants(data,before,operations,previous,problems)
     data["checkedAt"]=now
     status={
         "checked_at":now,
