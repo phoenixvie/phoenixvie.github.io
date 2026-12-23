@@ -71,6 +71,21 @@ class FrontendLoadingTests(unittest.TestCase):
         manual=html[html.index("async function applyManualMenus(target=DATA)"):html.index("const RESTAURANT_ORDER")]
         self.assertNotIn("DATA.restaurants",manual)
 
+    def test_one_failing_request_never_hides_the_menus(self):
+        # Prüfung vom 23.12.2026: Eine hängende Ankündigung hielt die ganze Liste zurück; ein Ausfall der Datenbank
+        # zeigte ausgeblendete Lokale; eine leere Menüdatei oder ein fehlerhafter Eintrag leerte die Liste.
+        html=(ROOT/"index.html").read_text(encoding="utf-8")
+        script=html[html.index("(async function initializeLunchPage()"):]
+        self.assertEqual(script.count("await fetch("),0)                 # jede Abfrage hat eine Zeitgrenze
+        self.assertNotIn("await loadAnnouncement",script)
+        self.assertEqual(script.count("checkedImport(await "),2)          # erstes Laden und Aktualisierung
+        for key in ("wu-lunch-profiles-v1","wu-lunch-manual-v1"):
+            self.assertIn(f"rememberRows('{key}'",script)
+            self.assertIn(f"rememberedRows('{key}')",script)
+        self.assertIn("Array.isArray(item.menu_options)",script)
+        self.assertIn("try{items=visibleDishes(restaurant);}catch",script)
+        self.assertEqual(script.count("restaurantLetter(restaurant)"),3)  # Liste und Karte: derselbe Buchstabe
+
     def test_weekend_preview_and_mobile_swipe_are_available(self):
         html=(ROOT/"index.html").read_text(encoding="utf-8")
         self.assertIn("const displayMondayIso=weekend",html)
@@ -79,7 +94,7 @@ class FrontendLoadingTests(unittest.TestCase):
         self.assertIn("WULunchUpdateInfo",html)
         self.assertIn('href="impressum.html"',html)
         self.assertNotIn('href="admin.html"',html)
-        self.assertIn('await Promise.all([applyRestaurantOverrides(),loadAnnouncement(),applyManualMenus()]);',html)
+        self.assertIn('await Promise.all([applyRestaurantOverrides(),applyManualMenus()]);',html)
         self.assertIn("restaurant_overrides?select=*",html)
         self.assertIn("menu_day_overrides?week_start=eq.",html)
         self.assertIn("restaurant.manualDays?.[selectedDate]",html)
