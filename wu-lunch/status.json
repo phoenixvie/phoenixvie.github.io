@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-23T10:31:36+01:00",
+  "checked_at": "2026-12-23T10:41:48+01:00",
   "week_start": "2026-12-21",
   "week_end": "2026-12-25",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "ok",
-      "last_success": "2026-12-23T10:31:52+01:00",
-      "checked_at": "2026-12-23T10:31:52+01:00",
+      "last_success": "2026-12-23T10:42:02+01:00",
+      "checked_at": "2026-12-23T10:42:02+01:00",
       "consecutive_failures": 0,
       "content_sha256": "ac693b408ba682a054b5474e4a3ded1eb1786e135a9542fe0d3234f235abec3d",
       "gelesen_sha256": "ac693b408ba682a054b5474e4a3ded1eb1786e135a9542fe0d3234f235abec3d",
@@ -19,7 +19,7 @@
     "finn": {
       "state": "cached",
       "last_success": "2026-12-22T12:21:51+01:00",
-      "checked_at": "2026-12-23T10:31:52+01:00",
+      "checked_at": "2026-12-23T10:42:02+01:00",
       "consecutive_failures": 0,
       "content_sha256": "6d4abfded03cb6c93def07cab89bd04123695ef973089aaea86fe7d6de57a339",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw52.jpg?v=1797772258",
@@ -29,7 +29,7 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-23T10:31:36+01:00",
+      "last_success": "2026-12-23T10:41:48+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
@@ -55,11 +55,12 @@
       "content_sha256": "0892142d4e5f7d78d74568b505e1b4d9702b21f0eeefce27c1dde9e71bea81c6"
     },
     "baschly": {
-      "state": "error",
-      "error": "ValueError: Baschly: Wochenabschnitt fehlt – möglicherweise Seitendesign geändert",
-      "last_success": "2026-12-16T07:00:59+01:00",
-      "consecutive_failures": 16,
-      "content_sha256": "b85f60c68be2ceef958a6cf2f421c70563c5cc56cf1941989b543dfdf09aca20",
+      "state": "review_pending",
+      "last_success": "2026-12-23T10:41:48+01:00",
+      "consecutive_failures": 0,
+      "parser_version": 2,
+      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/baschly: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf",
+      "content_sha256": null,
       "shown_week": "2026-12-14"
     },
     "losteria": {
@@ -71,7 +72,7 @@
     },
     "topfdeckel": {
       "state": "ok_browser",
-      "last_success": "2026-12-23T10:32:22+01:00",
+      "last_success": "2026-12-23T10:42:35+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
         "2026-12-21": "3483b42d736f268001f245479e361dd89d78121be249e430ba1f78d52f861a78",
@@ -86,21 +87,17 @@
       "last_success": "2026-12-22T12:17:47+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": "3d89d6e72fad8392805410914ed167df8c6782e00d6873ed995f1b2640f350e0",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "content_sha256": "3d89d6e72fad8392805410914ed167df8c6782e00d6873ed995f1b2640f350e0"
     },
     "lia": {
       "state": "cached",
       "last_success": "2026-12-22T12:45:07+01:00",
       "consecutive_failures": 0,
       "parser_version": 4,
-      "content_sha256": "9c4c3f5fb593a229826638229cc98031b88d212e1c5bae469d760bd2f02d1155",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "content_sha256": "9c4c3f5fb593a229826638229cc98031b88d212e1c5bae469d760bd2f02d1155"
     }
   },
-  "problems": [
-    "baschly: ValueError: Baschly: Wochenabschnitt fehlt – möglicherweise Seitendesign geändert"
-  ],
+  "problems": [],
   "schedule_url": "update-policy.json",
   "format_version": 1,
   "ai_repair": {
@@ -239,7 +236,6 @@
   "quality_warnings": [
     "baschly 2026-12-21: kein Menü vorhanden",
     "baschly 2026-12-22: kein Menü vorhanden",
-    "baschly 2026-12-23: kein Menü vorhanden",
     "lia 2026-12-21: Preis fehlt: Pasta al Pollo mit Parmesan",
     "lia 2026-12-21: Preis fehlt: Pasta Puttanesca mit Parmesan",
     "lia 2026-12-22: Preis fehlt: Gemüse-Curry (v) mit Buchweizen und gebackenem Karfiol",
@@ -247,6 +243,6 @@
     "lia 2026-12-23: Preis fehlt: Gebackener Seelachs mit Kartoffelpüree",
     "lia 2026-12-23: Preis fehlt: Spinatknödel mit Tomatensauce"
   ],
-  "quality_warning_count": 9,
+  "quality_warning_count": 8,
   "next_run": "Wachlauf Fr-Nacht bis Mo-Abend (Sa/So je 3x, Mo vormittags alle 15 Minuten, solange Menüs fehlen), sonst nach GitHub-Zeitplan (Europe/Vienna)"
 }
