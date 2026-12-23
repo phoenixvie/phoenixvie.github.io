@@ -27,7 +27,7 @@ JS = ROOT / "data.js"
 STATUS = ROOT / "status.json"
 CANDIDATE = ROOT / "data" / "mensa-ai-candidate.json"
 TZ = ZoneInfo("Europe/Vienna")
-REVIEW_VERSION = "ai-pdf-10-english-soup"
+REVIEW_VERSION = "ai-pdf-11-short-week"
 EXTRACTION_VERSION = "pdf-layout-v3-merged-groups"
 # Selbstkorrektur: So oft darf das Modell eine von den Prüfungen abgelehnte
 # Antwort anhand der konkreten Befunde und derselben Originalquelle nachbessern.
@@ -94,6 +94,25 @@ def cached_candidate(monday, source, model):
     return None
 
 
+def closed_days(raw, monday):
+    """Geschlossene Tage laut Messung im Original-PDF (leere Tagesspalte), nie nach Angabe des Modells."""
+    with fitz.open(stream=raw, filetype="pdf") as doc:
+        found = [_page_columns(page)[2] for page in doc]
+    closed = set.intersection(*found) if found else set()
+    return {(monday+timedelta(days=i)).isoformat() for i in closed}
+
+
+def _page_columns(page):
+    headers = [page.search_for(day.upper()) for day in legacy.WEEKDAYS]
+    if any(len(h) != 1 for h in headers):
+        raise ValueError("Mensa: Tagesüberschriften nicht eindeutig messbar")
+    centers = [(h[0].x0+h[0].x1)/2 for h in headers]
+    if centers != sorted(centers):
+        raise ValueError("Mensa: unbekannte Spaltenreihenfolge")
+    edges = [centers[0]-(centers[1]-centers[0])/2] + [(a+b)/2 for a,b in zip(centers,centers[1:])] + [centers[-1]+(centers[-1]-centers[-2])/2]
+    return centers, edges, legacy.mensa_closed_columns(page, edges, max(h[0].y1 for h in headers))
+
+
 def pdf_layout(raw, monday):
     """Literal text regions plus independently measured merged/weekday cells.
 
@@ -103,16 +122,12 @@ def pdf_layout(raw, monday):
     result = []
     with fitz.open(stream=raw, filetype="pdf") as doc:
         for page in doc:
-            headers = [page.search_for(day.upper()) for day in legacy.WEEKDAYS]
-            if any(len(h) != 1 for h in headers):
-                raise ValueError("Mensa: Tagesüberschriften nicht eindeutig messbar")
-            centers = [(h[0].x0+h[0].x1)/2 for h in headers]
-            if centers != sorted(centers):
-                raise ValueError("Mensa: unbekannte Spaltenreihenfolge")
-            edges = [centers[0]-(centers[1]-centers[0])/2] + [(a+b)/2 for a,b in zip(centers,centers[1:])] + [centers[-1]+(centers[-1]-centers[-2])/2]
+            centers, edges, closed = _page_columns(page)
+            # Farbflächen und Linien enden an der letzten geöffneten Spalte (21.12.2026).
+            last_open = max(i for i in range(5) if i not in closed)
             shapes = [v['rect'] for v in page.get_drawings() if v.get('fill') is not None]
-            backgrounds = [r for r in shapes if r.width > edges[-1]-edges[0] and r.height > 12]
-            horizontal = [r for r in shapes if r.height < 1 and r.x0 <= edges[0]+3 and r.x1 > centers[-1]]
+            backgrounds = [r for r in shapes if r.width > edges[last_open+1]-edges[0] and r.height > 12]
+            horizontal = [r for r in shapes if r.height < 1 and r.x0 <= edges[0]+3 and r.x1 > centers[last_open]]
             vertical = [r for r in shapes if r.width < 1 and r.height > 8]
             headings = []
             seen = set()
@@ -144,7 +159,9 @@ def pdf_layout(raw, monday):
                 middle = (top+bottom)/2
                 separated = [any(abs((r.x0+r.x1)/2-edge)<3 and r.y0 <= middle <= r.y1 for r in vertical) for edge in edges[1:-1]]
                 def region(left,right):
-                    return "\n".join(v[2] for v in legacy.pdf_cell_word_lines(page,left,right,top,bottom))
+                    text = "\n".join(v[2] for v in legacy.pdf_cell_word_lines(page,left,right,top,bottom))
+                    # Preis über zwei Zeilen ("Stück €" / "3,90"): Betrag wieder hinter sein Eurozeichen setzen.
+                    return re.sub(r"€[ ]*\n([^\n€]*?)[ ]*(?<![\d,.])(\d{1,3}[,.]\d{2})(?=\n|$)", r"€ \2\n\1", text)
                 # Bowls has three offer panels rather than five weekday cells:
                 # base offer, optional toppings, and Salad Deal. An off-grid
                 # divider plus all three explicit labels prove this layout;
@@ -156,15 +173,18 @@ def pdf_layout(raw, monday):
                                for r in vertical)
                 offer_panels = (category == 'Bowls & Co' and off_grid
                                 and all(term in row_text for term in ('create your own','topping','salad deal')))
-                shared = not any(separated) or offer_panels
+                shared = not any(separated[:last_open]) or offer_panels
                 cells = {}
                 for d in range(5):
+                    if d in closed:
+                        cells[(monday+timedelta(days=d)).isoformat()] = ""
+                        continue
                     # A real merged weekday group applies only to its own days.
                     first = max([0]+[j+1 for j in range(d) if separated[j]])
                     last = min([5]+[j+1 for j in range(d,4) if separated[j]])
                     cells[(monday+timedelta(days=d)).isoformat()] = region(
                         edges[0] if shared else edges[first],edges[-1] if shared else edges[last])
-                result.append({"category":category,"scope":"whole_week" if shared else "weekday_cells" if all(separated) else "merged_weekday_cells",
+                result.append({"category":category,"scope":"whole_week" if shared else "weekday_cells" if all(separated[:last_open]) else "merged_weekday_cells",
                     "scope_basis":"shared_offer_panels" if offer_panels else "measured_dividers",
                     "tariff_text":region(box.x0,edges[0]),
                     "cells":cells})
@@ -236,7 +256,21 @@ def same_source_word(a,b,terms=()):
     return False
 
 
-def validate_layout(days, layout):
+def date_weekly_offers(result, layout, closed):
+    """Wochenangebot ohne Datum (z. B. "Smart Menü") auf alle geöffneten Tage legen.
+
+    Nur für Bereiche, die im PDF nachweislich über die ganze Woche gehen; alles andere bleibt undatiert und fällt durch.
+    """
+    weekly = {s['category']: [day for day in s['cells'] if day not in closed]
+              for s in layout if s['scope'] == 'whole_week'}
+    items = []
+    for item in result.get('items') or []:
+        days = weekly.get(VALID_CATEGORIES.get(normalize(item.get('category'))))
+        items.extend([{**item, 'date': day} for day in days] if days and not item.get('date') else [item])
+    return {**result, 'items': items}
+
+
+def validate_layout(days, layout, closed=frozenset()):
     """Check date/category scope, printed tariffs, and coverage of literal cells.
 
     Collects every rejected cell so one correction round can fix them together.
@@ -247,7 +281,7 @@ def validate_layout(days, layout):
         for day,text in section['cells'].items():
             rows = [r for r in days[day] if r['category']==category]
             expected = content_terms(text)
-            if category == 'Soup Deal' and not expected:
+            if category == 'Soup Deal' and not expected and day not in closed:
                 expected = content_terms(category)
             # Prices alone and XXX are not an offered dish.
             expected = {w for w in expected if not re.fullmatch(r'\d+',w)}
@@ -313,8 +347,11 @@ def independent_period(pdf_bytes, monday):
     return extracted
 
 
-def validate_menu(result, original_text, monday, pdf_url):
-    """Return all five days or raise; never trust model confidence as proof."""
+def validate_menu(result, original_text, monday, pdf_url, closed=frozenset()):
+    """Return all five days or raise; never trust model confidence as proof.
+
+    `closed`: im PDF gemessene geschlossene Tage (closed_days); nur sie dürfen leer sein.
+    """
     if result.get("status") != "found":
         raise ValueError("Mensa: KI-Status " + str(result.get("status")) + "; Warnungen: " + json.dumps(result.get("warnings"), ensure_ascii=False)[:400])
     items = result.get("items") or []
@@ -431,7 +468,9 @@ def validate_menu(result, original_text, monday, pdf_url):
         more = f" (+{len(problems)-6} weitere)" if len(problems) > 6 else ""
         raise ValueError("; ".join(problems[:6]) + more)
     # Ein einzelner leerer Tag ist erlaubt, wenn der Plan selbst einen geschlossenen Tag nennt (Feiertag).
-    empty = [day for day, rows in days.items() if not rows]
+    empty = [day for day, rows in days.items() if not rows and day not in closed]
+    if any(days[day] for day in closed):
+        raise ValueError("Mensa: Gericht an einem laut PDF geschlossenen Tag")
     if empty and not (len(empty) == 1 and legacy.CLOSED_CELL.search(re.sub(r"\s+", " ", "\n" + original_text).replace(" ", "\n"))):
         raise ValueError("Mensa: weniger als fünf Wochentage gefunden")
     meaty = sum(any(x["category"] == "Meaty" for x in rows) for rows in days.values())
@@ -475,6 +514,7 @@ def acquire_pdf(monday):
 def extract_for_week(monday, key, model, prepared=None):
     raw, native_text, pdf_source = prepared or acquire_pdf(monday)
     layout = pdf_layout(raw, monday)
+    closed = closed_days(raw, monday)
     pdf_url = pdf_source["url"]
     prompt = (f"Restaurant Mensa, Woche {monday} bis {monday+timedelta(days=4)}. "
               f"Originalquelle: {pdf_url}, SHA256 {pdf_source['sha256']}. "
@@ -506,11 +546,12 @@ def extract_for_week(monday, key, model, prepared=None):
     ]}]
     def check_candidate(result):
         """Sämtliche unabhängigen Prüfungen; liefert die Tagesdaten oder wirft."""
+        result = date_weekly_offers(result, layout, closed)
         issues = ai.validate(result, [pdf_source], monday, "mensa")
         if issues:
             raise ValueError("Mensa: KI-Validierung: " + "; ".join(issues[:4]))
-        days = validate_menu(result, native_text, monday, pdf_url)
-        validate_layout(days, layout)
+        days = validate_menu(result, native_text, monday, pdf_url, closed)
+        validate_layout(days, layout, closed)
         # Independently compare the dated core table cells and prices. Parser
         # failure blocks this candidate; it never becomes permission to guess.
         core, _ = legacy.parse_mensa(raw, monday)
@@ -531,7 +572,7 @@ def extract_for_week(monday, key, model, prepared=None):
             if ('smart' in text and not re.search(r'widerspr|unles|preis\w* (?:fehlt|unklar|unsicher)',text) and
                 any(s['category']=='Menüoption' for s in layout) and
                 all(any(r['category']=='Menüoption' and 'deal' in r['name'].casefold() and r['price'] is not None
-                        for r in rows) for rows in days.values())):
+                        for r in rows) for day, rows in days.items() if day not in closed)):
                 # The generic, conditional offer was verified as a separate priced
                 # row on all five days. A note that it is not tied to one main
                 # dish (exactly what the prompt asks for) is information, not
@@ -639,10 +680,11 @@ def run(today, model):
     # A parser reporting 'ok' does not prove that all PDF columns and
     # included side dishes were interpreted correctly.
     now = datetime.now(TZ).isoformat(timespec="seconds")
+    week = [(monday+timedelta(days=i)).isoformat() for i in range(5)]
     if (not legacy.recheck_all() and prior.get("state") in ("ok", "cached")
             and prior.get("week_start") == monday.isoformat() and prior.get("version") == REVIEW_VERSION
             and prior.get("published_days_sha256") == days_digest(mensa.get("days", {}))
-            and all(mensa.get("days", {}).get((monday+timedelta(days=i)).isoformat()) for i in range(5))):
+            and all(mensa.get("days", {}).get(day) or day in (prior.get("closed_days") or []) for day in week)):
         # Die KI-geprüfte Wochenkarte ist veröffentlicht: kein erneuter PDF-Abruf,
         # keine KI-Kosten (Vorgabe des Betreibers; siehe legacy.week_published).
         print("Mensa-KI: geprüfte Wochenkarte bereits veröffentlicht; kein erneuter Abruf")
@@ -654,7 +696,7 @@ def run(today, model):
         same = (prior.get("source_sha256") == pdf_source["sha256"] and
                 prior.get("week_start") == monday.isoformat() and prior.get("version") == REVIEW_VERSION)
         if same and prior.get("state") in ("ok", "cached") and prior.get("published_days_sha256") == days_digest(mensa.get("days", {})) and all(
-            mensa.get("days", {}).get((monday+timedelta(days=i)).isoformat()) for i in range(5)):
+            mensa.get("days", {}).get(day) or day in (prior.get("closed_days") or []) for day in week):
             audit["state"] = "cached"
             # Restore independently audited data status after the core parser.
             status["sources"]["mensa"].update(state="cached", parser_version=REVIEW_VERSION,
@@ -683,7 +725,8 @@ def run(today, model):
         with ai.claude_ai.kontext(schritt="mensa_ai", lokal="mensa"):
             days, pdf_source, usage = extract_for_week(monday, key, model, prepared)
         apply_candidate(data, status, days, monday, pdf_source, usage, model)
-        audit.update(state="ok", last_success=now, error=None, published_days_sha256=days_digest(days))
+        audit.update(state="ok", last_success=now, error=None, published_days_sha256=days_digest(days),
+                     closed_days=[day for day in week if not days.get(day)])
     except ai.claude_ai.StapelOffen as waiting:
         # Lesung liegt im Claude-Stapel: kein Fehlversuch, nichts ändern; der nächste Lauf holt das Ergebnis
         # ab und prüft es vollständig. Bis dahin bleibt der bisher freigegebene Mensa-Stand online.
