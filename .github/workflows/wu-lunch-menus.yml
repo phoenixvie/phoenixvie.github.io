@@ -233,8 +233,7 @@ jobs:
         run: |
           set -euo pipefail
           # The service key exists only in GitHub Actions, never in the site.
-          # If the secret has not been added yet, admin login backfills prior
-          # repository versions once; publishing menus must still continue.
+          # If the secret has not been added yet, publishing menus must still continue.
           if [[ -z "${SUPABASE_URL}" || -z "${SUPABASE_SERVICE_ROLE_KEY}" ]]; then
             echo "::warning::Admin-Archiv noch nicht automatisch verbunden (SUPABASE_URL oder SUPABASE_SERVICE_ROLE_KEY fehlt)."
             exit 0

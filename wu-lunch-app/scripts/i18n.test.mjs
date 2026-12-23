@@ -86,7 +86,7 @@ test('English admin save routes text pairs to translations instead of overwritin
   const html=await readFile(new URL('../../wu-lunch/admin.html',import.meta.url),'utf8');
   const pairs=[],fields=[{dataset:{german:'Suppe'},value:'Soup'},{dataset:{german:'Gemüsecurry'},value:'Vegetable curry'}];
   const button={disabled:false},notice={};let writes=0;
-  const c={editLanguage:'en',document:{getElementById:id=>id==='saveMenuButton'?button:notice},menuEditor:{querySelectorAll:()=>fields,dataset:{dirty:'true'}},saveEnglishPairs:async rows=>pairs.push(...rows),text(){},api:()=>{writes++;throw new Error('German data must not change');}};
+  const c={editLanguage:'en',menuEdits:0,editorTarget:null,document:{getElementById:id=>id==='saveMenuButton'?button:notice},menuEditor:{querySelectorAll:()=>fields,dataset:{dirty:'true'}},saveEnglishPairs:async rows=>pairs.push(...rows),text(){},api:()=>{writes++;throw new Error('German data must not change');}};
   vm.createContext(c);vm.runInContext(html.slice(html.indexOf('    async function saveMenu('),html.indexOf('    async function resetMenu(')),c);await c.saveMenu();
   assert.equal(writes,0);assert.equal(pairs[0][0],'Suppe');assert.equal(pairs[0][1],'Soup');assert.equal(c.menuEditor.dataset.dirty,'false');assert.equal(button.disabled,false);
 });

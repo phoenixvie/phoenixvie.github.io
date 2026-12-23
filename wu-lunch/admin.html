@@ -244,8 +244,13 @@
         text(notice,'Gespeichert.','success');
       }catch(error){text(notice,error.message||'Speichern fehlgeschlagen.','error');}finally{button.disabled=false;}
     }
+    let menuEdits=0,editorTarget=null;
+    const markMenuEdited=()=>{menuEditor.dataset.dirty='true';menuEdits++;};
+    const mayDiscardMenu=()=>menuEditor.dataset.dirty!=='true'||confirm('Nicht gespeicherte Menüänderungen verwerfen?');
     function renderDishEditor(dishes){
-      menuEditor.replaceChildren();menuEditor.dataset.dirty='false';
+      menuEditor.replaceChildren();menuEditor.dataset.dirty='false';menuEdits++;
+      // Wofür diese Speisen gelten. Gespeichert wird genau dorthin, auch wenn die Auswahl inzwischen anders steht.
+      editorTarget={week_start:currentMenu?.weekStart,restaurant_id:menuRestaurant.value,menu_date:menuDate.value};
       dishes.forEach((dish,index)=>{
         dish={...dish};
         if(dish.description==='Suppe oder Salat · Dessert'){dish.included_starter='Suppe oder Salat';dish.included_dessert='Dessert';dish.description='';}
@@ -262,21 +267,24 @@
         item.querySelector('.dish-soup').value=dish.included_starter||dish.included_soup||'';item.querySelector('.dish-dessert').value=dish.included_dessert||'';
         item.querySelector('.dish-choices').value=(dish.included_choices||[]).join(', ');
         item.querySelector('.dish-allergens').value=(dish.allergens||[]).join(', ');
-        item.querySelector('.dish-remove').onclick=()=>item.remove();
+        item.querySelector('.dish-remove').onclick=()=>{item.remove();markMenuEdited();};
         item.classList.add('dish-editor');
         const raw=document.createElement('details');raw.innerHTML='<summary>Alle Daten / Menüoptionen (JSON)</summary><textarea class="dish-extra"></textarea>';raw.querySelector('textarea').value=JSON.stringify(dish,null,2);item.append(raw);
-        for(const input of item.querySelectorAll('input,textarea'))input.addEventListener('input',()=>{menuEditor.dataset.dirty='true'});
+        for(const input of item.querySelectorAll('input,textarea'))input.addEventListener('input',markMenuEdited);
         item._sourceDish=dish;
         if(editLanguage==='en'){for(const input of item.querySelectorAll('input,textarea')){if(['dish-name','dish-description','dish-soup','dish-dessert','dish-category'].some(name=>input.classList.contains(name))){input.dataset.german=input.value;input.value=englishValue(input.value);input.placeholder='English translation pending';input.maxLength=12000;}else input.readOnly=true;}item.querySelector('.dish-remove').disabled=true;}
         menuEditor.append(item);
       });
     }
     async function loadMenuEditor(){
-      const latest=await fetch('./data/menus.json?t='+Date.now(),{cache:'no-store'});if(!latest.ok)throw new Error('Aktuelle Menüs konnten nicht geladen werden.');currentMenu=await latest.json();
-      if(!currentMenu?.weekStart)return;
-      const response=await api('/rest/v1/menu_day_overrides?week_start=eq.'+currentMenu.weekStart+'&select=restaurant_id,menu_date,dishes');
+      const latest=await fetch('./data/menus.json?t='+Date.now(),{cache:'no-store'});if(!latest.ok)throw new Error('Aktuelle Menüs konnten nicht geladen werden.');const latestMenu=await latest.json();
+      if(!latestMenu?.weekStart)return;
+      const response=await api('/rest/v1/menu_day_overrides?week_start=eq.'+latestMenu.weekStart+'&select=restaurant_id,menu_date,dishes');
       if(!response.ok)throw new Error('Manuelle Menüs konnten nicht geladen werden.');
-      dayOverrides=await response.json();
+      const loadedOverrides=await response.json();
+      // Während des Ladens wurde weitergearbeitet: die Eingaben nicht überschreiben.
+      if(menuEditor.dataset.dirty==='true')return;
+      currentMenu=latestMenu;dayOverrides=loadedOverrides;
       const previousDate=menuDate.value; const days=Array.from({length:5},(_,i)=>{const d=new Date(currentMenu.weekStart+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+i);return d.toISOString().slice(0,10)});
       menuDate.replaceChildren(...days.map(day=>{const option=document.createElement('option');option.value=day;option.textContent=new Date(day+'T12:00:00Z').toLocaleDateString(LOCALE,{weekday:'long',day:'2-digit',month:'2-digit'});return option;}));
       if(days.includes(previousDate))menuDate.value=previousDate;else {const today=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Vienna'});if(days.includes(today))menuDate.value=today;}
@@ -306,9 +314,11 @@
       };
     }
     async function saveMenu(){
-      const notice=document.getElementById('menuNotice'),button=document.getElementById('saveMenuButton');button.disabled=true;
+      const notice=document.getElementById('menuNotice'),button=document.getElementById('saveMenuButton'),target={...editorTarget},editsBefore=menuEdits;button.disabled=true;
+      // Nur als gespeichert markieren, wenn währenddessen nichts mehr geändert wurde.
+      const saved=()=>{if(menuEdits===editsBefore)menuEditor.dataset.dirty='false';};
       try{
-        if(editLanguage==='en'){await saveEnglishPairs([...menuEditor.querySelectorAll('[data-german]')].map(input=>[input.dataset.german,input.value]));menuEditor.dataset.dirty='false';text(notice,'English gespeichert – die deutsche Menüstruktur bleibt erhalten.','success');return;}
+        if(editLanguage==='en'){await saveEnglishPairs([...menuEditor.querySelectorAll('[data-german]')].map(input=>[input.dataset.german,input.value]));saved();text(notice,'English gespeichert – die deutsche Menüstruktur bleibt erhalten.','success');return;}
         const dishes=[...menuEditor.children].map(row=>readDraftDish(row));
         for(const dish of dishes){
           if(!dish.name)throw new Error('Jede Speise braucht einen Namen.');
@@ -316,18 +326,22 @@
             if(value!==null&&(!Number.isFinite(value)||value<0||value>=150))throw new Error('Preise müssen zwischen 0 und 149,99 € liegen.');
           }
         }
-        if(menuRestaurant.value==='finn')for(const dish of dishes)if(Number.isFinite(dish.price))dish.menu_options=[{label:'Hauptgericht mit Suppe',total_price:dish.price}];
-        const record={week_start:currentMenu.weekStart,restaurant_id:menuRestaurant.value,menu_date:menuDate.value,dishes};
+        if(!target.week_start||!target.restaurant_id||!target.menu_date)throw new Error('Bitte zuerst Restaurant und Tag wählen.');
+        if(target.restaurant_id==='finn')for(const dish of dishes)if(Number.isFinite(dish.price))dish.menu_options=[{label:'Hauptgericht mit Suppe',total_price:dish.price}];
+        const record={...target,dishes};
         const response=await api('/rest/v1/menu_day_overrides?on_conflict=week_start,restaurant_id,menu_date',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(record)});
         if(!response.ok)throw new Error('Tagesmenü konnte nicht gespeichert werden.');
         dayOverrides=dayOverrides.filter(row=>row.restaurant_id!==record.restaurant_id||row.menu_date!==record.menu_date);dayOverrides.push(record);
-        menuEditor.dataset.dirty='false';text(notice,'Gespeichert – die manuelle Fassung ist live.','success');
+        saved();text(notice,'Gespeichert – die manuelle Fassung ist live.','success');
       }catch(error){text(notice,error.message||'Speichern fehlgeschlagen.','error');}finally{button.disabled=false;}
     }
     async function resetMenu(){
-      const response=await api('/rest/v1/menu_day_overrides?week_start=eq.'+currentMenu.weekStart+'&restaurant_id=eq.'+encodeURIComponent(menuRestaurant.value)+'&menu_date=eq.'+menuDate.value,{method:'DELETE'});
-      const notice=document.getElementById('menuNotice');if(!response.ok){text(notice,'Automatik konnte nicht wiederhergestellt werden.','error');return;}
-      dayOverrides=dayOverrides.filter(row=>row.restaurant_id!==menuRestaurant.value||row.menu_date!==menuDate.value);
+      const notice=document.getElementById('menuNotice'),target={...editorTarget},same=row=>row.restaurant_id===target.restaurant_id&&row.menu_date===target.menu_date;
+      const response=await api('/rest/v1/menu_day_overrides?week_start=eq.'+target.week_start+'&restaurant_id=eq.'+encodeURIComponent(target.restaurant_id)+'&menu_date=eq.'+target.menu_date,{method:'DELETE',headers:{Prefer:'return=representation'}});
+      const removed=response.ok?await response.json():null;
+      // Ohne gültige Anmeldung meldet die Datenbank keinen Fehler, sondern löscht nichts – deshalb wird gezählt.
+      if(!Array.isArray(removed)||(!removed.length&&dayOverrides.some(same))){text(notice,'Automatik konnte nicht wiederhergestellt werden.','error');return;}
+      dayOverrides=dayOverrides.filter(row=>!same(row));
       renderSelectedMenu();text(notice,'Automatische Fassung wieder aktiv.','success');
     }
     async function loadAnnouncementSettings(){
@@ -354,23 +368,8 @@
       const response=await api('/rest/v1/menu_history?select=week_start,menu_data,captured_at&order=week_start.desc');
       const result=await response.json();if(!response.ok)throw new Error('Archiv konnte nicht geladen werden.');return result;
     }
-    async function backfillHistory(){
-      const knownWeeks=new Set(history.map(entry=>entry.week_start));
-      const commitsResponse=await fetch('https://api.github.com/repos/phoenixvie/phoenixvie.github.io/commits?path=wu-lunch/data/menus.json&per_page=100',{headers:{Accept:'application/vnd.github+json'}});
-      if(!commitsResponse.ok)throw new Error('Frühere Menüversionen sind gerade nicht abrufbar.');
-      const commits=await commitsResponse.json();
-      for(const commit of commits){
-        const source=await fetch('https://raw.githubusercontent.com/phoenixvie/phoenixvie.github.io/'+commit.sha+'/wu-lunch/data/menus.json');
-        if(!source.ok)continue;
-        const menu=await source.json();
-        if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(menu.weekStart||'')||knownWeeks.has(menu.weekStart))continue;
-        const saved=await api('/rest/v1/menu_history?on_conflict=week_start',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({week_start:menu.weekStart,menu_data:menu,source_commit:commit.sha})});
-        if(saved.ok)knownWeeks.add(menu.weekStart);
-      }
-    }
     async function loadHistory(){
-      history=await fetchHistory();
-      try{await backfillHistory();history=await fetchHistory();}catch(error){console.warn(error);}
+      history=await fetchHistory();   // das Archiv füllt der Import (wu-lunch-menus.yml)
       weekSelect.innerHTML='';
       if(!history.length){weekSelect.innerHTML='<option>Keine archivierten Wochen</option>';historyContent.innerHTML='<p class="muted">Noch keine archivierten Mittagsmenüs vorhanden.</p>';return;}
       history.forEach((entry,index)=>{const option=document.createElement('option');option.value=index;option.textContent=formatWeek(entry.week_start);weekSelect.append(option);});
@@ -497,7 +496,7 @@
     }
     document.getElementById('uiTextSearch').oninput=renderUiTexts;document.getElementById('uiTextCategory').onchange=renderUiTexts;
     document.getElementById('reloadUiTexts').onclick=()=>loadUiTexts().catch(error=>alert(error.message));
-    document.getElementById('editLanguage').onchange=async event=>{if(menuEditor.dataset.dirty==='true'&&!confirm('Nicht gespeicherte Menüänderungen verwerfen?')){event.target.value=editLanguage;return;}editLanguage=event.target.value;await loadEnglishRows();renderProfile();renderSelectedMenu();renderAnnouncementLanguage();renderUiTexts();document.getElementById('addDishButton').disabled=editLanguage==='en';document.getElementById('resetMenuButton').disabled=editLanguage==='en';};
+    document.getElementById('editLanguage').onchange=async event=>{if(!mayDiscardMenu()){event.target.value=editLanguage;return;}editLanguage=event.target.value;await loadEnglishRows();renderProfile();renderSelectedMenu();renderAnnouncementLanguage();renderUiTexts();document.getElementById('addDishButton').disabled=editLanguage==='en';document.getElementById('resetMenuButton').disabled=editLanguage==='en';};
     document.getElementById('reloadMeet').onclick=refreshMeetRegistrations;
     document.getElementById('saveMeetDays').onclick=async()=>{const notice=document.getElementById('meetDaysNotice');text(notice,'Speichert …');try{const days=[...document.querySelectorAll('#meetDays input:checked')].map(input=>Number(input.value));const saved=await saveMeetDays(days);text(notice,'Gespeichert: '+saved.map(day=>weekdayLabels[day-1]).join(', ')+'.','success');}catch(error){text(notice,error.message,'error');}};
     document.getElementById('saveRemoteUi').onclick=async()=>{const notice=document.getElementById('remoteUiNotice');text(notice,'Speichert …');try{const saved=await saveRemoteUi(document.getElementById('remoteUiEnabled').checked);text(notice,saved.enabled?'Gespeichert: Nachladen ist eingeschaltet.':'Gespeichert: Nachladen ist abgeschaltet. Die Apps zeigen beim nächsten Öffnen wieder die eingebaute Oberfläche.','success');}catch(error){text(notice,error.message,'error');}};
@@ -509,8 +508,20 @@
     saveAnnouncementButton.addEventListener('click',saveAnnouncement);
     profileRestaurant.addEventListener('change',renderProfile);
     document.getElementById('saveProfileButton').addEventListener('click',saveProfile);
-    menuRestaurant.addEventListener('change',()=>loadMenuEditor().catch(e=>text(document.getElementById('menuNotice'),e.message,'error')));document.getElementById('refreshMenus').onclick=()=>loadMenuEditor().catch(e=>text(document.getElementById('menuNotice'),e.message,'error')); menuDate.addEventListener('change',renderSelectedMenu);
-    document.getElementById('addDishButton').addEventListener('click',()=>renderDishEditor([...menuEditor.children].map(readDraftDish).concat({name:'',price:null,category:'Hauptgericht'})));
+    const reloadMenuEditor=()=>loadMenuEditor().catch(e=>text(document.getElementById('menuNotice'),e.message,'error'));
+    // Sofort die Speisen der neuen Auswahl zeigen, danach frisch laden. Ungespeichertes nur nach Rückfrage verwerfen.
+    const changeMenuSelection=()=>{
+      if(!mayDiscardMenu()){menuRestaurant.value=editorTarget.restaurant_id;menuDate.value=editorTarget.menu_date;return false;}
+      renderSelectedMenu();return true;
+    };
+    menuRestaurant.addEventListener('change',()=>{if(changeMenuSelection())void reloadMenuEditor();});
+    menuDate.addEventListener('change',changeMenuSelection);
+    document.getElementById('refreshMenus').onclick=()=>{if(changeMenuSelection())void reloadMenuEditor();};
+    window.addEventListener('beforeunload',event=>{if(accessToken&&menuEditor.dataset.dirty==='true')event.preventDefault();});
+    document.getElementById('addDishButton').addEventListener('click',()=>{
+      const target=editorTarget;renderDishEditor([...menuEditor.children].map(readDraftDish).concat({name:'',price:null,category:'Hauptgericht'}));
+      if(target)editorTarget=target;markMenuEdited();
+    });
     document.getElementById('saveMenuButton').addEventListener('click',saveMenu);
     document.getElementById('resetMenuButton').addEventListener('click',resetMenu);
     setInterval(()=>{if(accessToken&&menuEditor.dataset.dirty!=='true'&&!menuEditor.contains(document.activeElement))loadMenuEditor().catch(console.warn)},15000);

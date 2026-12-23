@@ -114,7 +114,7 @@ class FrontendLoadingTests(unittest.TestCase):
         admin=(ROOT/"admin.html").read_text(encoding="utf-8")
         self.assertIn("/auth/v1/token?grant_type=password",admin)
         self.assertIn("/rest/v1/menu_history",admin)
-        self.assertIn("backfillHistory",admin)
+        self.assertNotIn("backfillHistory",admin)   # schrieb wegen eines Fehlers nie etwas, lud aber bis zu 100 Dateien je Anmeldung
         self.assertIn('id="desktopAnnouncement"',admin)
         self.assertIn('id="mobileAnnouncement"',admin)
         self.assertIn("function saveAnnouncement()",admin)
