@@ -1,165 +1,123 @@
 {
   "version": 1,
-  "previous_completed": "2026-12-23T10:02:24+00:00",
+  "previous_completed": "2026-12-23T11:05:53+00:00",
   "menus_updated_at": "2026-12-23T11:05:25+00:00",
   "menu_sha256": "f6a704a6e52a7afc12fd0cfd0f633316fa21045446612e6aeac3489bc6d64362",
   "run": {
-    "id": "51314006422",
+    "id": "51317986689",
     "event": "push",
-    "started_at": "2026-12-23T11:04:22+00:00",
+    "started_at": "2026-12-23T11:13:41+00:00",
     "steps": [
       {
         "name": "parser",
-        "started_at": "2026-12-23T11:04:22+00:00",
-        "completed_at": "2026-12-23T11:04:27+00:00",
+        "started_at": "2026-12-23T11:13:41+00:00",
+        "completed_at": "2026-12-23T11:13:48+00:00",
         "exit_code": 0
       },
       {
         "name": "mensa_ai",
-        "started_at": "2026-12-23T11:04:27+00:00",
-        "completed_at": "2026-12-23T11:04:30+00:00",
+        "started_at": "2026-12-23T11:13:48+00:00",
+        "completed_at": "2026-12-23T11:13:50+00:00",
         "exit_code": 0
       },
       {
         "name": "finn_karma",
-        "started_at": "2026-12-23T11:04:31+00:00",
-        "completed_at": "2026-12-23T11:04:33+00:00",
+        "started_at": "2026-12-23T11:13:50+00:00",
+        "completed_at": "2026-12-23T11:13:53+00:00",
         "exit_code": 0
       },
       {
         "name": "topf_browser",
-        "started_at": "2026-12-23T11:05:01+00:00",
-        "completed_at": "2026-12-23T11:05:09+00:00",
+        "started_at": "2026-12-23T11:14:14+00:00",
+        "completed_at": "2026-12-23T11:14:21+00:00",
         "exit_code": 0
       },
       {
         "name": "html_ai",
-        "started_at": "2026-12-23T11:05:09+00:00",
-        "completed_at": "2026-12-23T11:05:12+00:00",
+        "started_at": "2026-12-23T11:14:21+00:00",
+        "completed_at": "2026-12-23T11:14:27+00:00",
         "exit_code": 0
       },
       {
         "name": "menu_sanity",
-        "started_at": "2026-12-23T11:05:13+00:00",
-        "completed_at": "2026-12-23T11:05:14+00:00",
+        "started_at": "2026-12-23T11:14:27+00:00",
+        "completed_at": "2026-12-23T11:14:27+00:00",
         "exit_code": 0
       },
       {
         "name": "observe",
-        "started_at": "2026-12-23T11:05:14+00:00",
-        "completed_at": "2026-12-23T11:05:25+00:00",
+        "started_at": "2026-12-23T11:14:27+00:00",
+        "completed_at": "2026-12-23T11:14:40+00:00",
         "exit_code": 0
       },
       {
         "name": "source_archive",
-        "started_at": "2026-12-23T11:05:25+00:00",
-        "completed_at": "2026-12-23T11:05:25+00:00",
-        "exit_code": 0
-      },
-      {
-        "name": "parser_retry",
-        "started_at": "2026-12-23T11:05:27+00:00",
-        "completed_at": "2026-12-23T11:05:31+00:00",
-        "exit_code": 0
-      },
-      {
-        "name": "finn_karma_retry",
-        "started_at": "2026-12-23T11:05:31+00:00",
-        "completed_at": "2026-12-23T11:05:32+00:00",
-        "exit_code": 0
-      },
-      {
-        "name": "mensa_ai_retry",
-        "started_at": "2026-12-23T11:05:32+00:00",
-        "completed_at": "2026-12-23T11:05:35+00:00",
-        "exit_code": 0
-      },
-      {
-        "name": "html_ai_retry",
-        "started_at": "2026-12-23T11:05:35+00:00",
-        "completed_at": "2026-12-23T11:05:40+00:00",
-        "exit_code": 0
-      },
-      {
-        "name": "menu_sanity_retry",
-        "started_at": "2026-12-23T11:05:40+00:00",
-        "completed_at": "2026-12-23T11:05:42+00:00",
-        "exit_code": 0
-      },
-      {
-        "name": "observe",
-        "started_at": "2026-12-23T11:05:42+00:00",
-        "completed_at": "2026-12-23T11:05:53+00:00",
-        "exit_code": 0
-      },
-      {
-        "name": "source_archive",
-        "started_at": "2026-12-23T11:05:53+00:00",
-        "completed_at": "2026-12-23T11:05:53+00:00",
+        "started_at": "2026-12-23T11:14:41+00:00",
+        "completed_at": "2026-12-23T11:14:41+00:00",
         "exit_code": 0
       }
     ],
-    "completed_at": "2026-12-23T11:05:53+00:00"
+    "completed_at": "2026-12-23T11:14:41+00:00"
   },
   "source_checks": {
     "baschly": {
-      "last_attempt": "2026-12-23T11:05:45+00:00",
-      "last_fetched": "2026-12-23T11:05:45+00:00",
-      "successful_fetches": 12
-    },
-    "campus": {
-      "last_attempt": "2026-12-23T11:05:43+00:00",
-      "last_fetched": "2026-12-23T11:05:43+00:00",
-      "successful_fetches": 4
-    },
-    "finn": {
-      "last_attempt": "2026-12-23T11:05:48+00:00",
-      "last_fetched": "2026-12-23T11:05:48+00:00",
-      "successful_fetches": 10
-    },
-    "glashaus": {
-      "last_attempt": "2026-12-23T11:05:44+00:00",
-      "last_fetched": "2026-12-23T11:05:44+00:00",
-      "successful_fetches": 4
-    },
-    "gruenehuette": {
-      "last_attempt": "2026-12-23T11:05:48+00:00",
-      "last_fetched": "2026-12-23T11:05:48+00:00",
-      "successful_fetches": 4
-    },
-    "karmafood": {
-      "last_attempt": "2026-12-23T11:05:49+00:00",
-      "last_fetched": "2026-12-23T11:05:49+00:00",
-      "successful_fetches": 8
-    },
-    "lia": {
-      "last_attempt": "2026-12-23T11:05:48+00:00",
-      "last_fetched": "2026-12-23T11:05:48+00:00",
-      "successful_fetches": 8
-    },
-    "losteria": {
-      "last_attempt": "2026-12-23T11:05:46+00:00",
-      "last_fetched": "2026-12-23T11:05:46+00:00",
-      "successful_fetches": 2
-    },
-    "mensa": {
-      "last_attempt": "2026-12-23T11:05:43+00:00",
-      "last_fetched": "2026-12-23T11:05:43+00:00",
+      "last_attempt": "2026-12-23T11:14:31+00:00",
+      "last_fetched": "2026-12-23T11:14:31+00:00",
       "successful_fetches": 6
     },
-    "omakueche": {
-      "last_attempt": "2026-12-23T11:05:53+00:00",
-      "last_fetched": "2026-12-23T11:05:53+00:00",
+    "campus": {
+      "last_attempt": "2026-12-23T11:14:29+00:00",
+      "last_fetched": "2026-12-23T11:14:29+00:00",
       "successful_fetches": 2
     },
+    "finn": {
+      "last_attempt": "2026-12-23T11:14:36+00:00",
+      "last_fetched": "2026-12-23T11:14:36+00:00",
+      "successful_fetches": 5
+    },
+    "glashaus": {
+      "last_attempt": "2026-12-23T11:14:29+00:00",
+      "last_fetched": "2026-12-23T11:14:29+00:00",
+      "successful_fetches": 2
+    },
+    "gruenehuette": {
+      "last_attempt": "2026-12-23T11:14:34+00:00",
+      "last_fetched": "2026-12-23T11:14:34+00:00",
+      "successful_fetches": 2
+    },
+    "karmafood": {
+      "last_attempt": "2026-12-23T11:14:37+00:00",
+      "last_fetched": "2026-12-23T11:14:37+00:00",
+      "successful_fetches": 4
+    },
+    "lia": {
+      "last_attempt": "2026-12-23T11:14:35+00:00",
+      "last_fetched": "2026-12-23T11:14:35+00:00",
+      "successful_fetches": 4
+    },
+    "losteria": {
+      "last_attempt": "2026-12-23T11:14:32+00:00",
+      "last_fetched": "2026-12-23T11:14:32+00:00",
+      "successful_fetches": 1
+    },
+    "mensa": {
+      "last_attempt": "2026-12-23T11:14:29+00:00",
+      "last_fetched": "2026-12-23T11:14:29+00:00",
+      "successful_fetches": 3
+    },
+    "omakueche": {
+      "last_attempt": "2026-12-23T11:14:40+00:00",
+      "last_fetched": "2026-12-23T11:14:40+00:00",
+      "successful_fetches": 1
+    },
     "topfdeckel": {
-      "last_attempt": "2026-12-23T11:05:47+00:00",
-      "last_fetched": "2026-12-23T11:05:47+00:00",
-      "successful_fetches": 14
+      "last_attempt": "2026-12-23T11:14:34+00:00",
+      "last_fetched": "2026-12-23T11:14:34+00:00",
+      "successful_fetches": 12
     }
   },
-  "last_source_fetch": "2026-12-23T11:05:53+00:00",
-  "last_completed": "2026-12-23T11:05:53+00:00",
+  "last_source_fetch": "2026-12-23T11:14:40+00:00",
+  "last_completed": "2026-12-23T11:14:41+00:00",
   "week_start": "2026-12-21",
   "archive_entries": 112
 }
