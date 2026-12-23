@@ -117,14 +117,23 @@ eingetragene deutsche Texte gilt derselbe Weg.
 ## KI-Anfragen als Stapel (Message Batches, seit 14.12.2026)
 
 Alle Claude-Anfragen der Workflows gehen als Stapel (halber Preis). Für Besucher heißt das: **Eine neue Karte
-erscheint erst, wenn ihre KI-Lesung und die Freigabeprüfung aus dem Stapel zurück sind und bestanden haben –
-meist im übernächsten Lauf, also etwa 1–2 Stunden später als bisher.** Bis dahin bleibt der zuletzt freigegebene
-Stand online (in einer neuen Woche: „Noch nicht veröffentlicht“). Nichts wird ungeprüft veröffentlicht, keine
-Prüfung wurde gelockert. Einzelheiten, Kostenbuch und Tagesdeckel: `AI-REPAIR.md`.
+erscheint, wenn ihre KI-Lesung und die Freigabeprüfung aus dem Stapel zurück sind und bestanden haben.** Seit
+23.12.2026 wartet der Import dafür selbst (bis 10 Minuten) und startet dann einen Folgelauf, höchstens sechs
+hintereinander – statt auf den nächsten Zeitplan-Lauf, der oft erst Stunden später kam. Bis dahin bleibt der
+zuletzt freigegebene Stand online (in einer neuen Woche: „Noch nicht veröffentlicht“). Einzelheiten, Kostenbuch
+und Tagesdeckel: `AI-REPAIR.md`.
+
+**Fällt die KI-Zweitprüfung aus** (Schlüssel, Guthaben, Störung, Stapel länger als 60 Minuten) und steht für ein
+Lokal in dieser Woche noch gar nichts online, erscheint die gelesene Karte trotzdem, sofern sie alle festen Prüfungen
+bestanden hat. Die Zweitprüfung wird in jedem Lauf nachgeholt; beanstandet sie die Karte, verschwindet diese wieder.
+Ein schon freigegebener Stand wird nie durch eine ungeprüfte Karte ersetzt. Karten, die nur die KI lesen kann
+(Finn-Bild), fehlen bei einem Ausfall weiterhin.
 
 | Situation | Was passiert |
 | --- | --- |
-| Neue Karte, Lesung liegt im Stapel | Alter Stand bleibt online, keine Störungsmeldung; nächster Lauf holt ab |
+| Neue Karte, Lesung liegt im Stapel | Alter Stand bleibt online, keine Störungsmeldung; der Folgelauf holt ab |
+| Zweitprüfung fällt aus, Lokal diese Woche noch leer | Karte erscheint mit Meldung „Ohne KI-Zweitprüfung veröffentlicht“, Prüfung folgt |
+| Test scheitert bei einem Zeitplan-Lauf | Lauf ist rot, der Import läuft trotzdem; nur nach einer Code-Änderung sperren Tests |
 | Stapel liefert Fehler oder ist nach 24 h nicht fertig | Wie früher ein KI-Fehler: Fehlversuch, Meldung als Issue; höchstens 2 Versuche je Eingabe und Tag |
 | Freigabeprüfung einer Karte zweimal am Tag gescheitert | Karte bleibt zurückgehalten, Issue „Freigabe zurückgehalten“; neuer Versuch am nächsten Tag oder bei geänderter Karte |
 

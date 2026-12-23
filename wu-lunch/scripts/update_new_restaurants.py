@@ -378,7 +378,7 @@ def verify_finn_weekly_extras(first, second, image_url):
             raise ValueError("Finn: Zusatzpreise nicht klar lesbar")
         prices={}
         for row in result.get("items") or []:
-            if row.get("date") is not None or row.get("source_url") != image_url or row.get("confidence") != "high":
+            if row.get("date") is not None or row.get("source_url") != image_url or row.get("confidence") not in ("high","medium"):
                 raise ValueError("Finn: Zusatzpreis nicht aus aktuellem Originalbild")
             name=aliases.get(normal(row.get("category"))) or aliases.get(normal(row.get("name")))
             if name is None:
@@ -386,6 +386,11 @@ def verify_finn_weekly_extras(first, second, image_url):
             amount=row.get("price_eur")
             if isinstance(amount, bool) or not isinstance(amount,(int,float)) or not 0.5 <= amount <= 30:
                 raise ValueError("Finn: fehlender Zusatzpreis")
+            # 22.12.2026: Eine Lesung nannte Suppe/Salat nur "medium" (obwohl beide gleich und richtig lasen); damit fiel
+            # auch der Kombipreis 11 € weg und Finn stand die Woche ohne Preis ("X €") da. "medium" genügt, wenn der
+            # Betrag im Bildzitat steht; dass beide Lesungen übereinstimmen, wird unten wie bisher verlangt.
+            if row["confidence"] == "medium" and f"{amount:.2f}".replace(".",",") not in (row.get("evidence_excerpt") or "").replace(".",","):
+                raise ValueError("Finn: Zusatzpreis unsicher und nicht im Bildzitat")
             included=[normal(x) for x in row.get("included_items") or []]
             # Der Kombipreis "Hauptgericht mit Suppe" enthält die Suppe schon dem Namen nach (17.12.2026: beide
             # Lesungen nannten included_items ["Suppe"]); alles andere bleibt gesperrt.

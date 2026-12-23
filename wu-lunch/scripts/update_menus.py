@@ -285,6 +285,36 @@ def parse_glashaus(raw,monday):
 # die Karte derselben Woche einmal neu gelesen (sonst gilt sie als unverändert und bleibt, wie sie war).
 BASCHLY_PARSER_VERSION=2
 
+BASCHLY_PAUSE=re.compile(r"\b((?:Winter|Weihnachts|Sommer|Oster|Betriebs)(?:pause|urlaub|ferien|sperre))\b",re.I)
+
+def baschly_pause(raw,monday,today):
+    """Hinweis je Tag, wenn der Shop selbst eine Pause ankündigt, sonst None.
+
+    23.12.2026: Statt der Karte stand nur "Unser Onlineshop macht eine kurze Winterpause. Ab dem 4. Jänner 2027 sind
+    wir wieder … da!". Das ist kein Lesefehler; ohne Hinweis stand in der App tagelang "Noch nicht veröffentlicht".
+    """
+    txt=" ".join(html_lines(raw))
+    if re.search(r"Angebot (?:dieser|der) Woche",txt,re.I): return None
+    found=BASCHLY_PAUSE.search(txt)
+    if not found: return None
+    back=re.search(r"\bab(?:\s+dem)?\s+(\d{1,2})\.\s*([A-Za-zä]+)\s+(20\d\d)",txt[found.start():found.start()+250],re.I)
+    until=None
+    if back:
+        months=["jänner","februar","märz","april","mai","juni","juli","august","september","oktober","november","dezember"]
+        name=back.group(2).lower().replace("januar","jänner")
+        if name in months:
+            until=date(int(back.group(3)),months.index(name)+1,int(back.group(1)))
+    if until is None and back: return None
+    word=found.group(1)
+    text=word+(f" – wieder da ab {until.day}. {back.group(2)}" if until else "")
+    result=blank_days(monday)
+    for d,_ in weekday_dates(monday):
+        if d<today or (until and d>=until): continue
+        notice=make_item(text,None,"Hinweis","unknown","Kein Lunch Special laut Baschly")
+        notice["priceLabel"]=" "
+        result[d.isoformat()]=[notice]
+    return result if any(result.values()) else None
+
 def parse_baschly(raw,monday,meat=False):
     """Auch neue Produktseiten mit 'Tagessuppe:' und 'Hauptgericht:' korrekt lesen."""
     lines=html_lines(raw); txt="\n".join(lines)
@@ -1348,6 +1378,15 @@ def run(today):
             elif ident=="baschly":
                 raws=prefetched_raw if isinstance(prefetched_raw,tuple) else (safe_get(URLS["baschly_veg"]),safe_get(URLS["baschly_meat"]))
                 observed_digest=hashlib.sha256((menu_fingerprint(raws[0])+menu_fingerprint(raws[1])).encode()).hexdigest()
+                pause=baschly_pause(raws[0],monday,today)
+                if pause:
+                    # Schon gelesene Gerichte dieser Woche bleiben; der Vergleichsstand der letzten echten Karte auch.
+                    kept=restaurant(data,"baschly").get("days",{})
+                    apply_result(data,"baschly",{d:kept.get(d) or items for d,items in pause.items()},"undated")
+                    operations[ident]={"state":"ok","last_success":now,"consecutive_failures":0,
+                                       "parser_version":BASCHLY_PARSER_VERSION,"note":"Baschly meldet eine Pause",
+                                       **{key:meta[key] for key in ("content_sha256","shown_week") if meta.get(key)}}
+                    continue
                 if undated_card_is_stale(meta,observed_digest,monday):
                     raise ValueError("Baschly: Karte seit der Vorwoche unverändert; kein gültiger Wochenplan")
                 veg=parse_baschly(raws[0],monday)

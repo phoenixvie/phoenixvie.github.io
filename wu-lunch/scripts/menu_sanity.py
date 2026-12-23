@@ -244,6 +244,9 @@ def review_with_luna(restaurants, week, key):
 
 
 WITHHELD_MARK = 'Freigabe zurückgehalten'
+UNREVIEWED_MARK = 'Ohne KI-Zweitprüfung veröffentlicht'
+# So lange darf ein leeres Lokal höchstens auf die Zweitprüfung warten (Stapel dauern sonst 1 bis 14 Minuten).
+MAX_WAIT_MINUTES = 60
 
 
 def published_menu():
@@ -289,6 +292,21 @@ def restore_published(candidate, published, week):
     return blank
 
 
+def shown_this_week(published, ident, week):
+    """Zeigt die Seite für dieses Lokal in dieser Woche schon irgendetwas?"""
+    if not published or published.get('weekStart') != week:
+        return False
+    live = next((r for r in published.get('restaurants', []) if r.get('id') == ident), {})
+    return any((live.get('days') or {}).values())
+
+
+def waited_minutes(since, now):
+    try:
+        return (now - datetime.fromisoformat(since)).total_seconds() / 60
+    except (TypeError, ValueError):
+        return 0
+
+
 def restore_source(cleaned, published, week, ident, restored):
     """Quellenzeile passend zum zurückgesetzten Restaurant (zuletzt veröffentlicht oder leer)."""
     live_source = next((s for s in (published or {}).get('sources', []) if s.get('id') == ident), None)
@@ -301,7 +319,7 @@ def restore_source(cleaned, published, week, ident, restored):
             source.update(status=restored.get('status'), validFrom=None, validUntil=None)
 
 
-def record_withheld(withheld, waiting=None):
+def record_withheld(withheld, waiting=None, unreviewed=None):
     """Im Importstatus vermerken und die Quelle zur erneuten Auswertung vormerken.
 
     Ohne diesen Vermerk hielte der Import die Quelle für "unverändert geprüft"
@@ -319,13 +337,17 @@ def record_withheld(withheld, waiting=None):
         source = status.setdefault('sources', {}).setdefault(ident, {})
         source.update(state='review_pending', content_sha256=None,
                       note=(WAITING_MARK + ' (Claude-Stapel, Ergebnis im nächsten Lauf): ' + text)[:300])
-    problems = [p for p in status.get('problems', []) if WITHHELD_MARK not in p]
+    problems = [p for p in status.get('problems', []) if WITHHELD_MARK not in p and UNREVIEWED_MARK not in p]
+    status.pop('unreviewed', None)
+    if unreviewed:
+        status['unreviewed'] = {ident: entry['note'][:300] for ident, entry in unreviewed.items()}
+        problems += [f"{ident}: {UNREVIEWED_MARK}: {entry['note'][:220]}" for ident, entry in unreviewed.items()]
     for ident, entry in withheld.items():
         source = status.setdefault('sources', {}).setdefault(ident, {})
         source.update(state='withheld', content_sha256=None,
                       note=(WITHHELD_MARK + ': ' + '; '.join(entry['issues']))[:300])
         problems.append(f"{ident}: {WITHHELD_MARK}: " + '; '.join(entry['issues'])[:220])
-    if problems != status.get('problems', []) or withheld or waiting:
+    if problems != status.get('problems', []) or withheld or waiting or unreviewed:
         status['problems'] = problems
         status['health'] = 'degraded' if problems or status.get('quality_warning_count') else 'healthy'
         path.write_text(json.dumps(status, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
@@ -408,7 +430,28 @@ def run(*, offline=False):
         report['state'] = 'blocked'
         REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         raise ValueError('Menüfreigabe blockiert: ' + json.dumps(all_issues, ensure_ascii=False)[:1600])
-    now = datetime.now(timezone.utc).isoformat()
+    moment = datetime.now(timezone.utc)
+    now = moment.isoformat()
+    # Ausfall der Zweitprüfung ist kein Urteil über die Karte (Eigentümer 23.12.2026: an jedem Tag ein Menü): Steht
+    # für das Lokal in dieser Woche noch gar nichts online, erscheint die Karte, die der Leser aus der Originalquelle
+    # geholt hat und die alle festen Prüfungen (Woche, Preise, Dubletten) bestanden hat, schon vor der Zweitprüfung.
+    # Diese wird in jedem Lauf nachgeholt; beanstandet sie die Karte, verschwindet diese wieder. Einen schon
+    # freigegebenen Stand ersetzt eine ungeprüfte Karte nie.
+    # 14.12.2026: Der API-Schlüssel war ungültig – Baschly, Lia, Campus blieben deshalb bis 14 Uhr leer.
+    prior_unreviewed = prior.get('unreviewed', {}) if prior.get('week_start') == week else {}
+    prior_waiting = prior.get('waiting', {}) if prior.get('week_start') == week else {}
+    since = {ident: (prior_waiting.get(ident) or {}).get('since') or now for ident in waiting}
+    unreviewed = {}
+    for ident in ids:
+        if ident not in prior_unreviewed and shown_this_week(published, ident, week):
+            continue
+        if findings.get(ident, {}).get('source') == 'outage':
+            unreviewed[ident] = {'note': '; '.join(findings.pop(ident)['issues'])}
+        elif ident in waiting and (ident in prior_unreviewed or waited_minutes(since[ident], moment) >= MAX_WAIT_MINUTES):
+            unreviewed[ident] = {'note': 'Zweitprüfung noch nicht fertig: ' + waiting.pop(ident)}
+    for ident, entry in unreviewed.items():
+        entry.update(candidate_digest=digests[ident], since=(prior_unreviewed.get(ident) or {}).get('since') or now)
+        print(f"::warning::{ident}: {UNREVIEWED_MARK} – {entry['note'][:250]}", flush=True)
     withheld = {}
     for index, restaurant in enumerate(cleaned['restaurants']):
         entry = findings.get(restaurant['id'])
@@ -425,23 +468,28 @@ def run(*, offline=False):
         withheld[restaurant['id']] = {'candidate_digest': digests[restaurant['id']],
                                       'issues': entry['issues'][:12], 'source': entry['source'],
                                       'since': entry.get('since') or now}
-        cleaned['restaurants'][index] = restore_published(restaurant, published, week)
-        restore_source(cleaned, published, week, restaurant['id'], cleaned['restaurants'][index])
+        # War der veröffentlichte Stand selbst nur ungeprüft online, ist er nach einer Beanstandung kein Rückfallstand.
+        fallback = None if restaurant['id'] in prior_unreviewed else published
+        cleaned['restaurants'][index] = restore_published(restaurant, fallback, week)
+        restore_source(cleaned, fallback, week, restaurant['id'], cleaned['restaurants'][index])
         print(f"::warning::{restaurant['id']}: {WITHHELD_MARK} – bisheriger Stand bleibt online: "
               + '; '.join(entry['issues'])[:300], flush=True)
     report['reviewed'] = {**reviewed, **{ident: digest for ident, digest in digests.items()
-                                         if ident not in withheld and ident not in waiting}}
-    if withheld or waiting:
+                                         if ident not in withheld and ident not in waiting
+                                         and ident not in unreviewed}}
+    if withheld or waiting or unreviewed:
         report['state'] = 'partial'
     if withheld:
         report['withheld'] = withheld
     if waiting:
-        report['waiting'] = {ident: {'candidate_digest': digests[ident], 'note': text}
+        report['waiting'] = {ident: {'candidate_digest': digests[ident], 'note': text, 'since': since[ident]}
                              for ident, text in waiting.items()}
+    if unreviewed:
+        report['unreviewed'] = unreviewed
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     data_path.write_text(json.dumps(cleaned, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (ROOT / 'data.js').write_text('window.CAMPUS_LUNCH_DATA = ' + json.dumps(cleaned, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
-    record_withheld(withheld, waiting)
+    record_withheld(withheld, waiting, unreviewed)
     print(json.dumps({'state': report['state'], 'cleaned_items': len(changes), 'luna_restaurants': luna_count,
                       'withheld': sorted(withheld), 'waiting': sorted(waiting)}, ensure_ascii=False))
     return report
