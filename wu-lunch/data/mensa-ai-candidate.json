@@ -12,19 +12,20 @@
   "result": {
     "status": "found",
     "period": "2026-12-21 bis 2026-12-25",
-    "notes": "PDF KW 52 mit Kopfzeile 21.12.2026-24.12.2026. Sichtbar belegt sind nur Montag bis Mittwoch. Donnerstag und Freitag sind im PDF grau hinterlegt (Weihnachtsbaum). Die Layout-Messung ordnet Zellen für Do/Fr zu, was dem sichtbaren PDF widerspricht, daher keine Gerichte für Do/Fr erfasst. Pasta & Co und Global & Grill sind nur für Mo-Mi sichtbar.",
+    "notes": "KW 52 (PDF nennt 21.12.2026-24.12.2026). Mo-Mi mit Angebot, Donnerstag und Freitag ohne Angebot (Weihnachtsbaum-Grafik). Soup Deal wird laut Aushang angeboten, Tagesgericht unbekannt. Pasta-Preise aus der linken Tarifspalte zugeordnet.",
     "warnings": [
-      "Donnerstag und Freitag sind im PDF grau hinterlegt, keine lesbaren Angebote. Die Messdaten ordnen dort Wiener Krautfleckerl und Hühnerschnitzel zu, im sichtbaren PDF steht das nur am Mittwoch. Do/Fr nicht erfasst.",
-      "Soup Deal: Montag bis Mittwoch 'laut Tagesaushang', Gericht der Suppe unbekannt; Preis 4,25 aus der Tarifspalte.",
-      "Smart Menü ist ein bedingtes Wochenangebot, keinem Hauptgericht fest zugeordnet.",
-      "Pasta-Preise aus der linken Tarifspalte: 7,90 Pasta, 8,20 Gnocchi, 1,50 Aufpreis Rinder Bolognese, 8,20 Spezialpasta; Zuordnung nach Zeilenposition.",
-      "Spezialpasta laut Tagesaushang: Gericht nicht bekannt.",
-      "Global & Grill: Dienstag und Mittwoch XXX, kein Angebot."
+      "Donnerstag und Freitag ohne Angebot im PDF.",
+      "Soup Deal: Tagesgericht laut Aushang, nicht lesbar; Preis 4,25 laut Tarifspalte.",
+      "Pasta-Tarifzuordnung: 7,90 Pasta, 8,20 Gnocchi, 1,50 Aufpreis Bolognese, 8,20 Spezialpasta.",
+      "Pasta & Co: Sauce wahlweise Tomatensauce oder Pesto, Preis nicht getrennt.",
+      "Smart Menü: Textüberlappung im PDF-Bild, Wortlaut laut Textlayer.",
+      "Allergene und Nährwerte im PDF nicht angegeben.",
+      "Hot Dog Toppings ohne Preis."
     ],
     "items": [
       {
         "date": "2026-12-21",
-        "name": "Klare Gemüsesuppe | Einlage",
+        "name": "Klare Gemüsesuppe Einlage",
         "category": "Tagessuppe",
         "portion": null,
         "price_eur": null,
@@ -34,7 +35,7 @@
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
         "evidence_excerpt": "Tagesuppe Klare Gemüsesuppe | Einlage",
-        "confidence": "medium"
+        "confidence": "high"
       },
       {
         "date": "2026-12-22",
@@ -48,11 +49,11 @@
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
         "evidence_excerpt": "Tagesuppe ... Kräutercremesuppe",
-        "confidence": "medium"
+        "confidence": "high"
       },
       {
         "date": "2026-12-23",
-        "name": "Klare Gemüsesuppe | Einlage",
+        "name": "Klare Gemüsesuppe Einlage",
         "category": "Tagessuppe",
         "portion": null,
         "price_eur": null,
@@ -61,8 +62,8 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Tagesuppe ... Klare Gemüsesuppe | Einlage",
-        "confidence": "medium"
+        "evidence_excerpt": "Tagesuppe Klare Gemüsesuppe | Einlage",
+        "confidence": "high"
       },
       {
         "date": "2026-12-21",
@@ -108,7 +109,7 @@
       },
       {
         "date": "2026-12-21",
-        "name": "Eiernockerl | Schnittlauch",
+        "name": "Eiernockerl Schnittlauch",
         "category": "Powered by plants / Veggie",
         "portion": null,
         "price_eur": 5.8,
@@ -117,12 +118,12 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Eiernockerl | Schnittlauch € 5,80 (Deal des Tages)",
+        "evidence_excerpt": "Eiernockerl | Schnittlauch € 5,80 (Montag)",
         "confidence": "high"
       },
       {
         "date": "2026-12-22",
-        "name": "Orientalische Cous Cous & Linsen-Laibchen • Chili-Erdäpfel • Dip",
+        "name": "Orientalische Cous Cous & Linsen-Laibchen Chili Erdäpfel Dip",
         "category": "Powered by plants / Veggie",
         "portion": null,
         "price_eur": 6.3,
@@ -131,12 +132,12 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Orientalische Cous Cous & Linsen-Laibchen • Chili-Erdäpfel • Dip € 6,30",
+        "evidence_excerpt": "Orientalische Cous Cous & Linsen-Laibchen • Chili-Erdäpfel • Dip € 6,30 (Dienstag)",
         "confidence": "high"
       },
       {
         "date": "2026-12-23",
-        "name": "Wiener Krautfleckerl • Knoblauch-Sojajoghurt (vegan)",
+        "name": "Wiener Krautfleckerl Knoblauch-Sojajoghurt (vegan)",
         "category": "Powered by plants / Veggie",
         "portion": null,
         "price_eur": 6.3,
@@ -145,12 +146,12 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Wiener Krautfleckerl • Knoblauch-Sojajoghurt (vegan) € 6,30",
+        "evidence_excerpt": "Wiener Krautfleckerl • Knoblauch-Sojajoghurt (vegan) € 6,30 (Mittwoch)",
         "confidence": "high"
       },
       {
         "date": "2026-12-21",
-        "name": "Tandoori Hühnerkeule • Gemüsereis",
+        "name": "Tandoori Hühnerkeule Gemüsereis",
         "category": "Meaty",
         "portion": null,
         "price_eur": 6.4,
@@ -159,12 +160,12 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Meaty Tandoori Hühnerkeule • Gemüsereis € 6,40",
+        "evidence_excerpt": "Tandoori Hühnerkeule • Gemüsereis € 6,40 (Montag)",
         "confidence": "high"
       },
       {
         "date": "2026-12-22",
-        "name": "Chicken Teriyaki | Basmatireis",
+        "name": "Chicken Teriyaki Basmatireis",
         "category": "Meaty",
         "portion": null,
         "price_eur": 5.8,
@@ -173,12 +174,12 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Chicken Teriyaki | Basmatireis € 5,80 (Deal des Tages)",
+        "evidence_excerpt": "Chicken Teriyaki | Basmatireis € 5,80 (Dienstag)",
         "confidence": "high"
       },
       {
         "date": "2026-12-23",
-        "name": "Gebackenes Hühnerschnitzel | Petersilkartoffel",
+        "name": "Gebackenes Hühnerschnitzel Petersilkartoffel",
         "category": "Meaty",
         "portion": null,
         "price_eur": 5.8,
@@ -187,11 +188,11 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Gebackenes Hühnerschnitzel | Petersilkartoffel € 5,80 (Deal des Tages)",
+        "evidence_excerpt": "Gebackenes Hühnerschnitzel | Petersilkartoffel € 5,80 (Mittwoch)",
         "confidence": "high"
       },
       {
-        "date": null,
+        "date": "2026-12-21",
         "name": "Smart Menü: Deal des Tages + Suppe + Beilagensalat",
         "category": "Menüoption",
         "portion": null,
@@ -201,7 +202,45 @@
           "Beilagensalat"
         ],
         "extra_costs": [
-          "Gesamtpreis € 7,60 für Deal des Tages + Suppe + Beilagensalat"
+          "Gesamtpreis Smart Menü € 7,60"
+        ],
+        "allergens": [],
+        "energy_kcal": null,
+        "source_url": "https://www.wumensa.at/menuplan-deutsch/",
+        "evidence_excerpt": "Mach den Deal des Tages jetzt zum Smart Menü! + Suppe + Beilagensalat um nur € 7,60",
+        "confidence": "medium"
+      },
+      {
+        "date": "2026-12-22",
+        "name": "Smart Menü: Deal des Tages + Suppe + Beilagensalat",
+        "category": "Menüoption",
+        "portion": null,
+        "price_eur": 7.6,
+        "included_items": [
+          "Suppe",
+          "Beilagensalat"
+        ],
+        "extra_costs": [
+          "Gesamtpreis Smart Menü € 7,60"
+        ],
+        "allergens": [],
+        "energy_kcal": null,
+        "source_url": "https://www.wumensa.at/menuplan-deutsch/",
+        "evidence_excerpt": "Mach den Deal des Tages jetzt zum Smart Menü! + Suppe + Beilagensalat um nur € 7,60",
+        "confidence": "medium"
+      },
+      {
+        "date": "2026-12-23",
+        "name": "Smart Menü: Deal des Tages + Suppe + Beilagensalat",
+        "category": "Menüoption",
+        "portion": null,
+        "price_eur": 7.6,
+        "included_items": [
+          "Suppe",
+          "Beilagensalat"
+        ],
+        "extra_costs": [
+          "Gesamtpreis Smart Menü € 7,60"
         ],
         "allergens": [],
         "energy_kcal": null,
@@ -222,7 +261,7 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "€ 7,90 Hausgemachte Pasta ... wahlweise Tomatensauce oder Pesto",
+        "evidence_excerpt": "€ 7,90 Hausgemachte Pasta; wahlweise Tomatensauce oder Pesto; € 1,50 Aufpreis Rinder Bolognese",
         "confidence": "medium"
       },
       {
@@ -268,7 +307,7 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Hausgemachte Pasta ... Aufpreis Rinder Bolognese",
+        "evidence_excerpt": "€ 7,90 Hausgemachte Pasta; wahlweise Tomatensauce oder Pesto",
         "confidence": "medium"
       },
       {
@@ -284,7 +323,7 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Hausgemachte Gnocchi",
+        "evidence_excerpt": "€ 8,20 Hausgemachte Gnocchi",
         "confidence": "medium"
       },
       {
@@ -298,7 +337,7 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Spezialpasta lt. Tagesaushang",
+        "evidence_excerpt": "€ 8,20 Spezialpasta lt. Tagesaushang",
         "confidence": "medium"
       },
       {
@@ -314,7 +353,7 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Hausgemachte Pasta ... Aufpreis Rinder Bolognese",
+        "evidence_excerpt": "€ 7,90 Hausgemachte Pasta; wahlweise Tomatensauce oder Pesto",
         "confidence": "medium"
       },
       {
@@ -330,7 +369,7 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Hausgemachte Gnocchi",
+        "evidence_excerpt": "€ 8,20 Hausgemachte Gnocchi",
         "confidence": "medium"
       },
       {
@@ -344,21 +383,23 @@
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Spezialpasta lt. Tagesaushang",
+        "evidence_excerpt": "€ 8,20 Spezialpasta lt. Tagesaushang",
         "confidence": "medium"
       },
       {
         "date": "2026-12-21",
-        "name": "American Hot Dog | Toppings nach Wahl",
+        "name": "American Hot Dog",
         "category": "Global & Grill",
         "portion": "Stück",
         "price_eur": 3.9,
         "included_items": [],
-        "extra_costs": [],
+        "extra_costs": [
+          "Toppings nach Wahl (Preis nicht angegeben)"
+        ],
         "allergens": [],
         "energy_kcal": null,
         "source_url": "https://www.wumensa.at/menuplan-deutsch/",
-        "evidence_excerpt": "Global & Grill American Hot Dog | Toppings nach Wahl Stück € 3,90",
+        "evidence_excerpt": "American Hot Dog | Toppings nach Wahl Stück € 3,90 (Montag)",
         "confidence": "high"
       }
     ]
@@ -366,11 +407,11 @@
   "usage": {
     "model": "claude-sonnet-5-5",
     "input_tokens": 4,
-    "output_tokens": 4742,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 7150
+    "output_tokens": 5087,
+    "cache_read_input_tokens": 7390,
+    "cache_creation_input_tokens": 0
   },
-  "origin_run_id": "51273438545",
+  "origin_run_id": "51298338962",
   "extraction_version": "pdf-layout-v3-merged-groups",
   "attempted_validator_version": "ai-pdf-11-short-week"
 }
