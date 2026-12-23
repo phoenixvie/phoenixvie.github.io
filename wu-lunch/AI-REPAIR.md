@@ -216,7 +216,7 @@ Auftrag des Eigentümers: **alle** Claude-Aufrufe als Message Batch (halber Prei
   Eine Prüfung, die nur auf den Stapel wartet, ist **keine** Störung (Zustand `review_pending`, keine Meldung).
 - **Stapeldauer:** steht je Stapel in der Zustandsdatei (`dauer`, Minuten) und im Lauf-Protokoll
   („Claude-Stapel … fertig nach … Minuten“). Laut Anthropic meist unter einer Stunde, höchstens 24 Stunden.
-  Eine echte Messung ohne Veröffentlichung: Workflow „WU Lunch – Claude-Stapel Probe“ von Hand starten
+  Eine echte Messung ohne Veröffentlichung: `python wu-lunch/scripts/ai_stapel.py probe` mit eigenem Schlüssel
   (2 kleine Anfragen, deutlich unter 0,01 $).
 
 **Kostenbuch** `data/metrics/api_kosten.csv` – je abgeschlossenem Aufruf eine Zeile: Zeit (UTC), Workflow,

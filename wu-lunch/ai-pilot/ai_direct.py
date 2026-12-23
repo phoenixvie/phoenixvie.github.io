@@ -120,7 +120,7 @@ SCHEMA = obj({
     "items": {"type":"array","items":ITEM_SCHEMA},
 })
 SESSION = requests.Session()
-SESSION.headers.update({"User-Agent":"WU-Lunch-AI-Experiment/1.0 (+https://phoenixvie.github.io/wu-lunch/ai-pilot/results/latest.html)"})
+SESSION.headers.update({"User-Agent":"WU-Lunch-AI-Experiment/1.0 (+https://wufood.at/wu-lunch/)"})
 
 def safe_source_get(url, max_bytes=8_000_000):
     """Download the source document, following only explicitly allowed HTTPS hosts."""
