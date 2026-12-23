@@ -382,6 +382,24 @@ def pdf_cell_word_lines(page, left, right, top, bottom):
             for y,tokens in lines]
 
 
+def mensa_closed_columns(page,edges,below):
+    """Tagesspalten (0 = Montag), in denen unter der Kopfzeile kein einziges Wort steht.
+
+    21.12.2026: Donnerstag und Freitag waren eine graue Fläche mit Weihnachtsbaum. An einem Betriebstag steht in jeder
+    Spalte etwas (mindestens "XXX" und die Wochenangebote), eine leere Spalte belegt deshalb einen geschlossenen Tag.
+    Bleiben weniger als drei Tage übrig, gilt die Messung nicht; die Karte wird dann wie bisher abgelehnt.
+    """
+    counts=[0]*5
+    for x0,y0,x1,y1,*_ in page.get_text("words"):
+        if y0<below-1:continue
+        for i in range(5):
+            if edges[i]<=(x0+x1)/2<edges[i+1]:counts[i]+=1
+    closed={i for i,count in enumerate(counts) if not count}
+    # Bei wenig Text könnte eine leere Spalte auch zu einer verbundenen Zelle des Nachbartags gehören.
+    full=[count for count in counts if count]
+    return closed if len(full)>=3 and min(full)>=15 else set()
+
+
 def parse_mensa(raw,monday):
     if not raw.startswith(b"%PDF-"): raise ValueError("Mensa: PDF nicht gefunden")
     if len(raw)>12_000_000: raise ValueError("Mensa-PDF zu groß")
@@ -441,9 +459,14 @@ def parse_mensa(raw,monday):
                         boundary.append((y,label))
             boundary.sort()
             if not boundary:continue
+            edges=([centers[0]-(centers[1]-centers[0])/2]+[(a+b)/2 for a,b in zip(centers,centers[1:])]
+                   +[centers[4]+(centers[4]-centers[3])/2])
+            header_words=[w for w in page.get_text("words") if w[4].upper() in {x.upper() for x in WEEKDAYS}]
+            closed=mensa_closed_columns(page,edges,max((w[3] for w in header_words),default=0))
+            last_open=max(i for i in range(5) if i not in closed)
             for d,w in weekday_dates(monday):
                 matching=next((i for i,entry in enumerate(headers) if entry[2].upper()==w.upper()),None)
-                if matching is None:continue
+                if matching is None or matching in closed:continue
                 left=(centers[matching-1]+centers[matching])/2 if matching else max(0,centers[0]-(centers[1]-centers[0])/2)
                 right=(centers[matching]+centers[matching+1])/2 if matching<4 else min(page.rect.width,centers[4]+(centers[4]-centers[3])/2)
                 for j,(sy,label) in enumerate(boundary):
@@ -455,7 +478,7 @@ def parse_mensa(raw,monday):
                     row_top=sy+1
                     backgrounds=[v["rect"] for v in page.get_drawings()
                                  if v.get("fill") is not None and v["rect"].height>12
-                                 and v["rect"].x0<left and v["rect"].x1>centers[-1]
+                                 and v["rect"].x0<left and v["rect"].x1>centers[last_open]
                                  and v["rect"].y0<=sy<v["rect"].y1]
                     if backgrounds:
                         row=min(backgrounds,key=lambda r:r.height)
@@ -484,7 +507,7 @@ def parse_mensa(raw,monday):
                         if re.fullmatch(r"[ACDEFGHLMNOPR,\s]{1,35}",line):continue
                         if re.search(r"Mach den Deal|Smart Menü|Beilagensalat um nur|zu deinem Menü",line,re.I):continue
                         line=re.sub(r"€\s*\d{1,3}[,.]\d{2}|\d{1,3}[,.]\d{2}\s*€?","",line)
-                        line=tidy(line)
+                        line=tidy(re.sub(r"(?:\s*\bStück)?\s*€\s*$","",line))
                         # Feiertag/geschlossen ist wie "XXX" kein Gericht (z. B. 8. Dezember).
                         if line and line.lower() not in {"xxx","-","laut tagesaushang"} and not CLOSED_CELL.match(line):names.append(line)
                     title=tidy(" ".join(names))

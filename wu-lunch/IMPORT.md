@@ -196,6 +196,8 @@ Weitere Regeln aus der Durchsicht vom 23.11.2026:
   an diesem Tag geschlossen.“ (ohne Menübereiche; der Leser prüft das jetzt vor dem Lesen der Vorspeisen),
   Karma Food schreibt „Happy Feiertag!“ in die Gerichtzeile (wird nicht als Gericht übernommen), die Mensa lässt
   die Tagesspalte leer, druckt aber die Wochenangebote (Soup Deal, Bowls, Smart Menü) über alle Tage.
+- **Mensa in kurzen Wochen** (22.12.2026): Eine Tagesspalte ohne ein einziges Wort gilt als geschlossen (höchstens zwei,
+  gemessen im PDF, nie nach Angabe der KI). Wochenangebote ohne Datum gelten für alle geöffneten Tage.
 - **Einzelne auffällige Gerichte** (`candidate_quality_gate`, Karma, Baschly): Ein unbrauchbarer Name wird
   weggelassen, ein unmöglicher Preis entfernt; erst mehrere solche Einträge sperren die Karte.
 - **Karte ohne Datum (Baschly):** gilt erst als Karte der neuen Woche, wenn sie sich gegenüber der zuletzt gezeigten
