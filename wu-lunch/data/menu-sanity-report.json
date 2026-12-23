@@ -2,10 +2,10 @@
   "version": "menu-sanity-v2-word-forms-and-courses",
   "model": "claude-sonnet-5-5",
   "week_start": "2026-12-21",
-  "checked_at": "2026-12-23T06:01:55.938643+00:00",
+  "checked_at": "2026-12-23T07:14:26.613228+00:00",
   "cleanup": [],
   "issues": [],
-  "state": "passed",
+  "state": "partial",
   "reviewed": {
     "mensa": "96b77b5288d8b4ae17960ca3565e82cf5b9778c7a219ef88e59cf1ffbf1d9144",
     "baschly": "712837fff4529df6948093fac411f5761df41ebfeb5e365019695da1e045e4c9",
@@ -18,5 +18,11 @@
     "gruenehuette": "a4bbfcd19706dfb0c1ea01b784c4e8b2ded37e288304676ce91b1fe1bcf26425",
     "losteria": "ad05f22b8a860dd2469e9e8868df0814b905262c9fc018a97db2f5c202a2b1c2",
     "glashaus": "30ab2aa41ea8da1b914790408508f4b742f6b4273a7dfe364aa08e3f1f1ad030"
+  },
+  "waiting": {
+    "topfdeckel": {
+      "candidate_digest": "1fc734a980e6dfd36affa2d03beef54e8dc50cfb55abe81ea67dc6b79bc39ee5",
+      "note": "menu_sanity/topfdeckel: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+    }
   }
 }
