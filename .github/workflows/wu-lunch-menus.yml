@@ -191,8 +191,9 @@ jobs:
             echo "Topf Browser: Wochenkarte bereits vollständig geprüft bzw. letzter Versuch erst kürzlich; kein Browserabruf."
             exit 0
           fi
-          pip install 'playwright>=1.50,<2'
-          python -m playwright install --with-deps chromium
+          # Fremde Pakete ohne den Claude-Schlüssel in der Umgebung installieren.
+          env -u ANTHROPIC_API_KEY pip install 'playwright>=1.50,<2'
+          env -u ANTHROPIC_API_KEY python -m playwright install --with-deps chromium
           python wu-lunch/scripts/run_step.py topf_browser python wu-lunch/scripts/update_topf_browser.py
       - name: Claude prüft jede neue/geänderte Mittagsspeisekarte
         # Folgeläufe holen nur Stapel-Ergebnisse ab; das zusätzliche Audit läuft einmal je Import.
