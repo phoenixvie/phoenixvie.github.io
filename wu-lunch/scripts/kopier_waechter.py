@@ -41,6 +41,8 @@ def eigen(host):
 def treffer(antwort, begriff):
     """Nur Treffer, deren Titel oder Beschreibung den Begriff wirklich enthält (Google liefert sonst ähnliche Seiten)."""
     t = (antwort.get("tasks") or [{}])[0]
+    if t.get("status_code") == 40102:  # „No Search Results“: gesucht und nichts gefunden, kein Fehler
+        return [], t.get("cost") or 0, None
     if t.get("status_code") != 20000:
         return None, t.get("cost") or 0, t.get("status_message")
     liste = []
@@ -73,12 +75,13 @@ def main(argv):
     jetzt = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes")
     bekannt = {x["url"] for x in alt.get("funde", [])}
     stand = {"letzter_lauf": jetzt, "funde": alt.get("funde", []), "suchen": []}
-    neu, kosten = [], 0.0
+    neu, kosten, ausfall = [], 0.0, []
     for begriff in b:
         liste, k, fehler = treffer(google(begriff), begriff)
         kosten += k
         if liste is None:
             print(f"  Suche fehlgeschlagen ({begriff}): {fehler}")
+            ausfall.append(begriff)
             continue
         fremd = [x for x in liste if not eigen(x["host"])]
         stand["suchen"].append({"begriff": begriff, "treffer": len(liste), "fremd": [x["url"] for x in fremd], "am": jetzt})
@@ -92,7 +95,9 @@ def main(argv):
     print(f"Kopier-Wächter {jetzt}: Suchbegriffe {len(stand['suchen'])}, fremde Treffer gesamt {len(stand['funde'])}, neu {len(neu)}, Kosten {kosten:.4f} $")
     for f in neu:
         print(f"NEUER FUND: {f['url']} (Begriff „{f['begriff']}“) – Ablauf: wu-lunch/KOPIERSCHUTZ.md")
-    return 3 if neu else 0
+    for x in ausfall:
+        print(f"NICHT GEPRÜFT: Google-Suche „{x}“")
+    return 3 if neu else 1 if ausfall else 0  # 1 = etwas nicht geprüft, nie als „alles gut“ werten
 
 
 if __name__ == "__main__":
