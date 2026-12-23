@@ -55,24 +55,11 @@ PRICE = r"(\d{1,2})[.,](\d{2})"
 # Öffnungszeiten ("hours"): Wortlaut der eigenen Webseite des Lokals, zuletzt geprüft am 2.12.2026.
 # Die monatliche Kontrolle (geplante Aufgabe „Öffnungszeiten prüfen") gleicht sie neu ab.
 RESTAURANTS = [
-    {"id": "naschmarkt", "name": "Naschmarkt Wels", "restaurantType": "Österreichisch",
-     "url": "https://www.naschmarkt-wels.at/speisekarte-wels-restaurant/",
-     "address": "Kaiser-Josef-Platz 21, 4600 Wels", "latitude": 48.1590092, "longitude": 14.0226595,
-     "phone": "+43 7242 45 22 94 44", "email": "office@naschmarkt-wels.at",
-     "hours": ["Montag bis Freitag 08:00–15:00 Uhr", "Warme Küche 11:00–14:30 Uhr", "Samstag und Sonntag geschlossen"],
-     "brandColor": "#b5462f"},
     {"id": "inshaas", "name": "In's Haas", "restaurantType": "Café · Bistro",
      "url": "https://www.inshaas.at/mittagskarte/",
      "address": "Stadtplatz 34, 4600 Wels", "latitude": 48.1576037, "longitude": 14.0261885,
      "phone": "+43 7242 216520", "email": "reservierung@inshaas.at",
      "hours": ["Montag bis Samstag 09:00–02:00 Uhr", "Sonn- und Feiertags geschlossen"], "brandColor": "#3f6f5a"},
-    {"id": "linde", "name": "Gasthaus zur Linde", "restaurantType": "Österreichisch",
-     "url": "https://gasthaus-zur-linde.at/speisekarte",
-     "address": "Ringstraße 45, 4600 Wels", "latitude": 48.159415, "longitude": 14.0272387,
-     "phone": "07242 46023",
-     "hours": ["Dienstag bis Freitag 10:00–14:30 und 16:30–24:00 Uhr",
-               "Warme Küche 11:30–14:00 und 17:30–21:00 Uhr",
-               "Samstag, Sonntag, Montag und an Feiertagen geschlossen"], "brandColor": "#4f7d3a"},
     {"id": "dokkhun", "name": "Dok Khun", "restaurantType": "Thailändisch",
      "url": "https://dok-khun.metro.biz/?lang=de",
      "address": "Maria-Theresia-Straße 16, 4600 Wels", "latitude": 48.1553411, "longitude": 14.0170914,
@@ -80,12 +67,6 @@ RESTAURANTS = [
      "hours": ["Dienstag bis Samstag 11:30–14:30 und 17:30–22:00 Uhr", "Küche 11:30–14:00 und 17:30–21:00 Uhr",
                "Sonntag und Montag geschlossen"], "brandColor": "#c0842b"},
     # Ergänzt am 17.11.2026 (zweite Liste des Betreibers).
-    {"id": "denns", "name": "Denns BioMarkt Bistro", "restaurantType": "Bio-Bistro",
-     "url": "https://www.denns-biomarkt.at/wels-malvenstr-5/mittagsgerichte/",
-     "address": "Malvenstraße 5, 4600 Wels", "latitude": 48.1439914, "longitude": 13.9704601,
-     # Die Webseite nennt nur die Zeiten des Markts, keine eigenen Bistro-Zeiten.
-     "hours": ["Markt Montag bis Freitag 08:30–19:00 Uhr", "Samstag 08:30–18:00 Uhr", "Sonntag geschlossen"],
-     "brandColor": "#6a9a2d"},
     {"id": "huber", "name": "Gasthaus Huber", "restaurantType": "Österreichisch",
      "url": "https://www.gasthaus-huber.at/tages-menue",
      "address": "Wiesenstraße 69, 4600 Wels", "latitude": 48.1630194, "longitude": 14.0450788,
@@ -138,11 +119,34 @@ RESTAURANTS = [
                "Warme Küche 11:30–14:00 und 17:00–21:30 Uhr"], "brandColor": "#d9534f"},
 ]
 # In der Liste alphabetisch, damit man ein Restaurant schnell findet.
-# Vorerst nicht angezeigt (Entscheidung des Betreibers vom 13.12.2026): Die Geschäftsbedingungen von BILLA behalten
+# Vorerst weder gelesen noch angezeigt, bis das Lokal zustimmt.
+# BILLA (Entscheidung des Betreibers vom 13.12.2026): Die Geschäftsbedingungen von BILLA behalten
 # alle Rechte an den Inhalten der Webseite vor, die Quelle ist ein gestaltetes Plakat, und ein Plan gilt für viele
 # Märkte, ohne dass jede Marktküche das Menü anbietet. Erst nach Zustimmung von REWE/BILLA wieder in RESTAURANTS
 # aufnehmen; der Leser (parse_billa) bleibt dafür samt Tests erhalten.
 PAUSED = [
+    # 23.12.2026: Naschmarkt („Verwendung über den persönlichen Gebrauch hinaus nur mit ausdrücklicher Zustimmung“) und
+    # Gasthaus zur Linde („Jede Verwertung ohne Zustimmung … unzulässig“, auch das Einspeichern) laut Impressum; Denns BioMarkt
+    # ist eine Handelskette (Regel des Betreibers vom 22.12.2026: große Ketten nur mit Zustimmung). Leser und Tests bleiben.
+    {"id": "naschmarkt", "name": "Naschmarkt Wels", "restaurantType": "Österreichisch",
+     "url": "https://www.naschmarkt-wels.at/speisekarte-wels-restaurant/",
+     "address": "Kaiser-Josef-Platz 21, 4600 Wels", "latitude": 48.1590092, "longitude": 14.0226595,
+     "phone": "+43 7242 45 22 94 44", "email": "office@naschmarkt-wels.at",
+     "hours": ["Montag bis Freitag 08:00–15:00 Uhr", "Warme Küche 11:00–14:30 Uhr", "Samstag und Sonntag geschlossen"],
+     "brandColor": "#b5462f"},
+    {"id": "linde", "name": "Gasthaus zur Linde", "restaurantType": "Österreichisch",
+     "url": "https://gasthaus-zur-linde.at/speisekarte",
+     "address": "Ringstraße 45, 4600 Wels", "latitude": 48.159415, "longitude": 14.0272387,
+     "phone": "07242 46023",
+     "hours": ["Dienstag bis Freitag 10:00–14:30 und 16:30–24:00 Uhr",
+               "Warme Küche 11:30–14:00 und 17:30–21:00 Uhr",
+               "Samstag, Sonntag, Montag und an Feiertagen geschlossen"], "brandColor": "#4f7d3a"},
+    {"id": "denns", "name": "Denns BioMarkt Bistro", "restaurantType": "Bio-Bistro",
+     "url": "https://www.denns-biomarkt.at/wels-malvenstr-5/mittagsgerichte/",
+     "address": "Malvenstraße 5, 4600 Wels", "latitude": 48.1439914, "longitude": 13.9704601,
+     # Die Webseite nennt nur die Zeiten des Markts, keine eigenen Bistro-Zeiten.
+     "hours": ["Markt Montag bis Freitag 08:30–19:00 Uhr", "Samstag 08:30–18:00 Uhr", "Sonntag geschlossen"],
+     "brandColor": "#6a9a2d"},
     # Welche BILLA-PLUS-Filiale gemeint ist, ist nicht bekannt – daher ohne Adresse und Kartenpunkt.
     {"id": "billa", "name": "BILLA PLUS Marktküche", "restaurantType": "Marktküche",
      "url": "https://www.billa.at/unsere-maerkte/billa-plus/marktkueche",

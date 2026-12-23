@@ -130,7 +130,9 @@ class SecondListTests(unittest.TestCase):
         labels = [row['name'] for row in wels.RESTAURANTS]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(len(labels), len(set(labels)))
-        self.assertEqual(len(ids), 13)  # 14 Lokale, BILLA seit 13.12.2026 pausiert (PAUSED)
+        self.assertEqual(len(ids), 10)  # 14 Lokale, vier bis zur Zustimmung pausiert (PAUSED)
+        self.assertEqual({row['id'] for row in wels.PAUSED}, {'billa', 'naschmarkt', 'linde', 'denns'})
+        self.assertFalse(set(ids) & {row['id'] for row in wels.PAUSED})
         self.assertEqual(labels, sorted(labels, key=lambda name: name.replace("'", '').casefold()))
 
     def test_imturm_one_price_covers_soup_main_salad_and_dessert(self):
@@ -718,6 +720,9 @@ class SafetyTests(unittest.TestCase):
 
     def test_failed_fetch_keeps_the_good_state_of_the_same_week_and_never_blocks_others(self):
         from unittest.mock import patch
+        # Naschmarkt ist derzeit pausiert, dient hier aber weiter als Beispiel.
+        example = patch.object(wels, 'RESTAURANTS', [r for r in wels.PAUSED if r['id'] == 'naschmarkt'] + wels.RESTAURANTS)
+        example.start(); self.addCleanup(example.stop)
         url = {row['id']: row['url'] for row in wels.RESTAURANTS}
         html = lambda name: ('<html><body><main>' + ''.join(
             f'<p>{line}</p>' for line in read(name).splitlines()) + '</main></body></html>').encode('utf-8')
