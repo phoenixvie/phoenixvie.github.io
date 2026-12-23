@@ -123,8 +123,9 @@ jobs:
         # "signatur-testen" prüft den Ablauf mit einem Wegwerf-Schlüssel; davon wird nichts veröffentlicht.
         working-directory: wu-lunch-app/android
         env:
-          KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_PASSWORD }}
+          # Nur bei einem Start von Hand; sonst entsteht das Test-APK.
+          KEYSTORE_BASE64: ${{ github.event_name == 'workflow_dispatch' && secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 || '' }}
+          KEYSTORE_PASSWORD: ${{ github.event_name == 'workflow_dispatch' && secrets.ANDROID_UPLOAD_KEYSTORE_PASSWORD || '' }}
           TRIAL: ${{ github.event_name == 'workflow_dispatch' && inputs.aufgabe == 'signatur-testen' }}
         run: |
           set -euo pipefail
