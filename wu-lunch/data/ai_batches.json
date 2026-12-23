@@ -757,14 +757,51 @@
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "30db993295e7509e63ce32d37f993def2e74593d70b407c4d0a2a7ce76aabda6": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"reviewed_restaurants\":[\"mensa\"],\"issues\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiJSiRhhhZiEpahm9XWqq",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 1322,
+     "inference_geo": "global",
+     "input_tokens": 5299,
+     "output_tokens": 27,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h30db993295e7509e63ce32d37f993def2e74593d",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-23T09:47:09+00:00",
    "gesendet_am": "2026-12-23T09:45:56+00:00",
    "lokal": "mensa",
    "modell": "claude-sonnet-5-5",
    "schritt": "menu_sanity",
    "stapel": "msgbatch_01HA7WKyf4xCj5ofLKbAASfh",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
@@ -1269,6 +1306,18 @@
    "workflow": "WU Lunch – Speisepläne aktualisieren",
    "zuletzt_genutzt": "2026-12-22T11:18:38+00:00"
   },
+  "56bb47b29e17e056750bec1d4542df3f3b5279c8478fd8123ccb362e1c44f731": {
+   "custom_id": "h56bb47b29e17e056750bec1d4542df3f3b5279c8",
+   "fehler_vorher": null,
+   "gesendet_am": "2026-12-23T09:58:02+00:00",
+   "lokal": "topfdeckel",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "topf_browser",
+   "stapel": "msgbatch_01WDuC5uwYAEki2wWm6WEHFb",
+   "status": "offen",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
   "592d52893929fb35769bbd91df4139fb6c5d28f3146f963dfd8b9adfcd1e086e": {
    "antwort": {
     "container": null,
@@ -1319,6 +1368,18 @@
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren",
    "zuletzt_genutzt": "2026-12-23T07:14:24+00:00"
+  },
+  "5aecbca7dfe45a854614bbdabf16a84f32e5dfd463564d2eb7a47eab88ad95e4": {
+   "custom_id": "h5aecbca7dfe45a854614bbdabf16a84f32e5dfd4",
+   "fehler_vorher": null,
+   "gesendet_am": "2026-12-23T09:58:04+00:00",
+   "lokal": "topfdeckel",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "menu_sanity",
+   "stapel": "msgbatch_01VQrXHNC7pJyAvAcxTxnPmu",
+   "status": "offen",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "5b93acae6d62cd45af62d3e096a9b3ba84744ca153c48a37706ed5b7aba3e0af": {
    "antwort": {
@@ -4676,6 +4737,13 @@
    "gesendet_am": "2026-12-23T09:42:00+00:00",
    "minuten": 1.2,
    "stapel": "msgbatch_01N2DyjMV7ay8yEVGTLY7SUd"
+  },
+  {
+   "anfragen": 1,
+   "fertig_am": "2026-12-23T09:47:09+00:00",
+   "gesendet_am": "2026-12-23T09:45:56+00:00",
+   "minuten": 1.2,
+   "stapel": "msgbatch_01HA7WKyf4xCj5ofLKbAASfh"
   }
  ],
  "stapel": {
@@ -4835,8 +4903,10 @@
   },
   "msgbatch_01HA7WKyf4xCj5ofLKbAASfh": {
    "anzahl": 1,
+   "dauer_min": 1.2,
+   "fertig_am": "2026-12-23T09:47:09+00:00",
    "gesendet_am": "2026-12-23T09:45:56+00:00",
-   "status": "offen"
+   "status": "fertig"
   },
   "msgbatch_01HGjukNuDH78coPBWEyQq1d": {
    "anzahl": 3,
@@ -4956,6 +5026,16 @@
    "fertig_am": "2026-12-22T11:54:43+00:00",
    "gesendet_am": "2026-12-22T11:53:16+00:00",
    "status": "fertig"
+  },
+  "msgbatch_01VQrXHNC7pJyAvAcxTxnPmu": {
+   "anzahl": 1,
+   "gesendet_am": "2026-12-23T09:58:04+00:00",
+   "status": "offen"
+  },
+  "msgbatch_01WDuC5uwYAEki2wWm6WEHFb": {
+   "anzahl": 1,
+   "gesendet_am": "2026-12-23T09:58:02+00:00",
+   "status": "offen"
   },
   "msgbatch_01Xg8TAdSc2rBUvhswmoZ6AV": {
    "anzahl": 1,
@@ -5087,7 +5167,15 @@
    "anzahl": 1,
    "tag": "2026-12-23"
   },
+  "eingabe|menu_sanity|menu-sanity-v2-word-forms-and-courses|topfdeckel|2026-12-21|fdd8fc6ab8cf474d702dbbc38a7b35924601e8fde1045358e40e0e6d6fd60b6d": {
+   "anzahl": 1,
+   "tag": "2026-12-23"
+  },
   "eingabe|topf|d35963c57d47c3b115749864f3230e668ce935b6c529a6af46ef012b5d101720|claude-sonnet-5-5": {
+   "anzahl": 1,
+   "tag": "2026-12-23"
+  },
+  "eingabe|topf|ef516ecfa40995c7faf6d6eeb943be4eb3bed511fc5a159d1047c530b80b7996|claude-sonnet-5-5": {
    "anzahl": 1,
    "tag": "2026-12-23"
   },
@@ -5124,11 +5212,11 @@
    "tag": "2026-12-23"
   },
   "platz|menu_sanity/topfdeckel": {
-   "anzahl": 3,
+   "anzahl": 4,
    "tag": "2026-12-23"
   },
   "platz|topf_browser/topfdeckel": {
-   "anzahl": 2,
+   "anzahl": 3,
    "tag": "2026-12-23"
   }
  }
