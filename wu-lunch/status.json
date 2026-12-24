@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-24T10:31:19+01:00",
+  "checked_at": "2026-12-24T11:23:33+01:00",
   "week_start": "2026-12-21",
   "week_end": "2026-12-25",
   "health": "degraded",
   "sources": {
     "karmafood": {
       "state": "ok",
-      "last_success": "2026-12-24T10:31:23+01:00",
-      "checked_at": "2026-12-24T10:31:23+01:00",
+      "last_success": "2026-12-24T11:23:37+01:00",
+      "checked_at": "2026-12-24T11:23:37+01:00",
       "consecutive_failures": 0,
       "content_sha256": "ac693b408ba682a054b5474e4a3ded1eb1786e135a9542fe0d3234f235abec3d",
       "gelesen_sha256": "ac693b408ba682a054b5474e4a3ded1eb1786e135a9542fe0d3234f235abec3d",
@@ -19,7 +19,7 @@
     "finn": {
       "state": "cached",
       "last_success": "2026-12-22T12:21:51+01:00",
-      "checked_at": "2026-12-24T10:31:23+01:00",
+      "checked_at": "2026-12-24T11:23:37+01:00",
       "consecutive_failures": 0,
       "content_sha256": "6d4abfded03cb6c93def07cab89bd04123695ef973089aaea86fe7d6de57a339",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw52.jpg?v=1797772258",
@@ -29,7 +29,7 @@
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-24T10:31:19+01:00",
+      "last_success": "2026-12-24T11:23:33+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
@@ -56,7 +56,7 @@
     },
     "baschly": {
       "state": "ok",
-      "last_success": "2026-12-24T10:31:19+01:00",
+      "last_success": "2026-12-24T11:23:33+01:00",
       "consecutive_failures": 0,
       "parser_version": 2,
       "note": "Baschly meldet eine Pause",
@@ -71,12 +71,12 @@
     },
     "topfdeckel": {
       "state": "ok_browser",
-      "last_success": "2026-12-24T10:32:18+01:00",
+      "last_success": "2026-12-24T11:24:17+01:00",
       "consecutive_failures": 0,
       "day_sha256": {
-        "2026-12-21": "8d06366b36ab0642fb1dd1638ce3f70e344ac8a9e428f0ee2104b386a22acebc",
-        "2026-12-22": "1fd8629d560efff8a3109796d9a3c87a75c7f07f98c2d521808b497c543e859b",
-        "2026-12-23": "dbd2be9062383a773813c2e18d976587628070492b8f1c772fbd1eccdcf1e4f0",
+        "2026-12-21": "24292cf7f5b250bcae377c45ea53d0d458355eaf7976a3ff9d49e7351df2effc",
+        "2026-12-22": "2d7cb6b34d2cd68da5c9358b8307cc2d835eef55cf6da524c964973640a2765e",
+        "2026-12-23": "6b50aca1db89c6c53df968357de562277e03ac2f70a657e7153b56cbb4a178cf",
         "2026-12-24": "2a0440b6db588ebf39a4d364851a6cd46c5fa2989b0560659248b039c37516c1",
         "2026-12-25": "0ac63a8fd8eb30b225a21ef27f5438ec838d7c602cab424f0f7d070f3276fb67"
       }
@@ -99,7 +99,7 @@
     }
   },
   "problems": [
-    "topfdeckel: ValueError: Topf&Deckel: Menübereich fehlt: {'suppen & vorspeisen', 'starters', 'vorspeisen'}"
+    "topfdeckel: ValueError: Topf&Deckel: Menübereich fehlt: {'vorspeisen', 'starters', 'suppen & vorspeisen'}"
   ],
   "schedule_url": "update-policy.json",
   "format_version": 1,

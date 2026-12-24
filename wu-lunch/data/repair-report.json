@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-24T10:32:19+01:00",
+  "checked_at": "2026-12-24T11:24:17+01:00",
   "week_start": "2026-12-21",
   "model": "claude-sonnet-5-5",
-  "api_calls": 4,
+  "api_calls": 3,
   "results": [
     {
       "restaurant": "lia",
@@ -15,35 +15,6 @@
       "action": "waiting_batch",
       "repairs": [],
       "note": "html_ai/baschly: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
-    },
-    {
-      "restaurant": "losteria",
-      "issues": [],
-      "action": "review_only",
-      "repairs": [],
-      "validation_issues": [
-        "Saisonkarte ohne Gültigkeitszeitraum; Zuordnung zur Woche 2026-12-21 bis 2026-12-25 nicht explizit belegt.",
-        "Allergene nicht im HTML angegeben."
-      ],
-      "ai_only_items": 4,
-      "parser_only_items": 0,
-      "ai_only_examples": [
-        "None: crema di patate con tartufo",
-        "None: pizza bianca tacchino e cipolle tartufo di cielo",
-        "None: tagliatelle tartufo e funghi",
-        "None: tortina di mandorle"
-      ],
-      "parser_only_examples": [],
-      "source_hashes": {
-        "https://losteria.net/at/menue/menu-della-casa/": "876ae50507e7343c61a21984603e92801a02f1307ef7f4c0b5c00b66a127e87e"
-      },
-      "usage": {
-        "model": "claude-sonnet-5-5",
-        "input_tokens": 1587,
-        "output_tokens": 956,
-        "cache_read_input_tokens": 2443,
-        "cache_creation_input_tokens": 0
-      }
     },
     {
       "restaurant": "karmafood",
