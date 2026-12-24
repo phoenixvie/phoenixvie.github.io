@@ -1,24 +1,54 @@
 {
-  "checked_at": "2026-12-23T22:24:46+01:00",
+  "checked_at": "2026-12-24T07:01:48+01:00",
   "week_start": "2026-12-21",
   "model": "claude-sonnet-5-5",
-  "api_calls": 0,
+  "api_calls": 4,
   "results": [
     {
+      "restaurant": "lia",
+      "action": "waiting_batch",
+      "repairs": [],
+      "note": "html_ai/lia: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+    },
+    {
+      "restaurant": "baschly",
+      "action": "waiting_batch",
+      "repairs": [],
+      "note": "html_ai/baschly: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+    },
+    {
+      "restaurant": "losteria",
+      "action": "waiting_batch",
+      "repairs": [],
+      "note": "html_ai/losteria: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+    },
+    {
+      "restaurant": "karmafood",
+      "action": "waiting_batch",
+      "repairs": [],
+      "note": "html_ai/karmafood: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+    },
+    {
       "restaurant": "mensa",
-      "issues": [],
+      "issues": [
+        "missing_day"
+      ],
       "action": "dedicated_pdf_ai",
       "repairs": []
     },
     {
       "restaurant": "topfdeckel",
-      "issues": [],
+      "issues": [
+        "missing_day"
+      ],
       "action": "browser_import",
       "repairs": []
     },
     {
       "restaurant": "finn",
-      "issues": [],
+      "issues": [
+        "missing_day"
+      ],
       "action": "dedicated_image_ai",
       "repairs": []
     },
