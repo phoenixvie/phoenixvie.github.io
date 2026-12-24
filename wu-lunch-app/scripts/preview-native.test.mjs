@@ -198,7 +198,9 @@ test('UX follow-ups in the restaurant screens: readable small print, decorative 
   }
   // Geteilte Links sind kurz und führen über die Startseite der Domain in die neue Ansicht (seit 23.11.2026: wufood.at).
   assert.match(app, /https:\/\/wufood\.at\/\?restaurant='\+encodeURIComponent\(selectedId\)/);
-  assert.match(await read('../../index.html'), /\(restaurant\|meet\)=\/\.test\(location\.search\) \? '\/wu-lunch-app\/preview\/' : '\/wu-lunch\/'/);
+  const startPage=await read('../../index.html');
+  assert.match(startPage, /\(restaurant\|meet\)=\/\.test\(location\.search\)/);
+  assert.match(startPage, /location\.replace\('\/wu-lunch-app\/preview\/'\+location\.search\+location\.hash\)/);
   // Menü-Link nur, wenn er sich von der Webseite unterscheidet.
   assert.match(app, /menuWebsite&&menuWebsite\.replace\(\/\\\/\+\$\/,''\)!==website\.replace/);
 });
