@@ -1,105 +1,99 @@
 {
-  "checked_at": "2026-12-25T18:46:12+01:00",
-  "week_start": "2026-12-21",
-  "week_end": "2026-12-25",
+  "checked_at": "2026-12-26T00:11:11+01:00",
+  "week_start": "2026-12-28",
+  "week_end": "2027-01-01",
   "health": "degraded",
   "sources": {
     "karmafood": {
-      "state": "ok",
+      "state": "not_published",
       "last_success": "2026-12-25T18:46:17+01:00",
-      "checked_at": "2026-12-25T18:46:17+01:00",
+      "checked_at": "2026-12-26T00:11:22+01:00",
       "consecutive_failures": 0,
       "content_sha256": "ac693b408ba682a054b5474e4a3ded1eb1786e135a9542fe0d3234f235abec3d",
       "gelesen_sha256": "ac693b408ba682a054b5474e4a3ded1eb1786e135a9542fe0d3234f235abec3d",
       "source_image": null,
       "review_version": null,
       "review_week_start": "2026-12-21",
-      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-vegan-Lunch-Wien-KW52.pdf?v=1797763121"
+      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-vegan-Lunch-Wien-KW52.pdf?v=1797763121",
+      "note": "Karma Food: nur ein Plan für eine andere Woche veröffentlicht"
     },
     "finn": {
-      "state": "cached",
+      "state": "not_published",
       "last_success": "2026-12-22T12:21:51+01:00",
-      "checked_at": "2026-12-25T18:46:17+01:00",
+      "checked_at": "2026-12-26T00:11:22+01:00",
       "consecutive_failures": 0,
       "content_sha256": "6d4abfded03cb6c93def07cab89bd04123695ef973089aaea86fe7d6de57a339",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw52.jpg?v=1797772258",
       "review_version": "image-v2-year-warning",
       "review_week_start": "2026-12-21",
-      "source_pdf": null
+      "source_pdf": null,
+      "note": "Finn: aktuelle deutschsprachige Wochenkarte noch nicht veröffentlicht"
     },
     "omakueche": {
-      "state": "recurring",
-      "last_success": "2026-12-25T18:46:12+01:00",
+      "state": "review_pending",
+      "last_success": "2026-12-26T00:11:11+01:00",
       "consecutive_failures": 0,
-      "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
+      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/omakueche: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf",
+      "content_sha256": null
     },
     "mensa": {
-      "state": "cached",
+      "state": "error",
+      "error": "Mensa: kein verifiziertes aktuelles Original-PDF: Mensa: PDF-Woche nicht unabhängig verifiziert | Mensa: PDF-Woche nicht unabhängig verifiziert",
       "last_success": "2026-12-23T11:47:21+01:00",
-      "consecutive_failures": 0,
-      "parser_version": "ai-pdf-11-short-week",
+      "consecutive_failures": 2,
       "content_sha256": "6a114b139d436e483a0b1f1841d2346e83329c0de9e85b76da364855472f0310"
     },
     "glashaus": {
-      "state": "cached",
+      "state": "not_published",
       "last_success": "2026-12-22T12:21:39+01:00",
       "consecutive_failures": 0,
-      "parser_version": null,
-      "content_sha256": "c444631fd29891ae85bb84914655d9f9e84359a55e9434d3067b9a6538c8500f"
+      "note": "Glashaus: Plan nicht von aktueller Woche (zeigt 2026-12-21 bis 2026-12-25)"
     },
     "campus": {
-      "state": "cached",
+      "state": "not_published",
       "last_success": "2026-12-22T12:17:47+01:00",
       "consecutive_failures": 0,
-      "parser_version": null,
-      "content_sha256": "0892142d4e5f7d78d74568b505e1b4d9702b21f0eeefce27c1dde9e71bea81c6"
+      "note": "Campus: Plan nicht von aktueller Woche (zeigt 2026-12-21 bis 2026-12-24)"
     },
     "baschly": {
-      "state": "ok",
-      "last_success": "2026-12-25T18:46:12+01:00",
+      "state": "review_pending",
+      "last_success": "2026-12-26T00:11:11+01:00",
       "consecutive_failures": 0,
       "parser_version": 2,
-      "note": "Baschly meldet eine Pause",
-      "shown_week": "2026-12-14"
+      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/baschly: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf",
+      "shown_week": "2026-12-14",
+      "content_sha256": null
     },
     "losteria": {
-      "state": "cached",
+      "state": "review_pending",
       "last_success": "2026-12-22T12:11:35+01:00",
+      "consecutive_failures": 0,
+      "parser_version": null,
+      "content_sha256": null,
+      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/losteria: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+    },
+    "topfdeckel": {
+      "state": "cached",
+      "last_success": "2026-12-25T18:47:01+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
       "content_sha256": null
     },
-    "topfdeckel": {
-      "state": "ok_browser",
-      "last_success": "2026-12-25T18:47:01+01:00",
-      "consecutive_failures": 0,
-      "day_sha256": {
-        "2026-12-21": "a9da35a1610859dd5d59e8518d44e5e034034ab463a2b5491ad0ac86c23bdbb8",
-        "2026-12-22": "0af6bd16f96c02df510297f5d5413e20e02bcbc064a5892c7e7e9542b81b5116",
-        "2026-12-23": "f86a6fdec24db91096d782d1f8d50dd695f299f7e75cac5a3ad6a68c74a8327f",
-        "2026-12-24": "2a0440b6db588ebf39a4d364851a6cd46c5fa2989b0560659248b039c37516c1",
-        "2026-12-25": "0ac63a8fd8eb30b225a21ef27f5438ec838d7c602cab424f0f7d070f3276fb67"
-      }
-    },
     "gruenehuette": {
-      "state": "cached",
+      "state": "not_published",
       "last_success": "2026-12-22T12:17:47+01:00",
       "consecutive_failures": 0,
-      "parser_version": null,
-      "content_sha256": "3d89d6e72fad8392805410914ed167df8c6782e00d6873ed995f1b2640f350e0",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "note": "Grüne Hütte: Plan ist nicht von aktueller Woche: 2026-12-21"
     },
     "lia": {
-      "state": "cached",
+      "state": "not_published",
       "last_success": "2026-12-22T12:45:07+01:00",
       "consecutive_failures": 0,
-      "parser_version": 4,
-      "content_sha256": "9c4c3f5fb593a229826638229cc98031b88d212e1c5bae469d760bd2f02d1155",
-      "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
+      "note": "Lia WU: kein gültiger Wochenplan für 2026-12-28 (veröffentlichte Daten: 2026-12-21, 2026-12-22, 2026-12-23, 2026-12-24, 2027-12-25)"
     }
   },
   "problems": [
-    "topfdeckel: ValueError: Topf&Deckel: Menübereich fehlt: {'starters', 'vorspeisen', 'suppen & vorspeisen'}"
+    "mensa: Mensa: kein verifiziertes aktuelles Original-PDF: Mensa: PDF-Woche nicht unabhängig verifiziert | Mensa: PDF-Woche nicht unabhängig verifiziert"
   ],
   "schedule_url": "update-policy.json",
   "format_version": 1,
@@ -202,14 +196,14 @@
     }
   },
   "mensa_luna_audit": {
-    "checked_at": "2026-12-23T22:24:09+01:00",
+    "checked_at": "2026-12-26T00:11:20+01:00",
     "source_sha256": "6a114b139d436e483a0b1f1841d2346e83329c0de9e85b76da364855472f0310",
     "source_url": "https://www.wumensa.at/menuplan-deutsch/",
     "week_start": "2026-12-21",
     "version": "ai-pdf-11-short-week",
     "last_attempt_at": "2026-12-23T11:47:19+01:00",
-    "state": "cached",
-    "error": null,
+    "state": "error",
+    "error": "Mensa: kein verifiziertes aktuelles Original-PDF: Mensa: PDF-Woche nicht unabhängig verifiziert | Mensa: PDF-Woche nicht unabhängig verifiziert",
     "last_success": "2026-12-23T11:47:19+01:00",
     "published_days_sha256": "ec7fac3160d42daa9d266dd90a1cfad3639e6b54c0057c857538bfc43fef5b86",
     "attempts": {
@@ -240,28 +234,12 @@
       "ofenfrische lasagne bolognese mit herzhaftem fleischragout mozzarella"
     ]
   },
-  "quality_warnings": [
-    "mensa 2026-12-24: kein Menü vorhanden",
-    "mensa 2026-12-25: kein Menü vorhanden",
-    "baschly 2026-12-21: kein Menü vorhanden",
-    "baschly 2026-12-22: kein Menü vorhanden",
-    "finn 2026-12-24: kein Menü vorhanden",
-    "finn 2026-12-25: kein Menü vorhanden",
-    "lia 2026-12-21: Preis fehlt: Pasta al Pollo mit Parmesan",
-    "lia 2026-12-21: Preis fehlt: Pasta Puttanesca mit Parmesan",
-    "lia 2026-12-22: Preis fehlt: Gemüse-Curry (v) mit Buchweizen und gebackenem Karfiol",
-    "lia 2026-12-22: Preis fehlt: Rinderbraten mit Rotkraut und Kartoffeln",
-    "lia 2026-12-23: Preis fehlt: Gebackener Seelachs mit Kartoffelpüree",
-    "lia 2026-12-23: Preis fehlt: Spinatknödel mit Tomatensauce",
-    "campus 2026-12-24: kein Menü vorhanden",
-    "campus 2026-12-25: kein Menü vorhanden",
-    "karmafood 2026-12-24: kein Menü vorhanden",
-    "karmafood 2026-12-25: kein Menü vorhanden",
-    "topfdeckel 2026-12-24: kein Menü vorhanden",
-    "topfdeckel 2026-12-25: kein Menü vorhanden",
-    "glashaus 2026-12-24: kein Menü vorhanden",
-    "glashaus 2026-12-25: kein Menü vorhanden"
-  ],
-  "quality_warning_count": 20,
-  "next_run": "Wachlauf Fr-Nacht bis Mo-Abend (Sa/So je 3x, Mo vormittags alle 15 Minuten, solange Menüs fehlen), sonst nach GitHub-Zeitplan (Europe/Vienna)"
+  "quality_warnings": [],
+  "quality_warning_count": 0,
+  "next_run": "Wachlauf Fr-Nacht bis Mo-Abend (Sa/So je 3x, Mo vormittags alle 15 Minuten, solange Menüs fehlen), sonst nach GitHub-Zeitplan (Europe/Vienna)",
+  "topf_browser_attempt": {
+    "at": "2026-12-26T00:11:50+01:00",
+    "error": "Topf-Browser: Wochenquelle 2026-12-21 bis 2026-12-25 ist nicht aktuelle Woche 2026-12-28",
+    "failures": 1
+  }
 }
