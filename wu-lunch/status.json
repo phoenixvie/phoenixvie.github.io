@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-26T00:11:11+01:00",
+  "checked_at": "2026-12-26T00:15:00+01:00",
   "week_start": "2026-12-28",
   "week_end": "2027-01-01",
   "health": "degraded",
@@ -7,7 +7,7 @@
     "karmafood": {
       "state": "not_published",
       "last_success": "2026-12-25T18:46:17+01:00",
-      "checked_at": "2026-12-26T00:11:22+01:00",
+      "checked_at": "2026-12-26T00:15:08+01:00",
       "consecutive_failures": 0,
       "content_sha256": "ac693b408ba682a054b5474e4a3ded1eb1786e135a9542fe0d3234f235abec3d",
       "gelesen_sha256": "ac693b408ba682a054b5474e4a3ded1eb1786e135a9542fe0d3234f235abec3d",
@@ -20,7 +20,7 @@
     "finn": {
       "state": "not_published",
       "last_success": "2026-12-22T12:21:51+01:00",
-      "checked_at": "2026-12-26T00:11:22+01:00",
+      "checked_at": "2026-12-26T00:15:08+01:00",
       "consecutive_failures": 0,
       "content_sha256": "6d4abfded03cb6c93def07cab89bd04123695ef973089aaea86fe7d6de57a339",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw52.jpg?v=1797772258",
@@ -30,17 +30,16 @@
       "note": "Finn: aktuelle deutschsprachige Wochenkarte noch nicht veröffentlicht"
     },
     "omakueche": {
-      "state": "review_pending",
-      "last_success": "2026-12-26T00:11:11+01:00",
+      "state": "recurring",
+      "last_success": "2026-12-26T00:15:00+01:00",
       "consecutive_failures": 0,
-      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/omakueche: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf",
-      "content_sha256": null
+      "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
     "mensa": {
       "state": "error",
       "error": "Mensa: kein verifiziertes aktuelles Original-PDF: Mensa: PDF-Woche nicht unabhängig verifiziert | Mensa: PDF-Woche nicht unabhängig verifiziert",
       "last_success": "2026-12-23T11:47:21+01:00",
-      "consecutive_failures": 2,
+      "consecutive_failures": 4,
       "content_sha256": "6a114b139d436e483a0b1f1841d2346e83329c0de9e85b76da364855472f0310"
     },
     "glashaus": {
@@ -56,21 +55,19 @@
       "note": "Campus: Plan nicht von aktueller Woche (zeigt 2026-12-21 bis 2026-12-24)"
     },
     "baschly": {
-      "state": "review_pending",
-      "last_success": "2026-12-26T00:11:11+01:00",
+      "state": "ok",
+      "last_success": "2026-12-26T00:15:00+01:00",
       "consecutive_failures": 0,
       "parser_version": 2,
-      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/baschly: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf",
-      "shown_week": "2026-12-14",
-      "content_sha256": null
+      "note": "Baschly meldet eine Pause",
+      "shown_week": "2026-12-14"
     },
     "losteria": {
-      "state": "review_pending",
+      "state": "cached",
       "last_success": "2026-12-22T12:11:35+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": null,
-      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/losteria: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "content_sha256": null
     },
     "topfdeckel": {
       "state": "cached",
@@ -196,7 +193,7 @@
     }
   },
   "mensa_luna_audit": {
-    "checked_at": "2026-12-26T00:11:20+01:00",
+    "checked_at": "2026-12-26T00:15:06+01:00",
     "source_sha256": "6a114b139d436e483a0b1f1841d2346e83329c0de9e85b76da364855472f0310",
     "source_url": "https://www.wumensa.at/menuplan-deutsch/",
     "week_start": "2026-12-21",
@@ -217,6 +214,11 @@
       "2026-12-25"
     ]
   },
+  "topf_browser_attempt": {
+    "at": "2026-12-26T00:11:50+01:00",
+    "error": "Topf-Browser: Wochenquelle 2026-12-21 bis 2026-12-25 ist nicht aktuelle Woche 2026-12-28",
+    "failures": 1
+  },
   "topf_week_mains": {
     "week": "2026-12-21",
     "mains": [
@@ -236,10 +238,5 @@
   },
   "quality_warnings": [],
   "quality_warning_count": 0,
-  "next_run": "Wachlauf Fr-Nacht bis Mo-Abend (Sa/So je 3x, Mo vormittags alle 15 Minuten, solange Menüs fehlen), sonst nach GitHub-Zeitplan (Europe/Vienna)",
-  "topf_browser_attempt": {
-    "at": "2026-12-26T00:11:50+01:00",
-    "error": "Topf-Browser: Wochenquelle 2026-12-21 bis 2026-12-25 ist nicht aktuelle Woche 2026-12-28",
-    "failures": 1
-  }
+  "next_run": "Wachlauf Fr-Nacht bis Mo-Abend (Sa/So je 3x, Mo vormittags alle 15 Minuten, solange Menüs fehlen), sonst nach GitHub-Zeitplan (Europe/Vienna)"
 }

@@ -2,7 +2,7 @@
   "weekStart": "2026-12-28",
   "weekEnd": "2027-01-01",
   "timezone": "Europe/Vienna",
-  "checkedAt": "2026-12-26T00:11:11+01:00",
+  "checkedAt": "2026-12-26T00:15:00+01:00",
   "origin": "Originalquellen; Mensa KW45 direkt aus frisch heruntergeladener PDF geprüft (nicht durch bisherigen PDF-Parser)",
   "sources": [
     {
@@ -18,7 +18,7 @@
       "id": "baschly",
       "name": "Baschly",
       "url": "https://shop.baschly.com/collections/lunch-special",
-      "status": "empty",
+      "status": "undated",
       "note": "",
       "validFrom": null,
       "validUntil": null
@@ -72,7 +72,7 @@
       "id": "omakueche",
       "name": "Oma Küche",
       "url": "https://www.xn--omakche-q2a.at/",
-      "status": "empty",
+      "status": "recurring",
       "note": "",
       "validFrom": null,
       "validUntil": null
@@ -128,16 +128,76 @@
       "name": "Baschly",
       "monogram": "BA",
       "url": "https://shop.baschly.com/collections/lunch-special",
-      "status": "empty",
+      "status": "undated",
       "note": "",
       "validFrom": null,
       "validUntil": null,
       "days": {
-        "2026-12-28": [],
-        "2026-12-29": [],
-        "2026-12-30": [],
-        "2026-12-31": [],
-        "2027-01-01": []
+        "2026-12-28": [
+          {
+            "name": "Winterpause – wieder da ab 4. Jänner",
+            "price": null,
+            "category": "Hinweis",
+            "diet": "unknown",
+            "description": "Kein Lunch Special laut Baschly",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "priceLabel": " "
+          }
+        ],
+        "2026-12-29": [
+          {
+            "name": "Winterpause – wieder da ab 4. Jänner",
+            "price": null,
+            "category": "Hinweis",
+            "diet": "unknown",
+            "description": "Kein Lunch Special laut Baschly",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "priceLabel": " "
+          }
+        ],
+        "2026-12-30": [
+          {
+            "name": "Winterpause – wieder da ab 4. Jänner",
+            "price": null,
+            "category": "Hinweis",
+            "diet": "unknown",
+            "description": "Kein Lunch Special laut Baschly",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "priceLabel": " "
+          }
+        ],
+        "2026-12-31": [
+          {
+            "name": "Winterpause – wieder da ab 4. Jänner",
+            "price": null,
+            "category": "Hinweis",
+            "diet": "unknown",
+            "description": "Kein Lunch Special laut Baschly",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "priceLabel": " "
+          }
+        ],
+        "2027-01-01": [
+          {
+            "name": "Winterpause – wieder da ab 4. Jänner",
+            "price": null,
+            "category": "Hinweis",
+            "diet": "unknown",
+            "description": "Kein Lunch Special laut Baschly",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "priceLabel": " "
+          }
+        ]
       }
     },
     {
@@ -233,16 +293,71 @@
       "name": "Oma Küche",
       "monogram": "O",
       "url": "https://www.xn--omakche-q2a.at/",
-      "status": "empty",
+      "status": "recurring",
       "note": "",
       "validFrom": null,
       "validUntil": null,
       "days": {
-        "2026-12-28": [],
-        "2026-12-29": [],
-        "2026-12-30": [],
-        "2026-12-31": [],
-        "2027-01-01": []
+        "2026-12-28": [
+          {
+            "name": "All-you-can-eat-Buffet (Erwachsene)",
+            "price": 10.9,
+            "category": "Buffet",
+            "diet": "unknown",
+            "description": "Mo–Fr 11:00–15:00; Buffet to go 10,90 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
+        "2026-12-29": [
+          {
+            "name": "All-you-can-eat-Buffet (Erwachsene)",
+            "price": 10.9,
+            "category": "Buffet",
+            "diet": "unknown",
+            "description": "Mo–Fr 11:00–15:00; Buffet to go 10,90 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
+        "2026-12-30": [
+          {
+            "name": "All-you-can-eat-Buffet (Erwachsene)",
+            "price": 10.9,
+            "category": "Buffet",
+            "diet": "unknown",
+            "description": "Mo–Fr 11:00–15:00; Buffet to go 10,90 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
+        "2026-12-31": [
+          {
+            "name": "All-you-can-eat-Buffet (Erwachsene)",
+            "price": 10.9,
+            "category": "Buffet",
+            "diet": "unknown",
+            "description": "Mo–Fr 11:00–15:00; Buffet to go 10,90 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
+        "2027-01-01": [
+          {
+            "name": "Chinesisches All-you-can-eat-Buffet (Erwachsene)",
+            "price": 10.9,
+            "category": "Buffet",
+            "diet": "unknown",
+            "description": "Mo–Fr 11:00–15:00; Buffet to go 10,90 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ]
       }
     },
     {
