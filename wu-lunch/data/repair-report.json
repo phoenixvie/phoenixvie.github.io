@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-26T00:11:51+01:00",
+  "checked_at": "2026-12-26T08:01:55+01:00",
   "week_start": "2026-12-28",
   "model": "claude-sonnet-5-5",
   "api_calls": 7,
@@ -12,15 +12,56 @@
     },
     {
       "restaurant": "campus",
-      "action": "waiting_batch",
+      "issues": [
+        "source_not_published"
+      ],
+      "action": "review_only",
       "repairs": [],
-      "note": "html_ai/campus: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "validation_issues": [
+        "Quelle zeigt ältere Woche (21.12.26 – 24.12.26), nicht die geprüfte Woche 28.12.2026–01.01.2027.",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://www.dascampus.at/dc-mittagsmenues": "3c2838a27200884a7d6e7ea16ada0044097e64e4e3405ba76d2b82689631a6a4"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 1744,
+        "output_tokens": 189,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
     },
     {
       "restaurant": "glashaus",
-      "action": "waiting_batch",
+      "issues": [
+        "source_not_published"
+      ],
+      "action": "review_only",
       "repairs": [],
-      "note": "html_ai/glashaus: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "validation_issues": [
+        "Quelle zeigt ältere Woche 21.12.–25.12.2026, nicht die angefragte Woche",
+        "Preise gelten laut Quelle allgemein: Vegetarisch € 14,90 / Fisch&Fleisch € 15,90, jeweils mit Suppe oder Salat, aber nur für die ältere Woche belegt",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://www.dasglashaus.at/menues": "4abc94dd3db7e67cad16f3772b72761c891178e3b8fa308216c5f672759ad0e6"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 2233,
+        "output_tokens": 265,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2443
+      }
     },
     {
       "restaurant": "gruenehuette",
@@ -36,9 +77,33 @@
     },
     {
       "restaurant": "losteria",
-      "action": "waiting_batch",
+      "issues": [],
+      "action": "review_only",
       "repairs": [],
-      "note": "html_ai/losteria: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "validation_issues": [
+        "Keine Datums- oder Gültigkeitsangabe für die Woche 2026-12-28 bis 2027-01-01 in der Quelle",
+        "Allergene nicht im Seiteninhalt enthalten (nur Link zur Allergenkarte)",
+        "Keine Tagesmenüs oder Menükombinationen belegt"
+      ],
+      "ai_only_items": 4,
+      "parser_only_items": 0,
+      "ai_only_examples": [
+        "None: crema di patate con tartufo",
+        "None: pizza bianca tacchino e cipolle tartufo di cielo",
+        "None: tagliatelle tartufo e funghi",
+        "None: tortina di mandorle"
+      ],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://losteria.net/at/menue/menu-della-casa/": "876ae50507e7343c61a21984603e92801a02f1307ef7f4c0b5c00b66a127e87e"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 1587,
+        "output_tokens": 991,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
     },
     {
       "restaurant": "karmafood",
