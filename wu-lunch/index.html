@@ -346,7 +346,7 @@ html,body,.page { background:#fff; }
     
   </div>
 
-  <script src="update-info.js?v=20261114-policy1"></script><script src="i18n.js?v=20261207-z1"></script><script src="data.js?v=5"></script>
+  <script src="update-info.js?v=20261114-policy1"></script><script src="i18n.js?v=20261207-z1"></script><script src="data.js?v=5"></script><script src="menue-quelle.js?v=20261227-1"></script>
   <script src="supabase-config.js?v=1"></script>
   <script>
   (async function initializeLunchPage() {
@@ -369,6 +369,7 @@ html,body,.page { background:#fff; }
     // bleiben damit ausgeblendete Lokale ausgeblendet und zurückgezogene Menüs zurückgezogen.
     function rememberRows(key,rows){try{localStorage.setItem(key,JSON.stringify(rows));}catch(error){}}
     function rememberedRows(key){try{const rows=JSON.parse(localStorage.getItem(key));return Array.isArray(rows)?rows:null;}catch(error){return null;}}
+    const quelleLaeuft=window.WUMenueQuelle?.laden('./');
     try {
       const reply = await fetchTimed('./data/menus.json?fresh=' + Date.now(), {cache:'no-store'}, 8000);
       if (!reply.ok) throw new Error('HTTP '+reply.status);
@@ -377,9 +378,10 @@ html,body,.page { background:#fff; }
       console.warn('Live-Menüs nicht abrufbar; statisches Fallback verwendet:', error);
     }
     let LANG=window.WULunchI18n.language,LOCALE=window.WULunchI18n.locale;
-    const DATA = freshData;
     // Unveränderter Importstand: Fällt die Menüdatei später aus, kommen Korrekturen des Betreibers trotzdem an.
     let lastImport=JSON.stringify(freshData);
+    const mitQuelle=(daten,quelle)=>window.WUMenueQuelle?window.WUMenueQuelle.einsetzen(daten,quelle,anzeigeMontag()).daten:daten;
+    const DATA = mitQuelle(freshData,await quelleLaeuft);
     const announcementElement=document.getElementById('lunchAnnouncement');
     let announcement={desktop_message:'',mobile_message:''};
     function escapeAnnouncement(value){
@@ -560,6 +562,12 @@ function displayWeekStart(now=new Date()){
   date.setUTCDate(date.getUTCDate()+(day===6?2:day===0?1:1-day));
   return date.toISOString().slice(0,10);
 }
+    // Montag der angezeigten Woche (Samstag und Sonntag: kommende Woche), wie displayMondayIso weiter unten.
+    function anzeigeMontag(){
+      const day=new Date(viennaTodayIso()+'T12:00:00Z'),nr=day.getUTCDay();
+      day.setUTCDate(day.getUTCDate()+(nr===6?2:nr===0?1:1-nr));
+      return day.toISOString().slice(0,10);
+    }
     function viennaTodayIso(){
       return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Vienna',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
     }
@@ -941,7 +949,7 @@ function mensaStations(raw){
     update();
     renderNextUpdate();
     let liveRefreshing=false,liveSignature=JSON.stringify(DATA);
-    async function refreshLiveData(){void window.WULunchI18n.refresh();if(liveRefreshing)return;liveRefreshing=true;const previous=JSON.parse(JSON.stringify(DATA));try{try{const response=await fetchTimed('./data/menus.json?t='+Date.now(),{cache:'no-store'},8000);if(!response.ok)throw new Error('HTTP '+response.status);lastImport=JSON.stringify(checkedImport(await response.json()));}catch(error){console.warn('Menüdatei nicht abrufbar; letzter Importstand bleibt:',error);}const incoming=JSON.parse(lastImport);const next={...DATA,...incoming};void loadAnnouncement();await Promise.all([applyRestaurantOverrides(next),applyManualMenus(next)]);if(!profileFetchSucceeded||!manualFetchSucceeded)return;Object.assign(DATA,next);const signature=JSON.stringify(DATA);if(signature!==liveSignature){liveSignature=signature;for(const r of DATA.restaurants){const info=locationInfo[r.id];if(info){info.address=r.address||info.address;info.color=r.brand_color||info.color;if(Number.isFinite(r.latitude)&&Number.isFinite(r.longitude)){info.lat=r.latitude;info.lon=r.longitude;}}}update();if(realMap){realMap.remove();realMap=null;loadRealMap();}}}catch(e){Object.assign(DATA,previous);console.warn('Aktualisierung fehlgeschlagen',e)}finally{liveRefreshing=false}}
+    async function refreshLiveData(){void window.WULunchI18n.refresh();if(liveRefreshing)return;liveRefreshing=true;const previous=JSON.parse(JSON.stringify(DATA));try{try{const response=await fetchTimed('./data/menus.json?t='+Date.now(),{cache:'no-store'},8000);if(!response.ok)throw new Error('HTTP '+response.status);lastImport=JSON.stringify(checkedImport(await response.json()));}catch(error){console.warn('Menüdatei nicht abrufbar; letzter Importstand bleibt:',error);}const incoming=mitQuelle(JSON.parse(lastImport),await window.WUMenueQuelle?.laden('./'));const next={...DATA,...incoming};void loadAnnouncement();await Promise.all([applyRestaurantOverrides(next),applyManualMenus(next)]);if(!profileFetchSucceeded||!manualFetchSucceeded)return;Object.assign(DATA,next);const signature=JSON.stringify(DATA);if(signature!==liveSignature){liveSignature=signature;for(const r of DATA.restaurants){const info=locationInfo[r.id];if(info){info.address=r.address||info.address;info.color=r.brand_color||info.color;if(Number.isFinite(r.latitude)&&Number.isFinite(r.longitude)){info.lat=r.latitude;info.lon=r.longitude;}}}update();if(realMap){realMap.remove();realMap=null;loadRealMap();}}}catch(e){Object.assign(DATA,previous);console.warn('Aktualisierung fehlgeschlagen',e)}finally{liveRefreshing=false}}
     // Nur sichtbare Tabs fragen alle 3 s nach; Hintergrund-Tabs erzeugen keine Supabase-Anfragen und holen beim Zurückkehren sofort den neuesten Stand.
     function refreshLiveDataWhenVisible(){if(document.visibilityState!=='hidden')void refreshLiveData();}
     window.setInterval(refreshLiveDataWhenVisible,3000);window.addEventListener('focus',refreshLiveData);document.addEventListener('visibilitychange',refreshLiveDataWhenVisible);
