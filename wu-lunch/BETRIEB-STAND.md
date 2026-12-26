@@ -37,6 +37,7 @@ Leseübung mittwochs). Wird bei Bedarf aktualisiert. Stand: 16.12.2026 abends (�
 - Mensa am Feiertag: Wochenangebote ausblenden? (keine Antwort bisher)
 - 16.12.: Eigentümer gebeten, den WU-Import „WU Lunch – Speisepläne aktualisieren“ von Hand zu starten (Lauf seit 07:00 ausgeblieben, Stapel-Ergebnisse warteten). Rückmeldung offen.
 - Leseübung 16.12.: Punktestand Woche 14.12. 12/14 (vorher 11/14); 23.11. 14/16, 30.11. 12/15, 7.12. 8/12.
+- Leseübung 23.12.: Punktestand Woche 21.12. 13/15 (vorher 9/15), ältere Wochen unverändert. Offen: Adler Zirl (PDF verwürfelt), Eckel (Zeitraum fehlt im Ausschnitt, seit fünf Wochen).
 
 ## Technische Hinweise für Helfer
 - Git-Historie am 7.12.2026 umgeschrieben: nur `git fetch` + `git checkout -B <zweig> origin/<zweig>`,

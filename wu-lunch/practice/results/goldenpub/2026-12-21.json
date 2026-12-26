@@ -14,13 +14,27 @@
   },
   "ok": true
  },
- "detail": null,
+ "detail": {
+  "agreement": 1.0,
+  "only_ai": [],
+  "only_generic": []
+ },
  "generic": {
-  "error": "ValueError: Ersatzleser: weniger als drei Tage mit Gerichten",
-  "ok": false,
-  "other_week": false
+  "days": {
+   "2026-12-21": [
+    {
+     "name": "Suppe oder Salat | Fleckerlspeise mit hausgemachtem Haschee",
+     "price": null
+    },
+    {
+     "name": "Suppe oder Salat | Champignonsauce mit Semmelknödel",
+     "price": null
+    }
+   ]
+  },
+  "ok": true
  },
  "id": "goldenpub",
- "verdict": "nur_ki",
+ "verdict": "einig",
  "week": "2026-12-21"
 }
