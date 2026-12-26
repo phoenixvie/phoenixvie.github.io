@@ -10,13 +10,17 @@ test('website live refresh re-enables restaurants from fresh data and keeps prev
   // Die Einstellungen werden auf einen eigenen Stand angewendet; DATA darf währenddessen nie die rohen Importdaten zeigen.
   const seenWhileLoading=[];
   c.applyRestaurantOverrides=async target=>{seenWhileLoading.push(c.DATA.restaurants.length);c.profileFetchSucceeded=!failed;if(!enabled)target.restaurants=target.restaurants.filter(r=>r.id!=='finn');};
-  vm.createContext(c);vm.runInContext("let liveRefreshing=false,liveSignature='',lastImport='{}';const fetchTimed=(...a)=>fetch(...a),checkedImport=value=>value;"+html.slice(html.indexOf('    async function refreshLiveData('),html.indexOf('    window.setInterval(refreshLiveData')),c);
+  vm.createContext(c);vm.runInContext("let liveRefreshing=false,liveSignature='',lastImport='{}';const fetchTimed=(...a)=>fetch(...a),checkedImport=value=>value,anzeigeMontag=()=>'2026-12-14';"+html.match(/^    const mitQuelle=.*$/m)[0]+html.slice(html.indexOf('    async function refreshLiveData('),html.indexOf('    window.setInterval(refreshLiveData')),c);
   await c.refreshLiveData();assert.equal(c.DATA.restaurants.length,1);assert.deepEqual(seenWhileLoading,[1]);   // nicht 2: finn ist deaktiviert
   enabled=true;await c.refreshLiveData();assert.equal(c.DATA.restaurants.length,2);
   enabled=false;failed=true;await c.refreshLiveData();assert.equal(c.DATA.restaurants.length,2);
   // Menüdatei nicht erreichbar: Der letzte Importstand bleibt, Änderungen des Betreibers kommen trotzdem an.
   failed=false;c.fetch=async()=>({ok:false,status:503});
   await c.refreshLiveData();assert.equal(c.DATA.restaurants.length,1);
+  // Auch beim Nachladen kommen die Menüs der gemeinsamen Quelle an, vor den Einstellungen des Betreibers.
+  enabled=true;const montage=[];
+  c.window.WUMenueQuelle={laden:async()=>({}),einsetzen:(daten,quelle,montag)=>{montage.push(montag);return {daten:{...daten,restaurants:daten.restaurants.map(r=>({...r,gemeinsam:true}))}};}};
+  await c.refreshLiveData();assert.equal(c.DATA.restaurants.every(r=>r.gemeinsam),true);assert.deepEqual(montage,['2026-12-14']);
 });
 
 test('manual editor preserves source details and saves explicit menu structure',async()=>{
