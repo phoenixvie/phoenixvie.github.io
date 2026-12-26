@@ -122,16 +122,18 @@ def supplemental_images(ident,evidence):
     before=len(requests())
     for url in sorted(urls)[:4]:
         try:
+            from abruf_schutz import frist, stuecke
             from robots_check import USER_AGENT, ensure_allowed
-            ensure_allowed(url)   # robots.txt beachten (RobotsBlocked ist ein ValueError)
-            with http.get(url,timeout=(6,20),stream=True,allow_redirects=False,headers={'User-Agent':USER_AGENT}) as response:
-                response.raise_for_status()
-                raw=bytearray()
-                for chunk in response.iter_content(65536):
-                    raw.extend(chunk)
-                    if len(raw)>8_000_000:raise ValueError('Supplement too large')
-                if not (raw.startswith(b'\xff\xd8\xff') or raw.startswith(b'\x89PNG') or raw[8:12]==b'WEBP'):
-                    raise ValueError('Supplement is not an image')
+            with frist(60):
+                ensure_allowed(url)   # robots.txt beachten (RobotsBlocked ist ein ValueError)
+                with http.get(url,timeout=(6,20),stream=True,allow_redirects=False,headers={'User-Agent':USER_AGENT}) as response:
+                    response.raise_for_status()
+                    raw=bytearray()
+                    for chunk in stuecke(response):
+                        raw.extend(chunk)
+                        if len(raw)>8_000_000:raise ValueError('Supplement too large')
+                    if not (raw.startswith(b'\xff\xd8\xff') or raw.startswith(b'\x89PNG') or raw[8:12]==b'WEBP'):
+                        raise ValueError('Supplement is not an image')
                 capture(url,bytes(raw),ident,context='supplemental_image_not_model_input')
         except Exception as error:
             record({'restaurant_id':ident,'url':url,'at':stamp(),'error':str(error)[:180],

@@ -1571,6 +1571,9 @@ def public_web_url(url):
     return not re.fullmatch(r"\d+|0x[0-9a-f]*", host.rsplit(".", 1)[-1])
 
 
+LOKAL_SEKUNDEN = 60   # je Lokal für Abruf und Lesen; der ganze Lauf hat acht Minuten
+
+
 def http_get(url, max_bytes=12_000_000):
     def pruefe(ziel):   # für die Adresse selbst und jede Weiterleitung, jeweils bevor sie aufgerufen wird
         if not public_web_url(ziel):
@@ -1580,7 +1583,7 @@ def http_get(url, max_bytes=12_000_000):
     with abruf_schutz.hole(url, pruefe=pruefe, headers={"User-Agent": USER_AGENT}, timeout=40, stream=True) as response:
         response.raise_for_status()
         body = bytearray()
-        for chunk in response.iter_content(65536):
+        for chunk in abruf_schutz.stuecke(response):
             body.extend(chunk)
             if len(body) > max_bytes:   # schon beim Herunterladen abbrechen, nicht erst danach
                 raise ValueError("Quelle zu groß")
@@ -1689,7 +1692,8 @@ def build(previous, monday, now, get=http_get, ai_key="", ai_send=None):
             if same_week and record.get("fingerprint"):
                 marks["fingerprint"] = record["fingerprint"]
         try:
-            days = check(fetch(base["id"], base["url"], monday, get), monday)
+            with abruf_schutz.frist(LOKAL_SEKUNDEN):
+                days = check(fetch(base["id"], base["url"], monday, get), monday)
             if base["id"] in UNDATED:
                 mark = fingerprint(days)
                 if stale and stale == mark:
@@ -1728,7 +1732,8 @@ def build(previous, monday, now, get=http_get, ai_key="", ai_send=None):
                     # "andere Woche", wird nichts gezeigt – lieber kein Menü als das der falschen Woche.
                     recovered, reader, other_week, generic, second_opinion = None, "", False, None, None
                     try:
-                        generic = check(generic_week(text, monday), monday)
+                        with abruf_schutz.frist(20):
+                            generic = check(generic_week(text, monday), monday)
                     except Exception as second:
                         other_week = isinstance(second, NotThisWeek)
                         print(f"{base['name']}: Ersatzleser ohne Ergebnis – {second}", flush=True)

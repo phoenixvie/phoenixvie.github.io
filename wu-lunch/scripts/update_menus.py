@@ -20,6 +20,7 @@ from zoneinfo import ZoneInfo
 import fitz
 import requests
 from bs4 import BeautifulSoup
+from abruf_schutz import frist, frist_ende, frist_start, stuecke
 from source_archive import capture, failure
 from robots_check import USER_AGENT, RobotsBlocked, ensure_allowed
 
@@ -143,6 +144,8 @@ def load_status():
     try: return json.loads(STATUS_PATH.read_text(encoding="utf-8"))
     except (OSError,ValueError): return {"sources":{}}
 
+LOKAL_SEKUNDEN=180   # je Lokal für alle Abrufe samt Wiederholungen und das Lesen
+
 def safe_get(url, max_size=4_000_000):
     """Nur explizit erlaubte Hosts; Redirects, Größen, Timeouts und Versuche begrenzt."""
     session=requests.Session()
@@ -163,10 +166,8 @@ def safe_get(url, max_size=4_000_000):
                         continue
                     r.raise_for_status()
                     body=bytearray()
-                    deadline=time.monotonic()+60   # Gesamtzeit; timeout gilt nur je Lesevorgang
-                    for chunk in r.iter_content(chunk_size=65536):
+                    for chunk in stuecke(r):   # Gesamtzeit 60 s; timeout gilt nur je Lesevorgang
                         body.extend(chunk)
-                        if time.monotonic()>deadline: raise ValueError("Abruf dauert zu lange")
                         if len(body)>max_size: raise ValueError("Datei über Größenlimit")
                     if not body: raise ValueError("Leere Antwort")
                     capture(u,bytes(body))
@@ -817,7 +818,7 @@ def parse_gruenehuette(raw,monday):
             # "FEIERTAG geschlossen") – er ist trotzdem kein Tagesteller zu 13,50/14,50 €.
             if re.match(r"(?:(?:gro(?:ss|ß)e\s+)?speisekarte|[àa]\s*la\s*carte|geschlossen|ruhetag|feiertag)(?![\wäöüß])",content,re.I):
                 if not out[day]:
-                    label=tidy(re.sub(r"\(\s*(.*?)\s*\)",r"(\1)",content))
+                    label=tidy(re.sub(r"\(\s*([^()]*)\)",lambda m:"("+m.group(1).strip()+")",content[:300]))
                     notice=make_item("Große Speisekarte (kein Tagesteller)" if "speisekarte" in content.casefold()
                                      else label.capitalize() if label.isupper() else label,
                                      None,"Hinweis","unknown","")
@@ -1310,6 +1311,7 @@ def run(today):
     operations["omakueche"]={"state":"recurring","last_success":now,"consecutive_failures":0,
                              "note":"Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"}
     for ident in ("mensa","glashaus","campus","baschly","losteria","topfdeckel","gruenehuette","lia"):
+        frist_ende()
         meta=previous.get(ident,{})
         prev_success=meta.get("last_success")
         should_check=True
@@ -1330,12 +1332,13 @@ def run(today):
         elif ident in ("campus","baschly") and data.get("weekStart")==monday.isoformat() and sum(len(v) for v in restaurant(data,ident).get("days",{}).values())>0 and meta.get("content_sha256"):
             # Nur eine günstige Inhaltsprüfung; unveränderte Menüs nicht erneut parsen.
             try:
-                if ident=="campus":
-                    prefetched_raw=safe_get(URLS["campus"])
-                    observed_digest=menu_fingerprint(prefetched_raw)
-                else:
-                    prefetched_raw=(safe_get(URLS["baschly_veg"]),safe_get(URLS["baschly_meat"]))
-                    observed_digest=hashlib.sha256((menu_fingerprint(prefetched_raw[0])+menu_fingerprint(prefetched_raw[1])).encode()).hexdigest()
+                with frist(LOKAL_SEKUNDEN):
+                    if ident=="campus":
+                        prefetched_raw=safe_get(URLS["campus"])
+                        observed_digest=menu_fingerprint(prefetched_raw)
+                    else:
+                        prefetched_raw=(safe_get(URLS["baschly_veg"]),safe_get(URLS["baschly_meat"]))
+                        observed_digest=hashlib.sha256((menu_fingerprint(prefetched_raw[0])+menu_fingerprint(prefetched_raw[1])).encode()).hexdigest()
                 should_check=observed_digest!=meta["content_sha256"]
                 # 15.12.2026: Ein verbesserter Leser (PR #157: Allergene in der Gerichtzeile) kam bei unveränderter
                 # Karte nie zum Zug – Montag blieb "… Allergene: Glutenfrei, Laktosefrei" im Namen, das Donnerstags-
@@ -1350,8 +1353,9 @@ def run(today):
                 should_check=False
             else:
                 try:
-                    prefetched_raw=get_lia() if ident=="lia" else safe_get(URLS[ident])
-                    observed_digest=menu_fingerprint(prefetched_raw)
+                    with frist(LOKAL_SEKUNDEN):
+                        prefetched_raw=get_lia() if ident=="lia" else safe_get(URLS[ident])
+                        observed_digest=menu_fingerprint(prefetched_raw)
                     should_check=(observed_digest!=meta.get("content_sha256"))
                 except Exception as exc:
                     problems.append(f"{ident}: Änderungsprüfung fehlgeschlagen: {str(exc)[:145]}")
@@ -1370,6 +1374,7 @@ def run(today):
                 operations[ident]["shown_week"]=meta.get("shown_week") or monday.isoformat()
             continue
         try:
+            frist_start(LOKAL_SEKUNDEN)   # Ende: hier unten, bei einem Fehler oder beim nächsten Lokal
             if ident=="mensa":
                 # Stale WordPress-PDFs können trotz HTTP 200 geliefert werden:
                 # Direktlink, Cache-Busting und offizielle Homepage-Links probieren.
@@ -1476,7 +1481,9 @@ def run(today):
                                "content_sha256":observed_digest}
             if ident=="baschly":
                 operations[ident]["shown_week"]=monday.isoformat()
+            frist_ende()
         except Exception as exc:
+            frist_ende()
             desc=f"{type(exc).__name__}: {str(exc)[:220]}"
             # Noch nicht veröffentlichte Pläne sind kein technischer Ausfall.
             if ident in ("topfdeckel","gruenehuette","lia","baschly","campus","glashaus") and isinstance(exc,ValueError) and any(
@@ -1502,6 +1509,7 @@ def run(today):
             if ident not in ("losteria","omakueche") and sum(len(v) for v in r.get("days",{}).values())==0:
                 r["status"]="empty";source(data,ident)["status"]="empty"
             logging.warning("%s",problems[-1])
+    frist_ende()
     drop_invalid_restaurants(data,before,operations,previous,problems)
     data["checkedAt"]=now
     status={

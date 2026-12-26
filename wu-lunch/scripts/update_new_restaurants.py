@@ -483,10 +483,12 @@ def finn_extras_payload(ai, image, image_url):
 
 
 def fetch_finn(monday, *, key, previous, now=None):
-    raw = legacy.safe_get(FINN_URL)
+    with legacy.frist(legacy.LOKAL_SEKUNDEN):
+        raw = legacy.safe_get(FINN_URL)
     image_url = select_finn_image(raw, monday)
     # Download every time: publishers can replace bytes under the same URL.
-    image = legacy.safe_get(image_url, 5_000_000)
+    with legacy.frist(legacy.LOKAL_SEKUNDEN):
+        image = legacy.safe_get(image_url, 5_000_000)
     if not image.startswith(b"\xff\xd8\xff") or len(image) < 8_000:
         raise ValueError("Finn: ungültige oder zu kleine Speisekarten-JPEG")
     sha = hashlib.sha256(image).hexdigest()
@@ -627,7 +629,8 @@ def run(today, *, karma_only=False):
         untouched = copy.deepcopy(previous)
         try:
             if ident == "karmafood":
-                days, digest, source_url = fetch_karma(monday)
+                with legacy.frist(legacy.LOKAL_SEKUNDEN):
+                    days, digest, source_url = fetch_karma(monday)
             else:
                 days, digest, source_url = fetch_finn(monday, key=key, previous=previous)
             if days is None:

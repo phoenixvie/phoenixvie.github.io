@@ -226,6 +226,7 @@ jobs:
       # direkt nach diesem Import): Als Message Batch gibt es dort einen eigenen Stapelstand, und dieselben Texte
       # werden nie von zwei Workflows gleichzeitig bezahlt übersetzt.
       - name: Veröffentlichungsänderungen mit Abrufzeit erfassen
+        timeout-minutes: 8
         if: steps.guard.outputs.skip == 'false'
         continue-on-error: true
         run: python wu-lunch/scripts/run_step.py observe python wu-lunch/scripts/observe_publication.py --import-scan
