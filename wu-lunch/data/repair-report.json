@@ -1,26 +1,26 @@
 {
-  "checked_at": "2026-12-26T23:34:45+01:00",
+  "checked_at": "2026-12-26T23:54:11+01:00",
   "week_start": "2026-12-28",
   "model": "claude-sonnet-5-5",
   "api_calls": 3,
   "results": [
     {
       "restaurant": "lia",
-      "action": "waiting_batch",
+      "action": "failed_no_changes",
       "repairs": [],
-      "note": "html_ai/lia: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "error": "html_ai/lia: Tagesgrenze von 8 Stapel-Anfragen erreicht (Eingabe ändert sich ständig)"
     },
     {
       "restaurant": "baschly",
-      "action": "waiting_batch",
+      "action": "failed_no_changes",
       "repairs": [],
-      "note": "html_ai/baschly: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "error": "html_ai/baschly: Tagesgrenze von 8 Stapel-Anfragen erreicht (Eingabe ändert sich ständig)"
     },
     {
       "restaurant": "karmafood",
-      "action": "waiting_batch",
+      "action": "failed_no_changes",
       "repairs": [],
-      "note": "html_ai/karmafood: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "error": "html_ai/karmafood: Tagesgrenze von 8 Stapel-Anfragen erreicht (Eingabe ändert sich ständig)"
     },
     {
       "restaurant": "mensa",
