@@ -346,7 +346,7 @@ html,body,.page { background:#fff; }
     
   </div>
 
-  <script src="update-info.js?v=20261114-policy1"></script><script src="i18n.js?v=20261207-z1"></script><script src="data.js?v=5"></script><script src="menue-quelle.js?v=20261227-1"></script>
+  <script src="update-info.js?v=20261114-policy1"></script><script src="i18n.js?v=20261207-z1"></script><script src="data.js?v=5"></script><script src="menue-quelle.js?v=20261227-2"></script>
   <script src="supabase-config.js?v=1"></script>
   <script>
   (async function initializeLunchPage() {
@@ -827,7 +827,7 @@ function mensaStations(raw){
       const label=restaurantLetter(restaurant);
       const dishRows=items.length ? items.map(item=>
         '<div class="menu-line"><span class="dish-text">'+renderMenuDishText(restaurant.id,item)+'</span><span class="dish-price">'+(item.priceDisplay!=null?escapeHtml(item.priceDisplay):(item.price==null?'':escapeHtml(formatPrice(item.price))))+'</span></div>'
-      ).join('') : '<div class="empty-row">Noch nicht veröffentlicht</div>';
+      ).join('') : restaurant.geschlossen?.includes(selectedDate) ? '<div class="empty-row">Geschlossen</div>' : '<div class="empty-row">Noch nicht veröffentlicht</div>';
       row.innerHTML='<div class="logo-cell"><div class="logo-box '+escapeHtml(brandClasses[restaurant.id]||'')+'" style="'+(safeColor(restaurant.brand_color)?'background:'+safeColor(restaurant.brand_color):'')+'" aria-label="'+escapeHtml(restaurant.name)+'">'+(restaurant.logo_url?'<img class="logo-image" src="'+escapeHtml(safeHttpUrl(restaurant.logo_url))+'" alt="">':escapeHtml(label))+'</div></div>'
        +'<div class="menu-cell"><div class="restaurant-title"><h3>'+escapeHtml(restaurant.name)+'</h3></div>'
        +'<div class="menu-lines">'+dishRows+'</div>'

@@ -106,7 +106,10 @@
       const fremd=eintrag(lokal.id).find(item=>item.weekStart===montag);
       const ergebnis=pruefe(lokal.id,lokal,fremd,montag);
       bericht[lokal.id]=ergebnis.grund||'gemeinsame Quelle';
-      return ergebnis.days?{...lokal,days:ergebnis.days,validFrom:tage[0],validUntil:tage[4]}:lokal;
+      // Tage, an denen das Lokal laut Quelle zu hat und die eigene Lesung nichts kennt: „Geschlossen“ statt „Noch nicht veröffentlicht“.
+      const zu=tage.filter(tag=>{const liste=fremd?.days?.[tag];return !(lokal.days?.[tag]||[]).length&&Array.isArray(liste)&&liste.length===1&&istHinweis(liste[0]||{})&&norm(liste[0].name)==='geschlossen';});
+      const neu=zu.length?{...lokal,geschlossen:zu}:lokal;
+      return ergebnis.days?{...neu,days:ergebnis.days,validFrom:tage[0],validUntil:tage[4]}:neu;
     });
     return {daten:{...daten,restaurants},bericht};
   }

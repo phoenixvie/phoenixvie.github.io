@@ -50,6 +50,7 @@ test('Rückfall auf die eigene Lesung: aus, falsche Woche, Tag, Gericht, Preis, 
   assert.equal(anders.name+'|'+anders.description+'|'+anders.diet,'Käsekrainer Pommes|Inklusive: Zwiebelsenf|meat'); // gleicher Inhalt: eigener Wortlaut
   const mehr=einsetzen(eigen('mensa',wort),quelle('mensa',{[MONTAG]:[gericht('Käsekrainer',5.8,{category:'Meaty',description:'Inklusive: Pommes, Kren'})]}),MONTAG).daten.restaurants[0].days[MONTAG][0];
   assert.equal(mehr.description,'Inklusive: Pommes, Kren'); // neuer Inhalt: Quelle
+  assert.deepEqual([...einsetzen(eigen('mensa',{}),quelle('mensa',{[MONTAG]:[gericht('Geschlossen',null,{category:'Hinweis'})]}),MONTAG).daten.restaurants[0].geschlossen],[MONTAG]);
   const zu=einsetzen(eigen('mensa',{}),quelle('mensa',{[MONTAG]:[gericht('Geschlossen',null,{category:'Hinweis'})]}),MONTAG).daten.restaurants[0].days;
   assert.equal((zu[MONTAG]||[]).length,0); // geschlossen und nichts Eigenes: keine leere Karte
   const finn={[MONTAG]:[gericht('Pasta',10,kombi)]};
