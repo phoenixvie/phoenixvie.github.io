@@ -15,7 +15,7 @@
   // Diese Einträge zeigt WU Food nie an (MENU-DARSTELLUNG.md); sie dürfen in der gemeinsamen Quelle fehlen.
   function gezeigt(id,item){
     if(istHinweis(item))return false;
-    if(id==='mensa')return !/soup deal|menüoption|smart menü/i.test(item.category||item.name);
+    if(id==='mensa')return !/soup deal|menüoption|smart menü|pizza|pasta|bowls/i.test(item.category||item.name);
     if(id==='finn')return !/suppe|salat|dessert|nachspeise/i.test(item.category||'');
     return true;
   }
@@ -41,6 +41,17 @@
     if(typeof raw.details_unpublished==='boolean')item.details_unpublished=raw.details_unpublished;
     return item;
   }
+  // Alle Wörter der Quelle stehen auch in der eigenen Lesung derselben Rubrik: Die Quelle sagt nichts Neues.
+  const woerter=item=>new Set(norm([item.name,item.description,...(item.included_choices||[]),item.included_soup,item.included_starter,item.included_dessert].filter(Boolean).join(' ').toLowerCase().replace(/ß/g,'ss')).split(' ').filter(wort=>wort&&!['inklusive','oder','und','v'].includes(wort)));
+  function dasselbe(alt,item){
+    if(norm(alt.category)!==norm(item.category))return false;
+    const hat=woerter(alt);
+    return [...woerter(item)].every(wort=>hat.has(wort));
+  }
+  function tarif(eigenes,eigene,item){
+    const gleich=[...eigene,...Object.values(eigenes.days||{}).flat()].find(alt=>norm(alt.category)===norm(item.category)&&zahl(alt.price));
+    return gleich?gleich.price:null;
+  }
   function wochentage(montag){
     return Array.from({length:5},(_,i)=>{const day=new Date(montag+'T12:00:00Z');day.setUTCDate(day.getUTCDate()+i);return day.toISOString().slice(0,10);});
   }
@@ -59,8 +70,10 @@
       if(!Array.isArray(liste)||liste.length>40)return {grund:tag+': Format'};
       const neu=liste.map(gericht);
       if(neu.includes(null))return {grund:tag+': ungültiges Gericht'};
+      // Das Campus druckt keine Preise auf die Wochenkarte; es gilt der feste Tarif der eigenen Lesung.
+      if(id==='campus')for(const item of neu)if(item.price==null&&!istHinweis(item))item.price=tarif(eigenes,eigene,item);
       const ist=neu.filter(item=>gezeigt(id,item));
-      if(!ist.length&&!soll.length&&eigene.length){days[tag]=eigene;continue;} // beide nur Hinweis, z. B. „Feiertag geschlossen“: eigener Wortlaut
+      if(!ist.length&&!soll.length){if(eigene.length)days[tag]=eigene;continue;} // kein Gericht, z. B. geschlossen: Anzeige wie bisher
       if(ist.length<soll.length)return {grund:tag+': weniger Gerichte'};
       if(ist.filter(item=>mitPreis(id,item)).length<soll.filter(item=>mitPreis(id,item)).length)return {grund:tag+': weniger Preise'};
       if((id==='mensa'||id==='glashaus')&&ist.filter(mitZusatz).length<soll.filter(mitZusatz).length)return {grund:tag+': weniger Beilagen'};
@@ -68,10 +81,13 @@
         const kategorien=ist.map(item=>norm(item.category));
         for(const item of soll){const k=norm(item.category),i=kategorien.indexOf(k);if(i<0)return {grund:tag+': Kategorie fehlt'};kategorien.splice(i,1);}
       }
-      // Gleiches Gericht, nur andere Zeichen: eigene Schreibweise behalten, daran hängt die englische Übersetzung.
+      // Dasselbe Gericht, nur anders geschrieben oder aufgeteilt: eigenen Wortlaut behalten, daran hängt die englische Übersetzung.
+      const frei=[...eigene];
       for(const item of neu){
-        const gleich=eigene.find(alt=>norm(alt.name)===norm(item.name));
-        if(gleich){item.name=gleich.name;if(norm(gleich.description)===norm(item.description))item.description=gleich.description||'';}
+        const i=frei.findIndex(alt=>dasselbe(alt,item));
+        if(i<0)continue;
+        const [gleich]=frei.splice(i,1);
+        for(const key of ['name','description','included_choices','included_soup','included_starter','included_dessert'])if(gleich[key]!==undefined)item[key]=gleich[key];
       }
       gerichte+=ist.length;days[tag]=neu;
     }

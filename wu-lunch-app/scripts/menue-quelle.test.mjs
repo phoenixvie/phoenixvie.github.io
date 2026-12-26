@@ -41,6 +41,17 @@ test('Rückfall auf die eigene Lesung: aus, falsche Woche, Tag, Gericht, Preis, 
   const mensa={[MONTAG]:[gericht('Reis',8,{category:'Meaty'}),gericht('Smart',9,{category:'Menüoption'})]};
   assert.deepEqual(einsetzen(eigen('mensa',mensa),quelle('mensa',{[MONTAG]:[gericht('Reis',8,{category:'Hauptspeise'})]}),MONTAG).daten.restaurants[0].days,mensa);
   assert.equal(einsetzen(eigen('mensa',mensa),quelle('mensa',{[MONTAG]:[gericht('Reis',8,{category:'Meaty'})]}),MONTAG).bericht.mensa,'gemeinsame Quelle'); // Smart Menü zeigt WU Food nie
+  const mensa2={[MONTAG]:[gericht('Reis',8,{category:'Meaty'}),gericht('Nudeln',8,{category:'Pasta & Co'}),gericht('Bowl',8,{category:'Bowls & Co'})]};
+  assert.equal(einsetzen(eigen('mensa',mensa2),quelle('mensa',{[MONTAG]:[gericht('Reis',8,{category:'Meaty'})]}),MONTAG).bericht.mensa,'gemeinsame Quelle'); // Pasta und Bowls blendet die Anzeige aus
+  const campus={[MONTAG]:[gericht('Braten',13.9,{category:'Menü mit Fleisch'})]};
+  assert.equal(einsetzen(eigen('campus',campus),quelle('campus',{[MONTAG]:[gericht('Braten',null,{category:'Menü mit Fleisch'})]}),MONTAG).daten.restaurants[0].days[MONTAG][0].price,13.9); // fester Tarif
+  const wort={[MONTAG]:[gericht('Käsekrainer Pommes',5.8,{category:'Meaty',description:'Inklusive: Zwiebelsenf',included_choices:['Zwiebelsenf']})]};
+  const anders=einsetzen(eigen('mensa',wort),quelle('mensa',{[MONTAG]:[gericht('Käsekrainer',5.8,{category:'Meaty',diet:'meat',description:'Inklusive: Pommes, Zwiebelsenf'})]}),MONTAG).daten.restaurants[0].days[MONTAG][0];
+  assert.equal(anders.name+'|'+anders.description+'|'+anders.diet,'Käsekrainer Pommes|Inklusive: Zwiebelsenf|meat'); // gleicher Inhalt: eigener Wortlaut
+  const mehr=einsetzen(eigen('mensa',wort),quelle('mensa',{[MONTAG]:[gericht('Käsekrainer',5.8,{category:'Meaty',description:'Inklusive: Pommes, Kren'})]}),MONTAG).daten.restaurants[0].days[MONTAG][0];
+  assert.equal(mehr.description,'Inklusive: Pommes, Kren'); // neuer Inhalt: Quelle
+  const zu=einsetzen(eigen('mensa',{}),quelle('mensa',{[MONTAG]:[gericht('Geschlossen',null,{category:'Hinweis'})]}),MONTAG).daten.restaurants[0].days;
+  assert.equal((zu[MONTAG]||[]).length,0); // geschlossen und nichts Eigenes: keine leere Karte
   const finn={[MONTAG]:[gericht('Pasta',10,kombi)]};
   assert.deepEqual(einsetzen(eigen('finn',finn),quelle('finn',{[MONTAG]:[gericht('Pasta',10)]}),MONTAG).daten.restaurants[0].days,finn); // Kombipreis fehlt
 });
@@ -53,7 +64,7 @@ test('fehlt die eigene Lesung, füllt die gemeinsame Quelle; andere Lokale und W
   assert.deepEqual(einsetzen(daten,q,'2026-12-21').daten,daten);
   // Geschlossen: neben dem Hinweis steht nie ein Preis („X €“); hat die eigene Lesung einen Hinweis, bleibt ihr Wortlaut.
   const zu={name:'Geschlossen',price:null,category:'Hinweis',diet:'unknown',priceLabel:'geschlossen'},eigener={...zu,name:'Feiertag',priceLabel:' '};
-  assert.equal(einsetzen(eigen('lia',{}),quelle('lia',{[MONTAG]:[zu]}),MONTAG).daten.restaurants[0].days[MONTAG][0].priceLabel,' ');
+  assert.equal(einsetzen(eigen('lia',{}),quelle('lia',{[MONTAG]:[gericht('Curry',null),zu]}),MONTAG).daten.restaurants[0].days[MONTAG][1].priceLabel,' ');
   assert.equal(einsetzen(eigen('lia',{[MONTAG]:[eigener]}),quelle('lia',{[MONTAG]:[zu]}),MONTAG).daten.restaurants[0].days[MONTAG][0].name,'Feiertag');
 });
 

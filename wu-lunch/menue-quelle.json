@@ -1,10 +1,16 @@
 {
   "hinweis": "Schalter für Webseite, App und je Lokal: true = Menüs von mittagsmenueheute.at (derselbe Betreiber), false = eigene Lesung. Wirkt ohne neue App-Version nach höchstens 10 Minuten. Ist alles false, wird dort nichts abgerufen.",
-  "url": "",
-  "web": false,
+  "url": "https://mittagsmenueheute.at/api/wufood",
+  "web": true,
   "app": false,
   "lokale": {
-    "finn": false, "campus": false, "karmafood": false, "lia": false,
-    "gruenehuette": false, "glashaus": false, "mensa": false, "omakueche": false
+    "finn": true,
+    "campus": true,
+    "karmafood": false,
+    "lia": true,
+    "gruenehuette": true,
+    "glashaus": true,
+    "mensa": true,
+    "omakueche": false
   }
 }
