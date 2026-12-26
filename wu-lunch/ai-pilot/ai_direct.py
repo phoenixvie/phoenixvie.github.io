@@ -25,6 +25,7 @@ from bs4 import BeautifulSoup, Comment
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from source_archive import capture, failure, owner
+from abruf_schutz import ZuLange, frist, stuecke
 from robots_check import ensure_allowed
 from menu_sanity import clean_item, row_issues
 import claude_ai
@@ -123,6 +124,14 @@ SESSION = requests.Session()
 SESSION.headers.update({"User-Agent":"WU-Lunch-AI-Experiment/1.0 (+https://wufood.at/wu-lunch/)"})
 
 def safe_source_get(url, max_bytes=8_000_000):
+    """Originalquelle laden, höchstens 90 Sekunden samt robots.txt, Kopfzeilen und Weiterleitungen."""
+    try:
+        with frist(90):
+            return _source_get(url, max_bytes)
+    except ZuLange as fehler:
+        raise ValueError(str(fehler)) from fehler
+
+def _source_get(url, max_bytes):
     """Download the source document, following only explicitly allowed HTTPS hosts."""
     for _ in range(5):
         u=urlparse(url)
@@ -136,7 +145,7 @@ def safe_source_get(url, max_bytes=8_000_000):
             continue
         response.raise_for_status()
         content=bytearray()
-        for block in response.iter_content(65536):
+        for block in stuecke(response):
             content.extend(block)
             if len(content)>max_bytes:
                 response.close()

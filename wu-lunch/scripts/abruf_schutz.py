@@ -5,6 +5,12 @@ unten genannten Dienste mehr Rechte als ein normaler Besucher. Deshalb wird jede
 auch jede einzelne Weiterleitung. Eigene Aufrufe dieser Dienste laufen nicht über diesen Baustein.
 """
 import os
+import re
+import signal
+import threading
+import time
+import unicodedata
+from contextlib import contextmanager
 from urllib.parse import urljoin, urlparse
 
 # Der Host selbst und alles darunter. Reine Inhaltsadressen (cdnjs.cloudflare.com, fonts.googleapis.com) bleiben frei.
@@ -24,8 +30,73 @@ class GesperrtesZiel(ValueError):
     """Eine fremde Seite wollte zu einem Dienst mit eigenen Zugängen führen."""
 
 
+class ZuLange(Exception):
+    """Abruf und Lesen eines Lokals dauern zu lange. Bewusst kein OSError: sonst hielte requests es für einen Lesefehler."""
+
+
+def frist_start(sekunden):
+    """Ab jetzt bricht die Arbeit nach dieser Zeit ab, auch mitten in einem tröpfelnden Abruf oder einem Textausdruck.
+
+    Fängt ein Leser den Abbruch selbst ab, kommt er alle fünf Sekunden wieder. Neuer Aufruf = neue Frist.
+    """
+    if threading.current_thread() is not threading.main_thread():
+        return
+
+    def abbruch(*_):
+        raise ZuLange(f"Lesen dauert länger als {sekunden} Sekunden")
+    signal.signal(signal.SIGALRM, abbruch)
+    signal.setitimer(signal.ITIMER_REAL, sekunden, 5)
+
+
+def frist_ende():
+    if threading.current_thread() is threading.main_thread():
+        signal.setitimer(signal.ITIMER_REAL, 0)
+
+
+@contextmanager
+def frist(sekunden):
+    """Wie frist_start/frist_ende. Eine äußere Frist läuft weiter und wird durch die innere nie verlängert."""
+    haupt = threading.current_thread() is threading.main_thread()
+    aussen = signal.getitimer(signal.ITIMER_REAL)[0] if haupt else 0
+    handler, start = signal.getsignal(signal.SIGALRM) if haupt else None, time.monotonic()
+    frist_start(min(sekunden, aussen) if aussen else sekunden)
+    try:
+        yield
+    finally:
+        frist_ende()
+        if aussen:
+            signal.signal(signal.SIGALRM, handler)
+            signal.setitimer(signal.ITIMER_REAL, max(0.05, aussen - (time.monotonic() - start)), 5)
+
+
+def stuecke(antwort, sekunden=60):
+    """Inhalt einer Antwort (stream=True) in Stücken, so wie er ankommt, insgesamt höchstens so lange wie sekunden.
+
+    iter_content wartet dagegen auf volle 64 KB: Ein tröpfelnder Server hielte damit den ganzen Import auf.
+    """
+    if not hasattr(getattr(antwort, "raw", None), "read1"):
+        yield from antwort.iter_content(65536)
+        return
+    import requests   # nur hier: robots_check läuft auch ohne
+    import urllib3
+    ende = time.monotonic() + sekunden
+    try:
+        while block := antwort.raw.read1(65536, decode_content=True):
+            yield block
+            if time.monotonic() > ende:
+                raise ValueError("Abruf dauert zu lange")
+    except urllib3.exceptions.HTTPError as fehler:   # wie iter_content, damit die Aufrufer es noch einmal versuchen
+        raise requests.exceptions.ChunkedEncodingError(fehler) from fehler
+
+
 def gesperrt(url):
+    # Benutzerteil und Rückwärtsstrich lesen Python und das Abrufprogramm verschieden; ein Lokal braucht beides nie
+    if "\\" in str(url) or "@" in urlparse(str(url)).netloc:
+        return True
     host = (urlparse(str(url)).hostname or "").rstrip(".").lower()
+    # Nur schlichte Namen (Umlaute erlaubt): Andere Schreibweisen löst erst das Abrufprogramm auf, die Liste sähe das Ziel nicht
+    if not host or not re.fullmatch(r"[\w.-]+", host) or not host.isascii() and unicodedata.normalize("NFKC", host) != host:
+        return True
     return any(host == name or host.endswith("." + name) for name in GESPERRT)
 
 

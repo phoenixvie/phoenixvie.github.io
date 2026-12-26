@@ -410,7 +410,8 @@ def run(*, offline=False):
                                        max_pro_tag=REVIEWS_PER_DAY):
                     try:
                         for issue in review_with_luna([r], week, key):
-                            note(issue, 'luna')
+                            # Geprüft wurde genau dieses Lokal: Der Hinweis gehört ihm, egal welche Kennung die KI nennt
+                            note({**issue, 'restaurant': r['id']}, 'luna')
                     except claude_ai.StapelOffen as open_batch:
                         waiting[r['id']] = str(open_batch)[:200]
                     except Exception as exc:
