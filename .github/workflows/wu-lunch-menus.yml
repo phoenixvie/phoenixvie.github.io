@@ -110,6 +110,7 @@ jobs:
       - name: Privates Quellen-Archiv holen
         if: env.HAS_SOURCE_ARCHIVE == 'true'
         continue-on-error: true
+        timeout-minutes: 4
         uses: actions/checkout@v4
         with:
           repository: phoenixvie/wufood-quellen-archiv
@@ -158,6 +159,8 @@ jobs:
           python wu-lunch/scripts/run_step.py mensa_ai python wu-lunch/scripts/update_mensa_ai.py
       - name: Mensa-Original und KI-Kandidat zur Prüfung sichern
         if: always() && steps.guard.outputs.skip == 'false'
+        continue-on-error: true
+        timeout-minutes: 3
         uses: actions/upload-artifact@v4
         with:
           name: mensa-source-and-candidate
@@ -178,6 +181,7 @@ jobs:
       - name: Topf Wochenkarte – Browser plus KI-Kontrolle (Claude) aller Tabs
         if: steps.guard.outputs.skip == 'false'
         continue-on-error: true
+        timeout-minutes: 12
         shell: bash
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -194,7 +198,8 @@ jobs:
           # Fremde Pakete ohne den Claude-Schlüssel in der Umgebung installieren.
           env -u ANTHROPIC_API_KEY pip install 'playwright>=1.50,<2'
           env -u ANTHROPIC_API_KEY python -m playwright install --with-deps chromium
-          python wu-lunch/scripts/run_step.py topf_browser python wu-lunch/scripts/update_topf_browser.py
+          # Eigene Frist vor der des Schritts: beendet auch das Kindprogramm, damit nach der Freigabe nichts mehr schreibt.
+          timeout -k 10 480 python wu-lunch/scripts/run_step.py topf_browser python wu-lunch/scripts/update_topf_browser.py
       - name: Claude prüft jede neue/geänderte Mittagsspeisekarte
         # Folgeläufe holen nur Stapel-Ergebnisse ab; das zusätzliche Audit läuft einmal je Import.
         if: steps.guard.outputs.skip == 'false' && (inputs.folge || '0') == '0'
@@ -232,12 +237,19 @@ jobs:
         run: python wu-lunch/scripts/run_step.py observe python wu-lunch/scripts/observe_publication.py --import-scan
       - name: Verwendete Originalquellen bei Menüänderung im privaten Archiv sichern (Fehlersuche, begrenzte Aufbewahrung)
         if: always() && steps.guard.outputs.skip == 'false'
-        run: python wu-lunch/scripts/run_step.py source_archive python wu-lunch/scripts/source_archive.py
+        continue-on-error: true
+        timeout-minutes: 3
+        run: timeout -k 5 150 python wu-lunch/scripts/run_step.py source_archive python wu-lunch/scripts/source_archive.py
       - name: Tatsächliche Abrufe und Datenänderungen protokollieren
         if: always() && steps.guard.outputs.skip == 'false'
+        continue-on-error: true
+        timeout-minutes: 2
         run: python wu-lunch/scripts/run_step.py finish
       - name: Geprüfte Wochenkarte ins Admin-Archiv sichern
+        # Nebensache: Das Archiv darf das Veröffentlichen der Menüs weder verhindern noch aufhalten.
         if: steps.guard.outputs.skip == 'false'
+        continue-on-error: true
+        timeout-minutes: 3
         shell: bash
         env:
           # The project URL is public; only the API secret is stored in GitHub.
@@ -252,12 +264,14 @@ jobs:
             exit 0
           fi
           payload="$(jq -c --arg commit "${GITHUB_SHA}" '{week_start:.weekStart,menu_data:.,source_commit:$commit}' wu-lunch/data/menus.json)"
-          curl --fail-with-body --silent --show-error --retry 3 --connect-timeout 10 \
+          printf '%s' "${payload}" | curl --fail-with-body --silent --show-error --retry 2 --retry-max-time 60 \
+            --connect-timeout 10 --max-time 30 \
             -X POST "${SUPABASE_URL}/rest/v1/menu_history?on_conflict=week_start" \
             -H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}" \
             -H "Content-Type: application/json" \
             -H "Prefer: resolution=merge-duplicates,return=minimal" \
-            --data "${payload}"
+            --data-binary @- \
+            || { echo "::warning::Admin-Archiv nicht erreichbar, Menüs werden trotzdem veröffentlicht."; exit 1; }
       - id: publish
         name: Änderungen nur bei Bedarf veröffentlichen
         if: steps.guard.outputs.skip == 'false'
@@ -297,9 +311,10 @@ jobs:
             python wu-lunch/scripts/run_step.py mensa_ai_retry python wu-lunch/scripts/update_mensa_ai.py
             python wu-lunch/scripts/run_step.py html_ai_retry python wu-lunch/scripts/repair_menus_ai.py --max-calls 7
             python wu-lunch/scripts/run_step.py menu_sanity_retry python wu-lunch/scripts/menu_sanity.py
-            python wu-lunch/scripts/run_step.py observe python wu-lunch/scripts/observe_publication.py --import-scan
-            python wu-lunch/scripts/run_step.py source_archive python wu-lunch/scripts/source_archive.py
-            python wu-lunch/scripts/run_step.py finish
+            # Nebensachen: halten die Veröffentlichung auch hier nicht auf.
+            timeout -k 5 480 python wu-lunch/scripts/run_step.py observe python wu-lunch/scripts/observe_publication.py --import-scan || echo "::warning::Beobachtung übersprungen"
+            timeout -k 5 150 python wu-lunch/scripts/run_step.py source_archive python wu-lunch/scripts/source_archive.py || echo "::warning::Quellen-Archiv übersprungen"
+            python wu-lunch/scripts/run_step.py finish || echo "::warning::Protokoll übersprungen"
           done
           echo "::error::Menüimport konnte nach drei Konfliktversuchen nicht veröffentlicht werden."
           exit 1
