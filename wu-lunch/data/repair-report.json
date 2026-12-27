@@ -1,26 +1,50 @@
 {
-  "checked_at": "2026-12-26T23:54:11+01:00",
+  "checked_at": "2026-12-27T01:34:02+01:00",
   "week_start": "2026-12-28",
   "model": "claude-sonnet-5-5",
-  "api_calls": 3,
+  "api_calls": 7,
   "results": [
     {
       "restaurant": "lia",
-      "action": "failed_no_changes",
+      "action": "waiting_batch",
       "repairs": [],
-      "error": "html_ai/lia: Tagesgrenze von 8 Stapel-Anfragen erreicht (Eingabe ändert sich ständig)"
+      "note": "html_ai/lia: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+    },
+    {
+      "restaurant": "campus",
+      "action": "waiting_batch",
+      "repairs": [],
+      "note": "html_ai/campus: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+    },
+    {
+      "restaurant": "glashaus",
+      "action": "waiting_batch",
+      "repairs": [],
+      "note": "html_ai/glashaus: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+    },
+    {
+      "restaurant": "gruenehuette",
+      "action": "waiting_batch",
+      "repairs": [],
+      "note": "html_ai/gruenehuette: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
     },
     {
       "restaurant": "baschly",
-      "action": "failed_no_changes",
+      "action": "waiting_batch",
       "repairs": [],
-      "error": "html_ai/baschly: Tagesgrenze von 8 Stapel-Anfragen erreicht (Eingabe ändert sich ständig)"
+      "note": "html_ai/baschly: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+    },
+    {
+      "restaurant": "losteria",
+      "action": "waiting_batch",
+      "repairs": [],
+      "note": "html_ai/losteria: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
     },
     {
       "restaurant": "karmafood",
-      "action": "failed_no_changes",
+      "action": "waiting_batch",
       "repairs": [],
-      "error": "html_ai/karmafood: Tagesgrenze von 8 Stapel-Anfragen erreicht (Eingabe ändert sich ständig)"
+      "note": "html_ai/karmafood: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
     },
     {
       "restaurant": "mensa",
