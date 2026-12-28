@@ -2,7 +2,7 @@
   "weekStart": "2026-12-28",
   "weekEnd": "2027-01-01",
   "timezone": "Europe/Vienna",
-  "checkedAt": "2026-12-28T17:31:21+01:00",
+  "checkedAt": "2026-12-28T17:34:55+01:00",
   "origin": "Originalquellen; Mensa KW45 direkt aus frisch heruntergeladener PDF geprüft (nicht durch bisherigen PDF-Parser)",
   "sources": [
     {
@@ -36,10 +36,10 @@
       "id": "lia",
       "name": "Lia Coffee WU",
       "url": "https://lia.coffee/",
-      "status": "not_published",
+      "status": "verified",
       "note": "",
-      "validFrom": null,
-      "validUntil": null
+      "validFrom": "2026-12-28",
+      "validUntil": "2027-01-01"
     },
     {
       "id": "campus",
@@ -223,16 +223,72 @@
       "name": "Lia Coffee WU",
       "monogram": "L",
       "url": "https://lia.coffee/",
-      "status": "not_published",
+      "status": "verified",
       "note": "",
-      "validFrom": null,
-      "validUntil": null,
+      "validFrom": "2026-12-28",
+      "validUntil": "2027-01-01",
       "days": {
-        "2026-12-28": [],
-        "2026-12-29": [],
-        "2026-12-30": [],
-        "2026-12-31": [],
-        "2027-01-01": []
+        "2026-12-28": [
+          {
+            "name": "Kein Tagesmenü",
+            "price": null,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Suppe oder Salat auf Wunsch; Preis nicht bestätigt; AG-Sticker -1,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
+        "2026-12-29": [
+          {
+            "name": "Kein Tagesmenü",
+            "price": null,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Suppe oder Salat auf Wunsch; Preis nicht bestätigt; AG-Sticker -1,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
+        "2026-12-30": [
+          {
+            "name": "Kein Tagesmenü",
+            "price": null,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Suppe oder Salat auf Wunsch; Preis nicht bestätigt; AG-Sticker -1,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
+        "2026-12-31": [
+          {
+            "name": "Kein Tagesmenü",
+            "price": null,
+            "category": "Hauptgericht",
+            "diet": "unknown",
+            "description": "Suppe oder Salat auf Wunsch; Preis nicht bestätigt; AG-Sticker -1,00 €",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": []
+          }
+        ],
+        "2027-01-01": [
+          {
+            "name": "Feiertag",
+            "price": null,
+            "category": "Hinweis",
+            "diet": "unknown",
+            "description": "",
+            "allergens": [],
+            "included_soup": null,
+            "included_choices": [],
+            "priceLabel": " "
+          }
+        ]
       }
     },
     {

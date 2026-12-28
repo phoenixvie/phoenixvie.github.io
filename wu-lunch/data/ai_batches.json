@@ -248,16 +248,55 @@
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "0fc3a4b8f719430f3d18882fbbf32a7f621d0d38e81113ca49e8a3f2fb0d0cae": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"reviewed_restaurants\":[\"lia\"],\"issues\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiUSjupT3vwxSYGB9zsVh",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 1322,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 1322,
+     "cache_read_input_tokens": 0,
+     "inference_geo": "global",
+     "input_tokens": 688,
+     "output_tokens": 26,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h0fc3a4b8f719430f3d18882fbbf32a7f621d0d38",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2026-12-28T16:33:17+00:00",
+   "genutzt_tag": "2026-12-28",
    "gesendet_am": "2026-12-28T16:32:04+00:00",
    "lokal": "lia",
    "modell": "claude-sonnet-5-5",
    "schritt": "menu_sanity",
    "stapel": "msgbatch_01MTtXqNk33ocvLAwC62533h",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
-   "workflow": "WU Lunch – Speisepläne aktualisieren"
+   "workflow": "WU Lunch – Speisepläne aktualisieren",
+   "zuletzt_genutzt": "2026-12-28T16:35:09+00:00"
   },
   "13071b8b51f3dd89820f33f8dbb0220668b12b1dcdce544a0bb14c1848138e6f": {
    "antwort": {
@@ -5334,6 +5373,13 @@
    "gesendet_am": "2026-12-28T09:27:28+00:00",
    "minuten": 1.0,
    "stapel": "msgbatch_01HEyMdUbYRa59VYkNpAxsn7"
+  },
+  {
+   "anfragen": 1,
+   "fertig_am": "2026-12-28T16:33:17+00:00",
+   "gesendet_am": "2026-12-28T16:32:04+00:00",
+   "minuten": 1.2,
+   "stapel": "msgbatch_01MTtXqNk33ocvLAwC62533h"
   }
  ],
  "stapel": {
@@ -5472,8 +5518,10 @@
   },
   "msgbatch_01MTtXqNk33ocvLAwC62533h": {
    "anzahl": 1,
+   "dauer_min": 1.2,
+   "fertig_am": "2026-12-28T16:33:17+00:00",
    "gesendet_am": "2026-12-28T16:32:04+00:00",
-   "status": "offen"
+   "status": "fertig"
   },
   "msgbatch_01NRzgAVEWmmgwJvpPWisW3U": {
    "anzahl": 7,
