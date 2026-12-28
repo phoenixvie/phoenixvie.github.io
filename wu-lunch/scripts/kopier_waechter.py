@@ -57,10 +57,10 @@ def treffer(antwort, begriff):
 
 
 def google(begriff, warten=5):
-    """Bis zu drei Versuche; ab dem zweiten nur die erste Ergebnisseite (bei seltenen Wörtern gibt es keine zweite, dann meldet der Dienst
-    „partial results“ und die Suche fiele jede Woche aus; Erfahrung mittagsmenueheute.at 23.12.2026)."""
+    """Bis zu drei Versuche, immer nur die erste Ergebnisseite: eine zweite gibt es bei seltenen Wörtern nicht („partial results“) und sie
+    kostet extra. udm=14 (nur Web-Treffer) halbiert den Preis seit 21.12.2026."""
     kosten = 0
-    for n, tiefe in enumerate((20, 10, 10)):
+    for n, tiefe in enumerate((10, 10, 10)):
         if n:
             time.sleep(warten * n)
         r = google_abfrage(begriff, tiefe)
@@ -72,7 +72,7 @@ def google(begriff, warten=5):
 
 
 def google_abfrage(begriff, tiefe):
-    body = json.dumps([{"keyword": '"' + begriff + '"', "location_code": 2040, "language_code": "de", "depth": tiefe}])
+    body = json.dumps([{"keyword": '"' + begriff + '"', "location_code": 2040, "language_code": "de", "depth": tiefe, "search_param": "&udm=14"}])
     out = subprocess.run(["curl", "-sS", "--max-time", "120", "-u", "proxy:injected", "-H", "Content-Type: application/json",
                           "-X", "POST", "https://api.dataforseo.com/v3/serp/google/organic/live/regular", "-d", body],
                          capture_output=True, text=True, check=True).stdout
