@@ -296,6 +296,9 @@ CLOSED = re.compile(r"\b(geschlossen|geschlossene\s+gesellschaft|ruhetag|betrieb
 # "Wir wünschen Frohe Weihnachten" bei Im Turm) – in der App mit 13,90 € bzw. 13,40 €. Grüße sind Hinweise ohne Preis.
 GREETING = re.compile(r"\b(frohe(?:s)?\s+(?:weihnacht(?:en|sfest)|fest|festtage|feiertage|neues\s+jahr)|"
                       r"schöne\s+(?:feiertage|festtage|weihnachten)|guten\s+rutsch|wir\s+wünschen)\b", re.I)
+# 28.12.2026: OX schrieb am 31.12. "Silvester A la carte ab 11 Uhr und Silvestermenü" und am 1.1. "Ab 16 Uhr geöffnet" –
+# in der App mit 13,90 €. "geöffnet" oder "à la carte" mit Uhrzeit ist ein Hinweis; "Filet à la carte" allein nicht.
+OPENING = re.compile(r"\bgeöffnet\b|\b[aà]\s+la\s+carte\b.*\buhr\b|\buhr\b.*\b[aà]\s+la\s+carte\b", re.I)
 
 
 # ---------------------------------------------------------------------------
@@ -1460,6 +1463,21 @@ def find_sorrymama(raw, monday):
     return images[0]
 
 
+def sorrymama_ende(raw, monday):
+    """Letzter Tag der Karte laut Seite ("28.12 – 31.12"), sonst der Freitag.
+
+    28.12.2026: Die Karte galt nur bis 31.12., wir zeigten sie auch am Feiertag 1.1. Ein Enddatum außerhalb der
+    Woche (Tippfehler) wird nicht verwendet.
+    """
+    period = re.search(r"Mittagskarte\s+\d{1,2}\.\d{1,2}\.?\s*[–-]\s*(\d{1,2})\.(\d{1,2})", html_text(raw))
+    friday = monday + timedelta(days=4)
+    if period:
+        for day in week_dates(monday):
+            if (day.day, day.month) == (int(period.group(1)), int(period.group(2))):
+                return day
+    return friday
+
+
 def ocr(image, scale=1):
     """Text eines Bildes (tesseract); `scale` vergrößert vorher für eine zweite, unabhängige Lesung."""
     import io
@@ -1627,7 +1645,9 @@ def fetch(identifier, url, monday, get=http_get):
     if identifier == "denns":
         return parse_denns(json.loads(raw.decode("utf-8")), monday)
     if identifier == "sorrymama":
-        return read_sorrymama(get(find_sorrymama(raw, monday)), monday)
+        last = sorrymama_ende(raw, monday).isoformat()
+        days = read_sorrymama(get(find_sorrymama(raw, monday)), monday)
+        return {day: rows for day, rows in days.items() if day <= last}
     if identifier == "hayashi":
         return hayashi_days(get(HAYASHI_IMAGE), monday)
     if identifier == "naschmarkt":
@@ -1663,10 +1683,12 @@ def check(days, monday):
                 raise ValueError(f"HTML-Zeichen im Gerichttext am {day}: {row['name'][:60]!r}")
             if row.get("price") is not None and not 2 <= row["price"] <= 45:
                 raise ValueError(f"unplausibler Preis am {day}: {row['price']}")
-            if CLOSED.search(row["name"]) or GREETING.search(row["name"]):
+            if CLOSED.search(row["name"]) or GREETING.search(row["name"]) or OPENING.search(row["name"]):
                 # "Restaurant geschlossen." ist ein Hinweis, kein Gericht: ohne Preis anzeigen
                 # (Im Turm, KW 48/2026: geschlossen, in der App stand daneben "13,40 €").
                 row["price"], row["priceLabel"] = None, " "
+                if "€" in str(row.get("description") or ""):   # auch der allgemeine Preis ("Mittagsmenü ab € 13,90")
+                    del row["description"]
     return days
 
 
