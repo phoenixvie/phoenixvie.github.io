@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-28T06:23:53+01:00",
+  "checked_at": "2026-12-28T06:40:39+01:00",
   "week_start": "2026-12-28",
   "model": "claude-sonnet-5-5",
   "api_calls": 5,
@@ -12,15 +12,59 @@
     },
     {
       "restaurant": "campus",
-      "action": "waiting_batch",
+      "issues": [
+        "missing_day",
+        "source_not_published"
+      ],
+      "action": "review_only",
       "repairs": [],
-      "note": "html_ai/campus: Claude-Stapel läuft (seit 2026-12-28T04:49:31+00:00)"
+      "validation_issues": [
+        "Quelle zeigt ältere Woche 21.12.26 – 24.12.26, nicht übernommen",
+        "Keine Preise in der Quelle angegeben",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://www.dascampus.at/dc-mittagsmenues": "3c2838a27200884a7d6e7ea16ada0044097e64e4e3405ba76d2b82689631a6a4"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 1744,
+        "output_tokens": 187,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
     },
     {
       "restaurant": "glashaus",
-      "action": "waiting_batch",
+      "issues": [
+        "missing_day",
+        "source_not_published"
+      ],
+      "action": "review_only",
       "repairs": [],
-      "note": "html_ai/glashaus: Claude-Stapel läuft (seit 2026-12-28T04:49:31+00:00)"
+      "validation_issues": [
+        "Die Quelle zeigt eine ältere Woche (21.–25.12.2026) und wird nicht als aktuelle Woche übernommen.",
+        "Für die Woche 28.12.2026–01.01.2027 ist kein Menü belegt.",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://www.dasglashaus.at/menues": "4abc94dd3db7e67cad16f3772b72761c891178e3b8fa308216c5f672759ad0e6"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 2233,
+        "output_tokens": 221,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
     },
     {
       "restaurant": "baschly",
