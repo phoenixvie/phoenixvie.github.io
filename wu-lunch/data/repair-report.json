@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-27T21:02:20+01:00",
+  "checked_at": "2026-12-28T05:32:01+01:00",
   "week_start": "2026-12-28",
   "model": "claude-sonnet-5-5",
-  "api_calls": 3,
+  "api_calls": 7,
   "results": [
     {
       "restaurant": "lia",
@@ -11,10 +11,34 @@
       "note": "html_ai/lia: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
     },
     {
+      "restaurant": "campus",
+      "action": "waiting_batch",
+      "repairs": [],
+      "note": "html_ai/campus: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+    },
+    {
+      "restaurant": "glashaus",
+      "action": "waiting_batch",
+      "repairs": [],
+      "note": "html_ai/glashaus: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+    },
+    {
+      "restaurant": "gruenehuette",
+      "action": "waiting_batch",
+      "repairs": [],
+      "note": "html_ai/gruenehuette: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+    },
+    {
       "restaurant": "baschly",
       "action": "waiting_batch",
       "repairs": [],
       "note": "html_ai/baschly: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+    },
+    {
+      "restaurant": "losteria",
+      "action": "waiting_batch",
+      "repairs": [],
+      "note": "html_ai/losteria: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
     },
     {
       "restaurant": "karmafood",
@@ -25,6 +49,7 @@
     {
       "restaurant": "mensa",
       "issues": [
+        "missing_day",
         "source_error"
       ],
       "action": "dedicated_pdf_ai",
@@ -32,13 +57,17 @@
     },
     {
       "restaurant": "topfdeckel",
-      "issues": [],
+      "issues": [
+        "missing_day",
+        "source_error"
+      ],
       "action": "browser_import",
       "repairs": []
     },
     {
       "restaurant": "finn",
       "issues": [
+        "missing_day",
         "source_not_published"
       ],
       "action": "dedicated_image_ai",
