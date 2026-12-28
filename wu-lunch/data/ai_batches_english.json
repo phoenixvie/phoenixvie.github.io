@@ -51,7 +51,7 @@
    "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – englische Menüs",
-   "zuletzt_genutzt": "2026-12-28T22:29:23+00:00"
+   "zuletzt_genutzt": "2026-12-28T22:49:55+00:00"
   },
   "7c49a00659ae1ad153aace8d8784dd3f9f4bd5b9c4cfed497a917693d0d1d6f9": {
    "antwort": {
@@ -107,15 +107,52 @@
    "zuletzt_genutzt": "2026-12-28T09:39:36+00:00"
   },
   "c59b58575f53db2d532708f141e689273630ce10a2e4104ab63e1e0247020072": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "text": "{\"faithful\":true,\"problems\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CiUv2qVN2irb3gi6qqhMb",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "inference_geo": "global",
+     "input_tokens": 391,
+     "output_tokens": 17,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "hc59b58575f53db2d532708f141e689273630ce10",
+   "fehler": null,
+   "fertig_am": "2026-12-28T22:30:28+00:00",
+   "genutzt_tag": "2026-12-28",
    "gesendet_am": "2026-12-28T22:29:23+00:00",
    "lokal": "",
    "modell": "claude-haiku-5-5",
    "schritt": "uebersetzung",
    "stapel": "msgbatch_013KwZ5GCSJwQsxyKWhbmSed",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
-   "workflow": "WU Lunch – englische Menüs"
+   "workflow": "WU Lunch – englische Menüs",
+   "zuletzt_genutzt": "2026-12-28T22:49:55+00:00"
   },
   "fa2f320ee7c6966d59ca9edf6bfc85a9379f8c9c65b5eecd1c974a4846f54dc8": {
    "antwort": {
@@ -276,13 +313,22 @@
    "gesendet_am": "2026-12-28T16:36:19+00:00",
    "minuten": 1.6,
    "stapel": "msgbatch_013qAFbom4dDLhPe7s3Ck1zw"
+  },
+  {
+   "anfragen": 1,
+   "fertig_am": "2026-12-28T22:30:28+00:00",
+   "gesendet_am": "2026-12-28T22:29:23+00:00",
+   "minuten": 1.1,
+   "stapel": "msgbatch_013KwZ5GCSJwQsxyKWhbmSed"
   }
  ],
  "stapel": {
   "msgbatch_013KwZ5GCSJwQsxyKWhbmSed": {
    "anzahl": 1,
+   "dauer_min": 1.1,
+   "fertig_am": "2026-12-28T22:30:28+00:00",
    "gesendet_am": "2026-12-28T22:29:23+00:00",
-   "status": "offen"
+   "status": "fertig"
   },
   "msgbatch_013qAFbom4dDLhPe7s3Ck1zw": {
    "anzahl": 1,
