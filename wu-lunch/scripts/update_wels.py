@@ -1317,15 +1317,17 @@ def parse_ox(text, monday):
 # ---------------------------------------------------------------------------
 
 def find_goesser_pdfs(raw):
+    # 29.12.2026: Der Plan für Jänner hieß "Menueplan-Jaenner27.pdf" statt "MONATSPLAN-…" und wurde nicht gefunden.
     text = raw.decode("utf-8", "replace").replace("\\/", "/")
-    found = sorted(set(re.findall(r"https://www\.goesserbraeu\.at/[^\"'\\&<> ]*MONATSPLAN[^\"'\\&<> ]*\.pdf", text, re.I)))
+    found = sorted(set(re.findall(r"https://www\.goesserbraeu\.at/[^\"'\\&<> ]*(?:MONATS|MEN(?:UE|U|Ü|%C3%9C|%C3%BC))-?PLAN"
+                                  r"[^\"'\\&<> ]*\.pdf", text, re.I)))
     if not found:
         raise NotThisWeek("Gösserbräu: kein Monatsplan verlinkt")
     return found
 
 
 def parse_goesser(text, monday):
-    marks = list(re.finditer(r"\b(\d{2})\.(\d{2})\.(\d{2})\b", text))
+    marks = list(re.finditer(r"\b(\d{2})\.(\d{2})\.(?:20)?(\d{2})\b", text))   # "31.12.26" und "01.01.2027"
     days = {}
     for index, mark in enumerate(marks):
         try:
@@ -1339,8 +1341,9 @@ def parse_goesser(text, monday):
         for line in lines_of(chunk):
             if re.fullmatch(r"(Mo|Di|Mi|Do|Fr|Sa|So)\.", line):
                 continue
-            veggie = bool(re.search(r"/?\s*veg\w*\s*$", line, re.I))
-            name = re.sub(r"\s*/?\s*veg\w*\s*$", "", line, flags=re.I)
+            # "… in Schinkenrahmsauce oder vegetarisch" ist eine Wahl, kein vegetarisches Gericht: Wortlaut behalten.
+            veggie = re.search(r"(?<!\boder)(?<!\bod\.)[\s/–-]+veg\w*\s*$", line, re.I)
+            name = line[:veggie.start()] if veggie else line
             # Allergen-Kennbuchstaben am Zeilenende ("ACGLM", "A,C,G,L", "A F M L") gehören nicht zum Namen.
             name = re.sub(r"(?<=[a-zäöüß.\")])\s*(?:[A-R]\s?,?\s?){2,}$", "", name)
             entries.append(dish(name, None, priceLabel=" ", description="Vegetarisch" if veggie else ""))

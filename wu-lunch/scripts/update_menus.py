@@ -574,7 +574,11 @@ def parse_losteria(raw):
             if isinstance(node,str):
                 s=tidy(node)
                 if s:paragraphs.append(s)
-            if len(" ".join(paragraphs))>450:break
+            if len(" ".join(paragraphs))>450:
+                # Letztes Gericht (29.12.2026, Tortina): Danach folgen lange Hinweise. Der Text bis zum ersten Preis gehört dazu.
+                priced=next((i for i,s in enumerate(paragraphs) if euros(s) is not None),None)
+                if priced is not None:paragraphs=paragraphs[:priced+1]
+                break
         desc=tidy(" ".join(paragraphs)); cost=euros(desc)
         if cost is not None and len(desc)<450:
             items.append(make_item(heading.lower().title(),cost,"Saisonkarte","unknown",desc[:180]))
