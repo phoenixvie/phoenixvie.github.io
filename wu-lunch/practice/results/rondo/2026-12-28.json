@@ -1,6 +1,50 @@
 {
- "ai": null,
- "detail": null,
+ "ai": {
+  "days": {
+   "2026-12-28": [
+    {
+     "name": "Berner Würstel mit Pommes frites und Zwiebelragout",
+     "price": 13.8
+    },
+    {
+     "name": "Gebratene Kaspressknödel mit Gemüsebouquet, Dip und Salat",
+     "price": 13.3
+    }
+   ],
+   "2026-12-29": [
+    {
+     "name": "Wiener Schnitzel vom Steirerschwein mit Erbsenreis",
+     "price": 13.8
+    },
+    {
+     "name": "Pasta mit Ratatouillegemüse, Parmesan und Blattsalat",
+     "price": 13.3
+    }
+   ],
+   "2026-12-30": [
+    {
+     "name": "Rondo Cheeseburger mit Sauerrahmdip und spicy Wedges",
+     "price": 13.8
+    },
+    {
+     "name": "Käsespätzle mit Röstzwiebel und Blattsalat",
+     "price": 13.3
+    }
+   ]
+  },
+  "ok": true
+ },
+ "detail": {
+  "agreement": 0.706,
+  "only_ai": [],
+  "only_generic": [
+   "2026-12-28: suppe oder salat",
+   "2026-12-29: suppe oder salat",
+   "2026-12-30: suppe oder salat",
+   "2026-12-31: das rondo team wünscht einen guten rutsch ins neue jahr",
+   "2027-01-01: wir haben ab 4 jänner"
+  ]
+ },
  "generic": {
   "days": {
    "2026-12-28": [
@@ -62,6 +106,6 @@
   "ok": true
  },
  "id": "rondo",
- "verdict": "nur_ersatzleser",
+ "verdict": "mehr_gelesen",
  "week": "2026-12-28"
 }
