@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-30T10:32:04+01:00",
+  "checked_at": "2026-12-30T11:46:06+01:00",
   "week_start": "2026-12-28",
   "model": "claude-sonnet-5-5",
   "api_calls": 6,
@@ -12,15 +12,59 @@
     },
     {
       "restaurant": "campus",
-      "action": "waiting_batch",
+      "issues": [
+        "missing_day",
+        "source_not_published"
+      ],
+      "action": "review_only",
       "repairs": [],
-      "note": "html_ai/campus: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "validation_issues": [
+        "Quelle zeigt eine ältere Woche (21.12.26 – 24.12.26), nicht die angefragte Woche.",
+        "Keine Preise in der Quelle sichtbar.",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://www.dascampus.at/dc-mittagsmenues": "369ea3523138a21e04e0d5ae2259dfd48d110f1b777e41fb275ed2a8f134db3f"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 1745,
+        "output_tokens": 202,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
     },
     {
       "restaurant": "glashaus",
-      "action": "waiting_batch",
+      "issues": [
+        "missing_day",
+        "source_not_published"
+      ],
+      "action": "review_only",
       "repairs": [],
-      "note": "html_ai/glashaus: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "validation_issues": [
+        "Quelle zeigt ältere Woche (21.–25. Dez. 2026), nicht die angefragte Woche 28.12.2026–01.01.2027.",
+        "Es wurden keine Gerichte aus der älteren Woche übernommen.",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://www.dasglashaus.at/menues": "2fe0af216a0a6d7f7a31f733e9bef06dde001949f2c20fafef569d38e906277d"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 2233,
+        "output_tokens": 242,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2443
+      }
     },
     {
       "restaurant": "baschly",
@@ -30,9 +74,28 @@
     },
     {
       "restaurant": "losteria",
-      "action": "waiting_batch",
+      "issues": [],
+      "action": "review_only",
       "repairs": [],
-      "note": "html_ai/losteria: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "validation_issues": [
+        "Keine Gerichte oder Preise in der Quelle lesbar.",
+        "Menu della Casa startet laut Seite erst in Kürze, daher kein aktuelles Angebot belegt.",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://losteria.net/at/menue/menu-della-casa/": "f0b4d33beac868216fe6dbf93820e4657cf982d76626c78e4d1585c35a28b747"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 1130,
+        "output_tokens": 259,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
     },
     {
       "restaurant": "karmafood",
