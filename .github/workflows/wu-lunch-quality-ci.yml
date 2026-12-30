@@ -50,7 +50,9 @@ jobs:
           python -m py_compile wu-lunch/ai-pilot/ai_direct.py
           python -m py_compile wu-lunch/scripts/menu_sanity.py
       - name: Regression tests (no network, no model calls)
-        run: python -m unittest discover -s wu-lunch/scripts -p 'test_*.py' -v
+        run: |
+          python -m unittest discover -s wu-lunch/scripts -p 'test_*.py' -v
+          python -m unittest discover -s wu-lunch/ai-pilot -p 'test_*.py' -v
       - name: Final menu sanity checks on current data (read-only, no model calls)
         run: python wu-lunch/scripts/menu_sanity.py --offline
       - name: Check inline frontend JavaScript syntax

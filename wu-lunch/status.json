@@ -1,71 +1,62 @@
 {
-  "checked_at": "2026-12-23T10:45:05+01:00",
-  "week_start": "2026-12-21",
-  "week_end": "2026-12-25",
+  "checked_at": "2026-12-30T10:31:21+01:00",
+  "week_start": "2026-12-28",
+  "week_end": "2027-01-01",
   "health": "degraded",
   "sources": {
     "karmafood": {
-      "state": "ok",
-      "last_success": "2026-12-23T10:45:19+01:00",
-      "checked_at": "2026-12-23T10:45:19+01:00",
+      "state": "not_published",
+      "last_success": "2026-12-25T18:46:17+01:00",
+      "checked_at": "2026-12-30T10:31:34+01:00",
       "consecutive_failures": 0,
       "content_sha256": "ac693b408ba682a054b5474e4a3ded1eb1786e135a9542fe0d3234f235abec3d",
       "gelesen_sha256": "ac693b408ba682a054b5474e4a3ded1eb1786e135a9542fe0d3234f235abec3d",
       "source_image": null,
       "review_version": null,
       "review_week_start": "2026-12-21",
-      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-vegan-Lunch-Wien-KW52.pdf?v=1797763121"
+      "source_pdf": "https://cdn.shopify.com/s/files/1/0616/3647/7178/files/Karma-Food-vegan-Lunch-Wien-KW52.pdf?v=1797763121",
+      "note": "Karma Food: nur ein Plan für eine andere Woche veröffentlicht"
     },
     "finn": {
-      "state": "cached",
+      "state": "not_published",
       "last_success": "2026-12-22T12:21:51+01:00",
-      "checked_at": "2026-12-23T10:45:19+01:00",
+      "checked_at": "2026-12-30T10:31:34+01:00",
       "consecutive_failures": 0,
       "content_sha256": "6d4abfded03cb6c93def07cab89bd04123695ef973089aaea86fe7d6de57a339",
       "source_image": "https://cdn.shopify.com/s/files/1/0292/5182/9839/files/FINN_kw52.jpg?v=1797772258",
       "review_version": "image-v2-year-warning",
       "review_week_start": "2026-12-21",
-      "source_pdf": null
+      "source_pdf": null,
+      "note": "Finn: aktuelle deutschsprachige Wochenkarte noch nicht veröffentlicht"
     },
     "omakueche": {
       "state": "recurring",
-      "last_success": "2026-12-23T10:45:05+01:00",
+      "last_success": "2026-12-30T10:31:21+01:00",
       "consecutive_failures": 0,
       "note": "Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"
     },
     "mensa": {
-      "state": "review_pending",
-      "last_success": "2026-12-23T10:45:17+01:00",
-      "consecutive_failures": 0,
-      "parser_version": "ai-pdf-11-short-week",
-      "content_sha256": null,
-      "model": "claude-sonnet-5-5",
-      "usage": {
-        "model": "claude-sonnet-5-5",
-        "input_tokens": 5652,
-        "output_tokens": 5210,
-        "cache_read_input_tokens": 7390,
-        "cache_creation_input_tokens": 0
-      },
-      "note": "Freigabeprüfung läuft (Claude-Stapel, Ergebnis im nächsten Lauf): menu_sanity/mensa: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "state": "error",
+      "error": "Mensa: kein verifiziertes aktuelles Original-PDF: Mensa: PDF-Woche nicht unabhängig verifiziert | Mensa: PDF-Woche nicht unabhängig verifiziert",
+      "last_success": "2026-12-23T11:47:21+01:00",
+      "consecutive_failures": 120,
+      "content_sha256": "6a114b139d436e483a0b1f1841d2346e83329c0de9e85b76da364855472f0310"
     },
     "glashaus": {
-      "state": "cached",
+      "state": "not_published",
       "last_success": "2026-12-22T12:21:39+01:00",
       "consecutive_failures": 0,
-      "parser_version": null,
-      "content_sha256": "c444631fd29891ae85bb84914655d9f9e84359a55e9434d3067b9a6538c8500f"
+      "note": "Glashaus: Plan nicht von aktueller Woche (zeigt 2026-12-21 bis 2026-12-25)"
     },
     "campus": {
-      "state": "cached",
+      "state": "not_published",
       "last_success": "2026-12-22T12:17:47+01:00",
       "consecutive_failures": 0,
-      "parser_version": null,
-      "content_sha256": "0892142d4e5f7d78d74568b505e1b4d9702b21f0eeefce27c1dde9e71bea81c6"
+      "note": "Campus: Plan nicht von aktueller Woche (zeigt 2026-12-21 bis 2026-12-24)"
     },
     "baschly": {
       "state": "ok",
-      "last_success": "2026-12-23T10:45:05+01:00",
+      "last_success": "2026-12-30T10:31:21+01:00",
       "consecutive_failures": 0,
       "parser_version": 2,
       "note": "Baschly meldet eine Pause",
@@ -79,92 +70,90 @@
       "content_sha256": null
     },
     "topfdeckel": {
-      "state": "ok_browser",
-      "last_success": "2026-12-23T10:45:55+01:00",
-      "consecutive_failures": 0,
-      "day_sha256": {
-        "2026-12-21": "3483b42d736f268001f245479e361dd89d78121be249e430ba1f78d52f861a78",
-        "2026-12-22": "733a11d7e1495022cc416f5b90c04086fc119b4663b9f6c9f41feae5801d073b",
-        "2026-12-23": "3c61da5ab7864eeffdc406c2b8b5ebec7a1fab7cadb91d04c1e77b7a3e5d59b0",
-        "2026-12-24": "2a0440b6db588ebf39a4d364851a6cd46c5fa2989b0560659248b039c37516c1",
-        "2026-12-25": "0ac63a8fd8eb30b225a21ef27f5438ec838d7c602cab424f0f7d070f3276fb67"
-      }
+      "state": "error",
+      "error": "ValueError: Topf&Deckel: Menübereich fehlt: {'starters', 'vorspeisen', 'suppen & vorspeisen'}",
+      "last_success": "2026-12-25T18:47:01+01:00",
+      "consecutive_failures": 44,
+      "content_sha256": null
     },
     "gruenehuette": {
       "state": "cached",
-      "last_success": "2026-12-22T12:17:47+01:00",
+      "last_success": "2026-12-28T10:21:18+01:00",
       "consecutive_failures": 0,
       "parser_version": null,
-      "content_sha256": "3d89d6e72fad8392805410914ed167df8c6782e00d6873ed995f1b2640f350e0",
+      "content_sha256": "cd68bfea73d40759bac6d4ded7779f5d687833048fbf73e804e98dba537cbe36",
       "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     },
     "lia": {
       "state": "cached",
-      "last_success": "2026-12-22T12:45:07+01:00",
+      "last_success": "2026-12-29T10:01:50+01:00",
       "consecutive_failures": 0,
       "parser_version": 4,
-      "content_sha256": "9c4c3f5fb593a229826638229cc98031b88d212e1c5bae469d760bd2f02d1155",
+      "content_sha256": null,
       "note": "Wochenkarte bereits geprüft veröffentlicht; kein erneuter Abruf"
     }
   },
-  "problems": [],
+  "problems": [
+    "topfdeckel: ValueError: Topf&Deckel: Menübereich fehlt: {'starters', 'vorspeisen', 'suppen & vorspeisen'}",
+    "mensa: Mensa: kein verifiziertes aktuelles Original-PDF: Mensa: PDF-Woche nicht unabhängig verifiziert | Mensa: PDF-Woche nicht unabhängig verifiziert"
+  ],
   "schedule_url": "update-policy.json",
   "format_version": 1,
   "ai_repair": {
     "lia": {
-      "last_checked": "2026-12-22T13:45:07+01:00",
+      "last_checked": "2026-12-28T07:36:23+01:00",
       "review_version": "complete-v4-row-evidence",
-      "review_week_start": "2026-12-21",
-      "source_fingerprint": "9c4c3f5fb593a229826638229cc98031b88d212e1c5bae469d760bd2f02d1155",
+      "review_week_start": "2026-12-28",
+      "source_fingerprint": null,
       "model": "claude-sonnet-5-5",
       "action": "failed_no_changes",
       "repairs": 0,
       "error": "html_ai/lia: Tagesgrenze von 8 Stapel-Anfragen erreicht (Eingabe ändert sich ständig)"
     },
     "campus": {
-      "last_checked": "2026-12-22T12:45:54+01:00",
+      "last_checked": "2026-12-29T10:07:40+01:00",
       "review_version": "complete-v4-row-evidence",
-      "review_week_start": "2026-12-21",
-      "source_fingerprint": "0892142d4e5f7d78d74568b505e1b4d9702b21f0eeefce27c1dde9e71bea81c6",
+      "review_week_start": "2026-12-28",
+      "source_fingerprint": null,
       "model": "claude-sonnet-5-5",
       "action": "review_only",
       "repairs": 0,
       "error": null
     },
     "glashaus": {
-      "last_checked": "2026-12-22T12:45:54+01:00",
+      "last_checked": "2026-12-29T10:07:40+01:00",
       "review_version": "complete-v4-row-evidence",
-      "review_week_start": "2026-12-21",
-      "source_fingerprint": "c444631fd29891ae85bb84914655d9f9e84359a55e9434d3067b9a6538c8500f",
+      "review_week_start": "2026-12-28",
+      "source_fingerprint": null,
       "model": "claude-sonnet-5-5",
       "action": "review_only",
       "repairs": 0,
       "error": null
     },
     "gruenehuette": {
-      "last_checked": "2026-12-22T12:45:54+01:00",
+      "last_checked": "2026-12-28T11:51:34+01:00",
       "review_version": "complete-v4-row-evidence",
-      "review_week_start": "2026-12-21",
-      "source_fingerprint": "3d89d6e72fad8392805410914ed167df8c6782e00d6873ed995f1b2640f350e0",
+      "review_week_start": "2026-12-28",
+      "source_fingerprint": "cd68bfea73d40759bac6d4ded7779f5d687833048fbf73e804e98dba537cbe36",
       "model": "claude-sonnet-5-5",
       "action": "review_only",
       "repairs": 0,
       "error": null
     },
     "baschly": {
-      "last_checked": "2026-12-22T13:45:07+01:00",
+      "last_checked": "2026-12-28T07:36:23+01:00",
       "review_version": "complete-v4-row-evidence",
-      "review_week_start": "2026-12-21",
-      "source_fingerprint": "b85f60c68be2ceef958a6cf2f421c70563c5cc56cf1941989b543dfdf09aca20",
+      "review_week_start": "2026-12-28",
+      "source_fingerprint": null,
       "model": "claude-sonnet-5-5",
       "action": "failed_no_changes",
       "repairs": 0,
       "error": "html_ai/baschly: Tagesgrenze von 8 Stapel-Anfragen erreicht (Eingabe ändert sich ständig)"
     },
     "losteria": {
-      "last_checked": "2026-12-23T08:14:19+01:00",
+      "last_checked": "2026-12-29T10:07:40+01:00",
       "review_version": "complete-v4-row-evidence",
-      "review_week_start": "2026-12-21",
+      "review_week_start": "2026-12-28",
       "source_fingerprint": null,
       "model": "claude-sonnet-5-5",
       "action": "review_only",
@@ -172,9 +161,9 @@
       "error": null
     },
     "karmafood": {
-      "last_checked": "2026-12-22T18:36:33+01:00",
+      "last_checked": "2026-12-28T07:36:23+01:00",
       "review_version": "complete-v4-row-evidence",
-      "review_week_start": "2026-12-21",
+      "review_week_start": "2026-12-28",
       "source_fingerprint": "ac693b408ba682a054b5474e4a3ded1eb1786e135a9542fe0d3234f235abec3d",
       "model": "claude-sonnet-5-5",
       "action": "failed_no_changes",
@@ -185,8 +174,8 @@
   "topf_luna_audit": {
     "state": "review_needed",
     "model": "claude-sonnet-5-5",
-    "fingerprint": "d35963c57d47c3b115749864f3230e668ce935b6c529a6af46ef012b5d101720",
-    "checked_at": "2026-12-23T10:32:24+01:00",
+    "fingerprint": "ef516ecfa40995c7faf6d6eeb943be4eb3bed511fc5a159d1047c530b80b7996",
+    "checked_at": "2026-12-23T11:02:09+01:00",
     "validation_issues": [],
     "ai_only_examples": {
       "2026-12-22": [
@@ -194,41 +183,46 @@
       ]
     },
     "warnings": [
-      "Do 2026-12-24 und Fr 2026-12-25: Weihnachtspause, keine Gerichte veröffentlicht.",
-      "Haussalat hat keinen eigenen Preis; der Preis stammt aus der Kopfzeile des Bereichs Vorspeisen (klein/groß) und gilt vermutlich auch für den Salat.",
-      "Dessert des Tages ist an allen drei Tagen ohne Beschreibung angegeben.",
-      "Allergen-Legende enthält nur A-H, L-P und R; I, J, K, Q fehlen.",
-      "Marokanische Karfiol-Pfanne (Mi) hat keine Allergenangabe."
+      "Do 24.12. und Fr 25.12.: Weihnachtspause, keine Gerichte.",
+      "Haussalat: Sektions-Tarif Vorspeisen (klein 3,90 / groß 5,90) angenommen, nicht gerichtsspezifisch bestätigt; als Preis null belassen.",
+      "Dessert des Tages: konkretes Dessert nicht benannt, Preis 2,90 gilt für Sektion Dessert.",
+      "Allergenlegende: Buchstaben M=Senf, N=Sesam etc. übernommen wie angezeigt; Marokkanische Karfiol-Pfanne mit Bulgur ohne Allergenangabe.",
+      "Keine Menükombinationen oder Suppen-Aufpreise auf der Seite belegt."
     ],
     "usage": {
       "model": "claude-sonnet-5-5",
-      "input_tokens": 48305,
-      "output_tokens": 7823,
+      "input_tokens": 48140,
+      "output_tokens": 6542,
       "cache_read_input_tokens": 2443,
       "cache_creation_input_tokens": 0
     }
   },
   "mensa_luna_audit": {
-    "checked_at": "2026-12-23T10:45:11+01:00",
+    "checked_at": "2026-12-30T10:31:31+01:00",
     "source_sha256": "6a114b139d436e483a0b1f1841d2346e83329c0de9e85b76da364855472f0310",
     "source_url": "https://www.wumensa.at/menuplan-deutsch/",
     "week_start": "2026-12-21",
     "version": "ai-pdf-11-short-week",
-    "last_attempt_at": "2026-12-23T10:45:11+01:00",
-    "state": "ok",
-    "error": null,
-    "last_success": "2026-12-23T10:45:11+01:00",
+    "last_attempt_at": "2026-12-23T11:47:19+01:00",
+    "state": "error",
+    "error": "Mensa: kein verifiziertes aktuelles Original-PDF: Mensa: PDF-Woche nicht unabhängig verifiziert | Mensa: PDF-Woche nicht unabhängig verifiziert",
+    "last_success": "2026-12-23T11:47:19+01:00",
     "published_days_sha256": "ec7fac3160d42daa9d266dd90a1cfad3639e6b54c0057c857538bfc43fef5b86",
     "attempts": {
       "identity": "2026-12-21|ai-pdf-11-short-week|6a114b139d436e483a0b1f1841d2346e83329c0de9e85b76da364855472f0310",
       "day": "2026-12-23",
-      "count": 1,
-      "last_at": "2026-12-23T10:45:13+01:00"
+      "count": 2,
+      "last_at": "2026-12-23T11:47:21+01:00"
     },
     "closed_days": [
       "2026-12-24",
       "2026-12-25"
     ]
+  },
+  "topf_browser_attempt": {
+    "at": "2026-12-30T10:32:04+01:00",
+    "error": "Topf-Browser: weniger als drei Tage mit Gerichten",
+    "failures": 32
   },
   "topf_week_mains": {
     "week": "2026-12-21",
@@ -248,15 +242,28 @@
     ]
   },
   "quality_warnings": [
-    "baschly 2026-12-21: kein Menü vorhanden",
-    "baschly 2026-12-22: kein Menü vorhanden",
-    "lia 2026-12-21: Preis fehlt: Pasta al Pollo mit Parmesan",
-    "lia 2026-12-21: Preis fehlt: Pasta Puttanesca mit Parmesan",
-    "lia 2026-12-22: Preis fehlt: Gemüse-Curry (v) mit Buchweizen und gebackenem Karfiol",
-    "lia 2026-12-22: Preis fehlt: Rinderbraten mit Rotkraut und Kartoffeln",
-    "lia 2026-12-23: Preis fehlt: Gebackener Seelachs mit Kartoffelpüree",
-    "lia 2026-12-23: Preis fehlt: Spinatknödel mit Tomatensauce"
+    "mensa 2026-12-28: kein Menü vorhanden",
+    "mensa 2026-12-29: kein Menü vorhanden",
+    "mensa 2026-12-30: kein Menü vorhanden",
+    "finn 2026-12-28: kein Menü vorhanden",
+    "finn 2026-12-29: kein Menü vorhanden",
+    "finn 2026-12-30: kein Menü vorhanden",
+    "lia 2026-12-28: Preis fehlt: Kein Tagesmenü",
+    "lia 2026-12-29: Preis fehlt: Kein Tagesmenü",
+    "lia 2026-12-30: Preis fehlt: Kein Tagesmenü",
+    "campus 2026-12-28: kein Menü vorhanden",
+    "campus 2026-12-29: kein Menü vorhanden",
+    "campus 2026-12-30: kein Menü vorhanden",
+    "karmafood 2026-12-28: kein Menü vorhanden",
+    "karmafood 2026-12-29: kein Menü vorhanden",
+    "karmafood 2026-12-30: kein Menü vorhanden",
+    "topfdeckel 2026-12-28: kein Menü vorhanden",
+    "topfdeckel 2026-12-29: kein Menü vorhanden",
+    "topfdeckel 2026-12-30: kein Menü vorhanden",
+    "glashaus 2026-12-28: kein Menü vorhanden",
+    "glashaus 2026-12-29: kein Menü vorhanden",
+    "glashaus 2026-12-30: kein Menü vorhanden"
   ],
-  "quality_warning_count": 8,
+  "quality_warning_count": 21,
   "next_run": "Wachlauf Fr-Nacht bis Mo-Abend (Sa/So je 3x, Mo vormittags alle 15 Minuten, solange Menüs fehlen), sonst nach GitHub-Zeitplan (Europe/Vienna)"
 }

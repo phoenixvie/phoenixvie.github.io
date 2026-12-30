@@ -55,6 +55,12 @@ def read_json(path, default):
     except (OSError,ValueError):
         return default
 
+def write_whole(path,raw):
+    """Erst vollständig schreiben, dann umbenennen: Eine Zeitgrenze mitten im Schreiben hinterlässt keine halbe Datei."""
+    part=path.with_name(path.name+'.teil')
+    part.write_bytes(raw)
+    os.replace(part,path)
+
 def record(row):
     STAGING.mkdir(parents=True,exist_ok=True)
     with (STAGING/'requests.jsonl').open('a',encoding='utf-8') as stream:
@@ -77,7 +83,7 @@ def capture(url, raw, restaurant=None, *, kind=None, context=None):
     path=STAGING/'blobs'/(digest+'.'+kind)
     path.parent.mkdir(parents=True,exist_ok=True)
     if not path.exists():
-        path.write_bytes(raw)
+        write_whole(path,raw)
     record({'restaurant_id':ident,'url':url,'at':stamp(),'sha256':digest,'bytes':len(raw),
             'format':kind,'blob':path.name,'stage':os.environ.get('WU_SOURCE_STAGE','source'),
             'context':context})
@@ -89,7 +95,11 @@ def failure(url, error):
 
 def requests():
     path=STAGING/'requests.jsonl'
-    return [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines()] if path.exists() else []
+    rows=[]
+    for line in path.read_text(encoding='utf-8',errors='replace').splitlines() if path.exists() else []:
+        try: rows.append(json.loads(line))
+        except ValueError: pass   # halbe Zeile nach einem Abbruch
+    return rows
 
 def semantic_menu(restaurant):
     # Acquisition times, browser hashes and provenance do not change a dish.
@@ -122,16 +132,18 @@ def supplemental_images(ident,evidence):
     before=len(requests())
     for url in sorted(urls)[:4]:
         try:
+            from abruf_schutz import frist, stuecke
             from robots_check import USER_AGENT, ensure_allowed
-            ensure_allowed(url)   # robots.txt beachten (RobotsBlocked ist ein ValueError)
-            with http.get(url,timeout=(6,20),stream=True,allow_redirects=False,headers={'User-Agent':USER_AGENT}) as response:
-                response.raise_for_status()
-                raw=bytearray()
-                for chunk in response.iter_content(65536):
-                    raw.extend(chunk)
-                    if len(raw)>8_000_000:raise ValueError('Supplement too large')
-                if not (raw.startswith(b'\xff\xd8\xff') or raw.startswith(b'\x89PNG') or raw[8:12]==b'WEBP'):
-                    raise ValueError('Supplement is not an image')
+            with frist(60):
+                ensure_allowed(url)   # robots.txt beachten (RobotsBlocked ist ein ValueError)
+                with http.get(url,timeout=(6,20),stream=True,allow_redirects=False,headers={'User-Agent':USER_AGENT}) as response:
+                    response.raise_for_status()
+                    raw=bytearray()
+                    for chunk in stuecke(response):
+                        raw.extend(chunk)
+                        if len(raw)>8_000_000:raise ValueError('Supplement too large')
+                    if not (raw.startswith(b'\xff\xd8\xff') or raw.startswith(b'\x89PNG') or raw[8:12]==b'WEBP'):
+                        raise ValueError('Supplement is not an image')
                 capture(url,bytes(raw),ident,context='supplemental_image_not_model_input')
         except Exception as error:
             record({'restaurant_id':ident,'url':url,'at':stamp(),'error':str(error)[:180],
@@ -191,7 +203,7 @@ def finalize(data=None,status=None):
             target=ARCHIVE/'blobs'/row['blob']
             target.parent.mkdir(parents=True,exist_ok=True)
             if not target.exists():
-                shutil.copyfile(source,target)
+                write_whole(target,raw)
         folder=ARCHIVE/week/ident/digest
         folder.mkdir(parents=True,exist_ok=True)
         audit=(status.get('mensa_luna_audit') if ident=='mensa' else status.get('topf_luna_audit') if ident=='topfdeckel' else status.get('ai_repair',{}).get(ident))
@@ -201,7 +213,7 @@ def finalize(data=None,status=None):
                   'publication_time_confirmed':False,
                   'source_state':status.get('sources',{}).get(ident),'ai_audit':audit,
                   'sources':[{**row,'used_for_extraction':row['stage']!='observe' and row.get('context')!='supplemental_image_not_model_input'} for row in evidence],'menu':menu}
-        (folder/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        write_whole(folder/'manifest.json',(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode('utf-8'))
         entry={key:manifest[key] for key in ('restaurant_id','week_start','menu_sha256','captured_at','menu_status')}
         entry['manifest']=str((folder/'manifest.json').relative_to(ARCHIVE)).replace('\\','/')
         entry['source_count']=len(evidence)
@@ -210,7 +222,7 @@ def finalize(data=None,status=None):
     ARCHIVE.mkdir(parents=True,exist_ok=True)
     if data.get('weekStart'):
         prune(index,data['weekStart'])
-    (ARCHIVE/'index.json').write_text(json.dumps(index,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    write_whole(ARCHIVE/'index.json',(json.dumps(index,ensure_ascii=False,indent=2)+'\n').encode('utf-8'))
     return added
 
 if __name__=='__main__':

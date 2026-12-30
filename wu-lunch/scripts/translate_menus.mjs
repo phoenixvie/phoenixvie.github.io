@@ -4,6 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
+import {runInNewContext} from 'node:vm';
 import {Store,StapelOffen,enabled as batchEnabled,recordCost} from './claude_stapel.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
@@ -112,12 +113,25 @@ export async function translateResilient(batch,translate=translateBatch){
     return {done:[...left.done,...right.done],failed:[...left.failed,...right.failed]};
   }
 }
+// Menüs der eingeschalteten Lokale aus der gemeinsamen Quelle, so wie die Webseite sie einsetzt. Fehler sind unkritisch.
+export async function mitGemeinsamerQuelle(menu,abruf=fetch){
+  try{
+    const lies=async name=>readFile(new URL('../'+name,import.meta.url),'utf8');
+    const schalter=JSON.parse(await lies('menue-quelle.json'));
+    if((!schalter.web&&!schalter.app)||!schalter.url)return [];
+    const antwort=await abruf(schalter.url,{headers:{Origin:'https://wufood.at'},signal:AbortSignal.timeout(15000)});
+    if(!antwort.ok)throw new Error('HTTP '+antwort.status);
+    const quelle=await antwort.json(),raum={};
+    runInNewContext(await lies('menue-quelle.js'),raum);
+    return [raum.WUMenueQuelle.einsetzen(menu,{lokale:schalter.lokale,restaurants:quelle.restaurants},menu.weekStart).daten];
+  }catch(error){console.log('::warning::Gemeinsame Menüquelle für die Übersetzung nicht lesbar: '+error.message);return [];}
+}
 export async function main(){
   if(!key||!process.env.ANTHROPIC_API_KEY)throw new Error('Translation secrets are not configured (SUPABASE_SERVICE_ROLE_KEY / ANTHROPIC_API_KEY)');
   const menu=JSON.parse(await readFile(new URL('../data/menus.json',import.meta.url),'utf8'));
   const [profiles,manual,announcements,known,history]=await Promise.all([all('restaurant_overrides?select=*'),all('menu_day_overrides?select=*'),all('lunch_announcement?select=*'),all('lunch_translations?select=source_text'),all('menu_history?select=week_start,menu_data')]);
   const contact=JSON.parse(await readFile(new URL('../data/restaurant-contact.json',import.meta.url),'utf8')).restaurants;
-  const menus=[menu,...history.map(row=>row.menu_data).filter(data=>data?.weekStart&&data.weekStart!==menu.weekStart)];
+  const menus=[menu,...await mitGemeinsamerQuelle(menu),...history.map(row=>row.menu_data).filter(data=>data?.weekStart&&data.weekStart!==menu.weekStart)];
   const sources=[...new Set(menus.flatMap(data=>JSON.parse(execFileSync(process.execPath,['wu-lunch/scripts/collect_translation_texts.cjs'],{cwd:root,input:JSON.stringify([data,profiles,manual.filter(row=>row.week_start===data.weekStart),contact,announcements]),encoding:'utf8'}))))];
   const existing=new Set(known.map(x=>x.source_text));const missing=sources.filter(x=>!existing.has(x));
   console.log(`${sources.length} current texts, ${missing.length} missing English translations`);

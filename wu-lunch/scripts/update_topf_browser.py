@@ -126,6 +126,16 @@ def open_tab(page, day, button):
     raise ValueError(f"Topf-Browser: {day}: Tages-Tab wurde nach dem Klick nicht aktiv")
 
 
+def start_browser(chromium):
+    """Browser mit eingeschalteter Sandbox (fremde Seite!). Umgebung und Sperren kommen aus abruf_schutz.py."""
+    try:
+        return chromium.launch(headless=True,chromium_sandbox=True,**browser_optionen())
+    except Exception as exc:
+        # Manche Rechner erlauben die Sandbox nicht: Dann lieber wie bisher lesen als gar nicht, aber sichtbar.
+        print(f"::warning::Topf-Browser ohne Sandbox gestartet ({type(exc).__name__})",flush=True)
+        return chromium.launch(headless=True,**browser_optionen())
+
+
 def collect_week(monday, *, with_snapshots=False):
     # Erst hier laden: Der Browser-Treiber wird nur im Import-Lauf installiert;
     # die reinen Prüf-Funktionen dieses Moduls sollen auch ohne ihn testbar sein.
@@ -135,7 +145,7 @@ def collect_week(monday, *, with_snapshots=False):
     snapshots={}
     with sync_playwright() as p:
         ensure_allowed(URL)   # robots.txt beachten, bevor der Browser startet
-        browser=p.chromium.launch(headless=True,**browser_optionen())   # siehe abruf_schutz.py
+        browser=start_browser(p.chromium)
         try:
             # Offene Kennung statt der Standard-Kennung des Headless-Browsers; keine vorgetäuschte Browser-Kennung.
             page=browser.new_page(locale="de-AT",viewport={"width":1360,"height":900},user_agent=USER_AGENT)

@@ -16,6 +16,7 @@ from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
+from abruf_schutz import frist
 from update_menus import URLS, html_lines, period, safe_get
 from update_schedule import policy
 
@@ -113,13 +114,14 @@ def main(now=None):
     for name in names:
         entry=state["sources"].setdefault(name, {"observations":[],"changes":[]})
         try:
-            raw=check_mensa(SOURCES[name]) if name=="mensa" else safe_get(SOURCES[name],12_000_000)
-            digest,kind,valid=normalize(raw,name)
-            if name=="finn":
-                soup=BeautifulSoup(raw,"html.parser")
-                images=[urljoin(SOURCES[name],img.get("src", "")) for img in (soup.select("article img") or soup.select("main img") or soup.find_all("img"))]
-                image_hashes=[hashlib.sha256(safe_get(url,12_000_000)).hexdigest() for url in images[:3] if url.startswith("https://")]
-                if image_hashes:digest=hashlib.sha256((digest+"".join(image_hashes)).encode()).hexdigest()
+            with frist(60):   # je Quelle; der Schritt hat acht Minuten
+                raw=check_mensa(SOURCES[name]) if name=="mensa" else safe_get(SOURCES[name],12_000_000)
+                digest,kind,valid=normalize(raw,name)
+                if name=="finn":
+                    soup=BeautifulSoup(raw,"html.parser")
+                    images=[urljoin(SOURCES[name],img.get("src", "")) for img in (soup.select("article img") or soup.select("main img") or soup.find_all("img"))]
+                    image_hashes=[hashlib.sha256(safe_get(url,12_000_000)).hexdigest() for url in images[:3] if url.startswith("https://")]
+                    if image_hashes:digest=hashlib.sha256((digest+"".join(image_hashes)).encode()).hexdigest()
             observations=entry["observations"]
             previous=next((x for x in reversed(observations) if x.get("sha256")),None)
             changed=bool(previous and previous["sha256"]!=digest)

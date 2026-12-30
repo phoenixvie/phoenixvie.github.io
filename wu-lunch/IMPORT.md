@@ -90,12 +90,13 @@ Start läuft sofort.
 | --- | --- | --- |
 | KI-Dienst kurz nicht erreichbar oder überlastet | Schritt scheitert, neuer Versuch frühestens am nächsten Tag | Anfragen laufen als Stapel; scheitert eine, wird sie am selben Tag noch einmal geschickt (höchstens 2 Versuche) |
 | KI-Antwort zur Mensa besteht eine Prüfung nicht (z. B. Preis im falschen Feld) | Ganze Mensa-Karte bleibt auf dem reduzierten Notstand | Bis zu drei Korrekturrunden: Das Modell bekommt dasselbe PDF, seine Antwort und den genauen Befund; das Ergebnis durchläuft wieder alle Prüfungen |
-| KI-Lesung (Mensa-PDF, Finn-Bild) scheitert endgültig | Erst am nächsten Tag wieder | Ein weiterer Versuch am selben Tag nach 60 Minuten; bei geänderter Quelle sofort |
+| KI-Lesung (Mensa-PDF, Finn-Bild) scheitert endgültig | Erst am nächsten Tag wieder | Ein weiterer Versuch am selben Tag nach 60 Minuten; bei geänderter Quelle sofort. Eine schon geprüfte Mensa-Karte, die nur noch auf die Freigabe wartet, wird ohne Pause übernommen |
 | Topf & Deckel: Browserabruf fällt aus oder Lauf startet zur "falschen" Stunde | Nur das Tagesmenü, restliche Woche leer | Der Browserabruf läuft bei jedem Import, bis alle fünf Tage geprüft vorliegen (Wiederholung nach 40 Minuten) |
 | Topf & Deckel tauscht unter der Woche ein Gericht (14.12.2026: Mittwoch Käsespätzle statt Hamshuka) | Geprüfte Woche wurde nicht neu geladen, die App zeigte die alte Fassung | Montag bis Freitag wird die Seite einmal täglich ab 06:00 neu gelesen (`daily_refresh_from` in update-policy.json). Nur geänderte Tage werden übernommen; vergangene und unveränderte Tage bleiben, wie sie sind. Die KI-Kontrolllesung läuft nur bei geändertem Inhalt – sonst keine Zusatzkosten |
 | Wels, In's Haas: robots.txt in einzelnen Läufen nicht erreichbar (15.12.2026, URLError) | Galt wie ein Verbot: die gelesene Karte verschwand und kam im nächsten Lauf wieder (mehrmals täglich) | `RobotsUnreachable` (Netzwerkfehler/5xx) ist ein Abruffehler: einmal neu versuchen, sonst nichts abrufen, aber den guten Stand derselben Woche behalten. Nur ein echtes Verbot leert das Lokal |
 | Finn KW 51: eine Bildlesung schrieb „Jahr 2026 ist im Bild nicht sichtbar“ und „Hauptgericht mit Suppe (€ 11,00) wurde nicht als Preis verwendet“ | Beide Hinweise galten als Zweifel, obwohl beide Lesungen gleich waren; Finn blieb leer bis zur dritten Lesung | Fehlende Jahreszahl (auch „nicht sichtbar“) und der bewusst nicht verwendete Kombipreis sind harmlose Hinweise; „unklar“, „fehlt“, „unlesbar“ sperren weiter |
 | Baschly: verbesserter Leser (14.12.2026) bei unveränderter Karte | Die Karte galt als unverändert und wurde nie neu gelesen: Allergenangabe im Namen, Donnerstags-Fleischgericht fehlte die ganze Woche | `BASCHLY_PARSER_VERSION`: Ändert sich die Leserfassung, wird die unveränderte Karte derselben Woche einmal neu gelesen |
+| Gösserbräu benennt den Monatsplan um (29.12.2026: „Menueplan-Jaenner27.pdf“ statt „MONATSPLAN-…“, Jahr vierstellig) | Der neue Plan wurde nicht gefunden; ab 1. Jänner wäre das Lokal leer geblieben | Beide Namen und beide Datumsformen werden gelesen; „oder vegetarisch“ ist eine Wahl und macht ein Gericht nicht vegetarisch |
 | Mensa tauscht ihr PDF aus und die neue KI-Lesung scheitert | Volle Karte wurde durch die reduzierte Notauswertung ersetzt | Die geprüfte volle Karte der Woche bleibt stehen |
 | Abschlussprüfung beanstandet **ein** Restaurant | Kein einziges neues Menü geht online | Nur dieses Restaurant behält seinen bisherigen Stand; alle anderen gehen online. Die Quelle wird beim nächsten Lauf neu ausgewertet |
 | Ein einzelner Text lässt sich nicht geprüft übersetzen | Gar keine neue englische Übersetzung | Alle anderen werden gespeichert; nur dieser Text bleibt "English translation pending" (im Admin ergänzbar) |
@@ -271,3 +272,8 @@ Wöchentliche Auswertung 23.12.2026 (Weihnachtswoche 21.12., 9 → 13 von 15 Kar
 geschlossen nennt, zählen zur Mindestzahl von drei Tagen mit (nur neben einem echten Gericht; der Wochenbeleg bleibt
 Pflicht); bei doppelt genannten Gerichten darf eine einzige Tagesüberschrift abweichen, nie die erste; ein einwortiger
 Gerichtname („Mixspieß“) bleibt bei seiner Beschreibung in der nächsten Zeile und hängt sie nicht mehr an die Suppe.
+
+Wöchentliche Auswertung 30.12.2026 (Woche 28.12., 7 → 8 von 10 Karten): Steht das Eurozeichen allein in einer Zeile und
+der Betrag in der nächsten, gehört beides zusammen (vorher fehlte der Preis). Ein Satz über Öffnungstage mit Datum
+(„Wir haben ab 4. Jänner“ / „GEÖFFNET“) ist kein Gericht; ein Urlaubshinweis bleibt als Hinweis stehen. Übungslokal
+Eckel (sechs Wochen ohne lesbaren Wochenbeleg) durch Gasthaus Karlich ersetzt.

@@ -130,7 +130,9 @@ class SecondListTests(unittest.TestCase):
         labels = [row['name'] for row in wels.RESTAURANTS]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(len(labels), len(set(labels)))
-        self.assertEqual(len(ids), 13)  # 14 Lokale, BILLA seit 13.12.2026 pausiert (PAUSED)
+        self.assertEqual(len(ids), 10)  # 14 Lokale, vier bis zur Zustimmung pausiert (PAUSED)
+        self.assertEqual({row['id'] for row in wels.PAUSED}, {'billa', 'naschmarkt', 'linde', 'denns'})
+        self.assertFalse(set(ids) & {row['id'] for row in wels.PAUSED})
         self.assertEqual(labels, sorted(labels, key=lambda name: name.replace("'", '').casefold()))
 
     def test_imturm_one_price_covers_soup_main_salad_and_dessert(self):
@@ -364,6 +366,26 @@ class SecondListTests(unittest.TestCase):
         self.assertEqual(names(days['2026-12-21']), ['Zwiebel Suppe', 'Mixspieß gegrilltes Fleisch mit Pommes'])
         self.assertEqual(names(days['2026-12-22']), ['Fritatten Suppe', 'Kebab-Teller vom Huhn mit Reis'])
         self.assertEqual(names(days['2026-12-23']), ['Gemüse-Erdäpfelgröstel'])
+
+    def test_fallback_reader_joins_a_price_split_over_two_lines(self):
+        # Leseübung 30.12.2026: "€" und "28.90" standen in zwei Zeilen, der Preis fehlte.
+        week = date(2026, 12, 28)
+        card = ("WOCHE KW 53\nMontag\nPasta mit Thunfisch € 19.90\nDienstag\nKalbsgulasch mit Nockerln\n€\n28.90\n"
+                "Mittwoch\nHuhn mit Erbsenreis\n€\nund ein Gruß\nDonnerstag\nSugo mit Bandnudeln\n22 Sorten Eis\n")
+        days = wels.generic_week(card, week)
+        self.assertEqual([days[f"2026-12-{day}"][0]["price"] for day in (28, 29, 30, 31)], [19.9, 28.9, None, None])
+
+    def test_fallback_reader_does_not_take_opening_days_for_a_dish(self):
+        # Leseübung 30.12.2026: "Wir haben ab 4. Jänner" / "GEÖFFNET" stand als Gericht am Freitag.
+        week = date(2026, 12, 28)
+        card = ("Menüplan für KW 53\nMontag\nWürstel mit Pommes\nDienstag\nSchnitzel mit Erbsenreis\nMittwoch\n"
+                "Käsespätzle mit Salat\nDonnerstag\nWir haben am 4., 5. und 6. Jänner GEÖFFNET\nFreitag\n"
+                "Wir haben ab 4. Jänner\nGEÖFFNET\n")
+        self.assertEqual(sorted(wels.generic_week(card, week)), ["2026-12-28", "2026-12-29", "2026-12-30"])
+        # Ein Urlaubshinweis bleibt dagegen als Hinweis stehen.
+        holiday = card.replace("Wir haben am 4., 5. und 6. Jänner GEÖFFNET", "Wir sind bis 4. Jänner auf Urlaub")
+        self.assertEqual(names(wels.generic_week(holiday, week)["2026-12-31"]), ["Wir sind bis 4. Jänner auf Urlaub"])
+        self.assertFalse(wels.OPENING_DAYS.search("Wir haben heute Schnitzel mit Salat"))
 
     def test_fallback_steps_in_when_the_own_reader_fails_and_never_replaces_a_good_state(self):
         now = datetime(2026, 11, 23, 9, 0, tzinfo=wels.TZ)
@@ -768,6 +790,9 @@ class SafetyTests(unittest.TestCase):
 
     def test_failed_fetch_keeps_the_good_state_of_the_same_week_and_never_blocks_others(self):
         from unittest.mock import patch
+        # Naschmarkt ist derzeit pausiert, dient hier aber weiter als Beispiel.
+        example = patch.object(wels, 'RESTAURANTS', [r for r in wels.PAUSED if r['id'] == 'naschmarkt'] + wels.RESTAURANTS)
+        example.start(); self.addCleanup(example.stop)
         url = {row['id']: row['url'] for row in wels.RESTAURANTS}
         html = lambda name: ('<html><body><main>' + ''.join(
             f'<p>{line}</p>' for line in read(name).splitlines()) + '</main></body></html>').encode('utf-8')

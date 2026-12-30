@@ -20,6 +20,7 @@ from zoneinfo import ZoneInfo
 import fitz
 import requests
 from bs4 import BeautifulSoup
+from abruf_schutz import frist, frist_ende, frist_start, stuecke
 from source_archive import capture, failure
 from robots_check import USER_AGENT, RobotsBlocked, ensure_allowed
 
@@ -143,6 +144,8 @@ def load_status():
     try: return json.loads(STATUS_PATH.read_text(encoding="utf-8"))
     except (OSError,ValueError): return {"sources":{}}
 
+LOKAL_SEKUNDEN=180   # je Lokal für alle Abrufe samt Wiederholungen und das Lesen
+
 def safe_get(url, max_size=4_000_000):
     """Nur explizit erlaubte Hosts; Redirects, Größen, Timeouts und Versuche begrenzt."""
     session=requests.Session()
@@ -163,7 +166,7 @@ def safe_get(url, max_size=4_000_000):
                         continue
                     r.raise_for_status()
                     body=bytearray()
-                    for chunk in r.iter_content(chunk_size=65536):
+                    for chunk in stuecke(r):   # Gesamtzeit 60 s; timeout gilt nur je Lesevorgang
                         body.extend(chunk)
                         if len(body)>max_size: raise ValueError("Datei über Größenlimit")
                     if not body: raise ValueError("Leere Antwort")
@@ -258,7 +261,7 @@ def parse_glashaus(raw,monday):
     if not p or not (p[0]<=monday<=p[1]):
         raise ValueError(f"Glashaus: Plan nicht für KW {monday}: {p}; Textanfang: {whole[:230]!r}")
     blocks=day_blocks(lines)
-    mt=re.search(r"Vegetarisch\s*€\s*(\d+[,\.]\d{2}).*?Fisch\s*&\s*Fleisch\s*€\s*(\d+[,\.]\d{2})",whole,re.I|re.S)
+    mt=re.search(r"Vegetarisch\s*€\s*(\d+[,\.]\d{2}).{0,300}?Fisch\s*&\s*Fleisch\s*€\s*(\d+[,\.]\d{2})",whole,re.I|re.S)
     costs=[float(c.replace(",",".")) for c in mt.groups()] if mt else [None,None]
     result=blank_days(monday)
     for d,name in weekday_dates(monday):
@@ -571,7 +574,11 @@ def parse_losteria(raw):
             if isinstance(node,str):
                 s=tidy(node)
                 if s:paragraphs.append(s)
-            if len(" ".join(paragraphs))>450:break
+            if len(" ".join(paragraphs))>450:
+                # Letztes Gericht (29.12.2026, Tortina): Danach folgen lange Hinweise. Der Text bis zum ersten Preis gehört dazu.
+                priced=next((i for i,s in enumerate(paragraphs) if euros(s) is not None),None)
+                if priced is not None:paragraphs=paragraphs[:priced+1]
+                break
         desc=tidy(" ".join(paragraphs)); cost=euros(desc)
         if cost is not None and len(desc)<450:
             items.append(make_item(heading.lower().title(),cost,"Saisonkarte","unknown",desc[:180]))
@@ -815,7 +822,7 @@ def parse_gruenehuette(raw,monday):
             # "FEIERTAG geschlossen") – er ist trotzdem kein Tagesteller zu 13,50/14,50 €.
             if re.match(r"(?:(?:gro(?:ss|ß)e\s+)?speisekarte|[àa]\s*la\s*carte|geschlossen|ruhetag|feiertag)(?![\wäöüß])",content,re.I):
                 if not out[day]:
-                    label=tidy(re.sub(r"\(\s*(.*?)\s*\)",r"(\1)",content))
+                    label=tidy(re.sub(r"\(\s*([^()]*)\)",lambda m:"("+m.group(1).strip()+")",content[:300]))
                     notice=make_item("Große Speisekarte (kein Tagesteller)" if "speisekarte" in content.casefold()
                                      else label.capitalize() if label.isupper() else label,
                                      None,"Hinweis","unknown","")
@@ -1200,6 +1207,31 @@ def validate_meal_components(data):
                     if not choices and r["id"] not in ("glashaus","baschly"):
                         raise ValueError(f"{r['id']} {day}: Inklusivleistung nicht strukturiert erfasst")
 
+def drop_invalid_restaurants(data,before,operations,previous,problems):
+    """Schlussprüfung je Lokal: Eine unstimmige Karte setzt nur dieses Lokal zurück, nie den ganzen Import."""
+    for index,row in enumerate(data["restaurants"]):
+        try:
+            validate_meal_components({"restaurants":[row]})
+            continue
+        except Exception as exc:
+            desc=f"{type(exc).__name__}: {str(exc)[:220]}"
+        ident=row["id"]
+        old=next(r for r in before["restaurants"] if r["id"]==ident)
+        try:
+            validate_meal_components({"restaurants":[old]})
+        except Exception:   # auch der alte Stand ist unstimmig: lieber leer als falsch
+            old={**old,"days":{day:[] for day in old.get("days",{})},"status":"empty","validFrom":None,"validUntil":None}
+        data["restaurants"][index]=old
+        for position,entry in enumerate(data["sources"]):
+            if entry["id"]==ident:
+                data["sources"][position]={**entry,**{k:old.get(k) for k in ("status","validFrom","validUntil")}}
+        meta=previous.get(ident,{})
+        operations[ident]={"state":"error","error":desc,"last_success":meta.get("last_success"),
+                           "consecutive_failures":meta.get("consecutive_failures",0)+1,
+                           **{k:meta[k] for k in ("content_sha256","shown_week","parser_version") if meta.get(k)}}
+        problems.append(f"{ident}: {desc}")
+        logging.warning("%s",problems[-1])
+
 def preserve_verified_prices(previous_days, new_days):
     """Never replace an independently documented same-day price with null.
     Both the dish name and ISO date must match exactly; no general price guesses.
@@ -1270,6 +1302,7 @@ def run(today):
     state=load_status()
     old_week=data.get("weekStart")
     reset_week(data,monday)
+    before=json.loads(json.dumps(data))   # Rückfallstand je Lokal für die Schlussprüfung
     problems=[]
     operations={}
     previous=state.get("sources",{})
@@ -1282,6 +1315,7 @@ def run(today):
     operations["omakueche"]={"state":"recurring","last_success":now,"consecutive_failures":0,
                              "note":"Erwachsenen-Buffet lt. bereitgestelltem Preisaushang (kein täglich wechselnder Onlineplan)"}
     for ident in ("mensa","glashaus","campus","baschly","losteria","topfdeckel","gruenehuette","lia"):
+        frist_ende()
         meta=previous.get(ident,{})
         prev_success=meta.get("last_success")
         should_check=True
@@ -1302,12 +1336,13 @@ def run(today):
         elif ident in ("campus","baschly") and data.get("weekStart")==monday.isoformat() and sum(len(v) for v in restaurant(data,ident).get("days",{}).values())>0 and meta.get("content_sha256"):
             # Nur eine günstige Inhaltsprüfung; unveränderte Menüs nicht erneut parsen.
             try:
-                if ident=="campus":
-                    prefetched_raw=safe_get(URLS["campus"])
-                    observed_digest=menu_fingerprint(prefetched_raw)
-                else:
-                    prefetched_raw=(safe_get(URLS["baschly_veg"]),safe_get(URLS["baschly_meat"]))
-                    observed_digest=hashlib.sha256((menu_fingerprint(prefetched_raw[0])+menu_fingerprint(prefetched_raw[1])).encode()).hexdigest()
+                with frist(LOKAL_SEKUNDEN):
+                    if ident=="campus":
+                        prefetched_raw=safe_get(URLS["campus"])
+                        observed_digest=menu_fingerprint(prefetched_raw)
+                    else:
+                        prefetched_raw=(safe_get(URLS["baschly_veg"]),safe_get(URLS["baschly_meat"]))
+                        observed_digest=hashlib.sha256((menu_fingerprint(prefetched_raw[0])+menu_fingerprint(prefetched_raw[1])).encode()).hexdigest()
                 should_check=observed_digest!=meta["content_sha256"]
                 # 15.12.2026: Ein verbesserter Leser (PR #157: Allergene in der Gerichtzeile) kam bei unveränderter
                 # Karte nie zum Zug – Montag blieb "… Allergene: Glutenfrei, Laktosefrei" im Namen, das Donnerstags-
@@ -1322,8 +1357,9 @@ def run(today):
                 should_check=False
             else:
                 try:
-                    prefetched_raw=get_lia() if ident=="lia" else safe_get(URLS[ident])
-                    observed_digest=menu_fingerprint(prefetched_raw)
+                    with frist(LOKAL_SEKUNDEN):
+                        prefetched_raw=get_lia() if ident=="lia" else safe_get(URLS[ident])
+                        observed_digest=menu_fingerprint(prefetched_raw)
                     should_check=(observed_digest!=meta.get("content_sha256"))
                 except Exception as exc:
                     problems.append(f"{ident}: Änderungsprüfung fehlgeschlagen: {str(exc)[:145]}")
@@ -1342,6 +1378,7 @@ def run(today):
                 operations[ident]["shown_week"]=meta.get("shown_week") or monday.isoformat()
             continue
         try:
+            frist_start(LOKAL_SEKUNDEN)   # Ende: hier unten, bei einem Fehler oder beim nächsten Lokal
             if ident=="mensa":
                 # Stale WordPress-PDFs können trotz HTTP 200 geliefert werden:
                 # Direktlink, Cache-Busting und offizielle Homepage-Links probieren.
@@ -1448,7 +1485,9 @@ def run(today):
                                "content_sha256":observed_digest}
             if ident=="baschly":
                 operations[ident]["shown_week"]=monday.isoformat()
+            frist_ende()
         except Exception as exc:
+            frist_ende()
             desc=f"{type(exc).__name__}: {str(exc)[:220]}"
             # Noch nicht veröffentlichte Pläne sind kein technischer Ausfall.
             if ident in ("topfdeckel","gruenehuette","lia","baschly","campus","glashaus") and isinstance(exc,ValueError) and any(
@@ -1474,6 +1513,8 @@ def run(today):
             if ident not in ("losteria","omakueche") and sum(len(v) for v in r.get("days",{}).values())==0:
                 r["status"]="empty";source(data,ident)["status"]="empty"
             logging.warning("%s",problems[-1])
+    frist_ende()
+    drop_invalid_restaurants(data,before,operations,previous,problems)
     data["checkedAt"]=now
     status={
         "checked_at":now,

@@ -103,7 +103,7 @@ class MensaSelfCorrectionTests(unittest.TestCase):
 
 
 class MensaRetryBudgetTests(unittest.TestCase):
-    def run_with(self, audit, now):
+    def run_with(self, audit, now, candidate=None):
         days = {(MON + timedelta(days=i)).isoformat(): [{'name': 'Bisheriges Gericht'}] for i in range(5)}
         data = {'weekStart': str(MON), 'restaurants': [{'id': 'mensa', 'days': days}], 'sources': [{'id': 'mensa'}]}
         status = {'sources': {'mensa': {}}, 'mensa_luna_audit': audit, 'problems': []}
@@ -118,6 +118,7 @@ class MensaRetryBudgetTests(unittest.TestCase):
             with patch.multiple(mensa, DATA=paths[0], STATUS=paths[1], JS=paths[2]), \
                  patch.object(mensa, 'datetime', Clock), patch.dict('os.environ', {'ANTHROPIC_API_KEY': 'test'}), \
                  patch.object(mensa, 'acquire_pdf', return_value=(b'pdf', 'text', {'url': SOURCE['url'], 'sha256': 'new'})), \
+                 patch.object(mensa, 'cached_candidate', return_value=candidate), \
                  patch.object(mensa, 'extract_for_week', side_effect=ValueError('blocked')) as reader:
                 mensa.run(MON, 'claude-sonnet-5-5')
             return reader.call_count, json.loads(paths[1].read_text(encoding='utf-8'))['mensa_luna_audit']
@@ -135,6 +136,19 @@ class MensaRetryBudgetTests(unittest.TestCase):
         calls, audit = self.run_with(audit, at(11, 0))
         self.assertEqual(calls, 0)                       # Tageskontingent erschöpft
         self.assertIn('bereits 2-mal', audit['error'])
+
+    def test_checked_card_waiting_for_release_is_not_held_back_by_the_pause(self):
+        # 23.12.2026: Lesung um 10:45 bestanden, Freigabe um 10:47 fertig; die Pause sperrte die Übernahme bis 11:45.
+        ident = mensa.attempts.identity(str(MON), mensa.REVIEW_VERSION, 'new')
+        now = datetime(2026, 11, 16, 10, 48, tzinfo=mensa.TZ)
+        for count in (1, 2):
+            done = {'state': 'ok', 'source_sha256': 'new', 'week_start': str(MON), 'version': mensa.REVIEW_VERSION,
+                    'published_days_sha256': 'noch nicht online', 'attempts': {
+                        'identity': ident, 'day': '2026-11-16', 'count': count, 'last_at': '2026-11-16T10:45:00+01:00'}}
+            calls, audit = self.run_with(copy.deepcopy(done), now, {'validated_by': mensa.REVIEW_VERSION})
+            self.assertEqual((calls, audit['attempts']['count']), (1, count))   # übernehmen, nicht als Versuch zählen
+            for unchecked in (None, {'attempted_validator_version': 'älter'}):  # ungeprüft: Pause gilt weiter
+                self.assertEqual(self.run_with(copy.deepcopy(done), now, unchecked)[0], 0)
 
 
 if __name__ == '__main__':

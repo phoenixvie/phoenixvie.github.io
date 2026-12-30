@@ -55,24 +55,11 @@ PRICE = r"(\d{1,2})[.,](\d{2})"
 # Öffnungszeiten ("hours"): Wortlaut der eigenen Webseite des Lokals, zuletzt geprüft am 2.12.2026.
 # Die monatliche Kontrolle (geplante Aufgabe „Öffnungszeiten prüfen") gleicht sie neu ab.
 RESTAURANTS = [
-    {"id": "naschmarkt", "name": "Naschmarkt Wels", "restaurantType": "Österreichisch",
-     "url": "https://www.naschmarkt-wels.at/speisekarte-wels-restaurant/",
-     "address": "Kaiser-Josef-Platz 21, 4600 Wels", "latitude": 48.1590092, "longitude": 14.0226595,
-     "phone": "+43 7242 45 22 94 44", "email": "office@naschmarkt-wels.at",
-     "hours": ["Montag bis Freitag 08:00–15:00 Uhr", "Warme Küche 11:00–14:30 Uhr", "Samstag und Sonntag geschlossen"],
-     "brandColor": "#b5462f"},
     {"id": "inshaas", "name": "In's Haas", "restaurantType": "Café · Bistro",
      "url": "https://www.inshaas.at/mittagskarte/",
      "address": "Stadtplatz 34, 4600 Wels", "latitude": 48.1576037, "longitude": 14.0261885,
      "phone": "+43 7242 216520", "email": "reservierung@inshaas.at",
      "hours": ["Montag bis Samstag 09:00–02:00 Uhr", "Sonn- und Feiertags geschlossen"], "brandColor": "#3f6f5a"},
-    {"id": "linde", "name": "Gasthaus zur Linde", "restaurantType": "Österreichisch",
-     "url": "https://gasthaus-zur-linde.at/speisekarte",
-     "address": "Ringstraße 45, 4600 Wels", "latitude": 48.159415, "longitude": 14.0272387,
-     "phone": "07242 46023",
-     "hours": ["Dienstag bis Freitag 10:00–14:30 und 16:30–24:00 Uhr",
-               "Warme Küche 11:30–14:00 und 17:30–21:00 Uhr",
-               "Samstag, Sonntag, Montag und an Feiertagen geschlossen"], "brandColor": "#4f7d3a"},
     {"id": "dokkhun", "name": "Dok Khun", "restaurantType": "Thailändisch",
      "url": "https://dok-khun.metro.biz/?lang=de",
      "address": "Maria-Theresia-Straße 16, 4600 Wels", "latitude": 48.1553411, "longitude": 14.0170914,
@@ -80,12 +67,6 @@ RESTAURANTS = [
      "hours": ["Dienstag bis Samstag 11:30–14:30 und 17:30–22:00 Uhr", "Küche 11:30–14:00 und 17:30–21:00 Uhr",
                "Sonntag und Montag geschlossen"], "brandColor": "#c0842b"},
     # Ergänzt am 17.11.2026 (zweite Liste des Betreibers).
-    {"id": "denns", "name": "Denns BioMarkt Bistro", "restaurantType": "Bio-Bistro",
-     "url": "https://www.denns-biomarkt.at/wels-malvenstr-5/mittagsgerichte/",
-     "address": "Malvenstraße 5, 4600 Wels", "latitude": 48.1439914, "longitude": 13.9704601,
-     # Die Webseite nennt nur die Zeiten des Markts, keine eigenen Bistro-Zeiten.
-     "hours": ["Markt Montag bis Freitag 08:30–19:00 Uhr", "Samstag 08:30–18:00 Uhr", "Sonntag geschlossen"],
-     "brandColor": "#6a9a2d"},
     {"id": "huber", "name": "Gasthaus Huber", "restaurantType": "Österreichisch",
      "url": "https://www.gasthaus-huber.at/tages-menue",
      "address": "Wiesenstraße 69, 4600 Wels", "latitude": 48.1630194, "longitude": 14.0450788,
@@ -138,11 +119,34 @@ RESTAURANTS = [
                "Warme Küche 11:30–14:00 und 17:00–21:30 Uhr"], "brandColor": "#d9534f"},
 ]
 # In der Liste alphabetisch, damit man ein Restaurant schnell findet.
-# Vorerst nicht angezeigt (Entscheidung des Betreibers vom 13.12.2026): Die Geschäftsbedingungen von BILLA behalten
+# Vorerst weder gelesen noch angezeigt, bis das Lokal zustimmt.
+# BILLA (Entscheidung des Betreibers vom 13.12.2026): Die Geschäftsbedingungen von BILLA behalten
 # alle Rechte an den Inhalten der Webseite vor, die Quelle ist ein gestaltetes Plakat, und ein Plan gilt für viele
 # Märkte, ohne dass jede Marktküche das Menü anbietet. Erst nach Zustimmung von REWE/BILLA wieder in RESTAURANTS
 # aufnehmen; der Leser (parse_billa) bleibt dafür samt Tests erhalten.
 PAUSED = [
+    # 23.12.2026: Naschmarkt („Verwendung über den persönlichen Gebrauch hinaus nur mit ausdrücklicher Zustimmung“) und
+    # Gasthaus zur Linde („Jede Verwertung ohne Zustimmung … unzulässig“, auch das Einspeichern) laut Impressum; Denns BioMarkt
+    # ist eine Handelskette (Regel des Betreibers vom 22.12.2026: große Ketten nur mit Zustimmung). Leser und Tests bleiben.
+    {"id": "naschmarkt", "name": "Naschmarkt Wels", "restaurantType": "Österreichisch",
+     "url": "https://www.naschmarkt-wels.at/speisekarte-wels-restaurant/",
+     "address": "Kaiser-Josef-Platz 21, 4600 Wels", "latitude": 48.1590092, "longitude": 14.0226595,
+     "phone": "+43 7242 45 22 94 44", "email": "office@naschmarkt-wels.at",
+     "hours": ["Montag bis Freitag 08:00–15:00 Uhr", "Warme Küche 11:00–14:30 Uhr", "Samstag und Sonntag geschlossen"],
+     "brandColor": "#b5462f"},
+    {"id": "linde", "name": "Gasthaus zur Linde", "restaurantType": "Österreichisch",
+     "url": "https://gasthaus-zur-linde.at/speisekarte",
+     "address": "Ringstraße 45, 4600 Wels", "latitude": 48.159415, "longitude": 14.0272387,
+     "phone": "07242 46023",
+     "hours": ["Dienstag bis Freitag 10:00–14:30 und 16:30–24:00 Uhr",
+               "Warme Küche 11:30–14:00 und 17:30–21:00 Uhr",
+               "Samstag, Sonntag, Montag und an Feiertagen geschlossen"], "brandColor": "#4f7d3a"},
+    {"id": "denns", "name": "Denns BioMarkt Bistro", "restaurantType": "Bio-Bistro",
+     "url": "https://www.denns-biomarkt.at/wels-malvenstr-5/mittagsgerichte/",
+     "address": "Malvenstraße 5, 4600 Wels", "latitude": 48.1439914, "longitude": 13.9704601,
+     # Die Webseite nennt nur die Zeiten des Markts, keine eigenen Bistro-Zeiten.
+     "hours": ["Markt Montag bis Freitag 08:30–19:00 Uhr", "Samstag 08:30–18:00 Uhr", "Sonntag geschlossen"],
+     "brandColor": "#6a9a2d"},
     # Welche BILLA-PLUS-Filiale gemeint ist, ist nicht bekannt – daher ohne Adresse und Kartenpunkt.
     {"id": "billa", "name": "BILLA PLUS Marktküche", "restaurantType": "Marktküche",
      "url": "https://www.billa.at/unsere-maerkte/billa-plus/marktkueche",
@@ -293,6 +297,9 @@ CLOSED = re.compile(r"\b(geschlossen|geschlossene\s+gesellschaft|ruhetag|betrieb
 GREETING = re.compile(r"\b(frohe(?:s)?\s+(?:weihnacht(?:en|sfest)|fest|festtage|feiertage|neues\s+jahr)|"
                       r"schöne\s+(?:feiertage|festtage|weihnachten)|guten\s+rutsch|wir\s+wünschen|"
                       r"auf\s+ein\s+wiedersehen)\b|^(?:heilige[rn]?\s+abend|heiligabend|christtag|stefanitag)[.!]?$", re.I)
+# 28.12.2026: OX schrieb am 31.12. "Silvester A la carte ab 11 Uhr und Silvestermenü" und am 1.1. "Ab 16 Uhr geöffnet" –
+# in der App mit 13,90 €. "geöffnet" oder "à la carte" mit Uhrzeit ist ein Hinweis; "Filet à la carte" allein nicht.
+OPENING = re.compile(r"\bgeöffnet\b|\b[aà]\s+la\s+carte\b.*\buhr\b|\buhr\b.*\b[aà]\s+la\s+carte\b", re.I)
 
 
 # ---------------------------------------------------------------------------
@@ -333,6 +340,22 @@ PRICE_END = re.compile(r"\s*(?:€\s*" + PRICE + r"|" + PRICE + r"\s*€)\s*$")
 # Ein Gericht endet nie auf Bindewort, Verhältniswort oder Artikel: Die nächste Zeile setzt es fort ("Naturschnitzerl vom" /
 # "Steirerschwein, Serviettenknödel", "Gebackener Blumenkohl auf" / "Gemüsebouquet" – Leseübung 16.12.2026).
 OPEN_END = re.compile(r"(?:[,-]|\s(?:und|mit|oder|vom|von|auf|in|im|an|am|aus|zum|zur|nach|der|die|das|dem|den|des))$")
+
+
+# "Wir haben ab 4. Jänner" / "GEÖFFNET" (zwei Zeilen), "Wir haben am 28., 29., und 30. Dezember GEÖFFNET": ein Satz des
+# Lokals über seine Öffnungstage, kein Gericht (Leseübung 30.12.2026). Nur mit Datum im Satz; "Wir sind auf Urlaub …" bleibt als Hinweis stehen.
+OPENING_DAYS = re.compile(r"^wir\s+(?:haben|sind|öffnen)\b.*\d{1,2}\.\s*(?:" + "|".join(MONTHS) + r"|\d{1,2}\.)", re.I)
+
+
+def _join_split_prices(rows):
+    """"€" und "28.90" in zwei Zeilen → "€ 28.90" (Leseübung 30.12.2026: vier Wochen lang fehlte so ein Preis)."""
+    out = []
+    for row in rows:
+        if out and out[-1] == "€" and re.fullmatch(r"\d{1,2}[.,]\d{2}", row):
+            out[-1] = "€ " + row
+        else:
+            out.append(row)
+    return out
 
 
 def _day_heading(line):
@@ -438,7 +461,7 @@ def _day_runs(marks, pairs):
 
 def generic_week(text, monday, _reordered=False):
     """Wochenkarte aus beliebigem Seitentext: {ISO-Datum: [Gericht, …]} – nur mit Beleg für die gesuchte Woche."""
-    rows = lines_of(text)
+    rows = _join_split_prices(lines_of(text))
     marks = [(index, *heading) for index, line in enumerate(rows) if (heading := _day_heading(line))]
     # Erste aufsteigende Folge von mindestens drei Tagen (Seiten enthalten die Karte oft doppelt oder mehrere Wochen).
     # Dieselbe Überschrift direkt noch einmal ("Montag", "Montag") ist eine weitere Menülinie desselben Tages, wenn das
@@ -593,7 +616,7 @@ def generic_week(text, monday, _reordered=False):
                     previous["price"] = price
                 continue
             plausible = (8 <= len(name) <= 220 and re.search(r"[A-Za-zÄÖÜäöü]{4}", name) and not NOT_A_DISH.search(name)
-                         and (" " in name or ONE_WORD_DISH.search(name)))
+                         and (CLOSED.search(name) or not OPENING_DAYS.search(name)) and (" " in name or ONE_WORD_DISH.search(name)))
             if not plausible:
                 if (re.fullmatch(r"(?=.{5})[A-ZÄÖÜ][a-zäöüß]{2,}(?:-[A-ZÄÖÜa-zäöüß]+)*", name)
                         and not NOT_A_DISH.search(name) and price is None):
@@ -1347,15 +1370,17 @@ def parse_ox(text, monday):
 # ---------------------------------------------------------------------------
 
 def find_goesser_pdfs(raw):
+    # 29.12.2026: Der Plan für Jänner hieß "Menueplan-Jaenner27.pdf" statt "MONATSPLAN-…" und wurde nicht gefunden.
     text = raw.decode("utf-8", "replace").replace("\\/", "/")
-    found = sorted(set(re.findall(r"https://www\.goesserbraeu\.at/[^\"'\\&<> ]*MONATSPLAN[^\"'\\&<> ]*\.pdf", text, re.I)))
+    found = sorted(set(re.findall(r"https://www\.goesserbraeu\.at/[^\"'\\&<> ]*(?:MONATS|MEN(?:UE|U|Ü|%C3%9C|%C3%BC))-?PLAN"
+                                  r"[^\"'\\&<> ]*\.pdf", text, re.I)))
     if not found:
         raise NotThisWeek("Gösserbräu: kein Monatsplan verlinkt")
     return found
 
 
 def parse_goesser(text, monday):
-    marks = list(re.finditer(r"\b(\d{2})\.(\d{2})\.(\d{2})\b", text))
+    marks = list(re.finditer(r"\b(\d{2})\.(\d{2})\.(?:20)?(\d{2})\b", text))   # "31.12.26" und "01.01.2027"
     days = {}
     for index, mark in enumerate(marks):
         try:
@@ -1369,8 +1394,9 @@ def parse_goesser(text, monday):
         for line in lines_of(chunk):
             if re.fullmatch(r"(Mo|Di|Mi|Do|Fr|Sa|So)\.", line):
                 continue
-            veggie = bool(re.search(r"/?\s*veg\w*\s*$", line, re.I))
-            name = re.sub(r"\s*/?\s*veg\w*\s*$", "", line, flags=re.I)
+            # "… in Schinkenrahmsauce oder vegetarisch" ist eine Wahl, kein vegetarisches Gericht: Wortlaut behalten.
+            veggie = re.search(r"(?<!\boder)(?<!\bod\.)[\s/–-]+veg\w*\s*$", line, re.I)
+            name = line[:veggie.start()] if veggie else line
             # Allergen-Kennbuchstaben am Zeilenende ("ACGLM", "A,C,G,L", "A F M L") gehören nicht zum Namen.
             name = re.sub(r"(?<=[a-zäöüß.\")])\s*(?:[A-R]\s?,?\s?){2,}$", "", name)
             entries.append(dish(name, None, priceLabel=" ", description="Vegetarisch" if veggie else ""))
@@ -1493,6 +1519,21 @@ def find_sorrymama(raw, monday):
     return images[0]
 
 
+def sorrymama_ende(raw, monday):
+    """Letzter Tag der Karte laut Seite ("28.12 – 31.12"), sonst der Freitag.
+
+    28.12.2026: Die Karte galt nur bis 31.12., wir zeigten sie auch am Feiertag 1.1. Ein Enddatum außerhalb der
+    Woche (Tippfehler) wird nicht verwendet.
+    """
+    period = re.search(r"Mittagskarte\s+\d{1,2}\.\d{1,2}\.?\s*[–-]\s*(\d{1,2})\.(\d{1,2})", html_text(raw))
+    friday = monday + timedelta(days=4)
+    if period:
+        for day in week_dates(monday):
+            if (day.day, day.month) == (int(period.group(1)), int(period.group(2))):
+                return day
+    return friday
+
+
 def ocr(image, scale=1):
     """Text eines Bildes (tesseract); `scale` vergrößert vorher für eine zweite, unabhängige Lesung."""
     import io
@@ -1604,6 +1645,9 @@ def public_web_url(url):
     return not re.fullmatch(r"\d+|0x[0-9a-f]*", host.rsplit(".", 1)[-1])
 
 
+LOKAL_SEKUNDEN = 60   # je Lokal für Abruf und Lesen; der ganze Lauf hat acht Minuten
+
+
 def http_get(url, max_bytes=12_000_000):
     def pruefe(ziel):   # für die Adresse selbst und jede Weiterleitung, jeweils bevor sie aufgerufen wird
         if not public_web_url(ziel):
@@ -1613,7 +1657,7 @@ def http_get(url, max_bytes=12_000_000):
     with abruf_schutz.hole(url, pruefe=pruefe, headers={"User-Agent": USER_AGENT}, timeout=40, stream=True) as response:
         response.raise_for_status()
         body = bytearray()
-        for chunk in response.iter_content(65536):
+        for chunk in abruf_schutz.stuecke(response):
             body.extend(chunk)
             if len(body) > max_bytes:   # schon beim Herunterladen abbrechen, nicht erst danach
                 raise ValueError("Quelle zu groß")
@@ -1657,7 +1701,9 @@ def fetch(identifier, url, monday, get=http_get):
     if identifier == "denns":
         return parse_denns(json.loads(raw.decode("utf-8")), monday)
     if identifier == "sorrymama":
-        return read_sorrymama(get(find_sorrymama(raw, monday)), monday)
+        last = sorrymama_ende(raw, monday).isoformat()
+        days = read_sorrymama(get(find_sorrymama(raw, monday)), monday)
+        return {day: rows for day, rows in days.items() if day <= last}
     if identifier == "hayashi":
         return hayashi_days(get(HAYASHI_IMAGE), monday)
     if identifier == "naschmarkt":
@@ -1693,10 +1739,12 @@ def check(days, monday):
                 raise ValueError(f"HTML-Zeichen im Gerichttext am {day}: {row['name'][:60]!r}")
             if row.get("price") is not None and not 2 <= row["price"] <= 45:
                 raise ValueError(f"unplausibler Preis am {day}: {row['price']}")
-            if CLOSED.search(row["name"]) or GREETING.search(row["name"]):
+            if CLOSED.search(row["name"]) or GREETING.search(row["name"]) or OPENING.search(row["name"]):
                 # "Restaurant geschlossen." ist ein Hinweis, kein Gericht: ohne Preis anzeigen
                 # (Im Turm, KW 48/2026: geschlossen, in der App stand daneben "13,40 €").
                 row["price"], row["priceLabel"] = None, " "
+                if "€" in str(row.get("description") or ""):   # auch der allgemeine Preis ("Mittagsmenü ab € 13,90")
+                    del row["description"]
     return days
 
 
@@ -1722,7 +1770,8 @@ def build(previous, monday, now, get=http_get, ai_key="", ai_send=None):
             if same_week and record.get("fingerprint"):
                 marks["fingerprint"] = record["fingerprint"]
         try:
-            days = check(fetch(base["id"], base["url"], monday, get), monday)
+            with abruf_schutz.frist(LOKAL_SEKUNDEN):
+                days = check(fetch(base["id"], base["url"], monday, get), monday)
             if base["id"] in UNDATED:
                 mark = fingerprint(days)
                 if stale and stale == mark:
@@ -1761,7 +1810,8 @@ def build(previous, monday, now, get=http_get, ai_key="", ai_send=None):
                     # "andere Woche", wird nichts gezeigt – lieber kein Menü als das der falschen Woche.
                     recovered, reader, other_week, generic, second_opinion = None, "", False, None, None
                     try:
-                        generic = check(generic_week(text, monday), monday)
+                        with abruf_schutz.frist(20):
+                            generic = check(generic_week(text, monday), monday)
                     except Exception as second:
                         other_week = isinstance(second, NotThisWeek)
                         print(f"{base['name']}: Ersatzleser ohne Ergebnis – {second}", flush=True)

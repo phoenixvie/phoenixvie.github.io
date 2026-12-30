@@ -174,7 +174,7 @@ class MenuSanityTests(unittest.TestCase):
         with tmp, patch.object(sanity, 'ROOT', root), patch.object(sanity, 'REPORT', root / 'data/report.json'), \
              patch.dict('os.environ', {'ANTHROPIC_API_KEY': 'test'}), \
              patch.object(sanity, 'published_menu', return_value=self.published(old_finn)), \
-             patch.object(sanity, 'review_with_luna', return_value=finding) as reviewer:
+             patch.object(sanity, 'review_with_luna', side_effect=lambda rs, *a: finding if rs[0]['id'] == 'finn' else []) as reviewer:
             report = sanity.run()
             live = json.loads((root / 'data/menus.json').read_text())
             by_id = {r['id']: r for r in live['restaurants']}
@@ -203,6 +203,7 @@ class MenuSanityTests(unittest.TestCase):
             # Ein geänderter Kandidat wird neu geprüft und bei Bestehen freigegeben.
             fixed = [{'name': 'Korrigiertes Finn Gericht', 'price': 9.9, 'category': 'Fleisch'}]
             (root / 'data/menus.json').write_text(json.dumps({**live, 'restaurants': [by_id['mensa'], {**by_id['finn'], 'days': {'2026-11-16': fixed}}]}), encoding='utf-8')
+            reviewer.side_effect = None
             reviewer.return_value = []
             final = sanity.run()
             self.assertEqual((final['state'], reviewer.call_count), ('passed', 3))
@@ -251,11 +252,17 @@ class MenuSanityTests(unittest.TestCase):
 
     def test_unassignable_finding_still_blocks_everything(self):
         tmp, root = self.two_restaurants([{'name': 'Neues Finn Gericht', 'price': 9.9, 'category': 'Fleisch'}])
-        vague = [{'restaurant': 'unbekannt', 'day': '2026-11-16', 'index': 0, 'reason': 'Widerspruch'}]
+        # Feste Regel ohne erkennbares Lokal blockiert alles; ein KI-Hinweis gehört seit 26.12.2026 immer dem geprüften Lokal
+        real = sanity.clean_menu
+
+        def vague(data):
+            cleaned, changes, issues = real(data)
+            return cleaned, changes, issues + ['Widerspruch ohne Lokal']
         with tmp, patch.object(sanity, 'ROOT', root), patch.object(sanity, 'REPORT', root / 'data/report.json'), \
              patch.dict('os.environ', {'ANTHROPIC_API_KEY': 'test'}), \
              patch.object(sanity, 'published_menu', return_value=self.published([])), \
-             patch.object(sanity, 'review_with_luna', return_value=vague):
+             patch.object(sanity, 'clean_menu', side_effect=vague), \
+             patch.object(sanity, 'review_with_luna', return_value=[]):
             original = (root / 'data/menus.json').read_bytes()
             with self.assertRaises(ValueError):
                 sanity.run()
