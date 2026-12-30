@@ -295,7 +295,8 @@ CLOSED = re.compile(r"\b(geschlossen|geschlossene\s+gesellschaft|ruhetag|betrieb
 # 21.12.2026: Am 24./25.12. stand statt eines Gerichts nur ein Gruß ("Wir wünschen Ihnen frohe Weihnachten!" bei OX,
 # "Wir wünschen Frohe Weihnachten" bei Im Turm) – in der App mit 13,90 € bzw. 13,40 €. Grüße sind Hinweise ohne Preis.
 GREETING = re.compile(r"\b(frohe(?:s)?\s+(?:weihnacht(?:en|sfest)|fest|festtage|feiertage|neues\s+jahr)|"
-                      r"schöne\s+(?:feiertage|festtage|weihnachten)|guten\s+rutsch|wir\s+wünschen)\b", re.I)
+                      r"schöne\s+(?:feiertage|festtage|weihnachten)|guten\s+rutsch|wir\s+wünschen|"
+                      r"auf\s+ein\s+wiedersehen)\b|^(?:heilige[rn]?\s+abend|heiligabend|christtag|stefanitag)[.!]?$", re.I)
 # 28.12.2026: OX schrieb am 31.12. "Silvester A la carte ab 11 Uhr und Silvestermenü" und am 1.1. "Ab 16 Uhr geöffnet" –
 # in der App mit 13,90 €. "geöffnet" oder "à la carte" mit Uhrzeit ist ein Hinweis; "Filet à la carte" allein nicht.
 OPENING = re.compile(r"\bgeöffnet\b|\b[aà]\s+la\s+carte\b.*\buhr\b|\buhr\b.*\b[aà]\s+la\s+carte\b", re.I)
@@ -328,7 +329,7 @@ WEEKLY = re.compile(r"(vegetarische|vegane|fleischlose)\s+alternative|wochen(ger
 # Gerichte, die aus einem einzigen Wort bestehen ("Käsespätzle"); andere Einzelwörter sind meist Beschriftungen.
 ONE_WORD_DISH = re.compile(r"suppe|salat|knödel|nockerl|schnitzel|strudel|spätzle|gulasch|lasagne|burger|pizza|risotto|"
                            r"eintopf|braten|laibchen|nudeln|auflauf|geschnetzeltes|palatschinken|schmarrn|curry|"
-                           r"spaghetti|ravioli|gnocchi|cordon|hendl|gröstl|fleckerl|tascherl|krapfen", re.I)
+                           r"spaghetti|ravioli|gnocchi|cordon|hendl|gröste?l|fleckerl|tascherl|krapfen", re.I)
 LABEL = re.compile(r"(vorspeise|hauptspeise|nachspeise|dessert|suppe|menü\s*\d?|tagesteller|tagesmenü|oder|und|"
                    r"vegetarisch|vegan|fleisch|fisch|×)\s*:?", re.I)
 PRICE_ONLY = re.compile(r"(?:€\s*" + PRICE + r"|" + PRICE + r"\s*€)")
@@ -339,6 +340,22 @@ PRICE_END = re.compile(r"\s*(?:€\s*" + PRICE + r"|" + PRICE + r"\s*€)\s*$")
 # Ein Gericht endet nie auf Bindewort, Verhältniswort oder Artikel: Die nächste Zeile setzt es fort ("Naturschnitzerl vom" /
 # "Steirerschwein, Serviettenknödel", "Gebackener Blumenkohl auf" / "Gemüsebouquet" – Leseübung 16.12.2026).
 OPEN_END = re.compile(r"(?:[,-]|\s(?:und|mit|oder|vom|von|auf|in|im|an|am|aus|zum|zur|nach|der|die|das|dem|den|des))$")
+
+
+# "Wir haben ab 4. Jänner" / "GEÖFFNET" (zwei Zeilen), "Wir haben am 28., 29., und 30. Dezember GEÖFFNET": ein Satz des
+# Lokals über seine Öffnungstage, kein Gericht (Leseübung 30.12.2026). Nur mit Datum im Satz; "Wir sind auf Urlaub …" bleibt als Hinweis stehen.
+OPENING_DAYS = re.compile(r"^wir\s+(?:haben|sind|öffnen)\b.*\d{1,2}\.\s*(?:" + "|".join(MONTHS) + r"|\d{1,2}\.)", re.I)
+
+
+def _join_split_prices(rows):
+    """"€" und "28.90" in zwei Zeilen → "€ 28.90" (Leseübung 30.12.2026: vier Wochen lang fehlte so ein Preis)."""
+    out = []
+    for row in rows:
+        if out and out[-1] == "€" and re.fullmatch(r"\d{1,2}[.,]\d{2}", row):
+            out[-1] = "€ " + row
+        else:
+            out.append(row)
+    return out
 
 
 def _day_heading(line):
@@ -413,6 +430,22 @@ def _dish_before_heading(rows, run):
     return out
 
 
+def _closed_day(lines):
+    """Erklärt die Karte selbst, dass es an diesem Tag nichts gibt ("Ruhetag", "geschlossen", Weihnachtsgruß)?
+
+    Nur kurze Hinweise direkt unter der Überschrift zählen; "ab 15:00 Uhr geschlossen" schließt den Mittag nicht aus."""
+    return any((CLOSED.search(line) and len(line) <= 60 or GREETING.search(line)) and not re.search(r"\d\s*Uhr\b|\bAppetit\b", line, re.I)
+               for line in lines[:3])
+
+
+def _without_hours(line):
+    """"Suppe | Schnitzel | ab 15:00 Uhr geschlossen!" → ohne den Teil mit Öffnungszeit oder Schließhinweis am Ende."""
+    parts = re.split(r"\s+\|\s+", line)
+    while len(parts) > 1 and re.search(r"\bUhr\b|geschlossen", parts[-1], re.I):
+        parts.pop()
+    return " | ".join(parts) if not NOT_A_DISH.search(" ".join(parts)) else line
+
+
 def _day_runs(marks, pairs):
     """Tagesüberschriften in aufsteigende Folgen teilen; pairs=True: derselbe Tag darf zweimal hintereinander kommen."""
     runs, run = [], []
@@ -428,7 +461,7 @@ def _day_runs(marks, pairs):
 
 def generic_week(text, monday, _reordered=False):
     """Wochenkarte aus beliebigem Seitentext: {ISO-Datum: [Gericht, …]} – nur mit Beleg für die gesuchte Woche."""
-    rows = lines_of(text)
+    rows = _join_split_prices(lines_of(text))
     marks = [(index, *heading) for index, line in enumerate(rows) if (heading := _day_heading(line))]
     # Erste aufsteigende Folge von mindestens drei Tagen (Seiten enthalten die Karte oft doppelt oder mehrere Wochen).
     # Dieselbe Überschrift direkt noch einmal ("Montag", "Montag") ist eine weitere Menülinie desselben Tages, wenn das
@@ -493,8 +526,11 @@ def generic_week(text, monday, _reordered=False):
     echo = set()
     for block in blocks:
         limits = [mark[0] for mark in block[1:]] + [min(len(rows), block[-1][0] + 12)]
-        if all(index > 0 and rows[index - 1] in rows[index + 1:limit] for (index, _, _), limit in zip(block, limits)):
-            echo.update(index - 1 for index, _, _ in block)
+        # Eine einzige Überschrift darf abweichen (Leseübung 23.12.2026: am Freitag stand darunter ein anderer Hinweis als
+        # davor), aber nie die erste: Vor ihr steht kein Vortag, nur dort beweist die Wiederholung die Form der Seite.
+        twice = [index for (index, _, _), limit in zip(block, limits) if index > 0 and rows[index - 1] in rows[index + 1:limit]]
+        if len(twice) == len(block) or (block[0][0] in twice and len(twice) >= 3 and len(twice) == len(block) - 1):
+            echo.update(index - 1 for index in twice)
     # Ein Angebot für die ganze Woche hinter dem letzten Tag ("Vegetarische Alternative", "Wochengericht") gilt an
     # jedem Tag der Karte. Es wird wie ein weiterer Tag gelesen (Wochentag None) und allen Tagen angehängt.
     after = blocks[-1][-1][0]
@@ -502,7 +538,7 @@ def generic_week(text, monday, _reordered=False):
                    if len(rows[row]) <= 45 and WEEKLY.search(rows[row])), None)
     if weekly is not None:
         blocks.append([(weekly, None, "")])
-    days, most = {}, 0
+    days, most, closed, inner = {}, 0, set(), set()
     for number, position, index, weekday, rest in [(number, position, *mark) for number, block in enumerate(blocks)
                                                    for position, mark in enumerate(block)]:
         run = blocks[number]
@@ -513,10 +549,14 @@ def generic_week(text, monday, _reordered=False):
         else:
             end = min(len(rows), index + 1 + max(most, 3) * 3)
         lines = ([rest] if rest else []) + [rows[row] for row in range(index + 1, end) if row not in echo]
+        if weekday is not None and _closed_day(lines):
+            closed.add(week[weekday].isoformat())
         # day_price: Preis über allen Gerichten des Tages; next_price: Preis direkt nach einer Beschriftung
         # ("Menü 1", "€ 15,50", Gericht) – gilt nur für das nächste Gericht.
         entries, day_price, next_price, after_label, separated = [], None, None, False, False
+        title = None  # Einzelwort direkt davor, das für sich kein Gericht wäre ("Mixspieß")
         for offset, line in enumerate(lines):
+            line, heading, title = _without_hours(line), title, None
             if not re.search(r"[0-9A-Za-zÄÖÜäöüß]", line):
                 separated = True  # Trennzeile ("***"): kein Ende der Karte, aber das nächste Gericht beginnt neu
                 continue
@@ -562,6 +602,10 @@ def generic_week(text, monday, _reordered=False):
             if re.search(r"\b20\d\d\b", name) and len(re.findall(r"[A-Za-zÄÖÜäöüß]{4,}", re.sub(r"\b20\d\d\b", " ", name))) < 2:
                 continue
             # Fortsetzungszeile eines umbrochenen Gerichts: offene Klammer, Komma am Ende oder Kleinbuchstabe am Anfang.
+            # "Mixspieß" / "gegrilltes Schweinefleisch mit Pommes": Das Einzelwort ist der Name, die Zeile die Beschreibung –
+            # nicht die Fortsetzung der Suppe darüber (Leseübung 23.12.2026).
+            if heading and name[0].islower():
+                name, separated = heading + " " + name, True
             previous = entries[-1] if entries and not separated else None
             separated = False
             if (previous and len(name) >= 3 and not NOT_A_DISH.search(name) and len(previous["name"]) + len(name) <= 240
@@ -572,8 +616,11 @@ def generic_week(text, monday, _reordered=False):
                     previous["price"] = price
                 continue
             plausible = (8 <= len(name) <= 220 and re.search(r"[A-Za-zÄÖÜäöü]{4}", name) and not NOT_A_DISH.search(name)
-                         and (" " in name or ONE_WORD_DISH.search(name)))
+                         and (CLOSED.search(name) or not OPENING_DAYS.search(name)) and (" " in name or ONE_WORD_DISH.search(name)))
             if not plausible:
+                if (re.fullmatch(r"(?=.{5})[A-ZÄÖÜ][a-zäöüß]{2,}(?:-[A-ZÄÖÜa-zäöüß]+)*", name)
+                        and not NOT_A_DISH.search(name) and price is None):
+                    title = name
                 if position + 1 == len(run):
                     break  # hinter dem letzten Tag beginnt der übrige Seitentext
                 continue
@@ -593,12 +640,18 @@ def generic_week(text, monday, _reordered=False):
             known = days.setdefault(week[weekday].isoformat(), [])
             seen = {_plain(entry["name"]) for entry in known}
             known.extend(entry for entry in entries if _plain(entry["name"]) not in seen)
+            if position + 1 < len(run) and any(not CLOSED.search(entry["name"]) and not GREETING.search(entry["name"])
+                                               for entry in entries):
+                inner.add(week[weekday].isoformat())
             most = max(most, len(entries))
     if not proof:
         if stale:
             raise stale
         raise ValueError("Ersatzleser: kein Beleg für die Woche (weder Zeitraum noch Tagesdatum)")
-    if len(days) < 3:
+    # Kurze Wochen (Feiertage, Ruhetage): Tage, die die Karte selbst als geschlossen nennt, zählen zu den drei Tagen mit –
+    # aber nur neben mindestens einem Tag mit echtem Gericht, hinter dem noch ein Wochentag folgt. Der letzte Tag allein
+    # genügt nicht, denn dahinter beginnt der übrige Seitentext. Der Beleg für die Woche (oben) bleibt unverändert nötig.
+    if len(days) < 3 and not (inner and len(set(days) | closed) >= 3):
         raise ValueError("Ersatzleser: weniger als drei Tage mit Gerichten")
     return days
 

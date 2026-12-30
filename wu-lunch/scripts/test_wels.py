@@ -317,6 +317,76 @@ class SecondListTests(unittest.TestCase):
         with self.assertRaises(wels.NotThisWeek):
             wels.generic_week(single, week)
 
+    def test_fallback_reader_counts_days_the_card_itself_calls_closed(self):
+        # Leseübung 23.12.2026: Weihnachtswoche, nur ein oder zwei Tage mit Gerichten, der Rest "Ruhetag"/"Geschlossen".
+        week = date(2026, 12, 21)
+        card = ("Mittagsmenü vom 21.12.2026 bis 25.12.2026\nMontag\nSuppe | Fleckerlspeise mit Haschee | ab 15:00 Uhr geschlossen!\n"
+                "Dienstag\nRuhetag\nMittwoch\nRuhetag\nDonnerstag\nGeschlossen | Frohe Weihnachten!\n"
+                "Freitag\nGeöffnet von 11 Uhr bis 16 Uhr\nImpressum\n")
+        days = wels.generic_week(card, week)
+        self.assertEqual(names(days['2026-12-21']), ['Suppe | Fleckerlspeise mit Haschee'])
+        self.assertNotIn('2026-12-22', days)
+        # Der Wochenbeleg bleibt nötig, und eine andere Woche bleibt eine andere Woche.
+        with self.assertRaises(wels.NotThisWeek):
+            wels.generic_week(card, date(2026, 12, 14))
+        with self.assertRaises(ValueError):
+            wels.generic_week(card.replace("Mittagsmenü vom 21.12.2026 bis 25.12.2026", "Mittagsmenü"), week)
+        # Leere Tage ohne Erklärung zählen nicht mit.
+        with self.assertRaises(ValueError):
+            wels.generic_week(card.replace("Ruhetag", "–"), week)
+        # Öffnungszeiten neben einem Urlaubszeitraum: hinter dem letzten Tag beginnt der Seitentext, das ist keine Karte.
+        hours = ("Urlaub 21.12. bis 25.12.2026\nMontag\ngeschlossen\nDienstag\ngeschlossen\nMittwoch\ngeschlossen\n"
+                 "Donnerstag\n11:00 - 22:00\nFreitag\n11:00 - 22:00\nWir kochen mit Liebe und Sorgfalt\n")
+        with self.assertRaises(ValueError):
+            wels.generic_week(hours, week)
+
+    def test_fallback_reader_accepts_one_differing_heading_when_dishes_are_named_twice(self):
+        # Leseübung 23.12.2026: jedes Gericht vor und unter seinem Tag, nur am Freitag steht ein anderer Hinweis.
+        week = date(2026, 12, 21)
+        card = ("Menüplan für KW 52\nSchnitzel mit Petersilerdäpfeln\nMontag\nSchnitzel mit Petersilerdäpfeln\n"
+                "Ragout mit Serviettenknödel\nDienstag\nRagout mit Serviettenknödel\nGrillteller mit Pommes\n"
+                "Mittwoch\nGrillteller mit Pommes\nFrohe Weihnachten\nDonnerstag\nGeschlossen\nFrohe Weihnachten\n"
+                "Freitag\nAb 28. Dezember geöffnet\n")
+        days = wels.generic_week(card, week)
+        self.assertEqual(names(days['2026-12-21']), ['Schnitzel mit Petersilerdäpfeln'])
+        self.assertEqual(names(days['2026-12-22']), ['Ragout mit Serviettenknödel'])
+        self.assertEqual(names(days['2026-12-23']), ['Grillteller mit Pommes'])
+        # Gleiche Beilage an jedem Tag ist keine Wiederholung: Vor dem ersten Tag steht sie nicht.
+        side = ("Menü KW 52\nMontag\nGulasch mit Nockerl\nGrüner Salat\nDienstag\nFischfilet mit Reis\nGrüner Salat\n"
+                "Mittwoch\nLinsen mit Knödel\nGrüner Salat\nDonnerstag\nHuhn mit Curry\nGrüner Salat\n")
+        self.assertEqual(names(wels.generic_week(side, week)['2026-12-21']), ['Gulasch mit Nockerl', 'Grüner Salat'])
+
+    def test_fallback_reader_keeps_a_one_word_dish_name_with_its_description(self):
+        # Leseübung 23.12.2026: "Mixspieß" fiel weg, die Beschreibung hing an der Suppe darüber.
+        week = date(2026, 12, 21)
+        card = ("21.12. - 23.12.2026\nMontag\nZwiebel Suppe\nMixspieß\ngegrilltes Fleisch mit Pommes\n"
+                "Dienstag\nFritatten Suppe\nKebab-Teller\nvom Huhn mit Reis\nMittwoch\nGemüse-Erdäpfelgröstel\n"
+                "Donnerstag\nChristtag\n")
+        days = wels.check(wels.generic_week(card, week), week)
+        self.assertEqual(names(days['2026-12-21']), ['Zwiebel Suppe', 'Mixspieß gegrilltes Fleisch mit Pommes'])
+        self.assertEqual(names(days['2026-12-22']), ['Fritatten Suppe', 'Kebab-Teller vom Huhn mit Reis'])
+        self.assertEqual(names(days['2026-12-23']), ['Gemüse-Erdäpfelgröstel'])
+
+    def test_fallback_reader_joins_a_price_split_over_two_lines(self):
+        # Leseübung 30.12.2026: "€" und "28.90" standen in zwei Zeilen, der Preis fehlte.
+        week = date(2026, 12, 28)
+        card = ("WOCHE KW 53\nMontag\nPasta mit Thunfisch € 19.90\nDienstag\nKalbsgulasch mit Nockerln\n€\n28.90\n"
+                "Mittwoch\nHuhn mit Erbsenreis\n€\nund ein Gruß\nDonnerstag\nSugo mit Bandnudeln\n22 Sorten Eis\n")
+        days = wels.generic_week(card, week)
+        self.assertEqual([days[f"2026-12-{day}"][0]["price"] for day in (28, 29, 30, 31)], [19.9, 28.9, None, None])
+
+    def test_fallback_reader_does_not_take_opening_days_for_a_dish(self):
+        # Leseübung 30.12.2026: "Wir haben ab 4. Jänner" / "GEÖFFNET" stand als Gericht am Freitag.
+        week = date(2026, 12, 28)
+        card = ("Menüplan für KW 53\nMontag\nWürstel mit Pommes\nDienstag\nSchnitzel mit Erbsenreis\nMittwoch\n"
+                "Käsespätzle mit Salat\nDonnerstag\nWir haben am 4., 5. und 6. Jänner GEÖFFNET\nFreitag\n"
+                "Wir haben ab 4. Jänner\nGEÖFFNET\n")
+        self.assertEqual(sorted(wels.generic_week(card, week)), ["2026-12-28", "2026-12-29", "2026-12-30"])
+        # Ein Urlaubshinweis bleibt dagegen als Hinweis stehen.
+        holiday = card.replace("Wir haben am 4., 5. und 6. Jänner GEÖFFNET", "Wir sind bis 4. Jänner auf Urlaub")
+        self.assertEqual(names(wels.generic_week(holiday, week)["2026-12-31"]), ["Wir sind bis 4. Jänner auf Urlaub"])
+        self.assertFalse(wels.OPENING_DAYS.search("Wir haben heute Schnitzel mit Salat"))
+
     def test_fallback_steps_in_when_the_own_reader_fails_and_never_replaces_a_good_state(self):
         now = datetime(2026, 11, 23, 9, 0, tzinfo=wels.TZ)
         page = ('<html><body><h1>Mittagsmenü</h1><p>23. November – 27. November 2026</p>'

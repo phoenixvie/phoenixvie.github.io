@@ -268,3 +268,12 @@ jetzt, wenn sie eindeutig ist: direkt vor dem ersten Tag steht ein Gericht, zwis
 (Gericht oder Ruhetag), und hinter dem letzten Tag kein Gericht mehr. Steht auch hinter dem letzten Tag ein Gericht,
 gilt die übliche Form. Damit sind die beiden früheren Wochen dieser Karte einig; ein weiterer Fall ist fester Test.
 
+Wöchentliche Auswertung 23.12.2026 (Weihnachtswoche 21.12., 9 → 13 von 15 Karten): Tage, die die Karte selbst als
+geschlossen nennt, zählen zur Mindestzahl von drei Tagen mit (nur neben einem echten Gericht; der Wochenbeleg bleibt
+Pflicht); bei doppelt genannten Gerichten darf eine einzige Tagesüberschrift abweichen, nie die erste; ein einwortiger
+Gerichtname („Mixspieß“) bleibt bei seiner Beschreibung in der nächsten Zeile und hängt sie nicht mehr an die Suppe.
+
+Wöchentliche Auswertung 30.12.2026 (Woche 28.12., 7 → 8 von 10 Karten): Steht das Eurozeichen allein in einer Zeile und
+der Betrag in der nächsten, gehört beides zusammen (vorher fehlte der Preis). Ein Satz über Öffnungstage mit Datum
+(„Wir haben ab 4. Jänner“ / „GEÖFFNET“) ist kein Gericht; ein Urlaubshinweis bleibt als Hinweis stehen. Übungslokal
+Eckel (sechs Wochen ohne lesbaren Wochenbeleg) durch Gasthaus Karlich ersetzt.

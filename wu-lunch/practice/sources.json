@@ -88,12 +88,12 @@
   "layout": "one-page PDF; 'MENÜPLAN KW 48' + date range, 'Weekday DD.MM.YYYY' headings, soup line then two bulleted mains, single menu price at the bottom"
  },
  {
-  "id": "eckel",
-  "name": "Restaurant Eckel",
-  "city": "Wien (1190)",
-  "url": "https://restauranteckel.at/karten/Wochenkarte_Restaurant_Eckel.pdf",
-  "kind": "pdf",
-  "layout": "3-page PDF; long priced a-la-carte weekly card with date range, lunch plates as 'Weekday: dish  price' lines (Tue-Fri) in a small MITTAGSTELLER section"
+  "id": "karlich",
+  "name": "Gasthaus Karlich",
+  "city": "Siegendorf",
+  "url": "https://gasthaus-karlich.at/wochenmenue/",
+  "kind": "html",
+  "layout": "HTML page; only the Sundays before and after carry a date ('Sonntag 27.12.2026'), then weekday headings Montag-Donnerstag with several dishes and sides per day, allergen letters behind each dish"
  },
  {
   "id": "goldenpub",
@@ -119,7 +119,7 @@
   "city": "Graz",
   "url": "https://www.restaurant-rondo.at/",
   "kind": "pdf-link",
-  "pdf_link_hint": "/s/Wochenmenu-KW-\\d+-[A-Za-z0-9]+\\.pdf",
+  "pdf_link_hint": "/s/Wochenmenu-KW-\\d+(?:-[A-Za-z0-9]+)?\\.pdf",
   "layout": "one-page PDF; a-la-carte block on top, then 'WOCHENMENÜ KW 48' as two-column table MENÜ 1 / MENÜ 2 with weekday headings repeated in both columns"
  },
  {
