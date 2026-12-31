@@ -1,69 +1,14 @@
 {
-  "checked_at": "2026-12-31T11:56:11+01:00",
+  "checked_at": "2026-12-31T19:47:32+01:00",
   "week_start": "2026-12-28",
   "model": "claude-sonnet-5-5",
-  "api_calls": 5,
+  "api_calls": 3,
   "results": [
     {
       "restaurant": "lia",
       "action": "waiting_batch",
       "repairs": [],
       "note": "html_ai/lia: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
-    },
-    {
-      "restaurant": "campus",
-      "issues": [
-        "missing_day",
-        "source_not_published"
-      ],
-      "action": "review_only",
-      "repairs": [],
-      "validation_issues": [
-        "Quelle zeigt ältere Woche (21.12.26 – 24.12.26), nicht die geprüfte Woche.",
-        "Preise sind in der Quelle nicht angegeben.",
-        "Keine eindeutig veröffentlichte aktuelle Karte"
-      ],
-      "ai_only_items": 0,
-      "parser_only_items": 0,
-      "ai_only_examples": [],
-      "parser_only_examples": [],
-      "source_hashes": {
-        "https://www.dascampus.at/dc-mittagsmenues": "fd18d3ea8fb57596765d8fffd814ae7b40c76afa0ec8cba4d76af1178b99e1d6"
-      },
-      "usage": {
-        "model": "claude-sonnet-5-5",
-        "input_tokens": 1747,
-        "output_tokens": 218,
-        "cache_read_input_tokens": 2443,
-        "cache_creation_input_tokens": 0
-      }
-    },
-    {
-      "restaurant": "glashaus",
-      "issues": [
-        "missing_day",
-        "source_not_published"
-      ],
-      "action": "review_only",
-      "repairs": [],
-      "validation_issues": [
-        "Die Quelle zeigt nur die Woche 21.–25. Dez. 2026 und nicht die geprüfte Woche.",
-        "Keine eindeutig veröffentlichte aktuelle Karte"
-      ],
-      "ai_only_items": 0,
-      "parser_only_items": 0,
-      "ai_only_examples": [],
-      "parser_only_examples": [],
-      "source_hashes": {
-        "https://www.dasglashaus.at/menues": "7ddf81728f6dfa0329c4d42a7cbe6d3de209b2fcd1a3fae5ed9c16cd6848aa8e"
-      },
-      "usage": {
-        "model": "claude-sonnet-5-5",
-        "input_tokens": 2243,
-        "output_tokens": 186,
-        "cache_read_input_tokens": 2443,
-        "cache_creation_input_tokens": 0
-      }
     },
     {
       "restaurant": "baschly",
