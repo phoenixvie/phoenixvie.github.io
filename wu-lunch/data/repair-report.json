@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-31T07:02:06+01:00",
+  "checked_at": "2026-12-31T10:32:28+01:00",
   "week_start": "2026-12-28",
   "model": "claude-sonnet-5-5",
   "api_calls": 6,
@@ -30,9 +30,28 @@
     },
     {
       "restaurant": "losteria",
-      "action": "waiting_batch",
+      "issues": [],
+      "action": "review_only",
       "repairs": [],
-      "note": "html_ai/losteria: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "validation_issues": [
+        "Keine Gerichte oder Preise für die Woche 2026-12-28 bis 2027-01-01 belegt.",
+        "Antipasti-Seite nur als Link erwähnt, deren Inhalt wurde nicht geliefert.",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://losteria.net/at/menue/menu-della-casa/": "f0b4d33beac868216fe6dbf93820e4657cf982d76626c78e4d1585c35a28b747"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 1130,
+        "output_tokens": 237,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
     },
     {
       "restaurant": "karmafood",
