@@ -1,14 +1,32 @@
 {
-  "checked_at": "2027-01-01T19:53:38+01:00",
-  "week_start": "2026-12-28",
+  "checked_at": "2027-01-02T00:12:04+01:00",
+  "week_start": "2027-01-04",
   "model": "claude-sonnet-5-5",
-  "api_calls": 4,
+  "api_calls": 7,
   "results": [
     {
       "restaurant": "lia",
       "action": "waiting_batch",
       "repairs": [],
       "note": "html_ai/lia: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+    },
+    {
+      "restaurant": "campus",
+      "action": "waiting_batch",
+      "repairs": [],
+      "note": "html_ai/campus: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+    },
+    {
+      "restaurant": "glashaus",
+      "action": "waiting_batch",
+      "repairs": [],
+      "note": "html_ai/glashaus: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+    },
+    {
+      "restaurant": "gruenehuette",
+      "action": "waiting_batch",
+      "repairs": [],
+      "note": "html_ai/gruenehuette: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
     },
     {
       "restaurant": "baschly",
@@ -18,28 +36,9 @@
     },
     {
       "restaurant": "losteria",
-      "issues": [],
-      "action": "review_only",
+      "action": "waiting_batch",
       "repairs": [],
-      "validation_issues": [
-        "Keine konkreten Gerichte oder Preise auf der Quellseite",
-        "Saisonkarte aktuell nicht veröffentlicht",
-        "Keine eindeutig veröffentlichte aktuelle Karte"
-      ],
-      "ai_only_items": 0,
-      "parser_only_items": 0,
-      "ai_only_examples": [],
-      "parser_only_examples": [],
-      "source_hashes": {
-        "https://losteria.net/at/menue/menu-della-casa/": "bcbbae2ed054c09485e656ba2b06716feb8ec4f4d70f2197a943a13bbe1564f3"
-      },
-      "usage": {
-        "model": "claude-sonnet-5-5",
-        "input_tokens": 1134,
-        "output_tokens": 217,
-        "cache_read_input_tokens": 2443,
-        "cache_creation_input_tokens": 0
-      }
+      "note": "html_ai/losteria: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
     },
     {
       "restaurant": "karmafood",
@@ -50,7 +49,6 @@
     {
       "restaurant": "mensa",
       "issues": [
-        "missing_day",
         "source_error"
       ],
       "action": "dedicated_pdf_ai",
@@ -58,17 +56,13 @@
     },
     {
       "restaurant": "topfdeckel",
-      "issues": [
-        "missing_day",
-        "source_error"
-      ],
+      "issues": [],
       "action": "browser_import",
       "repairs": []
     },
     {
       "restaurant": "finn",
       "issues": [
-        "missing_day",
         "source_not_published"
       ],
       "action": "dedicated_image_ai",
