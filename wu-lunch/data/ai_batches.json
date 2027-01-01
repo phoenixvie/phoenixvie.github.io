@@ -99,14 +99,51 @@
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "0fb570362eca9a18e76b9c3297b58ddbd2c9c62857e17da585de9be8281b2543": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"unclear\",\"period\":null,\"notes\":\"Die Seite zeigt den Header 'Karma Food 07.01-08.01' (Woche nach der geforderten Woche 2026-12-28 bis 2027-01-01), nicht die zu prüfende Woche. Montag bis Mittwoch sind als 'Winterpause' markiert. Donnerstag/Freitag ohne eindeutiges Datum für die geprüfte Woche; Gerichte nicht als aktuelle Woche übernommen.\",\"warnings\":[\"Angezeigter Zeitraum 07.01-08.01 passt nicht zur geprüften Woche 28.12.2026-01.01.2027\",\"Montag bis Mittwoch: Winterpause\",\"Donnerstag/Freitag-Gerichte können nicht sicher der geprüften Woche zugeordnet werden\",\"Lunch Combo €13,50 nur allgemein, keinem Gericht eindeutig zuordenbar\"],\"items\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CibBv4rDztgSA9HSvRdFG",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 2443,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 2443,
+     "cache_read_input_tokens": 0,
+     "inference_geo": "global",
+     "input_tokens": 2335,
+     "output_tokens": 336,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h0fb570362eca9a18e76b9c3297b58ddbd2c9c628",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2027-01-01T06:02:51+00:00",
    "gesendet_am": "2027-01-01T06:01:50+00:00",
    "lokal": "karmafood",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01BFs4ZLNeeLnvHgWbAjrypP",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
@@ -159,6 +196,18 @@
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
+  "12113a02cfaa0391ada6d0ca47b0448be205c42ab5f1ee00aca435b34acb907e": {
+   "custom_id": "h12113a02cfaa0391ada6d0ca47b0448be205c42a",
+   "fehler_vorher": null,
+   "gesendet_am": "2027-01-01T09:32:08+00:00",
+   "lokal": "lia",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "html_ai",
+   "stapel": "msgbatch_013dzQQPXmuwH3FdZYBR5uSA",
+   "status": "offen",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
   "12621e7cb92d5c406fdc62ad1267d5a51db6a058ddc558d0ff076abfe5e8a982": {
    "antwort": {
     "container": null,
@@ -204,55 +253,6 @@
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01BTw2M4mrr1rWja7NEuoHkN",
-   "status": "fertig",
-   "variante": "",
-   "workflow": "WU Lunch – Speisepläne aktualisieren"
-  },
-  "1b90d53a3f95f585033abd44da27539996a3a23e1e939ba1948f71737f8a7a82": {
-   "antwort": {
-    "container": null,
-    "content": [
-     {
-      "citations": null,
-      "text": "{\"status\":\"not_published\",\"period\":\"2026-12-28 bis 2027-01-01\",\"notes\":\"Die Quelle ist eine Passwortseite des Baschly-Onlineshops (Winterpause bis 4. Jänner 2027). Sie enthält keine Mittagsmenüs, Gerichte oder Preise für die geprüfte Woche.\",\"warnings\":[\"Keine Gerichte oder Preise in der Quelle für 2026-12-28 bis 2027-01-01 vorhanden.\",\"Beide übergebenen Quellen sind inhaltlich identische Passwortseiten.\"],\"items\":[]}",
-      "type": "text"
-     }
-    ],
-    "diagnostics": null,
-    "id": "msg_011CiVWoDxuLTZAUhj2ZDMED",
-    "model": "claude-sonnet-5-5",
-    "role": "assistant",
-    "stop_details": null,
-    "stop_reason": "end_turn",
-    "stop_sequence": null,
-    "type": "message",
-    "usage": {
-     "cache_creation": {
-      "ephemeral_1h_input_tokens": 0,
-      "ephemeral_5m_input_tokens": 0
-     },
-     "cache_creation_input_tokens": 0,
-     "cache_read_input_tokens": 2443,
-     "inference_geo": "global",
-     "input_tokens": 1329,
-     "output_tokens": 209,
-     "output_tokens_details": {
-      "thinking_tokens": 0
-     },
-     "server_tool_use": null,
-     "service_tier": "batch",
-     "speed": "standard"
-    }
-   },
-   "custom_id": "h1b90d53a3f95f585033abd44da27539996a3a23e",
-   "fehler": null,
-   "fehler_vorher": null,
-   "fertig_am": "2026-12-29T06:07:16+00:00",
-   "gesendet_am": "2026-12-29T06:05:47+00:00",
-   "lokal": "baschly",
-   "modell": "claude-sonnet-5-5",
-   "schritt": "html_ai",
-   "stapel": "msgbatch_01JvHZahHxoEQCmvtdA4fRGk",
    "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
@@ -352,6 +352,18 @@
    "schritt": "html_ai",
    "stapel": "msgbatch_012j5fjqek1LUwXbahZYQJnb",
    "status": "fertig",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
+  "2c2b9219bbd3a2f88eb232404818ef81b70320daae3a65665663363824ec7de3": {
+   "custom_id": "h2c2b9219bbd3a2f88eb232404818ef81b70320da",
+   "fehler_vorher": null,
+   "gesendet_am": "2027-01-01T09:32:08+00:00",
+   "lokal": "losteria",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "html_ai",
+   "stapel": "msgbatch_013dzQQPXmuwH3FdZYBR5uSA",
+   "status": "offen",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
@@ -605,14 +617,51 @@
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "43eadba7fd88f0cb73cc2dfd36984ebac6fe2114db00807b74bd96805e48bae9": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"not_published\",\"period\":null,\"notes\":\"Die Seite zeigt nur das Mittagsmenü der Woche 21.–25. Dezember 2026, also eine ältere Woche als die zu prüfende Woche 28.12.2026–01.01.2027. Für die geprüfte Woche ist kein Menü veröffentlicht, daher werden keine Gerichte übernommen.\",\"warnings\":[\"Quelle zeigt ältere Woche 21.12.2026–25.12.2026, nicht die aktuelle Woche.\",\"Keine Gerichte für 28.12.2026–01.01.2027 belegt.\"],\"items\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CibBv4pVehPbfZeP7wL3C",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 2233,
+     "output_tokens": 219,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "h43eadba7fd88f0cb73cc2dfd36984ebac6fe2114",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2027-01-01T06:02:51+00:00",
    "gesendet_am": "2027-01-01T06:01:50+00:00",
    "lokal": "glashaus",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01BFs4ZLNeeLnvHgWbAjrypP",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
@@ -812,255 +861,6 @@
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
-  "595552b5a833b4f7d31314655c7fba289b14fcc57408629b455cd6d0eb4ff549": {
-   "antwort": {
-    "container": null,
-    "content": [
-     {
-      "citations": null,
-      "text": "{\"status\":\"not_published\",\"period\":null,\"notes\":\"Die übergebene Startseite https://lia.coffee/ enthält nur Verweise auf die Wochenmenü-Unterseiten (z. B. /pages/lia-coffee-1020#weekly-menu für WU Wien) sowie Catering-, Sponsions- und Kaffeeprodukte. Konkrete Tagesgerichte, Suppen, Salate oder Nachspeisen für 2026-12-28 bis 2027-01-01 sind nicht lesbar. Die Unterseite der Filiale WU wurde nicht mitgeliefert.\",\"warnings\":[\"Wochenmenü der Filiale WU Wien nur verlinkt, nicht geladen\",\"Catering-, Sponsions- und Kaffeeprodukte sind keine Mittagsmenüs und wurden nicht übernommen\"],\"items\":[]}",
-      "type": "text"
-     }
-    ],
-    "diagnostics": null,
-    "id": "msg_011CiVkgTNVdKnmaq4cjm5Pp",
-    "model": "claude-sonnet-5-5",
-    "role": "assistant",
-    "stop_details": null,
-    "stop_reason": "end_turn",
-    "stop_sequence": null,
-    "type": "message",
-    "usage": {
-     "cache_creation": {
-      "ephemeral_1h_input_tokens": 2443,
-      "ephemeral_5m_input_tokens": 0
-     },
-     "cache_creation_input_tokens": 2443,
-     "cache_read_input_tokens": 0,
-     "inference_geo": "global",
-     "input_tokens": 17477,
-     "output_tokens": 304,
-     "output_tokens_details": {
-      "thinking_tokens": 0
-     },
-     "server_tool_use": null,
-     "service_tier": "batch",
-     "speed": "standard"
-    }
-   },
-   "custom_id": "h595552b5a833b4f7d31314655c7fba289b14fcc5",
-   "fehler": null,
-   "fehler_vorher": null,
-   "fertig_am": "2026-12-29T09:09:29+00:00",
-   "gesendet_am": "2026-12-29T09:07:49+00:00",
-   "lokal": "lia",
-   "modell": "claude-sonnet-5-5",
-   "schritt": "html_ai",
-   "stapel": "msgbatch_01KcHAmC4LuUgvWkFGvKBWEy",
-   "status": "fertig",
-   "variante": "",
-   "workflow": "WU Lunch – Speisepläne aktualisieren"
-  },
-  "5d4903ea25426447b829fb7fe671e3c26005689c77b1d63750e4127be71414b6": {
-   "antwort": {
-    "container": null,
-    "content": [
-     {
-      "citations": null,
-      "text": "{\"status\":\"not_published\",\"period\":null,\"notes\":\"Die übergebene Quelle (Startseite lia.coffee) enthält kein Wochenmenü für 2026-12-28 bis 2027-01-01. Sie verweist nur per Link auf Unterseiten der Standorte, darunter /pages/lia-coffee-1020#weekly-menu für WU Wien. Diese Unterseiten wurden nicht übergeben. Die übrigen Inhalte sind Catering-, Sponsions- und Kaffeeprodukte, also Werbe- bzw. Shopinhalte und keine Tagesmittagsmenüs.\",\"warnings\":[\"Menüseite des Standorts WU Wien (/pages/lia-coffee-1020) nicht in den Quellen enthalten.\",\"Catering- und Shop-Produkte (Bagel, Bowl Buffet usw.) wurden bewusst nicht als Mittagsmenü übernommen.\"],\"items\":[]}",
-      "type": "text"
-     }
-    ],
-    "diagnostics": null,
-    "id": "msg_011CiVWoE18n7zxfWYMkzA4r",
-    "model": "claude-sonnet-5-5",
-    "role": "assistant",
-    "stop_details": null,
-    "stop_reason": "end_turn",
-    "stop_sequence": null,
-    "type": "message",
-    "usage": {
-     "cache_creation": {
-      "ephemeral_1h_input_tokens": 0,
-      "ephemeral_5m_input_tokens": 0
-     },
-     "cache_creation_input_tokens": 0,
-     "cache_read_input_tokens": 2443,
-     "inference_geo": "global",
-     "input_tokens": 17477,
-     "output_tokens": 330,
-     "output_tokens_details": {
-      "thinking_tokens": 0
-     },
-     "server_tool_use": null,
-     "service_tier": "batch",
-     "speed": "standard"
-    }
-   },
-   "custom_id": "h5d4903ea25426447b829fb7fe671e3c26005689c",
-   "fehler": null,
-   "fehler_vorher": null,
-   "fertig_am": "2026-12-29T06:07:16+00:00",
-   "gesendet_am": "2026-12-29T06:05:47+00:00",
-   "lokal": "lia",
-   "modell": "claude-sonnet-5-5",
-   "schritt": "html_ai",
-   "stapel": "msgbatch_01JvHZahHxoEQCmvtdA4fRGk",
-   "status": "fertig",
-   "variante": "",
-   "workflow": "WU Lunch – Speisepläne aktualisieren"
-  },
-  "6ec059ca71241628db5e74e47baff7e9db116ca1e991c70669bb16a903972ad8": {
-   "antwort": {
-    "container": null,
-    "content": [
-     {
-      "citations": null,
-      "text": "{\"status\":\"not_published\",\"period\":\"2026-12-21 bis 2026-12-25\",\"notes\":\"Die Seite zeigt nur das Mittagsmenü der Vorwoche (21.–25. Dez. 2026). Die geprüfte Woche 28.12.2026–01.01.2027 ist nicht veröffentlicht, daher werden keine Gerichte übernommen.\",\"warnings\":[\"Quelle zeigt ältere Woche (21.12.–25.12.2026), nicht die zu prüfende Woche.\",\"Preisangabe (Vegetarisch € 14,90 / Fisch&Fleisch € 15,90, jeweils mit Suppe oder Salat) gehört zur älteren Woche und wurde nicht übernommen.\"],\"items\":[]}",
-      "type": "text"
-     }
-    ],
-    "diagnostics": null,
-    "id": "msg_011CiVWoDxAFPqkkR1kApy2n",
-    "model": "claude-sonnet-5-5",
-    "role": "assistant",
-    "stop_details": null,
-    "stop_reason": "end_turn",
-    "stop_sequence": null,
-    "type": "message",
-    "usage": {
-     "cache_creation": {
-      "ephemeral_1h_input_tokens": 0,
-      "ephemeral_5m_input_tokens": 0
-     },
-     "cache_creation_input_tokens": 0,
-     "cache_read_input_tokens": 2443,
-     "inference_geo": "global",
-     "input_tokens": 2243,
-     "output_tokens": 261,
-     "output_tokens_details": {
-      "thinking_tokens": 0
-     },
-     "server_tool_use": null,
-     "service_tier": "batch",
-     "speed": "standard"
-    }
-   },
-   "custom_id": "h6ec059ca71241628db5e74e47baff7e9db116ca1",
-   "fehler": null,
-   "fehler_vorher": null,
-   "fertig_am": "2026-12-29T06:07:16+00:00",
-   "genutzt_tag": "2026-12-29",
-   "gesendet_am": "2026-12-29T06:05:47+00:00",
-   "lokal": "glashaus",
-   "modell": "claude-sonnet-5-5",
-   "schritt": "html_ai",
-   "stapel": "msgbatch_01JvHZahHxoEQCmvtdA4fRGk",
-   "status": "fertig",
-   "variante": "",
-   "workflow": "WU Lunch – Speisepläne aktualisieren",
-   "zuletzt_genutzt": "2026-12-29T09:07:45+00:00"
-  },
-  "6f86c77f95b507c38f01fff720bd6e27978377046c208320d54d07cfc5b10cc8": {
-   "antwort": {
-    "container": null,
-    "content": [
-     {
-      "citations": null,
-      "text": "{\"status\":\"not_published\",\"period\":null,\"notes\":\"Die Seite zeigt das Menü für 07.01-08.01 (Donnerstag/Freitag, Folgewoche KW1 2027), nicht für die geprüfte Woche 28.12.2026-01.01.2027. Montag bis Mittwoch sind als Winterpause markiert. Die Gerichte gehören nicht eindeutig zur angefragten Woche und werden daher nicht übernommen.\",\"warnings\":[\"Seitentitel 'Karma Food 07.01-08.01' liegt außerhalb der geprüften Woche\",\"Montag-Mittwoch: Winterpause\",\"Do/Fr-Gerichte nicht der Woche 28.12.-01.01. zuordenbar\"],\"items\":[]}",
-      "type": "text"
-     }
-    ],
-    "diagnostics": null,
-    "id": "msg_011CiVkgTPyvLQUFAiGNknRp",
-    "model": "claude-sonnet-5-5",
-    "role": "assistant",
-    "stop_details": null,
-    "stop_reason": "end_turn",
-    "stop_sequence": null,
-    "type": "message",
-    "usage": {
-     "cache_creation": {
-      "ephemeral_1h_input_tokens": 0,
-      "ephemeral_5m_input_tokens": 0
-     },
-     "cache_creation_input_tokens": 0,
-     "cache_read_input_tokens": 2443,
-     "inference_geo": "global",
-     "input_tokens": 2334,
-     "output_tokens": 265,
-     "output_tokens_details": {
-      "thinking_tokens": 0
-     },
-     "server_tool_use": null,
-     "service_tier": "batch",
-     "speed": "standard"
-    }
-   },
-   "custom_id": "h6f86c77f95b507c38f01fff720bd6e2797837704",
-   "fehler": null,
-   "fehler_vorher": null,
-   "fertig_am": "2026-12-29T09:09:29+00:00",
-   "gesendet_am": "2026-12-29T09:07:49+00:00",
-   "lokal": "karmafood",
-   "modell": "claude-sonnet-5-5",
-   "schritt": "html_ai",
-   "stapel": "msgbatch_01KcHAmC4LuUgvWkFGvKBWEy",
-   "status": "fertig",
-   "variante": "",
-   "workflow": "WU Lunch – Speisepläne aktualisieren"
-  },
-  "76385ec2d79cfb28c694bd1addfa374abaa59b652e344970db17fec70d14301a": {
-   "antwort": {
-    "container": null,
-    "content": [
-     {
-      "citations": null,
-      "text": "{\"status\":\"not_published\",\"period\":\"2026-12-21 bis 2026-12-24\",\"notes\":\"Die geladene Seite zeigt nur das Mittagsmenü für 21.12.26 – 24.12.26. Das ist eine ältere Woche als die geprüfte Woche 2026-12-28 bis 2027-01-01. Für die geprüfte Woche ist kein Menü veröffentlicht, daher wurden keine Gerichte übernommen.\",\"warnings\":[\"Angezeigte Woche 21.12.26 – 24.12.26 entspricht nicht der geprüften Woche 28.12.2026 – 01.01.2027.\",\"Auf der Seite sind keine Preise angegeben.\"],\"items\":[]}",
-      "type": "text"
-     }
-    ],
-    "diagnostics": null,
-    "id": "msg_011CiVWoDwAsf19BB7k7n8jo",
-    "model": "claude-sonnet-5-5",
-    "role": "assistant",
-    "stop_details": null,
-    "stop_reason": "end_turn",
-    "stop_sequence": null,
-    "type": "message",
-    "usage": {
-     "cache_creation": {
-      "ephemeral_1h_input_tokens": 0,
-      "ephemeral_5m_input_tokens": 0
-     },
-     "cache_creation_input_tokens": 0,
-     "cache_read_input_tokens": 2443,
-     "inference_geo": "global",
-     "input_tokens": 1744,
-     "output_tokens": 246,
-     "output_tokens_details": {
-      "thinking_tokens": 0
-     },
-     "server_tool_use": null,
-     "service_tier": "batch",
-     "speed": "standard"
-    }
-   },
-   "custom_id": "h76385ec2d79cfb28c694bd1addfa374abaa59b65",
-   "fehler": null,
-   "fehler_vorher": null,
-   "fertig_am": "2026-12-29T06:07:16+00:00",
-   "genutzt_tag": "2026-12-29",
-   "gesendet_am": "2026-12-29T06:05:47+00:00",
-   "lokal": "campus",
-   "modell": "claude-sonnet-5-5",
-   "schritt": "html_ai",
-   "stapel": "msgbatch_01JvHZahHxoEQCmvtdA4fRGk",
-   "status": "fertig",
-   "variante": "",
-   "workflow": "WU Lunch – Speisepläne aktualisieren",
-   "zuletzt_genutzt": "2026-12-29T09:07:44+00:00"
-  },
   "7ad713cbf7fb7289fa2c538a723f920756dae4a9c0fd550a141f185914702e03": {
    "antwort": {
     "container": null,
@@ -1159,15 +959,64 @@
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
-  "894c7dbcae3999f33eabe8d0bc936c296d0d47a2d974ac507ed1919a4d2f7916": {
-   "custom_id": "h894c7dbcae3999f33eabe8d0bc936c296d0d47a2",
+  "7dc58eaf92fa70f49f2ae56566ea8b8fde81cca7060577da6a41035b7582597c": {
+   "custom_id": "h7dc58eaf92fa70f49f2ae56566ea8b8fde81cca7",
    "fehler_vorher": null,
+   "gesendet_am": "2027-01-01T09:32:08+00:00",
+   "lokal": "glashaus",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "html_ai",
+   "stapel": "msgbatch_013dzQQPXmuwH3FdZYBR5uSA",
+   "status": "offen",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
+  "894c7dbcae3999f33eabe8d0bc936c296d0d47a2d974ac507ed1919a4d2f7916": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"not_published\",\"period\":\"2026-12-21 bis 2026-12-24\",\"notes\":\"Die Seite zeigt nur die Mittagsmenüs der Vorwoche (21.12.26 – 24.12.26). Für die geprüfte Woche 28.12.2026 bis 01.01.2027 ist kein Menü veröffentlicht, daher werden keine Gerichte übernommen.\",\"warnings\":[\"Die Quelle zeigt eine ältere Woche (21.12.–24.12.2026), nicht die zu prüfende Woche.\",\"Es sind keine Preise angegeben.\"],\"items\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CibBv4wSTCFYZ6gaN6sxS",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 1745,
+     "output_tokens": 211,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
+   "custom_id": "h894c7dbcae3999f33eabe8d0bc936c296d0d47a2",
+   "fehler": null,
+   "fehler_vorher": null,
+   "fertig_am": "2027-01-01T06:02:51+00:00",
    "gesendet_am": "2027-01-01T06:01:50+00:00",
    "lokal": "campus",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01BFs4ZLNeeLnvHgWbAjrypP",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
@@ -1418,56 +1267,17 @@
    "workflow": "WU Lunch – Speisepläne aktualisieren",
    "zuletzt_genutzt": "2026-12-31T10:56:14+00:00"
   },
-  "9996b3a82f201d2444149e3a28d21cb756911d0a95ff63461034b2292455216e": {
-   "antwort": {
-    "container": null,
-    "content": [
-     {
-      "citations": null,
-      "text": "{\"status\":\"found\",\"period\":null,\"notes\":\"Die Seite zeigt die 'Menu della Casa' von L'Osteria als Saisonkarte ohne Datumsangabe und ohne Gültigkeitszeitraum. Daher date=null. Allergene sind nur in einer separaten PDF-Allergenkarte verlinkt, nicht im Seiteninhalt, deshalb leer gelassen. Es gibt keine Menükombinationen.\",\"warnings\":[\"Kein expliziter Gültigkeitszeitraum auf der Seite; Zuordnung zur Woche 2026-12-28 bis 2027-01-01 nicht belegt, nur als Saisonkarte erfasst.\",\"Allergene nicht im Seitentext angegeben (nur Verweis auf Allergenkarte-PDF).\"],\"items\":[{\"date\":null,\"name\":\"Crema di Patate con Tartufo\",\"category\":\"Suppe\",\"portion\":null,\"price_eur\":7.9,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://losteria.net/at/menue/menu-della-casa/\",\"evidence_excerpt\":\"Kartoffelsuppe mit Sahne, Pfeffer und schwarzem Trüffel (7,90)\",\"confidence\":\"medium\"},{\"date\":null,\"name\":\"Pizza Bianca Tacchino e Cipolle Tartufo di Cielo\",\"category\":\"Pizza\",\"portion\":null,\"price_eur\":21.95,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://losteria.net/at/menue/menu-della-casa/\",\"evidence_excerpt\":\"schwarzem Trüffel (21,95)\",\"confidence\":\"medium\"},{\"date\":null,\"name\":\"Tagliatelle Tartufo e Funghi\",\"category\":\"Pasta\",\"portion\":null,\"price_eur\":17.9,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://losteria.net/at/menue/menu-della-casa/\",\"evidence_excerpt\":\"Pasta mit Trüffel-Sahne-Sauce, Champignons, Steinpilzen, Pfeffer, Petersilie und schwarzem Trüffel (17,90)\",\"confidence\":\"medium\"},{\"date\":null,\"name\":\"Tortina di Mandorle\",\"category\":\"Nachspeise\",\"portion\":null,\"price_eur\":8.5,\"included_items\":[],\"extra_costs\":[],\"allergens\":[],\"energy_kcal\":null,\"source_url\":\"https://losteria.net/at/menue/menu-della-casa/\",\"evidence_excerpt\":\"Warmer italienischer Mandelkuchen mit Crema di Mascarpone, Bratapfelragout und Pistazien (8,50)\",\"confidence\":\"medium\"}]}",
-      "type": "text"
-     }
-    ],
-    "diagnostics": null,
-    "id": "msg_011CiVWoE28ePEP4ufDrSRMk",
-    "model": "claude-sonnet-5-5",
-    "role": "assistant",
-    "stop_details": null,
-    "stop_reason": "end_turn",
-    "stop_sequence": null,
-    "type": "message",
-    "usage": {
-     "cache_creation": {
-      "ephemeral_1h_input_tokens": 0,
-      "ephemeral_5m_input_tokens": 0
-     },
-     "cache_creation_input_tokens": 0,
-     "cache_read_input_tokens": 2443,
-     "inference_geo": "global",
-     "input_tokens": 1587,
-     "output_tokens": 983,
-     "output_tokens_details": {
-      "thinking_tokens": 0
-     },
-     "server_tool_use": null,
-     "service_tier": "batch",
-     "speed": "standard"
-    }
-   },
-   "custom_id": "h9996b3a82f201d2444149e3a28d21cb756911d0a",
-   "fehler": null,
+  "994514c09f422d5888229399917978724cb28e707d4468de56408487466fc0a0": {
+   "custom_id": "h994514c09f422d5888229399917978724cb28e70",
    "fehler_vorher": null,
-   "fertig_am": "2026-12-29T06:07:16+00:00",
-   "genutzt_tag": "2026-12-29",
-   "gesendet_am": "2026-12-29T06:05:47+00:00",
-   "lokal": "losteria",
+   "gesendet_am": "2027-01-01T09:32:08+00:00",
+   "lokal": "karmafood",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
-   "stapel": "msgbatch_01JvHZahHxoEQCmvtdA4fRGk",
-   "status": "fertig",
+   "stapel": "msgbatch_013dzQQPXmuwH3FdZYBR5uSA",
+   "status": "offen",
    "variante": "",
-   "workflow": "WU Lunch – Speisepläne aktualisieren",
-   "zuletzt_genutzt": "2026-12-29T09:07:48+00:00"
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "9b51c7079623076dcb61fe2f507ae55ca0c15664085fe33c776ea232d59a0a3c": {
    "antwort": {
@@ -1617,6 +1427,18 @@
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren",
    "zuletzt_genutzt": "2026-12-30T10:46:09+00:00"
+  },
+  "9df8398e712dd431c1da6448d528570499cc4407dc98dca80e67496829a5ac10": {
+   "custom_id": "h9df8398e712dd431c1da6448d528570499cc4407",
+   "fehler_vorher": null,
+   "gesendet_am": "2027-01-01T09:32:08+00:00",
+   "lokal": "baschly",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "html_ai",
+   "stapel": "msgbatch_013dzQQPXmuwH3FdZYBR5uSA",
+   "status": "offen",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "aab1d07d5e650f98c355febf94bba5f7296d107b4935c786584cf1e099aaeb32": {
    "antwort": {
@@ -1917,29 +1739,17 @@
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "b7fc334afe0cb2ce06718d06ddaf1b3e8a435cf47a659a3729481d6841d34129": {
-   "custom_id": "hb7fc334afe0cb2ce06718d06ddaf1b3e8a435cf4",
-   "fehler_vorher": null,
-   "gesendet_am": "2027-01-01T06:01:50+00:00",
-   "lokal": "baschly",
-   "modell": "claude-sonnet-5-5",
-   "schritt": "html_ai",
-   "stapel": "msgbatch_01BFs4ZLNeeLnvHgWbAjrypP",
-   "status": "offen",
-   "variante": "",
-   "workflow": "WU Lunch – Speisepläne aktualisieren"
-  },
-  "be044162f6e618673637dc895240c35b3ce05636d9f7ff817662bcc006f8447b": {
    "antwort": {
     "container": null,
     "content": [
      {
       "citations": null,
-      "text": "{\"status\":\"not_published\",\"period\":\"2026-12-28 bis 2027-01-01\",\"notes\":\"Die geladenen Quellen (shop.baschly.com/password) zeigen nur eine Winterpause-Mitteilung des Onlineshops (Wiedereröffnung am 4. Jänner 2027). Es sind keine Mittagsgerichte, Tagessuppen, Salate, Nachspeisen oder Menükombinationen für die Woche 28.12.2026 bis 01.01.2027 enthalten.\",\"warnings\":[\"Keine Speisekarte oder Tagesmenüs in der Quelle vorhanden\",\"Beide übergebenen Quellen sind inhaltlich identisch (Passwortseite)\"],\"items\":[]}",
+      "text": "{\"status\":\"not_published\",\"period\":\"2026-12-28 bis 2027-01-01\",\"notes\":\"Die Quelle zeigt nur eine Passwortseite des Onlineshops mit Winterpause-Hinweis (Wiederöffnung am 4. Jänner 2027). Es sind keine Tagesgerichte, Suppen, Salate, Nachspeisen, Menükombinationen oder Preise für die Woche 28.12.2026 bis 01.01.2027 belegt.\",\"warnings\":[\"Keine Speisekarte oder Tagesmenüs in der Quelle enthalten\",\"Onlineshop in Winterpause bis 4. Jänner 2027\"],\"items\":[]}",
       "type": "text"
      }
     ],
     "diagnostics": null,
-    "id": "msg_011CiVkgTPUoc8UdcjD7zMkJ",
+    "id": "msg_011CibBv4sDxT42RPiGCgorA",
     "model": "claude-sonnet-5-5",
     "role": "assistant",
     "stop_details": null,
@@ -1954,8 +1764,8 @@
      "cache_creation_input_tokens": 0,
      "cache_read_input_tokens": 2443,
      "inference_geo": "global",
-     "input_tokens": 1332,
-     "output_tokens": 254,
+     "input_tokens": 1327,
+     "output_tokens": 235,
      "output_tokens_details": {
       "thinking_tokens": 0
      },
@@ -1964,28 +1774,77 @@
      "speed": "standard"
     }
    },
-   "custom_id": "hbe044162f6e618673637dc895240c35b3ce05636",
+   "custom_id": "hb7fc334afe0cb2ce06718d06ddaf1b3e8a435cf4",
    "fehler": null,
    "fehler_vorher": null,
-   "fertig_am": "2026-12-29T09:09:29+00:00",
-   "gesendet_am": "2026-12-29T09:07:49+00:00",
+   "fertig_am": "2027-01-01T06:02:51+00:00",
+   "gesendet_am": "2027-01-01T06:01:50+00:00",
    "lokal": "baschly",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
-   "stapel": "msgbatch_01KcHAmC4LuUgvWkFGvKBWEy",
+   "stapel": "msgbatch_01BFs4ZLNeeLnvHgWbAjrypP",
    "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
-  "c0007ad4a600f3cbfcb1c432776373d68f739fea6022e364580a74e88eee68a5": {
-   "custom_id": "hc0007ad4a600f3cbfcb1c432776373d68f739fea",
+  "be3b75584d8d0ea7e0ad532c13dfab41a714e64b8bd4861fbb40c5910e7f0922": {
+   "custom_id": "hbe3b75584d8d0ea7e0ad532c13dfab41a714e64b",
    "fehler_vorher": null,
+   "gesendet_am": "2027-01-01T09:32:08+00:00",
+   "lokal": "campus",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "html_ai",
+   "stapel": "msgbatch_013dzQQPXmuwH3FdZYBR5uSA",
+   "status": "offen",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
+  "c0007ad4a600f3cbfcb1c432776373d68f739fea6022e364580a74e88eee68a5": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"not_published\",\"period\":null,\"notes\":\"Die Seite Menu della Casa enthält keine konkreten Gerichte, Preise oder Daten, sondern nur den Hinweis, dass das neue Menu della Casa in Kürze startet. Es gibt kein belegbares Tagesmenü und keine Saisonkarte mit Gerichten für die Woche 2026-12-28 bis 2027-01-01.\",\"warnings\":[\"Keine Gerichte oder Preise in der Quelle lesbar\",\"Antipasti-Seite wurde nicht übergeben, nur verlinkt\"],\"items\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CibBv4rURaMtnktEcbjUW",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 1130,
+     "output_tokens": 211,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
+   "custom_id": "hc0007ad4a600f3cbfcb1c432776373d68f739fea",
+   "fehler": null,
+   "fehler_vorher": null,
+   "fertig_am": "2027-01-01T06:02:51+00:00",
    "gesendet_am": "2027-01-01T06:01:50+00:00",
    "lokal": "losteria",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01BFs4ZLNeeLnvHgWbAjrypP",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
@@ -2381,55 +2240,6 @@
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
-  "e6f22c176ba332020ae7ce11d3f47646925ebcfe428e6dec5613fa311f8562d6": {
-   "antwort": {
-    "container": null,
-    "content": [
-     {
-      "citations": null,
-      "text": "{\"status\":\"not_published\",\"period\":null,\"notes\":\"Die Seite zeigt den Header 'Karma Food 07.01-08.01' und damit eine andere Woche als die geprüfte Woche 2026-12-28 bis 2027-01-01. Montag bis Mittwoch stehen auf 'Winterpause'. Die Gerichte für Donnerstag und Freitag lassen sich keinem Datum der geprüften Woche eindeutig zuordnen. Deshalb werden keine Items übernommen.\",\"warnings\":[\"Seitenzeitraum 07.01-08.01 passt nicht zur geprüften Woche 28.12.2026-01.01.2027; Jahr nicht angegeben.\",\"Gerichte vom Donnerstag und Freitag sind nicht als Menü der geprüften Woche belegt.\",\"Wochentage Montag bis Mittwoch: Winterpause.\",\"Lunch Combo €13,50 und Special 11.50 sind nicht sicher einem Gericht der geprüften Woche zuzuordnen.\"],\"items\":[]}",
-      "type": "text"
-     }
-    ],
-    "diagnostics": null,
-    "id": "msg_011CiVWoDz9R4y7Bg2E8KdXN",
-    "model": "claude-sonnet-5-5",
-    "role": "assistant",
-    "stop_details": null,
-    "stop_reason": "end_turn",
-    "stop_sequence": null,
-    "type": "message",
-    "usage": {
-     "cache_creation": {
-      "ephemeral_1h_input_tokens": 2443,
-      "ephemeral_5m_input_tokens": 0
-     },
-     "cache_creation_input_tokens": 2443,
-     "cache_read_input_tokens": 0,
-     "inference_geo": "global",
-     "input_tokens": 2334,
-     "output_tokens": 363,
-     "output_tokens_details": {
-      "thinking_tokens": 0
-     },
-     "server_tool_use": null,
-     "service_tier": "batch",
-     "speed": "standard"
-    }
-   },
-   "custom_id": "he6f22c176ba332020ae7ce11d3f47646925ebcfe",
-   "fehler": null,
-   "fehler_vorher": null,
-   "fertig_am": "2026-12-29T06:07:16+00:00",
-   "gesendet_am": "2026-12-29T06:05:47+00:00",
-   "lokal": "karmafood",
-   "modell": "claude-sonnet-5-5",
-   "schritt": "html_ai",
-   "stapel": "msgbatch_01JvHZahHxoEQCmvtdA4fRGk",
-   "status": "fertig",
-   "variante": "",
-   "workflow": "WU Lunch – Speisepläne aktualisieren"
-  },
   "edc32a9e5551ec88523a10bbe8ef092b97c1430c47e373037222ba0d32c93706": {
    "antwort": {
     "container": null,
@@ -2480,14 +2290,51 @@
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
   "fa8cfb678ca6ff48179dd715d7251d862d6aed18b7abe99271e75046f1225959": {
+   "antwort": {
+    "container": null,
+    "content": [
+     {
+      "citations": null,
+      "text": "{\"status\":\"not_published\",\"period\":null,\"notes\":\"Die übergebene Startseite https://lia.coffee/ enthält nur Links zu Wochenmenü-Unterseiten (u. a. /pages/lia-coffee-1020#weekly-menu für WU Wien) sowie Catering-, Sponsions- und Kaffee-Shopprodukte. Tagesgerichte, Preise oder ein Menü für 2026-12-28 bis 2027-01-01 sind im übergebenen Inhalt nicht enthalten. Die Unterseite der WU-Filiale wurde nicht übergeben.\",\"warnings\":[\"Wochenmenü der Filiale WU Wien nur verlinkt, nicht geladen\",\"Catering- und Shopprodukte sind keine Mittagsmenüs und wurden nicht übernommen\"],\"items\":[]}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "id": "msg_011CibBv4qyngd7JegSyxJFA",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 2443,
+     "inference_geo": "global",
+     "input_tokens": 17477,
+     "output_tokens": 291,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "server_tool_use": null,
+     "service_tier": "batch",
+     "speed": "standard"
+    }
+   },
    "custom_id": "hfa8cfb678ca6ff48179dd715d7251d862d6aed18",
+   "fehler": null,
    "fehler_vorher": null,
+   "fertig_am": "2027-01-01T06:02:51+00:00",
    "gesendet_am": "2027-01-01T06:01:50+00:00",
    "lokal": "lia",
    "modell": "claude-sonnet-5-5",
    "schritt": "html_ai",
    "stapel": "msgbatch_01BFs4ZLNeeLnvHgWbAjrypP",
-   "status": "offen",
+   "status": "fertig",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
@@ -3409,6 +3256,13 @@
    "gesendet_am": "2026-12-31T18:47:39+00:00",
    "minuten": 1.6,
    "stapel": "msgbatch_01XCtckRaVm5khmD3KrdvZdh"
+  },
+  {
+   "anfragen": 6,
+   "fertig_am": "2027-01-01T06:02:51+00:00",
+   "gesendet_am": "2027-01-01T06:01:50+00:00",
+   "minuten": 1.0,
+   "stapel": "msgbatch_01BFs4ZLNeeLnvHgWbAjrypP"
   }
  ],
  "stapel": {
@@ -3426,6 +3280,11 @@
    "gesendet_am": "2026-12-30T10:46:13+00:00",
    "status": "fertig"
   },
+  "msgbatch_013dzQQPXmuwH3FdZYBR5uSA": {
+   "anzahl": 6,
+   "gesendet_am": "2027-01-01T09:32:08+00:00",
+   "status": "offen"
+  },
   "msgbatch_015LokSb7xUjdFTcAByYb8Hz": {
    "anzahl": 3,
    "dauer_min": 1.2,
@@ -3442,8 +3301,10 @@
   },
   "msgbatch_01BFs4ZLNeeLnvHgWbAjrypP": {
    "anzahl": 6,
+   "dauer_min": 1.0,
+   "fertig_am": "2027-01-01T06:02:51+00:00",
    "gesendet_am": "2027-01-01T06:01:50+00:00",
-   "status": "offen"
+   "status": "fertig"
   },
   "msgbatch_01BTw2M4mrr1rWja7NEuoHkN": {
    "anzahl": 6,
@@ -3457,20 +3318,6 @@
    "dauer_min": 1.1,
    "fertig_am": "2026-12-29T09:32:35+00:00",
    "gesendet_am": "2026-12-29T09:31:32+00:00",
-   "status": "fertig"
-  },
-  "msgbatch_01JvHZahHxoEQCmvtdA4fRGk": {
-   "anzahl": 6,
-   "dauer_min": 1.5,
-   "fertig_am": "2026-12-29T06:07:16+00:00",
-   "gesendet_am": "2026-12-29T06:05:47+00:00",
-   "status": "fertig"
-  },
-  "msgbatch_01KcHAmC4LuUgvWkFGvKBWEy": {
-   "anzahl": 3,
-   "dauer_min": 1.7,
-   "fertig_am": "2026-12-29T09:09:29+00:00",
-   "gesendet_am": "2026-12-29T09:07:49+00:00",
    "status": "fertig"
   },
   "msgbatch_01L8SHY77Wuj27yQVfRpAkP2": {
@@ -3508,7 +3355,19 @@
    "anzahl": 1,
    "tag": "2027-01-01"
   },
+  "eingabe|12113a02cfaa0391ada6d0ca47b0448be205c42ab5f1ee00aca435b34acb907e": {
+   "anzahl": 1,
+   "tag": "2027-01-01"
+  },
+  "eingabe|2c2b9219bbd3a2f88eb232404818ef81b70320daae3a65665663363824ec7de3": {
+   "anzahl": 1,
+   "tag": "2027-01-01"
+  },
   "eingabe|43eadba7fd88f0cb73cc2dfd36984ebac6fe2114db00807b74bd96805e48bae9": {
+   "anzahl": 1,
+   "tag": "2027-01-01"
+  },
+  "eingabe|7dc58eaf92fa70f49f2ae56566ea8b8fde81cca7060577da6a41035b7582597c": {
    "anzahl": 1,
    "tag": "2027-01-01"
   },
@@ -3516,7 +3375,19 @@
    "anzahl": 1,
    "tag": "2027-01-01"
   },
+  "eingabe|994514c09f422d5888229399917978724cb28e707d4468de56408487466fc0a0": {
+   "anzahl": 1,
+   "tag": "2027-01-01"
+  },
+  "eingabe|9df8398e712dd431c1da6448d528570499cc4407dc98dca80e67496829a5ac10": {
+   "anzahl": 1,
+   "tag": "2027-01-01"
+  },
   "eingabe|b7fc334afe0cb2ce06718d06ddaf1b3e8a435cf47a659a3729481d6841d34129": {
+   "anzahl": 1,
+   "tag": "2027-01-01"
+  },
+  "eingabe|be3b75584d8d0ea7e0ad532c13dfab41a714e64b8bd4861fbb40c5910e7f0922": {
    "anzahl": 1,
    "tag": "2027-01-01"
   },
@@ -3529,27 +3400,27 @@
    "tag": "2027-01-01"
   },
   "platz|html_ai/baschly": {
-   "anzahl": 1,
+   "anzahl": 2,
    "tag": "2027-01-01"
   },
   "platz|html_ai/campus": {
-   "anzahl": 1,
+   "anzahl": 2,
    "tag": "2027-01-01"
   },
   "platz|html_ai/glashaus": {
-   "anzahl": 1,
+   "anzahl": 2,
    "tag": "2027-01-01"
   },
   "platz|html_ai/karmafood": {
-   "anzahl": 1,
+   "anzahl": 2,
    "tag": "2027-01-01"
   },
   "platz|html_ai/lia": {
-   "anzahl": 1,
+   "anzahl": 2,
    "tag": "2027-01-01"
   },
   "platz|html_ai/losteria": {
-   "anzahl": 1,
+   "anzahl": 2,
    "tag": "2027-01-01"
   }
  }
