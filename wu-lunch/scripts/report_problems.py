@@ -94,7 +94,8 @@ def wu_problems(status, data, now=None):
         for row in data.get("restaurants", []):
             key = "wu:" + str(row.get("id"))
             # Saisonkarte (L'Osteria) und Dauerangebot (Oma Küche) haben bewusst keine Tageskarte.
-            if key in found or row.get("status") in ("seasonal", "recurring"):
+            # L'Osteria auch ohne Saisonkarte: Zwischen zwei Karten steht dort nur "startet in Kürze" (1.1.2027).
+            if key in found or row.get("status") in ("seasonal", "recurring") or row.get("id") == "losteria":
                 continue
             if missing_since_week_start(row.get("days") or {}, now):
                 source = status.get("sources", {}).get(row.get("id"), {})

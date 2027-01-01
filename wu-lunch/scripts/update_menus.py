@@ -561,8 +561,24 @@ def parse_mensa(raw,monday):
     if sum(len(v) for v in result.values())<10:raise ValueError("Mensa: PDF-Extraktion unvollständig")
     return result,p
 
+# Zwischen zwei Saisonkarten steht nur "Unser neues Menu della Casa startet in Kürze." (1.1.2027).
+LOSTERIA_PAUSE=re.compile(r"menu\s+della\s+casa\s+(?:startet|beginnt|kommt|folgt)\s+in\s+k(?:ü|ue)rze",re.I)
+
+
+def losteria_due(last_success,today):
+    """Saisonkarte neu abrufen: wöchentlich und nach jedem Monatswechsel (die Karte wechselt monatlich).
+
+    Mit 14 Tagen Abstand stand am 1.1.2027 noch die Karte vom 22.12. online, obwohl das Lokal sie schon entfernt hatte.
+    """
+    try:last=date.fromisoformat(last_success[:10])
+    except ValueError:return False
+    return (today-last).days>=7 or (last.year,last.month)!=(today.year,today.month)
+
+
 def parse_losteria(raw):
+    """Gerichte der Saisonkarte; leere Liste, wenn das Lokal selbst die nächste Karte erst ankündigt."""
     soup=BeautifulSoup(raw,"html.parser")
+    announced=LOSTERIA_PAUSE.search(soup.get_text(" ",strip=True))   # steht in einem <header>, der gleich wegfällt
     for bad in soup(["script","style","nav","footer","header"]):bad.decompose()
     items=[]
     for h in soup.find_all(["h2","h3"]):
@@ -583,6 +599,7 @@ def parse_losteria(raw):
         if cost is not None and len(desc)<450:
             items.append(make_item(heading.lower().title(),cost,"Saisonkarte","unknown",desc[:180]))
         if len(items)>=12:break
+    if not items and announced:return []
     if len(items)<2:raise ValueError("L'Osteria: Saisonkarte nicht lesbar")
     return items
 
@@ -1367,8 +1384,7 @@ def run(today):
         elif ident=="losteria" and restaurant(data,ident).get("seasonal") and prev_success:
             # Saisonkarte vorhanden, Status beim Wochenwechsel verloren (22.12.2026): ohne neuen Abruf wiederherstellen.
             restaurant(data,ident)["status"]=source(data,ident)["status"]="seasonal"
-            try:should_check=(today-date.fromisoformat(prev_success[:10])).days>=14
-            except ValueError:pass
+            should_check=losteria_due(prev_success,today)
         if not should_check:
             operations[ident]={"state":"cached","last_success":prev_success,
                                "consecutive_failures":meta.get("consecutive_failures",0),
@@ -1478,6 +1494,12 @@ def run(today):
             else:
                 items=parse_losteria(safe_get(URLS["losteria"]))
                 restaurant(data,"losteria")["seasonal"]=items
+                if not items:
+                    # Das Lokal zeigt selbst keine Karte: alte nicht weiter zeigen, bis zur neuen jeden Lauf nachsehen.
+                    restaurant(data,ident)["status"]=source(data,ident)["status"]="not_published"
+                    operations[ident]={"state":"not_published","last_success":prev_success,"consecutive_failures":0,
+                                       "note":"L'Osteria: neue Saisonkarte angekündigt, noch nicht veröffentlicht"}
+                    continue
                 restaurant(data,"losteria")["status"]="seasonal"
                 source(data,"losteria")["status"]="seasonal"
             operations[ident]={"state":"ok","last_success":now,"consecutive_failures":0,
