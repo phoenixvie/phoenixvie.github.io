@@ -46,16 +46,24 @@ def data_days(monday):
     return {(monday + timedelta(days=i)).isoformat(): [] for i in range(5)}
 
 
+def karma_start(soup, monday):
+    """Starttag laut Wochenkopf, wenn er in der gesuchten Arbeitswoche liegt, sonst None.
+
+    1.1.2027: Nach der Winterpause hieß der Kopf "Karma Food 07.01-08.01" (Donnerstag bis Freitag). Der Leser verlangte
+    den Montag und hätte die Karte der Woche ab 4.1. als "andere Woche" abgelehnt.
+    """
+    m = re.search(r"Karma\s+Food\s+(\d{1,2})\.\s*(\d{1,2})\b", " ".join(soup.stripped_strings), re.I)
+    if not m:
+        raise ValueError("Karma Food: datierter Wochenkopf fehlt")
+    found = tuple(int(x) for x in m.groups())
+    return next((day for day in (monday + timedelta(days=i) for i in range(5)) if (day.day, day.month) == found), None)
+
+
 def period_karma(html, monday):
     soup = BeautifulSoup(html, "html.parser")
     # The page uses "Karma Food 02.11.-07.11." (no year); the explicit
     # month/day interval must agree with the requested calendar week.
-    headings = " ".join(soup.stripped_strings)
-    m = re.search(r"Karma\s+Food\s+(\d{1,2})\.\s*(\d{1,2})\b", headings, re.I)
-    if not m:
-        raise ValueError("Karma Food: datierter Wochenkopf fehlt")
-    d, mo = (int(x) for x in m.groups())
-    if (d, mo) != (monday.day, monday.month):
+    if karma_start(soup, monday) is None:
         raise ValueError("Karma Food: nur ein Plan für eine andere Woche veröffentlicht")
     # Das Startdatum belegt die Woche. Das Enddatum wird von Hand getippt und stimmt nicht immer
     # ("23.11.-25.11." in KW 48/2026 bei vollständiger Karte Montag bis Freitag): Es darf die Karte nicht
@@ -82,7 +90,10 @@ def karma_pdf_prices(pdf_bytes):
 
 
 # 22.12.2026 (KW 52): "Happy Holidays!" und "Am 07. Jänner sind wieder wieder für euch da!" wurden als Gerichte zu 10,50 € gelesen.
-KARMA_CLOSED = re.compile(r"\b(?:feiertage?|geschlossen|ruhetag|betriebsurlaub|closed|holidays?|(?:für|fuer) (?:euch|sie) da)\b", re.I)
+KARMA_CLOSED = re.compile(r"\b(?:feiertage?|geschlossen|ruhetag|betriebsurlaub|closed|holidays?|(?:winter|sommer|weihnachts)?pause|(?:für|fuer) (?:euch|sie) da)\b", re.I)
+
+# 1.1.2027: Ein Gesundheitshinweis stand in einer Gerichtzeile ("Nicht geeignet bei Kälte-Symptomatik (…)").
+KARMA_NOTE = re.compile(r"^\s*(?:nicht\s+)?geeignet\s+(?:bei|für)\b", re.I)
 
 
 def parse_karma_html(raw, monday):
@@ -115,6 +126,8 @@ def parse_karma_html(raw, monday):
             # 7.12.2026: Statt eines Gerichts stand am Dienstag (Feiertag 8.12.) "Happy Feiertag!" in der
             # Gerichtzeile. Der Leser hätte das als Gericht zu 10,50 € übernommen. Der Tag bleibt leer.
             continue
+        if KARMA_NOTE.search(name):
+            continue
         fragment = []
         for el in heading.next_elements:
             if getattr(el, "name", None) in ("h2", "h3"):
@@ -122,7 +135,7 @@ def parse_karma_html(raw, monday):
             if isinstance(el, str):
                 fragment.append(el)
         info = " ".join(fragment)
-        is_special = bool(re.search(r"\bSpecial\s*€\s*\d", info, re.I))
+        is_special = bool(re.search(r"\bSpecial\s*€?\s*\d", info, re.I))
         is_vegan = bool(re.search(r"\bVegan\b", info, re.I))
         is_vegetarian = bool(re.search(r"\bVegetarisch\b", info, re.I))
         # Fehlt die Kennzeichnung bei einem Gericht, bleibt nur dessen Symbol weg – nicht die ganze Woche.
@@ -138,9 +151,11 @@ def parse_karma_html(raw, monday):
         if is_special:
             specials.add((day, normal(name)))
     # Ein geschlossener Tag (Feiertag) oder ein Gericht mehr oder weniger darf die Woche nicht sperren;
-    # eine Karte mit weniger als drei gefüllten Tagen gilt als unvollständig gelesen.
+    # eine Karte mit weniger als drei gefüllten Tagen gilt als unvollständig gelesen. Beginnt die Karte laut Kopf
+    # später in der Woche, müssen alle verbleibenden Tage gefüllt sein (höchstens drei).
     filled = [items for items in result.values() if items]
-    if len(specials) > 5 or len(filled) < 3 or any(len(items) > 6 for items in filled):
+    needed = min(3, 5 - karma_start(soup, monday).weekday())
+    if len(specials) > 5 or len(filled) < needed or any(len(items) > 6 for items in filled):
         raise ValueError("Karma Food: Wochenmenü unvollständig")
     return result, pdf_link
 
