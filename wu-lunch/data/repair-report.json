@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01T10:32:01+01:00",
+  "checked_at": "2027-01-01T12:05:39+01:00",
   "week_start": "2026-12-28",
   "model": "claude-sonnet-5-5",
   "api_calls": 6,
@@ -12,15 +12,59 @@
     },
     {
       "restaurant": "campus",
-      "action": "waiting_batch",
+      "issues": [
+        "missing_day",
+        "source_not_published"
+      ],
+      "action": "review_only",
       "repairs": [],
-      "note": "html_ai/campus: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "validation_issues": [
+        "Die Quelle zeigt eine ältere Woche (21.12.–24.12.2026), nicht die zu prüfende Woche.",
+        "Es sind keine Preise angegeben.",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://www.dascampus.at/dc-mittagsmenues": "1426d1cb7e5c16fd139ef39f42d9c6b33482fd333434a22a1a3039c43b72577f"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 1745,
+        "output_tokens": 211,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
     },
     {
       "restaurant": "glashaus",
-      "action": "waiting_batch",
+      "issues": [
+        "missing_day",
+        "source_not_published"
+      ],
+      "action": "review_only",
       "repairs": [],
-      "note": "html_ai/glashaus: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "validation_issues": [
+        "Quelle zeigt ältere Woche 21.12.2026–25.12.2026, nicht die aktuelle Woche.",
+        "Keine Gerichte für 28.12.2026–01.01.2027 belegt.",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://www.dasglashaus.at/menues": "2fe0af216a0a6d7f7a31f733e9bef06dde001949f2c20fafef569d38e906277d"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 2233,
+        "output_tokens": 219,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
     },
     {
       "restaurant": "baschly",
@@ -32,7 +76,7 @@
       "restaurant": "losteria",
       "action": "waiting_batch",
       "repairs": [],
-      "note": "html_ai/losteria: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "note": "html_ai/losteria: Claude-Stapel läuft (seit 2027-01-01T09:32:08+00:00)"
     },
     {
       "restaurant": "karmafood",
