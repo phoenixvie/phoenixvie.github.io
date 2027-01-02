@@ -1,8 +1,8 @@
 {
-  "checked_at": "2027-01-02T08:01:58+01:00",
+  "checked_at": "2027-01-02T11:24:12+01:00",
   "week_start": "2027-01-04",
   "model": "claude-sonnet-5-5",
-  "api_calls": 7,
+  "api_calls": 6,
   "results": [
     {
       "restaurant": "lia",
@@ -12,15 +12,58 @@
     },
     {
       "restaurant": "campus",
-      "action": "waiting_batch",
+      "issues": [
+        "source_not_published"
+      ],
+      "action": "review_only",
       "repairs": [],
-      "note": "html_ai/campus: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "validation_issues": [
+        "Quelle zeigt ältere Woche (21.12.26–24.12.26), nicht übernommen",
+        "Keine Preise in der Quelle sichtbar",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://www.dascampus.at/dc-mittagsmenues": "fd18d3ea8fb57596765d8fffd814ae7b40c76afa0ec8cba4d76af1178b99e1d6"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 1747,
+        "output_tokens": 196,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
     },
     {
       "restaurant": "glashaus",
-      "action": "waiting_batch",
+      "issues": [
+        "source_not_published"
+      ],
+      "action": "review_only",
       "repairs": [],
-      "note": "html_ai/glashaus: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "validation_issues": [
+        "Quelle zeigt die ältere Woche 21.12.2026–25.12.2026, nicht die gesuchte Woche.",
+        "Die Tage sind in der Quelle als FEIERTAG markiert, obwohl Gerichte angezeigt werden; die Quelle ist widersprüchlich.",
+        "Gerichte der älteren Woche wurden bewusst nicht übernommen.",
+        "Keine eindeutig veröffentlichte aktuelle Karte"
+      ],
+      "ai_only_items": 0,
+      "parser_only_items": 0,
+      "ai_only_examples": [],
+      "parser_only_examples": [],
+      "source_hashes": {
+        "https://www.dasglashaus.at/menues": "7ddf81728f6dfa0329c4d42a7cbe6d3de209b2fcd1a3fae5ed9c16cd6848aa8e"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 2243,
+        "output_tokens": 269,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2443
+      }
     },
     {
       "restaurant": "gruenehuette",
@@ -33,31 +76,6 @@
       "action": "waiting_batch",
       "repairs": [],
       "note": "html_ai/baschly: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
-    },
-    {
-      "restaurant": "losteria",
-      "issues": [],
-      "action": "review_only",
-      "repairs": [],
-      "validation_issues": [
-        "Keine Gerichte oder Preise auf der Quellseite belegt.",
-        "Antipasti wird nur als Link mit Beschreibung erwähnt, ohne konkrete Gerichte oder Preise.",
-        "Keine eindeutig veröffentlichte aktuelle Karte"
-      ],
-      "ai_only_items": 0,
-      "parser_only_items": 0,
-      "ai_only_examples": [],
-      "parser_only_examples": [],
-      "source_hashes": {
-        "https://losteria.net/at/menue/menu-della-casa/": "bcbbae2ed054c09485e656ba2b06716feb8ec4f4d70f2197a943a13bbe1564f3"
-      },
-      "usage": {
-        "model": "claude-sonnet-5-5",
-        "input_tokens": 1134,
-        "output_tokens": 226,
-        "cache_read_input_tokens": 2443,
-        "cache_creation_input_tokens": 0
-      }
     },
     {
       "restaurant": "karmafood",
