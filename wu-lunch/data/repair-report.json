@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-02T18:02:14+01:00",
+  "checked_at": "2027-01-02T18:26:03+01:00",
   "week_start": "2027-01-04",
   "model": "claude-sonnet-5-5",
   "api_calls": 4,
@@ -12,9 +12,39 @@
     },
     {
       "restaurant": "gruenehuette",
-      "action": "waiting_batch",
+      "issues": [],
+      "action": "review_only",
       "repairs": [],
-      "note": "html_ai/gruenehuette: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
+      "validation_issues": [
+        "Mittwoch 2027-01-06 Feiertag, kein Gericht",
+        "Suppe +2,- als Aufpreis, Suppenauswahl undatiert und ohne Einzelpreis",
+        "Allergene und Kalorien nicht angegeben",
+        "Kaffeepause-Angebot (Torte/Apfelstrudel + Kaffee 8,5) ist undatiert und nicht als Tagesgericht erfasst"
+      ],
+      "ai_only_items": 3,
+      "parser_only_items": 7,
+      "ai_only_examples": [
+        "2027-01-04: veggie quiche mit kürbisfülle dazu vogerlsalat mit kürbiskernen und kürbiskernöl",
+        "2027-01-05: veggie erdäpfelpuffer mit bio spiegelei chiliöl kresse und roter rübensalat",
+        "2027-01-07: veggie schlutzkrapfen mit ricottafülle jungspinat und käsesosse dazu salat"
+      ],
+      "parser_only_examples": [
+        "2027-01-04: quiche mit kürbisfülle dazu vogerlsalat mit kürbiskernen und kürbiskernöl",
+        "2027-01-04: suppen zur auswahl frittatensuppe griessnockerlsuppe leberknödelsuppe oder zwiebelsuppe mit käsecroutons",
+        "2027-01-05: erdäpfelpuffer mit bio spiegelei chiliöl kresse und roter rübensalat",
+        "2027-01-05: suppen zur auswahl frittatensuppe griessnockerlsuppe leberknödelsuppe oder zwiebelsuppe mit käsecroutons",
+        "2027-01-07: schlutzkrapfen mit ricottafülle jungspinat und käsesosse dazu salat"
+      ],
+      "source_hashes": {
+        "https://www.zurgruenenhuette.com/mittags-menu": "d4da7c6ee28eaab2f756e056da4143f4ea6070d86d914b0c9e3224124efb23fe"
+      },
+      "usage": {
+        "model": "claude-sonnet-5-5",
+        "input_tokens": 1871,
+        "output_tokens": 2026,
+        "cache_read_input_tokens": 2443,
+        "cache_creation_input_tokens": 0
+      }
     },
     {
       "restaurant": "baschly",

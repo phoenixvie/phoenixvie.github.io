@@ -1179,6 +1179,7 @@
    "fehler": null,
    "fehler_vorher": null,
    "fertig_am": "2027-01-02T17:03:49+00:00",
+   "genutzt_tag": "2027-01-02",
    "gesendet_am": "2027-01-02T17:02:19+00:00",
    "lokal": "gruenehuette",
    "modell": "claude-sonnet-5-5",
@@ -1186,7 +1187,8 @@
    "stapel": "msgbatch_01AcyFTUGmLaYTQSdaFJir5N",
    "status": "fertig",
    "variante": "",
-   "workflow": "WU Lunch – Speisepläne aktualisieren"
+   "workflow": "WU Lunch – Speisepläne aktualisieren",
+   "zuletzt_genutzt": "2027-01-02T17:26:04+00:00"
   },
   "5ba53d20c79b8a879786700091d18edca729ad126580c7e9897bf4dd2b423257": {
    "antwort": {
@@ -1828,6 +1830,18 @@
    "schritt": "html_ai",
    "stapel": "msgbatch_01AcyFTUGmLaYTQSdaFJir5N",
    "status": "fertig",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
+  "aa23e25037aae884cbbb35b76d15483d5391b9e5013969d74593e3a0588b8bcf": {
+   "custom_id": "haa23e25037aae884cbbb35b76d15483d5391b9e5",
+   "fehler_vorher": null,
+   "gesendet_am": "2027-01-02T17:26:08+00:00",
+   "lokal": "baschly",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "html_ai",
+   "stapel": "msgbatch_0193YeWKucsBxAH8QGKhmw1t",
+   "status": "offen",
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
@@ -3015,6 +3029,30 @@
    "variante": "",
    "workflow": "WU Lunch – Speisepläne aktualisieren"
   },
+  "f1b0e0bbd13a9f10fed9e52cb0e28bb7e8936706f66ab4ab3da1a0743748d63d": {
+   "custom_id": "hf1b0e0bbd13a9f10fed9e52cb0e28bb7e8936706",
+   "fehler_vorher": null,
+   "gesendet_am": "2027-01-02T17:26:08+00:00",
+   "lokal": "karmafood",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "html_ai",
+   "stapel": "msgbatch_0193YeWKucsBxAH8QGKhmw1t",
+   "status": "offen",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
+  "f288a23e107bd95a84813c72ea944571aba2b01e4d16e064374cb256cb08ed3f": {
+   "custom_id": "hf288a23e107bd95a84813c72ea944571aba2b01e",
+   "fehler_vorher": null,
+   "gesendet_am": "2027-01-02T17:26:08+00:00",
+   "lokal": "lia",
+   "modell": "claude-sonnet-5-5",
+   "schritt": "html_ai",
+   "stapel": "msgbatch_0193YeWKucsBxAH8QGKhmw1t",
+   "status": "offen",
+   "variante": "",
+   "workflow": "WU Lunch – Speisepläne aktualisieren"
+  },
   "fa8cfb678ca6ff48179dd715d7251d862d6aed18b7abe99271e75046f1225959": {
    "antwort": {
     "container": null,
@@ -4048,6 +4086,11 @@
    "gesendet_am": "2027-01-02T17:02:21+00:00",
    "status": "fertig"
   },
+  "msgbatch_0193YeWKucsBxAH8QGKhmw1t": {
+   "anzahl": 3,
+   "gesendet_am": "2027-01-02T17:26:08+00:00",
+   "status": "offen"
+  },
   "msgbatch_01A4jy82By5Sa2aDBtv9TPpR": {
    "anzahl": 3,
    "dauer_min": 1.2,
@@ -4181,6 +4224,10 @@
    "anzahl": 1,
    "tag": "2027-01-02"
   },
+  "eingabe|aa23e25037aae884cbbb35b76d15483d5391b9e5013969d74593e3a0588b8bcf": {
+   "anzahl": 1,
+   "tag": "2027-01-02"
+  },
   "eingabe|b25eb8c6da6fec240fad66cd5fa61b0b3513e6bd67c104d72b682009f87281ce": {
    "anzahl": 1,
    "tag": "2027-01-02"
@@ -4217,6 +4264,14 @@
    "anzahl": 1,
    "tag": "2027-01-02"
   },
+  "eingabe|f1b0e0bbd13a9f10fed9e52cb0e28bb7e8936706f66ab4ab3da1a0743748d63d": {
+   "anzahl": 1,
+   "tag": "2027-01-02"
+  },
+  "eingabe|f288a23e107bd95a84813c72ea944571aba2b01e4d16e064374cb256cb08ed3f": {
+   "anzahl": 1,
+   "tag": "2027-01-02"
+  },
   "eingabe|menu_sanity|menu-sanity-v2-word-forms-and-courses|gruenehuette|2027-01-04|dbc53051fdd443274decd671446034208bbd8305d25d34e0de6f75fe80e36874": {
    "anzahl": 1,
    "tag": "2027-01-02"
@@ -4230,7 +4285,7 @@
    "tag": "2027-01-02"
   },
   "platz|html_ai/baschly": {
-   "anzahl": 5,
+   "anzahl": 6,
    "tag": "2027-01-02"
   },
   "platz|html_ai/campus": {
@@ -4246,11 +4301,11 @@
    "tag": "2027-01-02"
   },
   "platz|html_ai/karmafood": {
-   "anzahl": 5,
+   "anzahl": 6,
    "tag": "2027-01-02"
   },
   "platz|html_ai/lia": {
-   "anzahl": 5,
+   "anzahl": 6,
    "tag": "2027-01-02"
   },
   "platz|html_ai/losteria": {
