@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-02T13:01:41+01:00",
+  "checked_at": "2027-01-02T18:02:14+01:00",
   "week_start": "2027-01-04",
   "model": "claude-sonnet-5-5",
   "api_calls": 4,
@@ -12,29 +12,9 @@
     },
     {
       "restaurant": "gruenehuette",
-      "issues": [
-        "source_not_published"
-      ],
-      "action": "review_only",
+      "action": "waiting_batch",
       "repairs": [],
-      "validation_issues": [
-        "Quelle zeigt ältere Woche (28.12.2026), nicht die angefragte Woche 04.-08.01.2027",
-        "Keine eindeutig veröffentlichte aktuelle Karte"
-      ],
-      "ai_only_items": 0,
-      "parser_only_items": 0,
-      "ai_only_examples": [],
-      "parser_only_examples": [],
-      "source_hashes": {
-        "https://www.zurgruenenhuette.com/mittags-menu": "3b6a93075bc6dda8e436808de8467d9277caba91558e8db57d07a7d78bf2cf47"
-      },
-      "usage": {
-        "model": "claude-sonnet-5-5",
-        "input_tokens": 1841,
-        "output_tokens": 219,
-        "cache_read_input_tokens": 2443,
-        "cache_creation_input_tokens": 0
-      }
+      "note": "html_ai/gruenehuette: Anfrage in den Claude-Stapel gelegt; Ergebnis im nächsten Lauf"
     },
     {
       "restaurant": "baschly",
